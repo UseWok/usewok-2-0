@@ -4,7 +4,7 @@
 - [x] Login / forgot / reset screens on Cloud auth
 - [x] Admin promotions, announcements, pricing on Cloud (needs an admin account to verify)
 - [x] Page endpoints: ai-chat, translate, contact, referral, tools-fetch
-- [ ] Site "Login"/"Sign in" links go to the /workspace mock — waits on user decision (link change is frontend)
+- [x] Site "Login"/"Sign in" links go to /login; page link router follows internal addresses
 - [ ] Signup page is a mock (no code step, form goes to /onboarding) — waits on user decision
 - [ ] Workspace/onboarding are static demo pages; real data needs the full schema
 - [ ] Full 228-migration schema, 55 server functions, Stripe test mode — next batches

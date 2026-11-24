@@ -46,7 +46,7 @@
   "source": "Supabase auth",
   "outcome": "migrate",
   "status": "partial",
-  "next_action": "login/forgot/reset screens wired to Cloud; site Login links point to /workspace mock; signup page is a mock without code step; user import pending exports"
+  "next_action": "login/forgot/reset screens wired to Cloud; site Login/Sign in links now point to /login and the pages' own link router follows internal addresses; signup page is a mock without code step; user import pending exports"
  },
  {
   "capability": "admin pages (promotions, announcements, pricing)",

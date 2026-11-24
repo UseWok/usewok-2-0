@@ -34,7 +34,7 @@ var go=[].filter.call(d.querySelectorAll('main a.btn_wrap'),function(a){return a
 function real(a,txt){var c=a.cloneNode(true);['data-size','data-tt-tone','style','id'].forEach(function(k){c.removeAttribute(k);});var s=c.querySelector('.btn_text_span');if(s)s.textContent=txt;return c;}
 box.innerHTML='';
 if(login&&go){var lg=real(login,T[0]),sz=go.getAttribute('data-size');if(sz)lg.setAttribute('data-size',sz);box.appendChild(lg);box.appendChild(real(go,T[1]));}
-else box.innerHTML='<a class="tt-mb tt-mb--in" href="/usewok-workspace.html">'+T[0]+'</a><a class="tt-mb tt-mb--go" href="/signup.html">'+T[1]+'</a>';
+else box.innerHTML='<a class="tt-mb tt-mb--in" href="/login">'+T[0]+'</a><a class="tt-mb tt-mb--go" href="/signup.html">'+T[1]+'</a>';
 
 var mb=d.querySelector('.header .menu-button'),hd=d.querySelector('.header'),ct=d.querySelector('.nav_menu_container'),pad=null;
 function isOpen(){return d.body.getAttribute('data-nav-status')==='open';}
