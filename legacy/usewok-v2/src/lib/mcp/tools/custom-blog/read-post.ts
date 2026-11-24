@@ -1,0 +1,2 @@
+import {defineAdminTool,customBlogCall} from '../../context';import {blogId,postId} from './shared';
+export default defineAdminTool({name:'read_custom_blog_post',title:'Read custom blog article',description:'Read one article in full (Markdown body, SEO fields, FAQ, sources) before editing it.',inputSchema:{blog_id:blogId,post_id:postId},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:({blog_id,post_id},ctx)=>customBlogCall(ctx,{action:'get_post',id:blog_id,post_id})});

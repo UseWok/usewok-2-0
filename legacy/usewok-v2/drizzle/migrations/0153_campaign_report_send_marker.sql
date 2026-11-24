@@ -1,0 +1,4 @@
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS campaign_report_sent_at timestamptz;
+COMMENT ON COLUMN public.orders.campaign_report_sent_at IS 'Server-only marker for the one-time completion report; suppressed recipients are also marked to prevent repeated attempts.';
+CREATE OR REPLACE FUNCTION public.guard_campaign_report_marker() RETURNS trigger LANGUAGE plpgsql SET search_path TO public AS $$ BEGIN IF NEW.campaign_report_sent_at IS DISTINCT FROM OLD.campaign_report_sent_at AND coalesce(auth.role(),'') <> 'service_role' THEN RAISE EXCEPTION 'Server-only report marker' USING ERRCODE='42501'; END IF; RETURN NEW; END $$;
+CREATE TRIGGER guard_campaign_report_marker BEFORE UPDATE OF campaign_report_sent_at ON public.orders FOR EACH ROW EXECUTE FUNCTION public.guard_campaign_report_marker();

@@ -1,0 +1,4 @@
+export const CUSTOM_PACK_FEATURES = ["editorial_article","aeo_article","seo_article","long_term_seo","social_post","linkedin_post","x_post","directory","backlink","youtube_video","youtube_short","buyer_placement","monthly_report","campaign_visual","custom","studio_article","studio_post","prompt_session","one_time_scan"];
+export function validCustomQuantities(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value) && Object.entries(value).every(([key, quantity]) => CUSTOM_PACK_FEATURES.includes(key) && Number.isInteger(quantity) && quantity >= 0 && quantity <= 1000);
+}

@@ -1,0 +1,2 @@
+import {defineAdminTool,customBlogCall} from '../../context';import {blogId} from './shared';
+export default defineAdminTool({name:'list_custom_blog_images',title:'List custom blog images',description:'List the latest images stored in a custom blog (newest first) with their URLs.',inputSchema:{blog_id:blogId},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:({blog_id},ctx)=>customBlogCall(ctx,{action:'list_media',id:blog_id})});

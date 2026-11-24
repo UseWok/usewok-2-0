@@ -1,0 +1,6 @@
+DO $$ DECLARE f text; BEGIN
+SELECT pg_get_functiondef('public.workspace_admin_service(text,jsonb,uuid,uuid)'::regprocedure) INTO f;
+f:=replace(f,$x$INSERT INTO public.documentation_pages(slug,title,content,created_by,updated_by) VALUES(_input->>'slug',_input->>'title',_input->>'content',_actor_id,_actor_id) ON CONFLICT(slug) DO UPDATE SET title=EXCLUDED.title,content=EXCLUDED.content,status='draft',revision=documentation_pages.revision+1,updated_by=_actor_id,updated_at=now(),published_at=NULL RETURNING * INTO d;$x$,
+$x$IF d.id IS NOT NULL THEN UPDATE public.documentation_pages SET title=_input->>'title',content=_input->>'content',status='draft',revision=revision+1,updated_by=_actor_id,updated_at=now(),published_at=NULL WHERE id=d.id RETURNING * INTO d; ELSE IF coalesce((_input->>'revision')::integer,0)<>0 THEN RAISE EXCEPTION 'Documentation changed. Reload before saving.'; END IF; BEGIN INSERT INTO public.documentation_pages(slug,title,content,created_by,updated_by) VALUES(_input->>'slug',_input->>'title',_input->>'content',_actor_id,_actor_id) RETURNING * INTO d; EXCEPTION WHEN unique_violation THEN RAISE EXCEPTION 'Documentation changed. Reload before saving.'; END; END IF;$x$);
+IF position('EXCEPTION WHEN unique_violation' in f)=0 THEN RAISE EXCEPTION 'docs save patch not applied'; END IF;
+EXECUTE f; END $$;

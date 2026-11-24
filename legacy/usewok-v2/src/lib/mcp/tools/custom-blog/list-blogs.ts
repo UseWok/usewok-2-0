@@ -1,0 +1,2 @@
+import {defineAdminTool,customBlogCall} from '../../context';
+export default defineAdminTool({name:'list_custom_blogs',title:'List custom blogs',description:'List every admin-managed custom client blog (id, name, public URL, look, accent, logo) plus the available looks and their accent colours. Start here to get a blog_id.',inputSchema:{},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:(_i,ctx)=>customBlogCall(ctx,{action:'list'})});

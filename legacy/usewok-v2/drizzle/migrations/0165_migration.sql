@@ -1,0 +1,1 @@
+update public.documentation_pages set content = replace(replace(content, '| All-in | $149 one-time | $20 |', '| All-in | $199 one-time | $20 |'), '| Bundle | $199 one-time | $20 |', '| Bundle | $349 one-time | $20 |') where slug = 'account-affiliate-program';

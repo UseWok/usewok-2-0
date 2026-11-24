@@ -1,0 +1,6 @@
+import {expect,test} from 'bun:test';
+import {publicPublicationUrl,deliveryRegression} from '../../supabase/functions/_shared/publication-evidence';
+test('publication requires public stable URL, never private preview',()=>{expect(publicPublicationUrl('https://medium.com/@brand/story')).toBe(true);for(const u of ['about:blank','https://127.0.0.1/post','https://foo.supabase.co/x','https://usewok.com/app/x','https://preview.example.com/x'])expect(publicPublicationUrl(u)).toBe(false);});
+test('duplicate/out-of-order report cannot regress approved or published work',()=>{for(const status of ['approved','scheduled','published'])expect(deliveryRegression({status,content:'Exact'}, {status:'needs_review',content:'Exact'})).toBeTruthy();});
+test('real content revision still invalidates approval separately',()=>{expect(deliveryRegression({status:'approved',content:'Before'},{status:'needs_review',content:'After'})).toBeNull();});
+test('new report cannot erase previous URL',()=>{expect(deliveryRegression({status:'published',public_url:'https://medium.com/a'},{public_url:null})).toBeTruthy();});

@@ -1,0 +1,3 @@
+ALTER TABLE public.deliverables DROP CONSTRAINT deliverables_type_check;
+ALTER TABLE public.deliverables ADD CONSTRAINT deliverables_type_check CHECK (type IN ('directory','backlink','editorial_article','aeo_article','seo_article','long_term_seo','linkedin_post','x_post','youtube_video','youtube_short','buyer_placement','monthly_report'));
+COMMENT ON CONSTRAINT deliverables_type_check ON public.deliverables IS 'Existing content types plus the explicitly purchased monthly Authority placement and report.';

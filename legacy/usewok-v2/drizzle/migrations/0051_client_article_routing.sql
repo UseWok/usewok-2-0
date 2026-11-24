@@ -1,0 +1,4 @@
+ALTER TABLE public.publications ADD COLUMN IF NOT EXISTS domain_verified boolean NOT NULL DEFAULT false;
+ALTER TABLE public.blog_posts ADD COLUMN IF NOT EXISTS idempotency_key text, ADD COLUMN IF NOT EXISTS source_page_id text, ADD COLUMN IF NOT EXISTS request_hash text, ADD COLUMN IF NOT EXISTS content_hash text, ADD COLUMN IF NOT EXISTS image_hash text;
+CREATE UNIQUE INDEX IF NOT EXISTS blog_posts_idempotency_key_uniq ON public.blog_posts (idempotency_key) WHERE idempotency_key IS NOT NULL;
+UPDATE public.publications SET domain_verified = true WHERE subdomain IN ('nanofile','spacesphere-live','giraffe','monodesk','nuros','merchantfloor');

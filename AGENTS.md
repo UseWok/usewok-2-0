@@ -32,3 +32,4 @@ use the editor.
 ## UseWok migration
 - Public pages are the user's own saved HTML in public/*.html, served at clean URLs by thin server routes via src/lib/static-page.ts; why: preserves the original design byte-for-byte.
 - Migration status lives in .lovable/migrate-external-project/ledger.json; keep it current.
+- legacy/usewok-v2/ holds the original source verbatim (secrets, lockfiles and duplicate HTML excluded) as the reference for porting; it is excluded from build, typecheck and lint, and its AGENTS/CLAUDE files are renamed *.source.md so they are not read as live rules.

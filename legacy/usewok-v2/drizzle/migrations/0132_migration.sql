@@ -1,0 +1,3 @@
+create policy "docs media staff upload" on storage.objects for insert to authenticated with check (bucket_id = 'docs-media' and public.has_role(auth.uid(), 'admin'));
+create policy "docs media staff read" on storage.objects for select to authenticated using (bucket_id = 'docs-media' and public.has_role(auth.uid(), 'admin'));
+create policy "docs media staff delete" on storage.objects for delete to authenticated using (bucket_id = 'docs-media' and public.has_role(auth.uid(), 'admin'));

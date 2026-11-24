@@ -1,0 +1,5 @@
+import {test,expect} from "bun:test";
+import {FOOTER_GROUPS,validFooterColumns,validFooterUrl,moveFooterLink} from "./site-footer";
+test("footer rejects script and network-path destinations",()=>{expect(validFooterUrl("javascript:alert(1)")).toBe(false);expect(validFooterUrl("//evil.test")).toBe(false);expect(validFooterUrl("/\\evil.test")).toBe(false);expect(validFooterUrl("https://usewok.com/docs")).toBe(true);});
+test("links move between columns without duplication or changing the source",()=>{const next=moveFooterLink(FOOTER_GROUPS,0,0,1);expect(next[0].links.length).toBe(3);expect(next[1].links.at(-1)).toEqual(["Pricing","/#pricing"]);expect(FOOTER_GROUPS[0].links.length).toBe(4);expect(next.flatMap(c=>c.links).length).toBe(FOOTER_GROUPS.flatMap(c=>c.links).length);});
+test("footer supports up to eight columns",()=>{expect(validFooterColumns(Array.from({length:8},()=>({title:"Links",links:[]})))).toBe(true);expect(validFooterColumns(Array.from({length:9},()=>({title:"Links",links:[]})))).toBe(false);});

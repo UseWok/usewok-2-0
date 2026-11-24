@@ -1,13 +1,86 @@
 [
- {"capability":"public pages (14 saved HTML pages + assets)","source":"public/*.html","outcome":"migrate","status":"done","next_action":"none"},
- {"capability":"blog articles (45, static catalog)","source":"public/blog-post.html","outcome":"migrate","status":"done","next_action":"none"},
- {"capability":"page API endpoints ai-chat, translate, contact, referral, tools-fetch, gifs","source":"public/tt-*.js","outcome":"migrate","status":"pending","next_action":"recreate as server routes"},
- {"capability":"schema (228 drizzle migrations)","source":"drizzle/migrations","outcome":"migrate to Lovable Cloud","status":"pending","next_action":"enable Cloud and port schema"},
- {"capability":"records","source":"Supabase project","outcome":"migrate","status":"pending","next_action":"user exports CSV per table"},
- {"capability":"auth identities + first-login verification","source":"Supabase auth","outcome":"migrate","status":"pending","next_action":"user export; login/forgot/reset"},
- {"capability":"admin pages (promotions, announcements, pricing)","source":"src/v2/admin-preview","outcome":"migrate","status":"pending","next_action":"port after schema"},
- {"capability":"55 edge functions (Stripe, PayPal payouts, growth AI, directory, blog agent, MCP, crons)","source":"supabase/functions","outcome":"migrate to server routes","status":"pending","next_action":"port in batches"},
- {"capability":"Stripe, PayPal, Crisp, Google/Bing indexing","source":"env vars","outcome":"preserve","status":"pending","next_action":"secure secret form at verification"},
- {"capability":"agent OAuth consent","source":"src/pages/AgentConsent.jsx","outcome":"migrate","status":"pending","next_action":"port with auth"},
- {"capability":"verification / cutover","source":"-","outcome":"pending","status":"pending","next_action":"after all above"}
+ {
+  "capability": "public pages (14 saved HTML pages + assets)",
+  "source": "public/*.html",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "blog articles (45, static catalog)",
+  "source": "public/blog-post.html",
+  "outcome": "migrate",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "full original source preserved",
+  "source": "archive",
+  "outcome": "copied to legacy/usewok-v2",
+  "status": "done",
+  "next_action": "port module by module"
+ },
+ {
+  "capability": "page API endpoints ai-chat, translate, contact, referral, tools-fetch, gifs",
+  "source": "public/tt-*.js",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "recreate as server routes"
+ },
+ {
+  "capability": "schema (228 drizzle migrations)",
+  "source": "drizzle/migrations",
+  "outcome": "migrate to Lovable Cloud",
+  "status": "pending",
+  "next_action": "enable Cloud and port schema"
+ },
+ {
+  "capability": "records",
+  "source": "Supabase project",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user exports CSV per table"
+ },
+ {
+  "capability": "auth identities + first-login verification",
+  "source": "Supabase auth",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "user export; login/forgot/reset"
+ },
+ {
+  "capability": "admin pages (promotions, announcements, pricing)",
+  "source": "src/v2/admin-preview",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "port after schema"
+ },
+ {
+  "capability": "55 edge functions (Stripe, PayPal payouts, growth AI, directory, blog agent, MCP, crons)",
+  "source": "supabase/functions",
+  "outcome": "migrate to server routes",
+  "status": "pending",
+  "next_action": "port in batches"
+ },
+ {
+  "capability": "Stripe, PayPal, Crisp, Google/Bing indexing",
+  "source": "env vars",
+  "outcome": "preserve",
+  "status": "pending",
+  "next_action": "secure secret form at verification"
+ },
+ {
+  "capability": "agent OAuth consent",
+  "source": "src/pages/AgentConsent.jsx",
+  "outcome": "migrate",
+  "status": "pending",
+  "next_action": "port with auth"
+ },
+ {
+  "capability": "verification / cutover",
+  "source": "-",
+  "outcome": "pending",
+  "status": "pending",
+  "next_action": "after all above"
+ }
 ]

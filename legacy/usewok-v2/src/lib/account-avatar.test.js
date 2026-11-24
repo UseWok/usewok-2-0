@@ -1,0 +1,4 @@
+import { expect, test } from "bun:test";
+import { accountAvatar } from "./account-avatar.js";
+test("provider avatar is used without startup logo", () => { expect(accountAvatar({}, { user_metadata: { picture: "provider", logo_url: "startup" } })).toBe("provider"); expect(accountAvatar({}, { user_metadata: { logo_url: "startup" } })).toBeNull(); });
+test("custom portrait wins and explicit removal keeps initials", () => { expect(accountAvatar({ avatar_url: "custom" }, { user_metadata: { picture: "provider" } })).toBe("custom"); expect(accountAvatar({ preferences: { avatar_hidden: true } }, { user_metadata: { picture: "provider" } })).toBeNull(); });

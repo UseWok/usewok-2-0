@@ -1,0 +1,2 @@
+ALTER TABLE public.brand_studio_blogs ADD COLUMN IF NOT EXISTS customization jsonb;
+COMMENT ON COLUMN public.brand_studio_blogs.customization IS 'Settings → Design → Customize values for the current look (colors, fonts, corners, shadow, spacing, alignment); applied as additive CSS after the theme.';

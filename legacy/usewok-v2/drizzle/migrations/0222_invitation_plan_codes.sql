@@ -1,0 +1,2 @@
+ALTER TABLE public.workspace_invitation_codes DROP CONSTRAINT IF EXISTS invitation_pack_valid;
+ALTER TABLE public.workspace_invitation_codes ADD CONSTRAINT invitation_pack_valid CHECK (pack_code = ANY (ARRAY['growth','allin','bundle','plan_starter','plan_growth','plan_scale','plan_custom']));

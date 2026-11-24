@@ -1,0 +1,58 @@
+/* Designed confirm/prompt dialogs and toasts (same language as the unsaved bar). Global: used by workspace and admin. */
+.uw-ask-overlay{position:fixed;inset:0;z-index:80;background:rgb(0 0 0 / .4)}
+.uw-ask-overlay[data-state=open]{animation:uw-ask-fade-in 200ms ease-out}
+.uw-ask-overlay[data-state=closed]{animation:uw-ask-fade-out 200ms ease-out forwards}
+.uw-ask{position:fixed;left:50%;top:50%;z-index:81;display:flex;flex-direction:column;gap:12px;width:calc(100vw - 32px);max-width:400px;padding:20px;border-radius:18px;background:#fff;color:#0a0a0a;
+  box-shadow:0 0 0 1px rgb(0 0 0 / .06),0 8px 24px -4px rgb(0 0 0 / .12),0 2px 6px rgb(0 0 0 / .06);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;transform:translate(-50%,-50%);outline:0}
+.uw-ask[data-state=open]{animation:uw-ask-in 180ms cubic-bezier(.2,0,0,1)}
+.uw-ask[data-state=closed]{animation:uw-ask-out 180ms cubic-bezier(.2,0,0,1) forwards}
+.uw-ask__title{margin:0;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em}
+.uw-ask__desc{margin:0;color:#737373}
+.uw-ask__form{display:flex;flex-direction:column;gap:6px}
+.uw-ask__label{font-size:13px;font-weight:500;color:#0a0a0a}
+.uw-ask__input{width:100%;height:36px;padding:0 10px;border:1px solid #e5e5e5;border-radius:10px;background:#fff;color:#0a0a0a;font:inherit;font-size:16px;outline:0;transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+@media(min-width:640px){.uw-ask__input{font-size:14px}}
+.uw-ask__input.is-area{height:96px;padding:8px 10px;resize:vertical}
+.uw-ask__input:focus{border-color:#a3a3a3;box-shadow:0 0 0 3px rgb(0 0 0 / .06)}
+.uw-ask__foot{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.uw-ask__btn{display:inline-flex;height:36px;align-items:center;justify-content:center;padding:0 14px;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms ease-out,transform 150ms ease-out}
+.uw-ask__btn:active{transform:scale(.97)}
+.uw-ask__btn:disabled{opacity:.5;cursor:default}
+.uw-ask__btn.is-ghost{background:transparent;color:#0a0a0a;box-shadow:inset 0 0 0 1px #e5e5e5}
+.uw-ask__btn.is-ghost:hover{background:color-mix(in srgb,#f5f5f5 60%,transparent)}
+.uw-ask__btn.is-primary{background:#0a0a0a;color:#fff}
+.uw-ask__btn.is-primary:hover{background:#262626}
+.uw-ask__btn.is-danger{background:#dc2626;color:#fff}
+.uw-ask__btn.is-danger:hover{background:#b91c1c}
+html.uw-workspace-dark .uw-ask{background:#171717;color:#fafafa;box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 8px 24px -4px rgb(0 0 0 / .5)}
+html.uw-workspace-dark .uw-ask__desc{color:#a3a3a3}
+html.uw-workspace-dark .uw-ask__label{color:#fafafa}
+html.uw-workspace-dark .uw-ask__input{background:#0a0a0a;border-color:#262626;color:#fafafa}
+html.uw-workspace-dark .uw-ask__btn.is-ghost{color:#fafafa;box-shadow:inset 0 0 0 1px #262626}
+html.uw-workspace-dark .uw-ask__btn.is-ghost:hover{background:#262626}
+html.uw-workspace-dark .uw-ask__btn.is-primary{background:#fafafa;color:#0a0a0a}
+html.uw-workspace-dark .uw-ask__btn.is-primary:hover{background:#e5e5e5}
+@keyframes uw-ask-in{from{opacity:0;transform:translate(-50%,-50%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes uw-ask-out{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-50%) scale(.98)}}
+@keyframes uw-ask-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes uw-ask-fade-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.uw-ask[data-state],.uw-ask-overlay[data-state]{animation-duration:1ms!important}}
+
+/* Spinner shared by Save buttons (16×16, stroke 2, currentColor). */
+.uw-savebar-spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-top-color:transparent;border-radius:999px;animation:uw-spin .7s linear infinite;vertical-align:middle}
+@keyframes uw-spin{to{transform:rotate(360deg)}}
+.uw-leave-save{display:inline-flex;min-width:64px;height:36px;align-items:center;justify-content:center;padding:0 14px;border:0;border-radius:10px;background:#0a0a0a;color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color 150ms ease-out}
+.uw-leave-save:hover{background:#262626}
+.uw-leave-save:disabled{cursor:default}
+html.uw-workspace-dark .uw-leave-save{background:#fafafa;color:#0a0a0a}
+
+/* Toasts */
+.uw-toast{display:flex;align-items:center;gap:10px;width:min(356px,calc(100vw - 32px));padding:12px 14px;border-radius:12px;background:#0a0a0a;color:#fff;font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;box-shadow:0 8px 24px -4px rgb(0 0 0 / .25)}
+.uw-toast__title{font-weight:500}
+.uw-toast__desc{color:#a3a3a3;font-size:13px}
+.uw-toast__icon{display:grid;width:16px;height:16px;place-items:center;flex:none}
+.uw-toast__icon svg{width:16px;height:16px}
+.uw-toast.is-success .uw-toast__icon{color:#4ade80}
+.uw-toast.is-error .uw-toast__icon{color:#f87171}
+html.uw-workspace-dark .uw-toast{background:#fafafa;color:#0a0a0a}
+html.uw-workspace-dark .uw-toast__desc{color:#525252}

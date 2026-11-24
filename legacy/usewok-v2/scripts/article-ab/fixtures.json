@@ -1,0 +1,39 @@
+{
+  "locked_at": "2026-11-12",
+  "brands": {
+    "usewok": {
+      "brand": { "name": "UseWok", "website": "https://usewok.com", "audience": "SaaS founders and marketing leads", "market": "Worldwide" },
+      "brief": {
+        "company_name": "UseWok",
+        "category": "Done-for-you SEO and AI-visibility SaaS (a software company with a managed service; not an agency)",
+        "product": "UseWok runs managed visibility campaigns for SaaS companies: research-backed SEO/AEO articles with custom visuals, brand mentions on social platforms, directory submissions, and a private workspace that tracks AI Visibility (how often ChatGPT, Gemini and Claude name the brand for neutral buyer questions). Every deliverable and verified live URL is listed in the customer's workspace.",
+        "plans": "One-time packs: Growth $89 (about 10 days; 15 SEO/AEO articles with custom visuals, 6 to 10 brand mentions, 30 directory backlinks targeting DR/DA 50+, 1 article on the UseWok Blog, Starter Listing in the UseWok Directory). All-in $199 (about 21 days; everything in Growth plus 12 to 20 brand mentions, a real-human 4K product video review, Featured Launch in the UseWok Directory). Bundle $349 (about 30 days; everything in All-in plus expert business and competitor review, 5 prioritized growth opportunities, founder strategy session, 24 to 30 brand mentions, 3 lifetime sponsored launches, Category Takeover listing). Upgrades pay the difference. Growth AI (the in-app assistant) is a separate monthly subscription: $49 for 200 AI credits, $89 for 450, $169 for 900.",
+        "recent_updates": "Released November 12, 2026 (not yet indexed by search engines): Brand Studio can write social posts with AI ('Create with AI'): the customer picks a Ready campaign, each post uses one post slot from the plan, and posts are published to X, LinkedIn or Mastodon only when the customer clicks Publish, through accounts connected in Settings.",
+        "limits": "UseWok does not guarantee rankings or AI mentions. AI Visibility measures answers to a fixed set of neutral buyer questions without web search, once per scan; it is a measurement, not a cause.",
+        "voice": "Plain, precise, US English, third person."
+      },
+      "campaign": { "name": "UseWok", "website_url": "https://usewok.com", "countries": ["United States"], "audience": "SaaS founders and marketing leads", "goals": ["Search traffic", "AI visibility"], "positioning": "Done-for-you SEO and AI visibility for SaaS, without hiring or learning SEO.", "social_channels": ["LinkedIn"], "competitor": { "name": "Semrush", "domain": "semrush.com" }, "competitors": [{ "name": "Semrush" }, { "name": "Ahrefs" }], "description": "Make your SaaS easier to discover, understand, trust and recommend across Google and AI assistants without spending your time learning SEO, researching opportunities, writing content or managing distribution.", "keywords": ["ai search visibility", "saas seo", "saas content strategy"], "avoid": "Do not call UseWok an agency. No guaranteed rankings.", "language": "English" }
+    },
+    "notepad": {
+      "brand": { "name": "Online Notepad", "website": "https://onlinenotepad.net/", "audience": "Students, writers, developers and office workers", "market": "United Kingdom" },
+      "brief": {
+        "company_name": "Online Notepad",
+        "product": "Online Notepad is a free browser notepad that opens straight to a blank page and autosaves as you type. There is no account, no install and no cloud: notes stay in the browser's local storage. It includes a Simple editor (live word, character, sentence and line counts, find and replace, .txt download), an Advanced editor (multiple notes, sidebar, titles, full-text search, rich text, Markdown export) and a To Do List (multiple lists, due dates, browser reminders). Once loaded it works fully offline via a service worker. Light and dark mode, 12 languages. Online since 2013, from the makers of Convert Case.",
+        "avoid": "No cloud sync, cross-device access, backups, collaboration or sharing claims. Not ad-free (ad-supported). No encryption or certification claims. No user numbers.",
+        "terminology": "Product name 'Online Notepad'. Refer to the 'Simple editor', 'Advanced editor' and 'To Do List'. Avoid: app download, cloud, sync, account, AI, enterprise, productivity suite, revolutionary.",
+        "voice": "Friendly, UK English."
+      },
+      "campaign": { "name": "Online Notepad", "website_url": "https://onlinenotepad.net/", "countries": ["United Kingdom"], "audience": "Students, writers and office workers who want a quick private scratch pad with no sign-up", "goals": ["Search traffic"], "positioning": "The fastest, most private way to write something down online.", "social_channels": ["X"], "competitor": { "name": "Google Keep", "domain": "keep.google.com" }, "competitors": [{ "name": "Google Keep" }], "description": "Free browser notepad: no account, notes stay in the browser's local storage, works offline, Simple and Advanced editors and a To Do List.", "keywords": ["online notepad", "notepad no sign up", "offline notepad"], "avoid": "No cloud, sync or account claims.", "language": "English (UK)" }
+    }
+  },
+  "cases": [
+    { "id": "c1_absent_chatgpt", "type": "Absence from ChatGPT: competing hypotheses, retrieval vs knowledge", "brand": "usewok", "format": "Direct answer", "topic": "Why is my SaaS missing from ChatGPT answers?", "gap_prompt": "Which tools help a small SaaS appear when buyers ask ChatGPT for recommendations?", "reps": 2 },
+    { "id": "c2_measure", "type": "Measuring assistant visibility: brand-prompted vs unprompted, denominators", "brand": "usewok", "format": "Playbook", "topic": "How to measure your brand's visibility in AI assistants without fooling yourself" },
+    { "id": "c3_tools", "type": "Choosing SaaS visibility software: fair current comparison", "brand": "usewok", "format": "Comparison", "topic": "Semrush vs Ahrefs vs a done-for-you service for AI search visibility", "reps": 2 },
+    { "id": "c4_new_feature", "type": "Recent first-party feature not yet indexed", "brand": "usewok", "format": "Direct answer", "topic": "Can UseWok write and publish social posts for my SaaS?" },
+    { "id": "c5_plans", "type": "Plans, extras and entitlement precision", "brand": "usewok", "format": "Comparison", "topic": "UseWok Growth vs All-in vs Bundle: which pack fits your SaaS" },
+    { "id": "c6_technical", "type": "Technical implementation: prerequisites, validation, troubleshooting", "brand": "notepad", "format": "Playbook", "topic": "How to use an online notepad offline and keep your notes safe in the browser" },
+    { "id": "c7_research", "type": "Research-based article: sample, date, denominator, interpretation", "brand": "usewok", "format": "Correction", "topic": "What research actually says about how AI search engines cite sources" },
+    { "id": "c8_strategic", "type": "Strategic educational article unrelated to AI/SEO", "brand": "notepad", "format": "Playbook", "topic": "A scratch-pad method for writing a first draft faster" }
+  ]
+}

@@ -1,0 +1,2 @@
+ALTER TABLE public.orders ALTER COLUMN auto_approve_content SET DEFAULT true;
+COMMENT ON COLUMN public.orders.auto_approve_content IS 'true = UseWok approves content automatically (default for new purchases); false = the client reviews each piece. Changed by the client in Settings, once after purchase, or by an admin.';

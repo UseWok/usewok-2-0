@@ -1,0 +1,1393 @@
+{
+  "version": 1,
+  "sdk_version": "3.4.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://insnzavveznkcwyzluvg.supabase.co/auth/v1",
+    "require_oauth_client_claim": true,
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "usewok",
+      "version": "1.2.0",
+      "title": "UseWok"
+    },
+    "tools": [
+      {
+        "name": "list_invitations",
+        "title": "List invitations",
+        "description": "Read private startup invitation codes and redemption statuses as an administrator.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "create_invitation",
+        "title": "Create a complimentary invitation",
+        "description": "Create a private single-use invitation without charging Stripe. Optional custom_quantities overrides feature counts only for this invitation (0 removes a feature; omitted keys use pack defaults).",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "startup_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "website_url": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "pack_code": {
+              "type": "string",
+              "enum": [
+                "growth",
+                "allin",
+                "bundle",
+                "plan_starter",
+                "plan_growth",
+                "plan_scale",
+                "plan_custom"
+              ]
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "sandbox",
+                "live"
+              ]
+            },
+            "custom_quantities": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            }
+          },
+          "required": [
+            "startup_name",
+            "pack_code"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "update_invitation",
+        "title": "Manage an invitation",
+        "description": "Rename, customize quantities, change pack or revoke an unredeemed invitation. Send custom_quantities {} to restore pack defaults.",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "startup_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "website_url": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "pack_code": {
+              "type": "string",
+              "enum": [
+                "growth",
+                "allin",
+                "bundle",
+                "plan_starter",
+                "plan_growth",
+                "plan_scale",
+                "plan_custom"
+              ]
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "active",
+                "revoked"
+              ]
+            },
+            "custom_quantities": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              }
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "activate_complimentary_pack",
+        "title": "Activate a complimentary pack",
+        "description": "Grant Growth, All-in or Bundle to a confirmed account atomically, without a Stripe charge or invoice. Reuse request_key on retries.",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "startup_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "website_url": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "pack_code": {
+              "type": "string",
+              "enum": [
+                "growth",
+                "allin",
+                "bundle",
+                "plan_starter",
+                "plan_growth",
+                "plan_scale",
+                "plan_custom"
+              ]
+            },
+            "environment": {
+              "type": "string",
+              "enum": [
+                "sandbox",
+                "live"
+              ]
+            },
+            "request_key": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "user_id",
+            "startup_name",
+            "pack_code",
+            "request_key"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "list_startups",
+        "title": "List startups",
+        "description": "Read existing startup information, including identifiers and update timestamps.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "update_startup",
+        "title": "Update startup information",
+        "description": "Update a startup using its last returned updated_at value to avoid overwriting concurrent changes.",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "updated_at": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "website_url": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "answers": {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          },
+          "required": [
+            "id",
+            "updated_at"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "read_workspace",
+        "title": "Read campaign workspace",
+        "description": "Read actual campaign work, stored brief and client instructions as an administrator.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "list_documentation",
+        "title": "List documentation",
+        "description": "Read approved and draft documentation with their current revisions.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "save_documentation",
+        "title": "Save documentation draft",
+        "description": "Create or update a documentation draft. Content is Markdown: headings, lists, tables, links, images with alt text (![alt](url)) and video embeds (a bare https URL to a YouTube/Vimeo video on its own line) all render on the docs site. Extra formatting: ==highlighted text== renders as a highlight, and a link whose title is \"button\" or \"button-outline\" — [Label](https://url \"button\") — renders as a call-to-action button. Only include verified facts. Replaces the whole page; revision is optional (latest is used automatically). Prefer edit_documentation for small changes. Saves a draft; then call publish_documentation.",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "description": "Page slug such as \"packs-and-pricing\"; titles like \"Packs & pricing\" are converted automatically."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "content": {
+              "type": "string",
+              "maxLength": 40000
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "slug",
+            "title",
+            "content"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "publish_documentation",
+        "title": "Approve and publish documentation",
+        "description": "Publish a saved documentation draft so it becomes public. Pass the page slug (e.g. \"packs-and-pricing\") or the id returned by save/edit; the latest revision is used when revision is omitted.",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "maxLength": 160,
+              "description": "Page slug, e.g. \"packs-and-pricing\"."
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Page id from save_documentation or list_documentation."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Optional; latest revision when omitted."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "delete_documentation",
+        "title": "Delete documentation page",
+        "description": "Delete a documentation page permanently. Requires the current revision from list_documentation.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "id",
+            "revision"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "reorder_documentation",
+        "title": "Reorder documentation pages",
+        "description": "Set the display order of documentation pages. Pass every page id in the wanted order; positions are assigned 1, 2, 3…",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 200
+            }
+          },
+          "required": [
+            "order"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "read_documentation",
+        "title": "Read documentation page",
+        "description": "Read one documentation page (full Markdown, id, revision, status) by slug before editing it.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "slug"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "edit_documentation",
+        "title": "Edit documentation page",
+        "description": "Easiest way to change documentation. Apply small edits to the latest version of a page by slug — no revision number needed, the full page is never retyped. Each edit is one of: {find, replace, all?} exact text replacement; {replace_section: \"Heading text\", content} replaces everything under that heading; {append} or {prepend} adds Markdown. A missing slug creates the page. Saves a draft; then call publish_documentation with the returned id and revision.",
+        "annotations": {
+          "readOnlyHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "slug": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "description": "Page slug such as \"packs-and-pricing\"; titles like \"Packs & pricing\" are converted automatically."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "find": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20000
+                      },
+                      "replace": {
+                        "type": "string",
+                        "maxLength": 40000
+                      },
+                      "all": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "find",
+                      "replace"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "append": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40000
+                      }
+                    },
+                    "required": [
+                      "append"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "prepend": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 40000
+                      }
+                    },
+                    "required": [
+                      "prepend"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "replace_section": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      "content": {
+                        "type": "string",
+                        "maxLength": 40000
+                      }
+                    },
+                    "required": [
+                      "replace_section",
+                      "content"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 50
+            }
+          },
+          "required": [
+            "slug",
+            "edits"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "postpone_work_start",
+        "title": "Postpone automatic work start",
+        "description": "Move a pending campaign’s automatic start to an exact later date and time, including timezone. The customer countdown updates; purchased dates and already-started work stay unchanged.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "deadline": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "order_id",
+            "deadline"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "pause_work",
+        "title": "Pause or resume campaign production",
+        "description": "Pause production until an exact future date and time, including timezone, or pass null to resume. Keeps launch history, existing content and purchase dates.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "until": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "order_id",
+            "until"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "list_custom_blogs",
+        "title": "List custom blogs",
+        "description": "List every admin-managed custom client blog (id, name, public URL, look, accent, logo) plus the available looks and their accent colours. Start here to get a blog_id.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "https://json-schema.org/draft/2020-12/schema",
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "create_custom_blog",
+        "title": "Create custom blog",
+        "description": "Create a new custom client blog, online immediately at https://<subdomain>.usewok.com.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "subdomain": {
+              "type": "string",
+              "description": "3–42 lowercase letters, numbers or dashes, e.g. \"renderly\"."
+            },
+            "website_url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Client website, https."
+            },
+            "theme": {
+              "type": "string",
+              "maxLength": 40,
+              "description": "Look id from list_custom_blogs (default mailcheap)."
+            }
+          },
+          "required": [
+            "blog_name",
+            "subdomain"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "update_custom_blog",
+        "title": "Update custom blog design",
+        "description": "Change a custom blog name, website link, look, accent colour, logo or tagline. Only send the fields to change; accent must be one of the chosen look's accents.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Blog id."
+            },
+            "blog_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "website_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "theme": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "accent": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "logo_url": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "https logo URL (import_custom_blog_image returns one)."
+            },
+            "tagline": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "list_custom_blog_posts",
+        "title": "List custom blog articles",
+        "description": "List the articles of one custom blog (id, title, status, URL, dates). Bodies are omitted; use read_custom_blog_post.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            }
+          },
+          "required": [
+            "blog_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "read_custom_blog_post",
+        "title": "Read custom blog article",
+        "description": "Read one article in full (Markdown body, SEO fields, FAQ, sources) before editing it.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "post_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Article id from list_custom_blog_posts."
+            }
+          },
+          "required": [
+            "blog_id",
+            "post_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "create_custom_blog_post",
+        "title": "Publish custom blog article",
+        "description": "Create an article on a custom blog. It is online immediately unless publish is false. Returns its id and public URL.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Article title (H1)."
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 120000,
+              "description": "Full article in Markdown (## headings, lists, links, ![alt](url) images)."
+            },
+            "slug": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "URL slug; derived from the title when omitted. Renaming a live slug keeps a 301 from the old address."
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 400,
+              "description": "Meta description, 140–160 characters ideally."
+            },
+            "image": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Hero image https URL (use import_custom_blog_image or generate_custom_blog_image first)."
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "faq": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "a": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "q",
+                  "a"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 20,
+              "description": "Questions and answers shown under the article."
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "url": {
+                    "$ref": "#/properties/image/anyOf/0"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30,
+              "description": "Clickable sources shown under the article."
+            },
+            "publish": {
+              "type": "boolean",
+              "description": "true = online (default on create), false = draft."
+            },
+            "published_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO date with timezone, e.g. 2026-11-11T09:00:00+01:00."
+            }
+          },
+          "required": [
+            "blog_id",
+            "title",
+            "body"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "update_custom_blog_post",
+        "title": "Edit custom blog article",
+        "description": "Edit an article (live ones stay online at the same URL). Send only the fields to change, and/or small body edits: {find, replace, all?} exact replacement, {replace_section: \"Heading\", content}, {append} or {prepend} — no need to retype the whole article.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "post_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Article id from list_custom_blog_posts."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Article title (H1)."
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 120000,
+              "description": "Full article in Markdown (## headings, lists, links, ![alt](url) images)."
+            },
+            "slug": {
+              "type": "string",
+              "maxLength": 120,
+              "description": "URL slug; derived from the title when omitted. Renaming a live slug keeps a 301 from the old address."
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 400,
+              "description": "Meta description, 140–160 characters ideally."
+            },
+            "image": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2000
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Hero image https URL (use import_custom_blog_image or generate_custom_blog_image first)."
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 8
+            },
+            "faq": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "a": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "q",
+                  "a"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 20,
+              "description": "Questions and answers shown under the article."
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "url": {
+                    "$ref": "#/properties/image/anyOf/0"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30,
+              "description": "Clickable sources shown under the article."
+            },
+            "publish": {
+              "type": "boolean",
+              "description": "true = online (default on create), false = draft."
+            },
+            "published_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO date with timezone, e.g. 2026-11-11T09:00:00+01:00."
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "find": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20000
+                      },
+                      "replace": {
+                        "type": "string",
+                        "maxLength": 60000
+                      },
+                      "all": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "find",
+                      "replace"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "append": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60000
+                      }
+                    },
+                    "required": [
+                      "append"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "prepend": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60000
+                      }
+                    },
+                    "required": [
+                      "prepend"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "replace_section": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "description": "Heading text, without #"
+                      },
+                      "content": {
+                        "type": "string",
+                        "maxLength": 60000
+                      }
+                    },
+                    "required": [
+                      "replace_section",
+                      "content"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 50
+            }
+          },
+          "required": [
+            "blog_id",
+            "post_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "set_custom_blog_post_status",
+        "title": "Put article online or offline",
+        "description": "publish:true puts the article online; publish:false takes it offline and keeps it as a draft.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "post_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Article id from list_custom_blog_posts."
+            },
+            "publish": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "blog_id",
+            "post_id",
+            "publish"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "delete_custom_blog_post",
+        "title": "Delete custom blog article",
+        "description": "Permanently delete an article; its URL stops working. Prefer set_custom_blog_post_status with publish:false to only take it offline.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "post_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Article id from list_custom_blog_posts."
+            }
+          },
+          "required": [
+            "blog_id",
+            "post_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "import_custom_blog_image",
+        "title": "Import image into custom blog",
+        "description": "Copy a public https image (PNG, JPEG, WebP, GIF, AVIF, max 10 MB) into the blog and return its permanent URL, usable as image, logo_url or inside the body.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Public https image address."
+            },
+            "filename": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "blog_id",
+            "url"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "generate_custom_blog_image",
+        "title": "Generate custom blog image",
+        "description": "Generate an image with GPT-Image-2.5 Sunburst (quality xhigh, complexity high), store it in the blog and return its URL. Can take 1–2 minutes; if the call times out, use list_custom_blog_images to find it. If the model is unavailable, use import_custom_blog_image with an existing image instead.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 4000,
+              "description": "Precise visual description; no text in the image unless needed."
+            },
+            "size": {
+              "type": "string",
+              "enum": [
+                "1536x1024",
+                "1024x1024",
+                "1024x1536"
+              ],
+              "description": "Default 1536x1024 (landscape hero)."
+            },
+            "filename": {
+              "type": "string",
+              "maxLength": 120
+            }
+          },
+          "required": [
+            "blog_id",
+            "prompt"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      },
+      {
+        "name": "list_custom_blog_images",
+        "title": "List custom blog images",
+        "description": "List the latest images stored in a custom blog (newest first) with their URLs.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_id": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Custom blog id from list_custom_blogs."
+            }
+          },
+          "required": [
+            "blog_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null,
+        "conditional": true
+      }
+    ]
+  }
+}

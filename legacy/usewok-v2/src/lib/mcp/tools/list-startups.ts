@@ -1,0 +1,2 @@
+import {z} from 'zod';import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'list_startups',title:'List startups',description:'Read existing startup information, including identifiers and update timestamps.',inputSchema:{offset:z.number().int().min(0).max(100000).optional()},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'startups.list',input)});

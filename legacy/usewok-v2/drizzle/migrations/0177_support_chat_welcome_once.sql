@@ -1,0 +1,2 @@
+ALTER TABLE public.support_chat_sessions ADD COLUMN IF NOT EXISTS welcomed_at timestamptz;
+COMMENT ON COLUMN public.support_chat_sessions.welcomed_at IS 'Set once when the automatic UseWok welcome was delivered into this account''s private Crisp conversation; never re-sent.';

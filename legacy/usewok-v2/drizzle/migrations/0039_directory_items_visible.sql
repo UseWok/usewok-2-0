@@ -1,0 +1,2 @@
+ALTER TABLE public.order_delivery_items ALTER COLUMN customer_visible SET DEFAULT true;
+UPDATE public.order_delivery_items SET customer_visible = true WHERE status <> 'cancelled' AND customer_visible = false;
