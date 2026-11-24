@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="dark">
+<head><script>
+(function(){
+  var isWorkspace=location.pathname==='/workspace';
+  var pages=new Set(['/','/pricing','/blog','/blog','/contact','/mission','/affiliate','/privacy','/terms','/signup','/onboarding','/onboarding-plan','/onboarding-ready','/invite','/workspace']);
+  function notify(kind,extra){if(parent!==window){parent.postMessage(Object.assign({kind:kind},extra||{}),'*');}}
+  var toastTimer;
+  function notice(message){
+    var el=document.getElementById('uw-local-navigation-notice');
+    if(!el){el=document.createElement('div');el.id='uw-local-navigation-notice';el.setAttribute('role','status');el.style.cssText='position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:12px 16px;border:1px solid #555;border-radius:10px;background:#202020;color:#fff;font:13px/1.5 system-ui,sans-serif;z-index:2147483647;box-shadow:0 4px 20px #0005';document.body.appendChild(el);}
+    el.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.remove();},4500);
+  }
+  function cancel(e){e.preventDefault();e.stopImmediatePropagation();}
+  document.addEventListener('DOMContentLoaded',function(){
+    notify('uw-preview-page',{file:location.pathname.split('/').pop()});
+    if(location.pathname==='/signup'){
+      var el=document.querySelector('#email');if(el){el.value='demo@example.invalid';el.readOnly=true;}
+    }
+    document.querySelectorAll('input[type=password]').forEach(function(el){el.readOnly=true;el.value='';});
+  });
+  function handle(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    if(a.hasAttribute('data-uw-editorial-path'))return;
+    var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(_){return;}
+    var label=(a.innerText||a.getAttribute('aria-label')||'').trim();
+    if(u.origin===location.origin&&u.pathname==='/workspace'&&/login|sign\s*in/i.test(label)){
+      cancel(e);notify('uw-preview-login');return;
+    }
+    // Keep the workspace's existing internal router in charge of its views.
+    if(isWorkspace){if(u.origin!==location.origin){cancel(e);notice('External destination unavailable in the local demo.');}return;}
+    if(u.origin!==location.origin){cancel(e);notice('External destination unavailable in the local demo.');return;}
+    if(location.pathname==='/blog'&&u.pathname==='/blog'&&!/China\s*3PL\s*vs\s*EU\s*3PL/i.test(label)){
+      cancel(e);notice('This article has not been imported into the V2 demo yet.');return;
+    }
+    // The pricing export has a Contact Sales hash but no target element.
+    if(location.pathname==='/pricing'&&u.hash==='#contact-sales'&&u.pathname===location.pathname&&!document.getElementById('contact-sales')){
+      cancel(e);notify('uw-preview-route',{file:'contact.html'});return;
+    }
+    // Only route real, imported pages; preserve same-page controls, language links,
+    // query parameters, onboarding state and hash navigation inside the iframe.
+    if(parent!==window&&pages.has(u.pathname)&&u.pathname!==location.pathname&&!u.search&&!u.hash){
+      cancel(e);notify('uw-preview-route',{file:u.pathname.slice(1)});return;
+    }
+  }
+  document.addEventListener('click',handle,true);
+  document.addEventListener('auxclick',handle,true);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation</title>
+<link rel="icon" type="image/png" href="/logo.png?v=2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root{--background:oklch(100% 0 0);--foreground:oklch(14.5% 0 0);--card:oklch(100% 0 0);--muted-foreground:oklch(50% 0 0);--border:oklch(92.2% 0 0);--ring:oklch(56% .2 258);
+  --brand-solid:#6b4ff0;--brand-solid-hover:#5a3fe0;--brand-solid-foreground:#fff;
+  --affordance-brand:inset 0 1px 0 #ffffff47,inset 0 0 0 1px #0000000f;--affordance-brand-hover:inset 0 1px 0 #ffffff57,inset 0 0 0 1px #00000014,0 1px 1px #00000014;--affordance-brand-press:inset 0 1px 0 #ffffff29,inset 0 0 0 1px #00000014}
+.dark{--background:oklch(14.5% 0 0);--foreground:oklch(98.5% 0 0);--card:oklch(20.5% 0 0);--muted-foreground:oklch(75% 0 0);--border:color-mix(in oklab,#ff6a00 12%,#ffffff1a);--ring:oklch(72% .15 252);
+  --brand-solid:#ff8a2b;--brand-solid-hover:#ffa250;--brand-solid-foreground:#241000}
+*,:after,:before{box-sizing:border-box;margin:0;padding:0;border:0 solid}
+html{-webkit-font-smoothing:antialiased;color-scheme:light}html.dark{color-scheme:dark}
+body{min-height:100svh;background:var(--background);color:var(--foreground);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{margin-inline:auto;display:flex;min-height:100svh;width:100%;max-width:28rem;flex-direction:column;justify-content:center;gap:1.5rem;padding:2.5rem 1.5rem;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+main[data-on]{opacity:1;transform:none}
+.hd{display:grid;gap:.5rem}
+h1{font-size:1rem;font-weight:600;line-height:1.4}
+.lead{font-size:.875rem;line-height:1.25rem;color:var(--muted-foreground)}
+dl{display:grid;gap:.75rem;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:1rem;text-align:left}
+dl>div{display:grid;gap:.125rem}
+dt{font-size:.75rem;line-height:1rem;color:var(--muted-foreground)}
+dd{font-size:.8125rem;line-height:1.25rem;color:var(--foreground)}
+button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.375rem;height:2.25rem;padding:0 .75rem;border-radius:8px;
+  background:var(--brand-solid);color:var(--brand-solid-foreground);font-size:.75rem;font-weight:500;line-height:1rem;white-space:nowrap;cursor:pointer;user-select:none;
+  box-shadow:var(--affordance-brand);transition:background-color .15s cubic-bezier(.22,1,.36,1),box-shadow .15s,scale .15s cubic-bezier(.22,1,.36,1)}
+button:hover{background:var(--brand-solid-hover);box-shadow:var(--affordance-brand-hover)}
+button:active{scale:.97;box-shadow:var(--affordance-brand-press)}
+button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+button[aria-busy=true]{pointer-events:none}
+button[aria-busy=true] span{opacity:.6}
+.bad{font-size:.75rem;color:var(--muted-foreground)}
+@media (prefers-reduced-motion:reduce){main{transition:none}}
+</style>
+</head>
+<body>
+<main data-testid="friend referral invite page">
+  <div class="hd"><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
+  <dl>
+    <div><dt data-t="per"></dt><dd data-t="perv"></dd></div>
+    <div><dt data-t="uses"></dt><dd>1</dd></div>
+    <div><dt data-t="stack"></dt><dd data-t="stackv"></dd></div>
+  </dl>
+  <button type="button" data-testid="friend referral invite continue"><span data-t="cta"></span></button>
+  <p class="bad" data-t="bad" hidden></p>
+</main>
+<script src="/tt-invite.js?v=3"></script>
+<script>
+(function(){
+var T={
+ en:{h1:'10% off your first payment',lead:'Continue with this invitation: the discount is applied automatically to an eligible main pack at checkout.',per:'Eligible billing period',perv:'monthly',uses:'Uses per customer',stack:'Combined with another promotion',stackv:'Cannot be combined with another promotion',cta:'Continue to sign up',bad:'This invitation link is not valid. You can still create your account.'},
+ fr:{h1:'10 % de réduction sur votre premier paiement',lead:'Continuez avec cette invitation\u202f: la réduction sera appliquée d’office à un pack principal éligible au moment du paiement.',per:'Période de facturation éligible',perv:'mensuelle',uses:'Utilisations par client',stack:'Cumul avec une autre promotion',stackv:'Non cumulable avec une autre promotion',cta:'Continuer vers l’inscription',bad:'Ce lien d’invitation n’est pas valide. Vous pouvez quand même créer votre compte.'},
+ es:{h1:'10 % de descuento en tu primer pago',lead:'Continúa con esta invitación: el descuento se aplicará automáticamente a un pack principal elegible al pagar.',per:'Periodo de facturación elegible',perv:'mensual',uses:'Usos por cliente',stack:'Acumulable con otra promoción',stackv:'No acumulable con otra promoción',cta:'Continuar al registro',bad:'Este enlace de invitación no es válido. Aun así puedes crear tu cuenta.'},
+ de:{h1:'10 % Rabatt auf deine erste Zahlung',lead:'Fahre mit dieser Einladung fort: Der Rabatt wird beim Bezahlen automatisch auf ein berechtigtes Hauptpaket angewendet.',per:'Berechtigter Abrechnungszeitraum',perv:'monatlich',uses:'Nutzungen pro Kunde',stack:'Mit anderen Aktionen kombinierbar',stackv:'Nicht mit anderen Aktionen kombinierbar',cta:'Weiter zur Registrierung',bad:'Dieser Einladungslink ist ungültig. Du kannst trotzdem ein Konto erstellen.'},
+ it:{h1:'10% di sconto sul tuo primo pagamento',lead:'Continua con questo invito: lo sconto verrà applicato automaticamente a un pack principale idoneo al momento del pagamento.',per:'Periodo di fatturazione idoneo',perv:'mensile',uses:'Utilizzi per cliente',stack:'Cumulabile con altre promozioni',stackv:'Non cumulabile con altre promozioni',cta:'Continua alla registrazione',bad:'Questo link di invito non è valido. Puoi comunque creare il tuo account.'},
+ pt:{h1:'10% de desconto no seu primeiro pagamento',lead:'Continue com este convite: o desconto será aplicado automaticamente a um pack principal elegível no pagamento.',per:'Período de faturação elegível',perv:'mensal',uses:'Utilizações por cliente',stack:'Acumulável com outra promoção',stackv:'Não acumulável com outra promoção',cta:'Continuar para o registo',bad:'Este link de convite não é válido. Mesmo assim, pode criar a sua conta.'},
+ nl:{h1:'10% korting op je eerste betaling',lead:'Ga verder met deze uitnodiging: de korting wordt bij het afrekenen automatisch toegepast op een geschikt hoofdpakket.',per:'Geschikte factureringsperiode',perv:'maandelijks',uses:'Gebruik per klant',stack:'Combineerbaar met een andere actie',stackv:'Niet combineerbaar met een andere actie',cta:'Verder naar registratie',bad:'Deze uitnodigingslink is ongeldig. Je kunt toch een account aanmaken.'},
+ zh:{h1:'首次付款享 10% 折扣',lead:'通过此邀请继续：结账时折扣将自动应用于符合条件的主套餐。',per:'适用的计费周期',perv:'按月',uses:'每位客户可用次数',stack:'与其他优惠叠加',stackv:'不可与其他优惠叠加',cta:'继续注册',bad:'此邀请链接无效。你仍然可以创建账户。'}};
+var I=window.ttInvite,lang=I.lang(),t=T[lang]||T.en,code=I.fromUrl(),ok=!!code;
+document.documentElement.lang=lang;
+// the light theme takes the violet button, the dark theme keeps the orange one
+document.documentElement.classList.toggle('dark',I.theme()==='dark');
+[].forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=t[e.getAttribute('data-t')];});
+document.title=t.h1;
+var bad=document.querySelector('[data-t=bad]'),btn=document.querySelector('button');
+if(ok){I.save(code);I.track('visit');}else bad.hidden=false;
+btn.addEventListener('click',function(){btn.setAttribute('aria-busy','true');
+  var go=function(){window.location.href='/signup'+(ok?'?ref='+encodeURIComponent(code):'');};
+  if(ok)I.track('continue').then(go,go);else go();});
+requestAnimationFrame(function(){document.querySelector('main').setAttribute('data-on','');});
+})();
+</script>
+</body>
+</html>

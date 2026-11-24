@@ -1,0 +1,56 @@
+(function(){
+// The content calendar, drawn with the exact markup and classes of the calendar component:
+// header (title, count, month switcher, platform filter), weekday row, day cells with logo rows, and its skeleton.
+var WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var GB="group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--press-dur)] ease-[var(--press-ease)] outline-none select-none focus-visible:!shadow-none motion-safe:active:scale-[var(--press-scale)] disabled:pointer-events-none disabled:opacity-50 disabled:!shadow-none aria-invalid:border-destructive aria-invalid:!shadow-none aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 ";
+var ICO=GB+"[&_svg:not([class*='size-'])]:size-4 hover:bg-ghost-hover hover:text-foreground aria-expanded:bg-ghost-selected aria-expanded:text-foreground size-control-md rounded-full";
+var TODAY=GB+"hover:bg-ghost-hover hover:text-foreground aria-expanded:bg-ghost-selected aria-expanded:text-foreground h-control-sm gap-1 rounded-md px-2.5 text-caption has-data-[icon=inline-start]:pl-1.5 has-data-[icon=inline-end]:pr-1.5 [&_svg:not([class*='size-'])]:size-3.5";
+var TRIG="flex items-center justify-between gap-1.5 rounded-lg border border-transparent bg-background py-2 pr-2 pl-2.5 text-body whitespace-nowrap shadow-control transition-[background-color,border-color,box-shadow] outline-none select-none hover:shadow-affordance-raised-hover active:shadow-affordance-press focus-visible:border-ring focus-visible:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none data-[size=sm]:rounded-md dark:bg-[color-mix(in_srgb,var(--foreground)_4.5%,var(--background))] dark:hover:bg-input/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 h-8 w-48";
+var DAY="group/day flex h-44 min-w-0 flex-col border-b border-r border-border p-2 text-left outline-none last:border-r-0 motion-safe:transition-colors motion-safe:duration-[var(--dur-instant)]";
+var ROW="flex h-7 items-center gap-2 overflow-hidden rounded-md px-1.5 text-caption whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0 text-foreground hover:bg-muted";
+var TILE="relative grid shrink-0 place-items-center overflow-hidden border border-border bg-media-canvas text-caption font-medium text-brand-foreground rounded-lg size-9";
+var TIMG="absolute inset-0 size-full bg-media-canvas transition-opacity duration-instant object-contain p-1 opacity-100";
+var POP="z-overlay flex flex-col rounded-lg outline-none w-auto surface-inverted surface-glass relative overflow-x-hidden overflow-y-auto p-0";
+var ITEM="relative flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-1 text-body outline-none select-none [&_svg:not([class*='size-'])]:size-3.5 text-surface-dark-foreground data-highlighted:bg-white/8 pr-8 [&_svg]:pointer-events-none [&_svg]:shrink-0";
+var SK="bg-(--skeleton-fill) motion-safe:animate-pulse";
+var I={prev:'<svg xmlns=http://www.w3.org/2000/svg width=18px height=18px viewBox="0 0 18 18" aria-hidden=true><polyline points="11.5 15.25 5.25 9 11.5 2.75" fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></polyline></svg>',
+  next:'<svg xmlns=http://www.w3.org/2000/svg width=18px height=18px viewBox="0 0 18 18" aria-hidden=true><polyline points="6.5 2.75 12.75 9 6.5 15.25" fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></polyline></svg>',
+  chev:'<svg viewBox="0 0 12 12" fill=none data-grid=12 class="pointer-events-none size-4 text-muted-foreground" aria-hidden=true><polyline points="1.75 4.25 6 8.5 10.25 4.25" stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></polyline></svg>',
+  tick:'<svg viewBox="0 0 12 12" fill=none data-grid=12 class=size-4 aria-hidden=true><path d="m1.76 7.004 2.25 3 6.23-8.258" stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></path></svg>',
+  mega:'<svg xmlns=http://www.w3.org/2000/svg width=18px height=18px viewBox="0 0 18 18" aria-hidden=true><path d="M3.75,11.457v2.704c0,.41,.25,.778,.631,.929l1.945,.773c.4,.159,.856,.044,1.134-.284l1.666-1.979" fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></path><ellipse cx=13.5 cy=9 rx=2.75 ry=6.25 fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></ellipse><path d="M12.954,15.125L2.61,11.002c-.256-.099-.457-.296-.564-.549-.148-.35-.296-.847-.296-1.453,0-.271,.03-.817,.289-1.436,.108-.257,.313-.466,.573-.566,3.638-1.409,6.704-2.715,10.342-4.124" fill=none stroke=currentColor stroke-linecap=round stroke-linejoin=round stroke-width=1.5></path></svg>'};
+function tile(src,ini,cls){return '<span class="'+TILE+' tt-cal-tile'+(cls?' '+cls:'')+'"><span aria-hidden=true>'+esc(ini)+'</span><img alt loading=eager decoding=async class="'+TIMG+'" src="'+esc(src)+'"></span>';}
+// head: title, count, month switcher and the platform filter
+function header(o,count){return '<header class="flex min-h-12 flex-wrap items-center gap-3 border-b border-border px-4 py-2.5"><h2 class="text-caption font-medium text-foreground">Content calendar</h2>'+
+  '<span data-cal-count class="w-36 shrink-0 whitespace-nowrap text-caption tabular-nums text-muted-foreground">'+count+'</span><div class="flex items-center gap-1">'+
+  '<button data-slot=button data-variant=ghost data-size=icon-sm class="'+ICO+'" aria-label="Previous month" data-cal=prev'+(o.min?' disabled':'')+'>'+I.prev+'</button>'+
+  '<span class="w-44 shrink-0 text-center text-caption font-medium text-foreground-strong">'+esc(o.month)+'</span>'+
+  '<button data-slot=button data-variant=ghost data-size=icon-sm class="'+ICO+'" aria-label="Next month" data-cal=next'+(o.max?' disabled':'')+'>'+I.next+'</button>'+
+  '<button data-slot=button data-variant=ghost data-size=sm class="'+TODAY+(o.off?'':' invisible')+'" data-cal=today>Back to today</button></div>'+
+  '<div class="ml-auto flex items-center gap-2"><button type=button role=combobox aria-expanded=false aria-haspopup=listbox data-slot=select-trigger data-size=default aria-label="Filter by content" data-cal=filter class="'+TRIG+'"><span>'+esc(o.filterLabel)+'</span>'+I.chev+'</button></div></header>';}
+function weekdays(){return '<div class="grid grid-cols-7 border-b border-border bg-muted/40 text-center text-micro font-medium uppercase tracking-[0.08em] text-muted-foreground max-lg:hidden">'+WD.map(function(w){return '<span class=py-2>'+w+'</span>';}).join('')+'</div>';}
+function dateRow(n,today){return '<span class="flex items-center gap-1.5"><time class="text-caption tabular-nums '+(today?'font-semibold text-foreground-strong':'text-muted-foreground')+'">'+n+'</time>'+(today?'<span aria-hidden=true class="size-1.5 shrink-0 rounded-full bg-brand-ink"></span>':'')+'</span>';}
+// a day: the article (destination, title, time and status), then one row per social echo
+function article(it,o){var M=o.M,s=o.st(it);
+  return '<span class=tt-st-it data-i="'+it.i+'" data-s='+s+' aria-label="'+esc(it.title+', '+WD[it.wd]+' '+it.day+' at '+it.time+' on '+M.DEST[it.dest]+', '+o.STL[s])+'"><span class="mt-1.5 flex flex-col gap-0.5">'+
+    '<span class="'+ROW+' tt-st-top">'+tile(o.dlogo(it.dest),M.DEST[it.dest].slice(0,2).toUpperCase(),'tt-st-dest')+'<span class="tt-st-pf sr-only">'+M.DEST[it.dest]+'</span>'+
+      '<b class="min-w-0 flex-1 truncate" data-tt-notr title="'+esc(it.title)+'">'+esc(it.title)+'</b><span class="flex shrink-0 items-center gap-1.5 text-muted-foreground"><span class="tt-st-tm tabular-nums">'+it.time+'</span><i class=tt-st-dot title="'+o.STL[s]+'"></i></span></span>'+
+    it.nets.map(function(k){return '<span class="'+ROW+' tt-cal-ech">'+tile('/models/'+k+'.svg',M.NET[k].slice(0,2).toUpperCase()).replace('<img ','<img data-n='+k+' ')+'<span class="min-w-0 flex-1 truncate">'+M.NET[k]+'</span>'+
+      '<span class="flex shrink-0 items-center gap-1.5 text-muted-foreground"><span class="flex items-center" title="Echo on '+M.NET[k]+'">'+I.mega+'</span></span></span>';}).join('')+'</span></span>';}
+function section(D,o){var cells='',i,n,pd=new Date(D.y,D.m,0).getDate();
+  for(i=D.first-1;i>=0;i--)cells+='<div class="'+DAY+' cursor-default">'+dateRow(pd-i)+'<span class="mt-1.5 flex flex-col gap-0.5"></span></div>';
+  // every planned day is drawn; the platform and content filters only fold rows away (data-off / data-kind)
+  for(n=1;n<=D.days;n++){var it=D.byDay[n];
+    cells+='<div class="'+DAY+(it?' cursor-pointer hover:bg-muted/40 active:bg-muted/70 tt-cal-day':' cursor-default')+'"'+(it?' role=button tabindex=0 data-day='+n:'')+' aria-label="'+n+(it?', open the preview':'')+'">'+dateRow(n,n===o.today)+(it?article(it,o):'<span class="mt-1.5 flex flex-col gap-0.5"></span>')+'</div>';}
+  for(i=1;(D.first+D.days+i-1)%7;i++)cells+='<div class="'+DAY+' cursor-default">'+dateRow(i)+'<span class="mt-1.5 flex flex-col gap-0.5"></span></div>';
+  return '<section class="overflow-hidden rounded-card border border-border bg-card" data-testid="content calendar">'+header(o,o.count)+weekdays()+'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7">'+cells+'</div></section>';}
+// loading: the same header, then cells with a short date bar and two rows
+function skeleton(o){var c='';for(var i=0;i<35;i++)c+='<div class="h-44 space-y-2 border-b border-r border-border p-2 last:border-r-0" style="--i:'+(i%7+Math.floor(i/7))+'"><div data-slot=skeleton aria-hidden=true class="'+SK+' h-3 w-12 rounded-full"></div><div data-slot=skeleton aria-hidden=true class="'+SK+' h-8 w-full rounded-md"></div><div data-slot=skeleton aria-hidden=true class="'+SK+' h-8 w-full rounded-md"></div></div>';
+  return '<section class="overflow-hidden rounded-card border border-border bg-card" data-testid="content calendar skeleton" aria-busy=true>'+
+    header(o,'<div data-slot=skeleton aria-hidden=true class="rounded-md '+SK+' h-4 w-24"></div>')+'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 t-skeleton-wave">'+c+'</div></section>';}
+// the platform list, in the dark glass of the component's select
+function popup(opts,cur){return '<div class="tt-cal-pop" role=presentation><div class="'+POP+'" data-slot=select-content><div role=listbox class="scroll-my-1 p-1 base-ui-disable-scrollbar">'+opts.map(function(p){var on=p.k===cur;
+  return '<div role=option aria-selected='+on+(on?' data-selected':'')+' tabindex=-1 data-slot=select-item data-cal-opt="'+p.k+'" class="'+ITEM+'"><div class="flex flex-1 shrink-0 items-center gap-1.5 whitespace-nowrap">'+(p.src?tile(p.src,p.n.slice(0,2).toUpperCase()):'')+esc(p.n)+'</div>'+
+    '<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center" data-tick aria-hidden=true>'+I.tick+'</span></div>';}).join('')+'</div></div></div>';}
+window.ttStCal={section:section,skeleton:skeleton,popup:popup};
+})();

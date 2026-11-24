@@ -1,0 +1,71 @@
+/* Defense · the Erosion chart drawn like the landing visual (section 2, first tab): lavender line on a fading area,
+   coral bars in the lower half, assistants in white discs on the line, the places won on stems from the top row. */
+.tt-dh{--dh-v:#a594ff;--dh-rip:#e78468;--dh-grid:#e5e5e5;--dh-lab:#595451;--dh-stem:rgb(0 0 0/.12)}
+html.dark .tt-dh{--dh-v:#a594ff;--dh-rip:#e78468;--dh-grid:color-mix(in oklch,var(--foreground) 12%,transparent);--dh-lab:var(--foreground);--dh-stem:rgb(255 255 255/.16)}
+.tt-dh-cb{height:372px}
+.tt-dh-pl{padding-top:34px}
+.tt-dh-gl span,.tt-dh-gl em{font-size:12px;color:var(--dh-lab);opacity:.6}
+.tt-dh-gl i{border-top:1px dashed var(--dh-grid)}
+.tt-dh-gl:first-child i{border-top:1px solid var(--dh-grid)}
+.tt-dh-gl--r i,.tt-dh-gl--top i{visibility:hidden}
+.tt-dh-x{font-size:12px;color:var(--dh-lab)}
+.tt-dh-x span{opacity:.6}
+.tt-dh-bar{min-width:5px;max-width:19px;border-radius:5px 5px 0 0;background:var(--dh-rip);box-shadow:none}
+.tt-dh-ln{stroke-width:3}
+.tt-dh-ln--now{stroke-dasharray:4 8}
+.tt-dh-wo{stroke-width:1.5;stroke-dasharray:3 4;opacity:.75}
+/* the day still running: a small dot that breathes at the end of the dashed segment */
+.tt-dh-end{position:absolute;z-index:1;width:4px;height:4px;translate:-50% -50%;border-radius:50%;background:var(--dh-v);pointer-events:none;transition:opacity .3s}
+.tt-dh-end::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--dh-v);animation:ttDhEnd 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes ttDhEnd{50%{opacity:.5}}
+/* assistants on the line */
+.tt-dh .tt-df-mk{width:20px;height:20px;background:#fff;box-shadow:0 0 0 .5px rgb(0 0 0/.1);transition:scale .2s cubic-bezier(.3,1.5,.5,1),box-shadow .15s,opacity .2s}
+.tt-dh .tt-df-mk img{width:12px;height:12px;border-radius:0}
+.tt-dh .tt-df-mk:hover,.tt-dh .tt-df-mk:focus-visible{scale:1.15;box-shadow:0 0 0 .5px rgb(0 0 0/.1),0 4px 10px -4px rgb(0 0 0/.3)}
+.tt-dh .tt-df-mk[data-sel]{scale:1.15;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--dh-v)}
+/* the places won, on stems from the top row */
+.tt-dh-stl{position:absolute;top:-10px;width:0;border-left:1px solid var(--dh-stem);translate:-.5px 0;pointer-events:none;transition:opacity .3s}
+.tt-dh-st{all:unset;box-sizing:border-box;position:absolute;z-index:2;top:-30px;width:20px;height:20px;translate:-50% 0;border-radius:4px;overflow:hidden;background:#fff;cursor:pointer;transition:scale .2s cubic-bezier(.3,1.5,.5,1),box-shadow .15s,opacity .3s}
+.tt-dh-st img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tt-dh-st:hover,.tt-dh-st:focus-visible{scale:1.12;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--dh-v)}
+.tt-df-hero:not([data-play]) .tt-dh-c[data-off-with] :is(.tt-dh-end,.tt-dh-st,.tt-dh-stl),
+.tt-df-hero[data-play] :is(.tt-dh-st,.tt-dh-stl,.tt-dh-end){opacity:0;pointer-events:none}
+
+/* the top menu, the same as Explorer's: one tab per part of the page, follows the scroll */
+.tt-df-chrome>div:first-of-type{padding-bottom:12px}
+.tt-df-chrome{--df-ok:#1f9d63}
+html.dark .tt-df-chrome{--df-ok:#35c98a}
+.tt-df-chrome .tt-ex-tic{display:inline-grid;place-items:center;width:14px;height:14px}
+.tt-df-chrome .tt-ex-tic svg{width:14px;height:14px}
+.tt-df-chrome [data-df-tab][data-active] .tt-ex-tic{color:var(--brand-ink,var(--brand))}
+.tt-df-chrome .tt-df-on{height:28px;padding:0 8px 0 10px}
+.tt-df-chrome .tt-df-packc{height:28px;padding:0 10px}
+.tt-df-chrome .tt-df-live{width:6px;height:6px;border-radius:50%;background:var(--df-ok);animation:ttDfPulse 2s ease-in-out infinite}
+.tt-df{padding-top:16px}
+.tt-st-chrome .tt-ex-tic img{display:block;width:14px;height:14px;border-radius:3px;object-fit:cover}
+.tt-st-chrome+.tt-st{padding-top:16px}
+/* the figures above the chart: four even columns split by thin rules, a check box in the series colour,
+   the label above and the figure large under it, as in the reference chart */
+.tt-dh .tt-dh-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;overflow:visible;border-bottom:1px solid var(--border)}
+.tt-dh .tt-dh-tab{position:relative;min-width:0;gap:10px;margin:0;padding:12px 18px 16px;border:0;border-radius:0;transition:background-color .15s}
+.tt-dh .tt-dh-tab:first-child{padding-left:6px}
+.tt-dh .tt-dh-tab+.tt-dh-tab::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--border)}
+.tt-dh .tt-dh-tab:hover{background:color-mix(in oklch,var(--foreground) 3%,transparent)}
+.tt-dh .tt-dh-tab[aria-pressed=true]{border-bottom-color:transparent}
+.tt-dh .tt-dh-tab__l{gap:8px;font-size:12.5px;font-weight:500;color:var(--muted-foreground);transition:color .15s}
+.tt-dh .tt-dh-tab:hover .tt-dh-tab__l,.tt-dh .tt-dh-tab[aria-pressed=true] .tt-dh-tab__l{color:var(--foreground)}
+.tt-dh .tt-dh-tab__l i{position:relative;width:14px;height:14px;border-radius:4px;transition:background-color .15s,box-shadow .15s}
+.tt-dh .tt-dh-tab[aria-pressed=true] .tt-dh-tab__l i::after{content:"";position:absolute;left:4.75px;top:2.25px;width:3px;height:6.5px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.tt-dh .tt-dh-tab__v{flex-wrap:wrap;align-items:baseline;gap:4px 8px;height:auto;min-height:28px}
+.tt-dh .tt-dh-tab__v b{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.035em}
+.tt-dh .tt-dh-tab__v small{font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap}
+@media (max-width:640px){
+  .tt-dh .tt-dh-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tt-dh .tt-dh-tab:nth-child(3){padding-left:6px}.tt-dh .tt-dh-tab:nth-child(3)::before{display:none}
+  .tt-dh .tt-dh-tab:nth-child(n+3){border-top:1px solid var(--border)}
+  .tt-dh .tt-dh-tab__v b{font-size:24px}}
+.tt-df-chrome .tt-df-on{margin-left:12px}
+/* folded cards: the header sits centred in its card, no empty strip under it */
+.tt-df-card:not([data-open])>.tt-df-tg{margin-bottom:-4px}
+.tt-df-card>.tt-df-tg{min-height:36px;transition:background-color .15s ease,margin .32s cubic-bezier(.22,1,.36,1)}
+@media (max-width:1180px){.tt-df-chrome .tt-df-stk{display:none}}

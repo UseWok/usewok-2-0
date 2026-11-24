@@ -1,0 +1,46 @@
+/* AI Strategist · the month at a glance drawn like Defense's figures: one card, four even columns split by thin
+   rules, the label above and the figure large under it. Human review and Play sit on the calendar's own row. */
+.tt-st-hd2{display:flex;flex-direction:column;gap:14px}
+.tt-st-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:var(--radius-card,14px);background:var(--card)}
+.tt-st-kp__c{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 18px 16px}
+.tt-st-kp__c+.tt-st-kp__c::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--border)}
+.tt-st-kp__l{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;line-height:1rem;color:var(--muted-foreground);white-space:nowrap}
+.tt-st-kp__l i{flex:none;width:8px;height:8px;border-radius:2px;background:var(--c)}
+.tt-st-kp__v{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;min-height:28px}
+.tt-st-kp__v b{font-size:28px;font-weight:600;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--foreground);animation:ttStIn .3s ease both}
+.tt-st-kp__v small{font-size:12px;font-weight:500;line-height:1.2;color:var(--muted-foreground);white-space:nowrap}
+@media (max-width:640px){
+  .tt-st-kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tt-st-kp__c:nth-child(3)::before{display:none}
+  .tt-st-kp__c:nth-child(n+3){border-top:1px solid var(--border)}
+  .tt-st-kp__v b{font-size:24px}}
+
+/* the toolbar: review on the left, Play on the right */
+.tt-st-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tt-st-bar .tt-st-review{position:relative}
+/* Human review: a quiet control, the size of Play, with a small switch that turns violet */
+.tt-st-rv2{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:var(--control-sm,28px);padding:0 6px 0 9px;border-radius:var(--radius-md,6px);background:var(--background);box-shadow:var(--shadow-control,0 0 0 1px var(--border));font-size:var(--ds-text-sm,12px);font-weight:500;line-height:1;color:var(--foreground);white-space:nowrap;cursor:pointer;user-select:none;transition:box-shadow .15s,background-color .15s,scale .1s}
+.tt-st-rv2:hover{background:var(--secondary)}
+.tt-st-rv2:active{scale:.97}
+.tt-st-rv2:focus-visible{box-shadow:0 0 0 2px var(--ring)}
+html.dark .tt-st-rv2{background:var(--secondary)}
+.tt-st-rv2__ic{display:grid;place-items:center;width:14px;height:14px;color:var(--muted-foreground);transition:color .2s}
+.tt-st-rv2__ic svg{width:14px;height:14px}
+.tt-st-rv2[aria-checked=true] .tt-st-rv2__ic{color:#7d68f2}
+.tt-st-rv2__t{position:relative;flex:none;width:26px;height:16px;border-radius:999px;background:color-mix(in oklch,var(--foreground) 14%,transparent);transition:background-color .22s ease}
+.tt-st-rv2__t::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25);transition:translate .26s cubic-bezier(.3,1.4,.5,1)}
+.tt-st-rv2[aria-checked=true] .tt-st-rv2__t{background:#7d68f2}
+.tt-st-rv2[aria-checked=true] .tt-st-rv2__t::after{translate:10px 0}
+.tt-st-bar .tt-st-pop{left:0;right:auto;top:calc(100% + 10px)}
+
+/* content filter (all, articles, posts) and platform tabs: rows fold away and come back, nothing jumps */
+[data-st=cal] .tt-st-it>span>span{transition:height .36s cubic-bezier(.22,1,.36,1),opacity .22s ease,filter .3s ease,transform .36s cubic-bezier(.22,1,.36,1)}
+[data-st=cal] .tt-st-it>span>span:nth-child(2){transition-delay:20ms}
+[data-st=cal] .tt-st-it>span>span:nth-child(3){transition-delay:40ms}
+[data-st=cal] .tt-st-it>span>span:nth-child(4){transition-delay:60ms}
+[data-st=cal] .tt-cal-day[data-off] .tt-st-it>span>span,
+[data-st=cal][data-kind=articles] .tt-cal-ech,
+[data-st=cal][data-kind=posts] .tt-st-top{height:0;opacity:0;filter:blur(4px);transform:translateY(-4px) scale(.98);pointer-events:none}
+[data-st=cal] .tt-cal-day[data-off]{cursor:default}
+[data-st=cal] .tt-cal-day[data-off]:hover,[data-st=cal] .tt-cal-day[data-off]:active{background-color:transparent!important}
+@media (prefers-reduced-motion:reduce){[data-st=cal] .tt-st-it>span>span{transition:opacity .15s}}

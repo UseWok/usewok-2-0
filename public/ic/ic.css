@@ -1,0 +1,76 @@
+html,body{height:100%;margin:0;overflow:hidden}
+.intercom-namespace,.intercom-namespace>div{height:100%}
+.intercom-1dz79gw{height:100%!important;width:100%!important}
+/* home: the page scrolls inside the frame and the tab bar stays pinned at the bottom */
+.intercom-home-screen{height:100%}
+.intercom-qohjs1>.intercom-z1r0s9{position:sticky;bottom:0;margin:auto -20px 0}
+[role=tab]{cursor:pointer}
+.intercom-1l2nbev:hover{color:rgb(20,22,26)}
+[data-testid=recent-conversations],[data-testid=conversation-list-item],[data-testid=search-browse-item],[data-testid=collection-card],.intercom-1k5d801,.intercom-lvp9yb{cursor:pointer}
+/* user messages */
+.ic-me{position:relative}
+.ic-me::after{content:"";display:block;clear:both}
+.ic-me-av{padding-right:34px}
+.ic-av{position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(9,14,21,.06)}
+.ic-av-l{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
+.ic-ubub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(3,8,1);color:#fff;float:right;border-radius:20px 20px 4px 20px;box-sizing:border-box;font-size:14px;line-height:1.4}
+.ic-ubub.mid{border-radius:20px 4px 4px 20px}
+.ic-ubub .intercom-comment{color:#fff}
+.ic-ubub.ic-plain{background:transparent;padding:12px 0}
+.ic-tbub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(245,245,245);float:left;border-radius:20px 20px 20px 4px;box-sizing:border-box}
+.ic-tbub.mid{border-radius:4px 20px 20px 4px}
+.ic-meta-on{max-height:40px!important;opacity:1!important}
+.ic-files{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ic-file{display:inline-flex;align-items:center;gap:8px;max-width:260px;padding:10px 12px;border-radius:12px;background:rgb(245,245,245);color:rgb(20,22,26);text-decoration:none;font-size:14px}
+.ic-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic-imgm{display:block;max-width:min(240px,70vw);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(9,14,21,.08);background:rgb(245,245,245)}
+.ic-imgm img{display:block;width:100%;height:auto;max-height:280px;object-fit:cover}
+/* founder photo, shown before the script runs too */
+img[alt="Profile image for Romain"]{content:url(/ic/antoine.jpg)}
+img[data-testid=avatar-image]{object-fit:cover}
+/* composer: long messages scroll inside the box, the box grows upwards */
+.intercom-wbnp2s>.intercom-1h8nup8{overflow-y:auto!important;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.ic-ubub audio{width:220px;height:36px;margin-top:6px}
+.ic-in{animation:icPartIn .3s cubic-bezier(.16,1,.3,1)}
+@keyframes icPartIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* emoji popover */
+.ic-pop{z-index:20;animation:icPopIn .16s ease-out}
+/* the entrance moves with "translate" so the popover keeps its position (set with "transform") from the first frame */
+@keyframes icPopIn{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+.intercom-ha2owu{cursor:pointer}
+/* send button: dark as soon as there is something to send */
+.intercom-composer-send-button.intercom-53h402:not([disabled]){background:rgb(20,22,26);color:#fff}
+.intercom-composer-send-button.intercom-53h402:not([disabled]):hover{background:rgb(52,56,64)}
+.intercom-composer-send-button.intercom-53h402:not([disabled]):active{scale:.94}
+.intercom-composer-send-button.intercom-53h402{transition:background-color .15s,color .15s,scale .1s}
+/* GIF picker: same popover as the emojis */
+.ic-gif-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 12px 12px;align-items:start}
+.ic-gif-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ic-gif{display:block;width:100%;border:0;padding:0;border-radius:8px;overflow:hidden;cursor:pointer;background:rgb(242,242,242);transition:opacity .15s,scale .1s}
+.ic-gif:hover{opacity:.85}.ic-gif:active{scale:.98}
+.ic-gif img{display:block;width:100%;height:auto}
+.ic-gif-sk{border-radius:8px;background:rgb(242,242,242);animation:icGifSk 1.2s ease-in-out infinite}
+@keyframes icGifSk{50%{opacity:.55}}
+.ic-gif-msg{padding:28px 16px;text-align:center;font-size:13px;color:rgb(108,111,116)}
+.ic-gif-by{padding:0 12px 10px;text-align:right;font-size:11px;color:rgb(160,162,166)}
+.ic-imgm img[src*="giphy.com"]{max-width:220px}
+/* more menu */
+[data-testid=more-menu-body]{z-index:30;animation:icPopIn .14s ease-out}
+[data-testid=more-menu-body] [role=button]{cursor:pointer}
+/* conversation search */
+.ic-csearch{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:8px 10px;background:#fff;border-radius:10px;box-shadow:rgba(9,14,21,0.06) 0 0 0 1px,rgba(9,14,21,0.06) 0 2px 8px}
+.ic-csearch input{flex:1;border:0;outline:0;font:inherit;font-size:14px;background:transparent;color:rgb(20,22,26)}
+.ic-csearch b{font-weight:400;font-size:12px;color:rgb(108,111,116)}
+.ic-csearch button{border:0;background:none;cursor:pointer;color:rgb(108,111,116);font-size:16px;line-height:1;padding:2px 4px;border-radius:6px}
+.ic-csearch button:hover{background:rgb(245,245,245);color:rgb(20,22,26)}
+.ic-hit{outline:2px solid rgb(165,148,255);outline-offset:2px;border-radius:12px}
+/* help */
+.ic-fade{animation:icFade .2s ease}
+@keyframes icFade{from{opacity:0}to{opacity:1}}
+.ic-back{display:inline-flex;align-items:center;gap:6px;margin:4px 0 12px;padding:6px 8px 6px 4px;border:0;border-radius:8px;background:none;font:inherit;font-size:14px;font-weight:600;color:rgb(20,22,26);cursor:pointer;transition:background .15s}
+.ic-back:hover{background:rgb(245,245,245)}
+.ic-article{padding:4px 4px 24px;color:rgb(20,22,26)}
+.ic-article h3{margin:0 0 12px;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.ic-article p{margin:0 0 12px;font-size:14px;line-height:1.6;color:rgb(56,59,64)}
+.ic-empty{padding:40px 16px;text-align:center;font-size:14px;color:rgb(108,111,116)}
+.ic-empty b{display:block;margin-bottom:6px;font-size:16px;color:rgb(20,22,26)}

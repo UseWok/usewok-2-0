@@ -1,0 +1,139 @@
+(function(){
+// AI Strategist: the month the agents planned, as a calendar. Play lets the agents rebuild it in front of you.
+var d=document,ex=d.getElementById('tt-view-explorer');if(!ex||!window.ttStData||!window.ttStAnim||!window.ttStCal||!window.ttState)return;
+var V=ex.cloneNode(false),mc=ex.querySelector('.app-main-content').cloneNode(false),root=d.createElement('div');
+V.id='tt-view-strategist';V.style.display=ttState.view==='strategist'?'':'none';mc.removeAttribute('data-scroll-restoration-id');
+root.className='tt-st page-gutter';mc.appendChild(root);V.appendChild(mc);ex.parentNode.insertBefore(V,ex.nextSibling);
+
+var M=ttStData.meta,WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],D,last=null,ready=false,review=false,RK='tt-st-review',popT;
+try{review=localStorage.getItem(RK)==='1';}catch(e){}
+var PLAY='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" data-icon=inline-start><path d="M5.5 3.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L6.7 2.9a.8.8 0 0 0-1.2.7z"/></svg>';
+var BTN='group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--press-dur)] ease-[var(--press-ease)] outline-none select-none focus-visible:!shadow-none motion-safe:active:scale-[var(--press-scale)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 bg-background hover:bg-secondary hover:text-secondary-foreground dark:bg-secondary shadow-control hover:shadow-affordance-raised-hover active:shadow-affordance-press h-control-sm gap-1 rounded-md px-2.5 text-caption has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*=\'size-\'])]:size-3.5';
+var SHIELD='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5 2v4c0 3.2-2.2 5.4-5 6.4-2.8-1-5-3.2-5-6.4v-4z"/><path d="M5.8 8.2l1.6 1.6 2.9-3.2"/></svg>';
+// the settings switch look, drawn by its own styles so the thumb always slides
+function sw(on){return '<button type=button role=switch aria-checked='+on+' data-st=review class=tt-st-rv2><span class=tt-st-rv2__ic aria-hidden=true>'+SHIELD+'</span><span>Human review</span><span class=tt-st-rv2__t aria-hidden=true></span></button>';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function ws(){return (window.ttWS&&ttWS.cur&&ttWS.cur())||{};}
+function brand(){return window.ttBrand?ttBrand():'Antoine Valton';}
+function dlogo(dest){return dest==='blog'?D.logo:'/models/'+dest+'.png';}
+// articles you approved while human review is on: kept per month, so they stay approved
+var OK={},OKK='tt-st-ok';try{OK=JSON.parse(localStorage.getItem(OKK)||'{}')||{};}catch(e){}
+function okKey(it){return D.y+'-'+D.m+'-'+it.i;}
+function st(it){return it.pub?'pub':review&&!OK[okKey(it)]?'rev':'sch';}
+function approve(it){OK[okKey(it)]=1;try{localStorage.setItem(OKK,JSON.stringify(OK));}catch(e){}
+  var b=root.querySelector('[data-i="'+it.i+'"]');if(b){b.setAttribute('data-s',st(it));b.querySelector('.tt-st-dot').title=STL[st(it)];}
+  var sm=root.querySelector('.tt-st-kp');if(sm)sm.innerHTML=strip();
+  window.ttSP&&ttSP.toast('Approved, it goes live '+ttSP.slot(it,D));}
+function ctx(){var w=ws();return {D:D,brand:brand(),logo:D.logo,slug:w.slug||(window.ttWS&&ttWS.slugify?ttWS.slugify(brand()):'brand'),st:st,STL:STL,dlogo:dlogo,approve:approve};}
+function openDay(n){if(!window.ttSPDay||root.hasAttribute('data-busy'))return;var c=root.querySelector('[data-day="'+n+'"]');if(c&&c.hasAttribute('data-off'))return;var it=D.byDay[n];if(it)ttSPDay.open(it,ctx());}
+var STL={pub:'Published',sch:'Scheduled',rev:'Awaiting your approval'};
+
+// the calendar can move a few months back and ahead; past months are published, the next ones still to come
+var mo=0,filter='all',kind='all',lg=0,FL={all:'All platforms',blog:'Blog',medium:'Medium',substack:'Substack'},KL={all:'Articles & posts',articles:'Articles',posts:'Posts'};
+function monthNow(){var t=new Date(),y=t.getFullYear(),m=t.getMonth()+mo;return mo===0?t:mo<0?new Date(y,m+1,0,23,59):new Date(y,m,1,0,0);}
+function shown(){return D.items.filter(function(it){return filter==='all'||it.dest===filter;});}
+function count(){var L=shown(),a=L.length,p=L.reduce(function(s,x){return s+x.nets.length;},0);
+  return kind==='articles'?a+' article'+(a===1?'':'s'):kind==='posts'?p+' post'+(p===1?'':'s'):a+' articles, '+p+' posts';}
+function opts(){return {M:M,st:st,STL:STL,dlogo:dlogo,filter:filter,filterLabel:KL[kind],today:mo===0?D.today:0,
+  month:new Date(D.y,D.m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),min:mo<=-3,max:mo>=2,off:mo!==0,count:count()};}
+// platform tab and content filter: the calendar stays drawn, the rows fold away or come back
+function applyFilter(){var box=root.querySelector('[data-st=cal]');if(!box)return;box.setAttribute('data-kind',kind);
+  [].forEach.call(box.querySelectorAll('.tt-cal-day[data-day]'),function(c){var it=D.byDay[+c.getAttribute('data-day')],off=filter!=='all'&&it.dest!==filter;
+    c.toggleAttribute('data-off',off);if(off){c.removeAttribute('role');c.removeAttribute('tabindex');}else{c.setAttribute('role','button');c.setAttribute('tabindex','0');}});
+  var n=box.querySelector('[data-cal-count]');if(n)n.textContent=count();var f=box.querySelector('[data-cal=filter]>span');if(f)f.textContent=KL[kind];}
+
+// the month at a glance: four figures, as on Defense
+function strip(){var it=D.items,pub=0,rev=0,ech=0;it.forEach(function(x){var s=st(x);if(s==='pub')pub++;else if(s==='rev')rev++;ech+=x.nets.length;});
+  return [['Articles',it.length,'this month','var(--foreground)'],['Published',pub,'live now','var(--success)'],review?['Awaiting you',rev,'to approve','#e5a23a']:['Scheduled',it.length-pub,'to come','var(--muted-foreground)'],['Social posts',ech,'on 3 networks','#7d68f2']].map(function(c){
+    return '<div class=tt-st-kp__c><span class=tt-st-kp__l><i style="--c:'+c[3]+'"></i>'+c[0]+'</span><span class=tt-st-kp__v><b>'+c[1]+'</b><small>'+c[2]+'</small></span></div>';}).join('');}
+function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow());D.logo=w.logo||'/logo.png';
+  var pub=D.items.filter(function(x){return x.pub;}).length,nx=D.items.filter(function(x){return !x.pub;})[0];
+  root.innerHTML='<header class=tt-st-hd2><h1 class=sr-only data-tt-notr>AI Strategist</h1><div class=tt-st-kp role=group aria-label="This month">'+strip()+'</div><div class=tt-st-bar><div class=tt-st-review>'+sw(review)+
+    '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>Human review is on</b></div>'+
+      '<p>Every article and social echo is still generated, but nothing goes live on your blog, Medium or Substack until you approve it.</p>'+
+      '<div class=tt-st-pop__s><span><strong>'+(D.items.length-pub)+'</strong> waiting for you</span>'+(nx?'<span>Next · '+WD[nx.wd]+' '+nx.day+', '+nx.time+'</span>':'')+'</div>'+
+      '<div class=tt-st-pop__a><button type=button data-st=popx>Got it</button></div></div></div><button type=button data-slot=button data-variant=outline data-size=sm class="'+BTN+'" data-st=play>'+PLAY+'<span>Play</span></button></div></header>'+
+    '<div class=tt-st-wrap><div data-st=cal></div><div class=tt-st-layer aria-hidden=true></div></div>';
+  chrome();paint(true);}
+// on a new month the skeleton holds the place until every logo of the real calendar is loaded
+function paint(load){var box=root.querySelector('[data-st=cal]'),o=opts(),g=++lg;
+  if(!load){box.innerHTML=ttStCal.section(D,o);applyFilter();return;}
+  box.innerHTML=ttStCal.skeleton(o);root.setAttribute('data-busy','');
+  var html=ttStCal.section(D,o),srcs=(html.match(/src="[^"]+"/g)||[]).map(function(s){return s.slice(5,-1).replace(/&amp;/g,'&');}).filter(function(s,i,a){return a.indexOf(s)===i;});
+  var wait=Promise.all(srcs.map(function(s){return new Promise(function(r){var im=new Image();im.onload=im.onerror=r;im.src=s;});}));
+  Promise.race([wait,new Promise(function(r){setTimeout(r,4000);})]).then(function(){if(g!==lg)return;box.innerHTML=html;applyFilter();root.removeAttribute('data-busy');});}
+function go(n){ttStAnim.stop();closeList();mo=n;build();}
+
+// the top menu: Explorer's own header, as on Defense. One tab per platform the agents publish on,
+// the same choice as the calendar's filter; the agents at work sit on the right.
+var hd=null,TI='<svg viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round aria-hidden=true><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9" width="5" height="5" rx="1.2"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>';
+function chrome(){if(hd)hd.remove();hd=null;var src=ex.querySelector('header.explorer-chrome');if(!src)return;
+  hd=src.cloneNode(true);hd.classList.add('tt-df-chrome','tt-st-chrome');hd.removeAttribute('data-testid');
+  var h1=hd.querySelector('h1');if(h1){h1.removeAttribute('id');h1.textContent='AI Strategist';}
+  var sr=hd.querySelector('[data-testid="explorer search row"]');if(sr)sr.remove();
+  [].forEach.call(hd.querySelectorAll('[id]'),function(x){x.removeAttribute('id');});
+  var T=[['all',FL.all,TI],['blog','Blog','<img src="'+esc(D.logo)+'" alt="">'],['medium','Medium','<img src="/models/medium.png" alt="">'],['substack','Substack','<img src="/models/substack.png" alt="">']];
+  var tl=hd.querySelector('[role=tablist]');if(tl){tl.setAttribute('aria-label','Platforms');[].slice.call(tl.querySelectorAll('[role=tab]')).forEach(function(b,i){var t=T[i];if(!t){b.remove();return;}
+    ['data-tt-extab','aria-label','aria-current','data-testid'].forEach(function(a){b.removeAttribute(a);});b.setAttribute('data-st-tab',t[0]);
+    var ind=b.querySelector('[data-slot=tabs-indicator]');b.innerHTML='';if(ind)b.appendChild(ind);
+    b.insertAdjacentHTML('beforeend','<span class=tt-ex-tic aria-hidden=true>'+t[2]+'</span><span data-slot=entity-tab-label>'+t[1]+'</span>');});}
+  var rt=hd.querySelector('[data-testid="explorer hidden button"]');rt=rt&&rt.parentNode;
+  if(rt)rt.innerHTML='';
+  hd.addEventListener('click',function(e){var b=e.target.closest('[data-st-tab]');if(!b)return;e.preventDefault();if(root.hasAttribute('data-busy'))return;
+    filter=b.getAttribute('data-st-tab');closeList();ttStAnim.stop();applyFilter();setTab();});
+  mc.insertBefore(hd,root);setTab();}
+function setTab(){if(!hd)return;[].forEach.call(hd.querySelectorAll('[data-st-tab]'),function(b){var on=b.getAttribute('data-st-tab')===filter;
+  b.toggleAttribute('data-active',on);b.toggleAttribute('data-composite-item-active',on);b.setAttribute('aria-selected',on?'true':'false');b.setAttribute('tabindex',on?'0':'-1');});}
+
+// the platform filter: the component's dark glass list, under its trigger
+var list=null;
+function closeList(){if(!list)return;var l=list;list=null;l.removeAttribute('data-open');var t=root.querySelector('[data-cal=filter]');if(t)t.setAttribute('aria-expanded','false');setTimeout(function(){l.remove();},160);}
+function openList(t){var opt=[{k:'all',n:KL.all},{k:'articles',n:KL.articles},{k:'posts',n:KL.posts}];
+  var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,kind);list=w.firstChild;d.body.appendChild(list);
+  var r=t.getBoundingClientRect(),pw=Math.max(r.width,list.offsetWidth);list.style.minWidth=r.width+'px';
+  list.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+'px';list.style.top=(r.bottom+4)+'px';t.setAttribute('aria-expanded','true');
+  requestAnimationFrame(function(){if(list)list.setAttribute('data-open','');});
+  list.addEventListener('pointermove',function(e){var o=e.target.closest('[data-cal-opt]');[].forEach.call(list.querySelectorAll('[data-cal-opt]'),function(x){x.toggleAttribute('data-highlighted',x===o);});});
+  list.addEventListener('pointerleave',function(){[].forEach.call(list.querySelectorAll('[data-highlighted]'),function(x){x.removeAttribute('data-highlighted');});});
+  list.addEventListener('click',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;kind=o.getAttribute('data-cal-opt');closeList();ttStAnim.stop();applyFilter();});}
+addEventListener('keydown',function(e){if(!list)return;var o=[].slice.call(list.querySelectorAll('[data-cal-opt]')),h=list.querySelector('[data-highlighted]'),i=o.indexOf(h);
+  if(e.key==='Escape'){closeList();return;}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:o.length-1)+(i<0&&e.key==='ArrowUp'?1:0))%o.length;o.forEach(function(x,k){x.toggleAttribute('data-highlighted',k===i);});}
+  if(e.key==='Enter'&&h){e.preventDefault();h.click();}});
+addEventListener('pointerdown',function(e){if(list&&!list.contains(e.target)&&!e.target.closest('[data-cal=filter]'))closeList();});
+addEventListener('scroll',closeList,true);addEventListener('resize',closeList);
+
+function setReview(on){review=on;try{localStorage.setItem(RK,on?'1':'');}catch(e){}
+  root.querySelector('[data-st=review]').setAttribute('aria-checked',on);
+  // the status dots change one after the other, like a wave across the month
+  var k=0;D.items.forEach(function(it){var b=root.querySelector('[data-i="'+it.i+'"]');if(!b)return;var v=st(it);if(!it.pub)b.style.setProperty('--d',(k++)*14+'ms');b.setAttribute('data-s',v);b.querySelector('.tt-st-dot').title=STL[v];});
+  var sm=root.querySelector('.tt-st-kp');if(sm)sm.innerHTML=strip();
+  pop(on);}
+// the window opens under the switch, its arrow pointing at it
+function pop(on){var p=root.querySelector('.tt-st-pop');clearTimeout(popT);
+  if(on){var s=root.querySelector('[data-st=review]').getBoundingClientRect(),r=p.getBoundingClientRect();
+    p.style.setProperty('--ax',Math.round(Math.min(r.width-18,Math.max(18,s.left+s.width/2-r.left)))+'px');popT=setTimeout(function(){p.removeAttribute('data-on');},9000);}
+  p.toggleAttribute('data-on',on);}
+function play(list){var W=root.querySelector('.tt-st-wrap'),top=W.getBoundingClientRect().top-mc.getBoundingClientRect().top+mc.scrollTop-16;
+  if(Math.abs(mc.scrollTop-top)>40&&mc.scrollTop>top)mc.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  root.setAttribute('data-busy','');ttStAnim.run(W,list.map(function(it){return {it:it,el:root.querySelector('[data-i="'+it.i+'"]')};}),D.agents,function(){root.removeAttribute('data-busy');});}
+
+// cursors only run from Play: the articles themselves stay still
+root.addEventListener('click',function(e){if(!D)return;var c=e.target.closest('[data-cal]');
+  if(c){var k=c.getAttribute('data-cal');if(k==='filter'){if(list)closeList();else if(!root.hasAttribute('data-busy'))openList(c);}else if(k==='prev')go(mo-1);else if(k==='next')go(mo+1);else if(k==='today')go(0);return;}
+  var dy=e.target.closest('[data-day]');if(dy){openDay(+dy.getAttribute('data-day'));return;}
+  var b=e.target.closest('[data-st=play],[data-st=popx]');if(!b)return;
+  if(b.getAttribute('data-st')==='popx'){pop(false);return;}play(shown());});
+// the review control is a real button: click, Enter and Space all toggle it
+root.addEventListener('click',function(e){var l=e.target.closest('[data-st=review]');if(!l||!D)return;e.preventDefault();setReview(!review);});
+root.addEventListener('keydown',function(e){var dy=e.target.closest&&e.target.closest('[data-day]');if(dy&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDay(+dy.getAttribute('data-day'));}});
+addEventListener('pointerdown',function(e){var p=root.querySelector('.tt-st-pop[data-on]');if(p&&!p.contains(e.target)&&!e.target.closest('[data-st=review]'))pop(false);});
+
+function check(){if(!ready)return;
+  if(V.style.display==='none'){ttStAnim.stop();return;}
+  var b=brand();if(b===last)return;last=b;build();}
+new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['style']});
+// the page's security policy allows inline styles only, so the stylesheet is injected as a <style>
+Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=1'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
+  var s=d.createElement('style');s.id='tt-st-css';s.textContent=t.join('\n');d.head.appendChild(s);ready=true;check();});
+})();

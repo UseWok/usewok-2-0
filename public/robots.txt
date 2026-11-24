@@ -1,14 +1,71 @@
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: Googlebot
 Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+# Founder photos and customer logos on the landing page: never in image search.
+Disallow: /__l5e/assets-v1/cc311a8a-082e-45be-9ee6-43caa23614dc/founder-104.png
+Disallow: /__l5e/assets-v1/33c4eb2c-2e6c-4cbe-bfcc-d610dd6ac2a3/founder-105.png
+Disallow: /__l5e/assets-v1/eec85c51-5336-40e9-8be7-a1635c981f29/founder-106.png
+Disallow: /__l5e/assets-v1/1adb75ee-9bb9-42b1-b2e3-375c80f911e7/founder-107.png
+Disallow: /__l5e/assets-v1/0af42c8e-cd4b-4699-9e73-7642cabef86f/omphalis-logo.png
+Disallow: /__l5e/assets-v1/0d88583d-2a5e-413b-bf3e-1c50e88b6e6a/client-logo-monodesk-color.png
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: Twitterbot
+User-agent: ClaudeBot
 Allow: /
 
-User-agent: facebookexternalhit
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: *
+User-agent: anthropic-ai
 Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+Sitemap: https://usewok.com/sitemap.xml

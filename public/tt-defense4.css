@@ -1,0 +1,20 @@
+/* Defense · the period pill carries the calendar icon itself, so the toolbar has one control per action */
+.tt-dh-pill--cal{gap:6px;padding-left:9px}.tt-dh-pill--cal>svg:first-child{color:var(--muted-foreground)}
+
+/* "What assistants say about you" and "Threats ahead": closed by default, the header opens and closes them */
+.tt-df-row[data-k=c]{align-items:start}
+.tt-df-tg{cursor:pointer;margin:-4px -4px 0;padding:6px 8px;border-radius:10px;outline:none;user-select:none;transition:background-color .15s ease,margin .32s cubic-bezier(.22,1,.36,1)}
+.tt-df-tg:hover{background:color-mix(in oklch,var(--foreground) 5%,transparent)}
+.tt-df-tg:active{background:color-mix(in oklch,var(--foreground) 8%,transparent)}
+.tt-df-tg:focus-visible{box-shadow:0 0 0 2px var(--ring)}
+.tt-df-tg__r{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+.tt-df-tg__c{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;color:var(--muted-foreground);transition:rotate .32s cubic-bezier(.22,1,.36,1),color .15s}
+.tt-df-tg:hover .tt-df-tg__c{color:var(--foreground)}
+[data-open]>.tt-df-tg .tt-df-tg__c{rotate:180deg}
+.tt-df-cl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1)}
+.tt-df-cl>div{min-height:0;overflow:hidden;opacity:0;transition:opacity .2s ease}
+[data-open]>.tt-df-cl{grid-template-rows:1fr}
+[data-open]>.tt-df-cl>div{opacity:1;transition:opacity .28s .08s ease}
+[data-open]>.tt-df-tg{margin-bottom:8px}
+@media (max-width:640px){.tt-df-tg .tt-df-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.tt-df-cl,.tt-df-cl>div,.tt-df-tg__c{transition:none}}
