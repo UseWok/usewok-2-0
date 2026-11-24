@@ -2,6 +2,9 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
+    "src/**/*.jsx",
+    "src/**/*.js",
+    "src/**/*.mjs",
     "vite.config.ts",
     "vitest.config.ts",
     "eslint.config.js"
@@ -17,6 +20,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false,
     "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
 
     "skipLibCheck": true,
     "strict": true,

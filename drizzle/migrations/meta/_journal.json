@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795538610946,
+      "tag": "0000_usewok_roles_admin_drafts_site_forms",
+      "breakpoints": true
+    }
+  ]
+}

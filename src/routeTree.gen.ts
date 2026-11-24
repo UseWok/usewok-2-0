@@ -14,16 +14,28 @@ import { Route as AffiliateRouteImport } from './routes/affiliate'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InviteRouteImport } from './routes/invite'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MissionRouteImport } from './routes/mission'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OnboardingPlanRouteImport } from './routes/onboarding-plan'
 import { Route as OnboardingReadyRouteImport } from './routes/onboarding-ready'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
+import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
+import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
+import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiReferralRouteImport } from './routes/api/referral'
+import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
+import { Route as ApiTranslateRouteImport } from './routes/api/translate'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 
@@ -52,9 +64,19 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InviteRoute = InviteRouteImport.update({
   id: '/invite',
   path: '/invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MissionRoute = MissionRouteImport.update({
@@ -87,6 +109,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -100,6 +127,51 @@ const TermsRoute = TermsRouteImport.update({
 const WorkspaceRoute = WorkspaceRouteImport.update({
   id: '/workspace',
   path: '/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAnnouncementsRoute = AdminAnnouncementsRouteImport.update({
+  id: '/admin/announcements',
+  path: '/admin/announcements',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPricingRoute = AdminPricingRouteImport.update({
+  id: '/admin/pricing',
+  path: '/admin/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPromotionsRoute = AdminPromotionsRouteImport.update({
+  id: '/admin/promotions',
+  path: '/admin/promotions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiChatRoute = ApiAiChatRouteImport.update({
+  id: '/api/ai-chat',
+  path: '/api/ai-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiReferralRoute = ApiReferralRouteImport.update({
+  id: '/api/referral',
+  path: '/api/referral',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiToolsFetchRoute = ApiToolsFetchRouteImport.update({
+  id: '/api/tools-fetch',
+  path: '/api/tools-fetch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTranslateRoute = ApiTranslateRouteImport.update({
+  id: '/api/translate',
+  path: '/api/translate',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -119,17 +191,29 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/invite': typeof InviteRoute
+  '/login': typeof LoginRoute
   '/mission': typeof MissionRoute
   '/onboarding': typeof OnboardingRoute
   '/onboarding-plan': typeof OnboardingPlanRoute
   '/onboarding-ready': typeof OnboardingReadyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/pricing': typeof AdminPricingRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/referral': typeof ApiReferralRoute
+  '/api/tools-fetch': typeof ApiToolsFetchRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -138,17 +222,29 @@ export interface FileRoutesByTo {
   '/app': typeof AppRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/invite': typeof InviteRoute
+  '/login': typeof LoginRoute
   '/mission': typeof MissionRoute
   '/onboarding': typeof OnboardingRoute
   '/onboarding-plan': typeof OnboardingPlanRoute
   '/onboarding-ready': typeof OnboardingReadyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/pricing': typeof AdminPricingRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/referral': typeof ApiReferralRoute
+  '/api/tools-fetch': typeof ApiToolsFetchRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
@@ -158,17 +254,29 @@ export interface FileRoutesById {
   '/app': typeof AppRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/invite': typeof InviteRoute
+  '/login': typeof LoginRoute
   '/mission': typeof MissionRoute
   '/onboarding': typeof OnboardingRoute
   '/onboarding-plan': typeof OnboardingPlanRoute
   '/onboarding-ready': typeof OnboardingReadyRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/workspace': typeof WorkspaceRoute
+  '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/pricing': typeof AdminPricingRoute
+  '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/referral': typeof ApiReferralRoute
+  '/api/tools-fetch': typeof ApiToolsFetchRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -179,17 +287,29 @@ export interface FileRouteTypes {
     | '/app'
     | '/contact'
     | '/dashboard'
+    | '/forgot-password'
     | '/invite'
+    | '/login'
     | '/mission'
     | '/onboarding'
     | '/onboarding-plan'
     | '/onboarding-ready'
     | '/pricing'
     | '/privacy'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/workspace'
+    | '/admin/announcements'
+    | '/admin/pricing'
+    | '/admin/promotions'
+    | '/api/ai-chat'
+    | '/api/contact'
+    | '/api/referral'
+    | '/api/tools-fetch'
+    | '/api/translate'
     | '/blog/$slug'
+    | '/admin/'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -198,17 +318,29 @@ export interface FileRouteTypes {
     | '/app'
     | '/contact'
     | '/dashboard'
+    | '/forgot-password'
     | '/invite'
+    | '/login'
     | '/mission'
     | '/onboarding'
     | '/onboarding-plan'
     | '/onboarding-ready'
     | '/pricing'
     | '/privacy'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/workspace'
+    | '/admin/announcements'
+    | '/admin/pricing'
+    | '/admin/promotions'
+    | '/api/ai-chat'
+    | '/api/contact'
+    | '/api/referral'
+    | '/api/tools-fetch'
+    | '/api/translate'
     | '/blog/$slug'
+    | '/admin'
     | '/blog'
   id:
     | '__root__'
@@ -217,17 +349,29 @@ export interface FileRouteTypes {
     | '/app'
     | '/contact'
     | '/dashboard'
+    | '/forgot-password'
     | '/invite'
+    | '/login'
     | '/mission'
     | '/onboarding'
     | '/onboarding-plan'
     | '/onboarding-ready'
     | '/pricing'
     | '/privacy'
+    | '/reset-password'
     | '/signup'
     | '/terms'
     | '/workspace'
+    | '/admin/announcements'
+    | '/admin/pricing'
+    | '/admin/promotions'
+    | '/api/ai-chat'
+    | '/api/contact'
+    | '/api/referral'
+    | '/api/tools-fetch'
+    | '/api/translate'
     | '/blog/$slug'
+    | '/admin/'
     | '/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -237,17 +381,29 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   InviteRoute: typeof InviteRoute
+  LoginRoute: typeof LoginRoute
   MissionRoute: typeof MissionRoute
   OnboardingRoute: typeof OnboardingRoute
   OnboardingPlanRoute: typeof OnboardingPlanRoute
   OnboardingReadyRoute: typeof OnboardingReadyRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   WorkspaceRoute: typeof WorkspaceRoute
+  AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
+  AdminPricingRoute: typeof AdminPricingRoute
+  AdminPromotionsRoute: typeof AdminPromotionsRoute
+  ApiAiChatRoute: typeof ApiAiChatRoute
+  ApiContactRoute: typeof ApiContactRoute
+  ApiReferralRoute: typeof ApiReferralRoute
+  ApiToolsFetchRoute: typeof ApiToolsFetchRoute
+  ApiTranslateRoute: typeof ApiTranslateRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
 
@@ -288,11 +444,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/invite': {
       id: '/invite'
       path: '/invite'
       fullPath: '/invite'
       preLoaderRoute: typeof InviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mission': {
@@ -337,6 +507,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -356,6 +533,69 @@ declare module '@tanstack/react-router' {
       path: '/workspace'
       fullPath: '/workspace'
       preLoaderRoute: typeof WorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/announcements': {
+      id: '/admin/announcements'
+      path: '/admin/announcements'
+      fullPath: '/admin/announcements'
+      preLoaderRoute: typeof AdminAnnouncementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/pricing': {
+      id: '/admin/pricing'
+      path: '/admin/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AdminPricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/promotions': {
+      id: '/admin/promotions'
+      path: '/admin/promotions'
+      fullPath: '/admin/promotions'
+      preLoaderRoute: typeof AdminPromotionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai-chat': {
+      id: '/api/ai-chat'
+      path: '/api/ai-chat'
+      fullPath: '/api/ai-chat'
+      preLoaderRoute: typeof ApiAiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/referral': {
+      id: '/api/referral'
+      path: '/api/referral'
+      fullPath: '/api/referral'
+      preLoaderRoute: typeof ApiReferralRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/tools-fetch': {
+      id: '/api/tools-fetch'
+      path: '/api/tools-fetch'
+      fullPath: '/api/tools-fetch'
+      preLoaderRoute: typeof ApiToolsFetchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/translate': {
+      id: '/api/translate'
+      path: '/api/translate'
+      fullPath: '/api/translate'
+      preLoaderRoute: typeof ApiTranslateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -381,17 +621,29 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   InviteRoute: InviteRoute,
+  LoginRoute: LoginRoute,
   MissionRoute: MissionRoute,
   OnboardingRoute: OnboardingRoute,
   OnboardingPlanRoute: OnboardingPlanRoute,
   OnboardingReadyRoute: OnboardingReadyRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   WorkspaceRoute: WorkspaceRoute,
+  AdminAnnouncementsRoute: AdminAnnouncementsRoute,
+  AdminPricingRoute: AdminPricingRoute,
+  AdminPromotionsRoute: AdminPromotionsRoute,
+  ApiAiChatRoute: ApiAiChatRoute,
+  ApiContactRoute: ApiContactRoute,
+  ApiReferralRoute: ApiReferralRoute,
+  ApiToolsFetchRoute: ApiToolsFetchRoute,
+  ApiTranslateRoute: ApiTranslateRoute,
   BlogSlugRoute: BlogSlugRoute,
+  AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport

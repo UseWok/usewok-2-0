@@ -1,0 +1,19 @@
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
+// After a Google round-trip lands back on /login, continue to the page the original code targeted.
+export function useAfterAuthRedirect() {
+  useEffect(() => {
+    let target: string | null = null;
+    try { target = sessionStorage.getItem("uw.after-auth"); } catch { /* private mode */ }
+    if (!target || !target.startsWith("/")) return;
+    const go = (signedIn: boolean) => {
+      if (!signedIn) return;
+      try { sessionStorage.removeItem("uw.after-auth"); } catch { /* ignore */ }
+      window.location.assign(target!);
+    };
+    void supabase.auth.getUser().then(({ data }) => go(!!data.user));
+    const { data } = supabase.auth.onAuthStateChange((_e, session) => go(!!session));
+    return () => data.subscription.unsubscribe();
+  }, []);
+}

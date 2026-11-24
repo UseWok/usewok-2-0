@@ -24,15 +24,15 @@
   "capability": "page API endpoints ai-chat, translate, contact, referral, tools-fetch, gifs",
   "source": "public/tt-*.js",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "recreate as server routes"
+  "status": "done except gifs",
+  "next_action": "gifs needs a GIF provider key (none in original)"
  },
  {
   "capability": "schema (228 drizzle migrations)",
   "source": "drizzle/migrations",
   "outcome": "migrate to Lovable Cloud",
   "status": "pending",
-  "next_action": "enable Cloud and port schema"
+  "next_action": "roles + V2 admin draft applied; full 745KB history must be consolidated and applied in batches"
  },
  {
   "capability": "records",
@@ -45,15 +45,15 @@
   "capability": "auth identities + first-login verification",
   "source": "Supabase auth",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "user export; login/forgot/reset"
+  "status": "partial",
+  "next_action": "login/forgot/reset screens wired to Cloud; site Login links point to /workspace mock; signup page is a mock without code step; user import pending exports"
  },
  {
   "capability": "admin pages (promotions, announcements, pricing)",
   "source": "src/v2/admin-preview",
   "outcome": "migrate",
-  "status": "pending",
-  "next_action": "port after schema"
+  "status": "wired, unverified as admin",
+  "next_action": "grant admin role to the owner account, then verify save/reload"
  },
  {
   "capability": "55 edge functions (Stripe, PayPal payouts, growth AI, directory, blog agent, MCP, crons)",

@@ -1,7 +1,11 @@
 # Roadmap
-- [x] Public pages, blog and assets migrated
-- [ ] Database (228 migrations) to Lovable Cloud — waits on the user's go-ahead and data exports
-- [ ] Login / forgot / reset + user import with first-login verification
-- [ ] Admin (promotions, announcements, pricing)
-- [ ] Page endpoints: ai-chat, translate, contact, referral, tools-fetch, gifs
-- [ ] 55 server functions (Stripe, PayPal, growth AI, directory, blog agent, MCP, crons)
+- [x] Public pages, blog and assets
+- [x] Lovable Cloud; roles + admin drafts tables
+- [x] Login / forgot / reset screens on Cloud auth
+- [x] Admin promotions, announcements, pricing on Cloud (needs an admin account to verify)
+- [x] Page endpoints: ai-chat, translate, contact, referral, tools-fetch
+- [ ] Site "Login"/"Sign in" links go to the /workspace mock — waits on user decision (link change is frontend)
+- [ ] Signup page is a mock (no code step, form goes to /onboarding) — waits on user decision
+- [ ] Workspace/onboarding are static demo pages; real data needs the full schema
+- [ ] Full 228-migration schema, 55 server functions, Stripe test mode — next batches
+- [ ] /api/gifs — needs a GIF provider key
