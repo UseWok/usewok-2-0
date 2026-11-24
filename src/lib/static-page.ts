@@ -4,8 +4,8 @@
 // - registers a passive touchstart listener so :active press animations fire on iOS/mobile
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
-  "<script>document.addEventListener('touchstart',function(){},{passive:true});</script>";
-const SNIPPET_VERSION = "s1";
+  "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=1\" defer></script>";
+const SNIPPET_VERSION = "s2";
 
 export async function serveStaticPage(request: Request, file: string): Promise<Response> {
   const url = new URL(request.url);
