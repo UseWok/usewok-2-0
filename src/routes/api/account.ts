@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { nextUsername, prettyName, usernameBase, workspaceTitle } from "@/lib/account-defaults";
 
 // The signed-in account's own profile for the saved workspace page (name and photo).
 // The caller is identified only by its bearer token, validated here; nothing is read from the request body
@@ -37,7 +38,7 @@ async function inlineAvatar(raw: unknown): Promise<string> {
   }
 }
 
-const Body = z.object({ name: z.string().trim().min(1).max(64) });
+const Body = z.object({ name: z.string().trim().min(1).max(64).optional(), username: z.string().trim().regex(/^[a-zA-Z0-9_.-]{3,32}$/).optional() });
 const noStore = { "cache-control": "private, no-store" };
 
 export const Route = createFileRoute("/api/account")({
@@ -47,17 +48,37 @@ export const Route = createFileRoute("/api/account")({
         const c = await caller(request);
         if (!c) return Response.json({ error: "unauthorized" }, { status: 401, headers: noStore });
         const meta = (c.user.user_metadata ?? {}) as Record<string, unknown>;
-        const { data: profile } = await c.admin.from("profiles").select("display_name, full_name, avatar_url").eq("id", c.user.id).maybeSingle();
-        const name = profile?.display_name || profile?.full_name || (meta["full_name"] as string) || (meta["name"] as string) || (c.user.email ?? "").split("@")[0];
+        const email = c.user.email ?? "";
+        const { data: profile } = await c.admin.from("profiles").select("display_name, avatar_url, username").eq("id", c.user.id).maybeSingle();
+        const name = profile?.display_name || prettyName(email);
+        let username = profile?.username ?? "";
+        if (!username) {
+          // first visit: the part before @, with 1, 2, 3… when another account already has it
+          const base = usernameBase(email);
+          for (let attempt = 0; attempt < 5 && !username; attempt++) {
+            const { data: taken } = await c.admin.from("profiles").select("username").ilike("username", `${base}%`);
+            const candidate = nextUsername(base, (taken ?? []).map((t) => t.username ?? "").filter(Boolean));
+            const { error } = await c.admin.from("profiles").upsert({ id: c.user.id, email, username: candidate }, { onConflict: "id" });
+            if (!error) username = candidate;
+          }
+        }
         const avatar = await inlineAvatar(profile?.avatar_url || meta["avatar_url"] || meta["picture"]);
-        return Response.json({ name, email: c.user.email ?? "", avatar }, { headers: noStore });
+        return Response.json({ name, email, avatar, username, workspace: workspaceTitle(email) }, { headers: noStore });
       },
       POST: async ({ request }) => {
         const c = await caller(request);
         if (!c) return Response.json({ error: "unauthorized" }, { status: 401, headers: noStore });
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
-        const { error } = await c.admin.from("profiles").update({ display_name: parsed.data.name }).eq("id", c.user.id);
+        const patch: { display_name?: string; username?: string } = {};
+        if (parsed.data.name) patch.display_name = parsed.data.name;
+        if (parsed.data.username) {
+          const { data: other } = await c.admin.from("profiles").select("id").ilike("username", parsed.data.username).neq("id", c.user.id).limit(1);
+          if (other && other.length) return Response.json({ error: "username_taken" }, { status: 409, headers: noStore });
+          patch.username = parsed.data.username;
+        }
+        if (!Object.keys(patch).length) return Response.json({ ok: true }, { headers: noStore });
+        const { error } = await c.admin.from("profiles").update(patch).eq("id", c.user.id);
         if (error) { console.error(error); return Response.json({ error: "failed" }, { status: 500, headers: noStore }); }
         return Response.json({ ok: true }, { headers: noStore });
       },

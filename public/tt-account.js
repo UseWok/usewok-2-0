@@ -22,14 +22,16 @@ var cache={};try{cache=JSON.parse(ls('tt-profile-cache')||'{}')||{};}catch(e){}i
 function clean(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,64);}
 // the name typed in the questionnaire wins the first time; afterwards the cloud profile does
 var onb='';try{onb=clean((JSON.parse(ls('tt-onb')||'{}')||{}).name);}catch(e){}var firstLoad=!cache.id&&!!onb;
-var name=clean(cache.name)||onb||clean(M.full_name||M.name)||clean(email.split('@')[0])||'UseWok user';
+var name=clean(cache.name)||onb||pretty(email)||'UseWok user';
+if(cache.username&&!ls('tt-username'))ls('tt-username',cache.username);
+function pretty(e){var w=String(e||'').split('@')[0].replace(/\+.*$/,'').split(/[._\-\s]+/).filter(Boolean);return w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase();}).join(' ').slice(0,32);}
 function first(n){return n.split(' ')[0]||n;}
 ls('tt-display-name',name);
 if(cache.avatar!==undefined&&ls('tt-avatar')===null)ls('tt-avatar',cache.avatar);
 // the workspace (and so the referral code) is this account's own
 var wsId='u-'+uid.replace(/-/g,'').slice(0,20),WS=null;try{WS=JSON.parse(ls('tt-ws')||'null');}catch(e){}
 if(!WS||!WS.list||!WS.list.length||WS.list.some(function(w){return w.id===DEMO_WS;})){
-  var wn=name+"'s Workspace";WS={list:[{id:wsId,name:wn,slug:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
+  var wn=(pretty(email)||name)+' workspace';WS={list:[{id:wsId,name:wn,slug:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
   ls('tt-ws',JSON.stringify(WS));}
 function initials(n){var w=String(n||'').trim().split(/\s+/),t=((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="'+(t.length>1?40:41)+'" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
@@ -56,12 +58,17 @@ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',apply);else ap
 fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;
   var n=firstLoad?name:(clean(p.name)||name);var old=ls('tt-avatar');
   if(firstLoad&&n!==clean(p.name))fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({name:n})}).catch(function(){});
-  ls('tt-profile-cache',JSON.stringify({id:uid,name:n,avatar:p.avatar||''}));
+  ls('tt-profile-cache',JSON.stringify({id:uid,name:n,avatar:p.avatar||'',username:p.username||''}));
+  if(p.username&&!ls('tt-username')){ls('tt-username',p.username);var ui=d.querySelector('#settings-profile-username input');if(ui&&!ui.value){ui.value=p.username;ui.dispatchEvent(new Event('input',{bubbles:true}));}}
   if(old===null||old===(cache.avatar||''))ls('tt-avatar',p.avatar||'');
-  if(n!==name){var c0=WS&&WS.list[0];if(c0&&c0.name===name+"'s Workspace"){c0.name=n+"'s Workspace";ls('tt-ws',JSON.stringify(WS));if(window.ttWS&&ttWS.save)try{WS.list.forEach(function(w,i){var l=ttWS.list()[i];if(l&&l.id===w.id)l.name=w.name;});ttWS.save();}catch(e){}}
+  if(n!==name){var c0=WS&&WS.list[0];if(false&&c0){ls('tt-ws',JSON.stringify(WS));if(window.ttWS&&ttWS.save)try{WS.list.forEach(function(w,i){var l=ttWS.list()[i];if(l&&l.id===w.id)l.name=w.name;});ttWS.save();}catch(e){}}
     name=n;ls('tt-display-name',n);}
   var go=function(){apply();};if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();}).catch(function(){});
-function sync(){var n=clean(ls('tt-display-name'));if(!n||n===name)return;name=n;
+var sentUser=null;function syncUser(){var u=(ls('tt-username')||'').trim();var c={};try{c=JSON.parse(ls('tt-profile-cache')||'{}');}catch(e){}
+  if(!/^[a-zA-Z0-9_.-]{3,32}$/.test(u)||u===c.username||u===sentUser)return;sentUser=u;
+  fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({username:u}),keepalive:true}).then(function(r){
+    if(r.ok){c.username=u;ls('tt-profile-cache',JSON.stringify(c));}else if(r.status===409){ls('tt-username',c.username||'');}}).catch(function(){});}
+function sync(){syncUser();var n=clean(ls('tt-display-name'));if(!n||n===name)return;name=n;
   try{var c=JSON.parse(ls('tt-profile-cache')||'{}');c.name=n;ls('tt-profile-cache',JSON.stringify(c));}catch(e){}
   fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({name:n}),keepalive:true}).catch(function(){});}
 addEventListener('pagehide',sync);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')sync();});

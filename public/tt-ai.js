@@ -73,9 +73,20 @@ function homePills(){if(!pillRow||!window.ttLogo)return;
     var t=q('.truncate',p);if(t)t.textContent=c.title||'New chat';pillRow.insertBefore(p,pillRow.firstChild);});
   qa(':scope>*:not([data-tt-chatpill])',pillRow).forEach(function(o,i){o.style.display=i<5-list.length?'':'none';});}
 
+// ---------- cloud: each account's discussions are private and follow it on every device ----------
+function tok(){try{return window.ttToken?ttToken():'';}catch(e){return '';}}
+var pushT=null,_save=save;
+save=function(){_save();clearTimeout(pushT);pushT=setTimeout(function(){var t=tok();if(!t)return;
+  fetch('/api/ai-chats',{method:'PUT',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({chats:JSON.parse(localStorage.getItem(KEY)||'[]')}),keepalive:true}).catch(function(){});},800);};
+(function(){var t=tok();if(!t)return;fetch('/api/ai-chats',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(!j||!Array.isArray(j.chats))return;var local=chats.filter(function(c){return c.msgs&&c.msgs.length;});
+  if(!j.chats.length&&local.length){save();return;}
+  chats=j.chats;try{localStorage.setItem(KEY,JSON.stringify(chats));}catch(e){}if(cur&&!cur.msgs.length)cur=cur;wsHist();homePills();}).catch(function(){});})();
 // ---------- workspace History window: list AI chats too ----------
 function plain(t){return String(t||'').replace(/[#*`>|_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90);}
 function wsHist(){var box=d.querySelector('#tt-portal-history [data-slot=scroll-fade]');if(!box)return;var old=q('[data-tt-ai-hist]',box);if(old)old.remove();
+  // the saved page's demo history is not this account's: only its own discussions are listed
+  [].forEach.call(box.children,function(ch){if(!ch.hasAttribute('data-tt-ai-hist'))ch.style.display='none';});
   var list=chats.filter(function(c){return c.msgs.length;});if(!list.length)return;
   var sec=d.createElement('section');sec.setAttribute('data-tt-ai-hist','');
   sec.innerHTML='<p class="px-2 pb-1 pt-3 text-caption font-semibold uppercase tracking-wide text-muted-foreground">UseWok AI</p><div>'+list.map(function(c){
@@ -247,7 +258,7 @@ function fail(j,err,t0){var c=err==='credits';j.am.err=c?'credits':'other';
   playSteps(j,[{k:'step',i:'bolt',t:c?'Checking AI credits':'Connecting to UseWok AI'}],function(){finish(j,c?ERR.credits:ERR.other,t0);},true);}
 function newChat(){if(busy)stop();cur={id:uid(),title:'',ts:Date.now(),msgs:[]};renderAll();}
 function openChat(id){var c=chats.filter(function(x){return x.id===id;})[0];if(!c)return;if(busy)stop();cur=c;renderAll();}
-function ask(text,o){o=o||{};text=String(text||'').trim();if(!text&&!(o.imgs&&o.imgs.length))return;if(!cur||(o.fresh&&!isOpen))newChat();if(busy)stop();
+function ask(text,o){o=o||{};text=String(text||'').trim();if(!text&&!(o.imgs&&o.imgs.length))return;if(!cur||!isOpen||o.fresh)newChat();if(busy)stop();
   if(!cur.msgs.length){log.innerHTML='';cur.title=text==='..'?'Sample AI visibility audit':(text.replace(/\s+/g,' ').slice(0,72)||'Image');
     if(window.ttLogo)cur.logo=ttLogo.pick(text==='..'?'AI visibility audit':text||'image');}
   var ix=chats.indexOf(cur);if(ix>-1)chats.splice(ix,1);chats.unshift(cur);cur.ts=Date.now();titleEl.textContent=cur.title;
@@ -362,7 +373,7 @@ homePills();
 var hwP=d.getElementById('tt-portal-history');if(hwP)new MutationObserver(function(){if(hwP.style.display!=='none')wsHist();}).observe(hwP,{attributes:true,attributeFilter:['style']});
 wsHist();
 
-window.ttAI={ask:ask,md:md,icons:I,worked:worked,open:function(){if(!cur)newChat();show();},
+window.ttAI={ask:ask,md:md,icons:I,worked:worked,open:function(){if(!cur||cur.msgs.length)newChat();show();},
   palette:function(pal,ai){var lead=q('[data-keyword-bar]>span[aria-hidden]',pal);if(lead){if(lead.__o==null)lead.__o=lead.innerHTML;lead.innerHTML=ai?I.spark:lead.__o;}
     var old=q('[data-tt-recent-chats]',pal);if(old)old.remove();if(!ai)return;
     var list=chats.filter(function(c){return c.msgs.length;}).slice(0,3),sg=q('[data-tt-suggest]',pal),box=sg&&sg.parentNode,g=box&&box.parentNode;if(!list.length||!g)return;

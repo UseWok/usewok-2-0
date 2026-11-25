@@ -1,7 +1,7 @@
 (function(){
 // Checkout opens straight from the button: it shows its own loading state, then Stripe; leaving Stripe returns here.
 function ttCheckout(btn,plan,period){if(btn&&btn.hasAttribute('data-tt-busy'))return;
-  var back=location.href;if(/^\/workspace/.test(location.pathname)){var u=new URL(back);u.searchParams.set('modal','upgrade');back=u.toString();}
+  var back=location.href;if(/^\/(workspace|(fr|es|de|it|pt|nl|zh)\/[\w-]+$)/.test(location.pathname)){var u=new URL(back);u.searchParams.set('modal','upgrade');back=u.toString();}
   function load(){return window.ttToken?Promise.resolve():new Promise(function(r){var sc=document.createElement('script');sc.src='/tt-session.js?v=1';sc.onload=sc.onerror=function(){r();};document.head.appendChild(sc);});}
   if(btn){btn.setAttribute('data-tt-busy','');btn.setAttribute('aria-busy','true');btn.style.opacity='.6';btn.style.pointerEvents='none';}
   function reset(){if(btn){btn.removeAttribute('data-tt-busy');btn.removeAttribute('aria-busy');btn.style.opacity='';btn.style.pointerEvents='';}}

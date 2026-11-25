@@ -25,12 +25,13 @@
 
 ## Next batch (requested 25 Nov, not done yet)
 - [ ] Emails with the 6-digit code and UseWok logo (notify.usewok.com) — waits on the owner finishing the email domain setup
-- [ ] Google profile photo not shown in the workspace
-- [ ] Default display name / username / workspace title from the email (support → support, support1…; "support workspace") and custom slug — waits on the slug example
-- [ ] Language: loader must end with everything translated (no flicker); URL /fr/<workspace id>
-- [ ] Idea lightbulb tooltip must stay inside the screen
-- [ ] Agent chat: private per account in the cloud, new discussion button
-- [ ] Referral page 404
+- [x] Google profile photo: served inline by /api/account (provider URLs verified reachable); real sign-in not re-tested
+- [x] Display name / unique username (support, support1…) / "Support workspace" from the email
+- [ ] Custom workspace slug — waits on the owner's example
+- [x] Language: loader waits for a second translation wave; URL /fr/<workspace id>
+- [x] Idea lightbulb tooltip kept inside the screen
+- [x] Agent chat: private per account in the cloud (ai_chats), new discussion when asking from outside the open panel, demo history hidden
+- [x] Referral links /invite/<code>-<lang>-<theme> no longer 404
 - [x] Faster workspace loading: device cache (public/tt-sw.js, real site only) + logo file 1.6 MB → 210 KB; refreshes download ~0 KB instead of ~5 MB (verified locally; takes effect after publish)
 
 ## Waiting on the owner

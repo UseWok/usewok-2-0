@@ -22,12 +22,19 @@ const WORKSPACE_HEAD =
   "<script>(function(){try{var f=window.parent!==window,ok=f;if(!ok){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k)){ok=true;break;}}}" +
   "if(!ok){location.replace('/login');return;}if(!f&&localStorage.getItem('tt-onb-pending')){location.replace('/onboarding');return;}sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
   `var H=document.documentElement;H.style.background='${DARK_BG}';addEventListener('load',function(){H.style.background='';});})();</script>` +
-  '<script src="/tt-session.js?v=1"></script><script src="/tt-account.js?v=3"></script>';
+  // Tooltips (idea lightbulb included) are kept inside the screen, whatever their length or language.
+  // The address shows the language and the account's workspace id (/fr/u-…); English keeps /workspace.
+  "<script>window.ttLangUrl=function(){try{var l=(localStorage.getItem('tt-lang')||'en').slice(0,2),ws=JSON.parse(localStorage.getItem('tt-ws')||'null'),id=ws&&ws.cur||'';" +
+  "var p=/^(fr|es|de|it|pt|nl|zh)$/.test(l)&&/^[\\w-]{1,64}$/.test(id)?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
+  "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';}catch(e){}};</script>" +
+  '<script src="/tt-session.js?v=1"></script><script src="/tt-account.js?v=4"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+
+export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w8" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w9" }),
     },
   },
 });

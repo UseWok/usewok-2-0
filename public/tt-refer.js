@@ -50,7 +50,7 @@ function initReferral(){var P=d.getElementById('tt-portal-referral');if(!P||P._t
     ii.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendInv();}});}
   function sendInv(){var l=parse();if(!l.length)return;var bad=l.filter(function(e){return !EM.test(e);});
     if(bad.length){ii.setAttribute('aria-invalid','true');say(im,'err',bad.length===1?bad[0]+' is not a valid email address.':bad.length+' addresses are not valid. Check them and try again.');return;}
-    var me='antoinevalton954@gmail.com';if(l.indexOf(me)>-1){ii.setAttribute('aria-invalid','true');say(im,'err','You can’t invite your own address.');return;}
+    var me='';try{var ss=window.ttSession&&ttSession();me=String(ss&&ss.user&&ss.user.email||'').toLowerCase();}catch(_){}if(me&&l.indexOf(me)>-1){ii.setAttribute('aria-invalid','true');say(im,'err','You can’t invite your own address.');return;}
     var rec=mine(),have={};rec.inv.forEach(function(x){have[x.e]=1;});var fresh=l.filter(function(e,i){return !have[e]&&l.indexOf(e)===i;});
     if(!fresh.length){say(im,'err',l.length===1?'This friend is already invited.':'These friends are already invited.');return;}
     var now=Date.now();fresh.forEach(function(e){rec.inv.unshift({e:e,ts:now});});put(rec);

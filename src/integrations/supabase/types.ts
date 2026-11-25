@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_chats: {
+        Row: {
+          chats: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          chats?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          chats?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       delivery_resources: {
         Row: {
           active: boolean
@@ -575,6 +593,7 @@ export type Database = {
           id: string
           preferences: Json
           updated_at: string
+          username: string | null
         }
         Insert: {
           active?: boolean
@@ -586,6 +605,7 @@ export type Database = {
           id: string
           preferences?: Json
           updated_at?: string
+          username?: string | null
         }
         Update: {
           active?: boolean
@@ -597,6 +617,7 @@ export type Database = {
           id?: string
           preferences?: Json
           updated_at?: string
+          username?: string | null
         }
         Relationships: []
       }

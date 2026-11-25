@@ -29,12 +29,14 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UsewokWorkspaceDothtmlRouteImport } from './routes/usewok-workspace[.]html'
 import { Route as UwSiteConfigDotjsRouteImport } from './routes/uw-site-config[.]js'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
+import { Route as LangWsRouteImport } from './routes/$lang.$ws'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
 import { Route as ApiAccountRouteImport } from './routes/api/account'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
+import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
@@ -45,6 +47,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
+import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicAuthOtpRequestRouteImport } from './routes/api/public/auth/otp/request'
 import { Route as ApiPublicAuthOtpVerifyRouteImport } from './routes/api/public/auth/otp/verify'
@@ -149,6 +152,11 @@ const WorkspaceRoute = WorkspaceRouteImport.update({
   path: '/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangWsRoute = LangWsRouteImport.update({
+  id: '/$lang/$ws',
+  path: '/$lang/$ws',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -177,6 +185,11 @@ const ApiAccountRoute = ApiAccountRouteImport.update({
 const ApiAiChatRoute = ApiAiChatRouteImport.update({
   id: '/api/ai-chat',
   path: '/api/ai-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAiChatsRoute = ApiAiChatsRouteImport.update({
+  id: '/api/ai-chats',
+  path: '/api/ai-chats',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
@@ -229,6 +242,11 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InviteCodeRoute = InviteCodeRouteImport.update({
+  id: '/invite_/$code',
+  path: '/invite/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -267,11 +285,13 @@ export interface FileRoutesByFullPath {
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
+  '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -281,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/invite/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -308,11 +329,13 @@ export interface FileRoutesByTo {
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
+  '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -322,6 +345,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/invite/$code': typeof InviteCodeRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -350,11 +374,13 @@ export interface FileRoutesById {
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
+  '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -364,6 +390,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/invite_/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -393,11 +420,13 @@ export interface FileRouteTypes {
     | '/usewok-workspace.html'
     | '/uw-site-config.js'
     | '/workspace'
+    | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
@@ -407,6 +436,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
+    | '/invite/$code'
     | '/admin/'
     | '/blog/'
     | '/api/public/payments/webhook'
@@ -434,11 +464,13 @@ export interface FileRouteTypes {
     | '/usewok-workspace.html'
     | '/uw-site-config.js'
     | '/workspace'
+    | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
@@ -448,6 +480,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
+    | '/invite/$code'
     | '/admin'
     | '/blog'
     | '/api/public/payments/webhook'
@@ -475,11 +508,13 @@ export interface FileRouteTypes {
     | '/usewok-workspace.html'
     | '/uw-site-config.js'
     | '/workspace'
+    | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
@@ -489,6 +524,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
+    | '/invite_/$code'
     | '/admin/'
     | '/blog/'
     | '/api/public/payments/webhook'
@@ -517,11 +553,13 @@ export interface RootRouteChildren {
   UsewokWorkspaceDothtmlRoute: typeof UsewokWorkspaceDothtmlRoute
   UwSiteConfigDotjsRoute: typeof UwSiteConfigDotjsRoute
   WorkspaceRoute: typeof WorkspaceRoute
+  LangWsRoute: typeof LangWsRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
   ApiAccountRoute: typeof ApiAccountRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
+  ApiAiChatsRoute: typeof ApiAiChatsRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiReferralRoute: typeof ApiReferralRoute
@@ -531,6 +569,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   CheckoutProRoute: typeof CheckoutProRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  InviteCodeRoute: typeof InviteCodeRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -680,6 +719,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/$ws': {
+      id: '/$lang/$ws'
+      path: '/$lang/$ws'
+      fullPath: '/$lang/$ws'
+      preLoaderRoute: typeof LangWsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/': {
       id: '/admin/'
       path: '/admin'
@@ -720,6 +766,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ai-chat'
       fullPath: '/api/ai-chat'
       preLoaderRoute: typeof ApiAiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ai-chats': {
+      id: '/api/ai-chats'
+      path: '/api/ai-chats'
+      fullPath: '/api/ai-chats'
+      preLoaderRoute: typeof ApiAiChatsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/checkout': {
@@ -792,6 +845,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invite_/$code': {
+      id: '/invite_/$code'
+      path: '/invite/$code'
+      fullPath: '/invite/$code'
+      preLoaderRoute: typeof InviteCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -837,11 +897,13 @@ const rootRouteChildren: RootRouteChildren = {
   UsewokWorkspaceDothtmlRoute: UsewokWorkspaceDothtmlRoute,
   UwSiteConfigDotjsRoute: UwSiteConfigDotjsRoute,
   WorkspaceRoute: WorkspaceRoute,
+  LangWsRoute: LangWsRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
   ApiAccountRoute: ApiAccountRoute,
   ApiAiChatRoute: ApiAiChatRoute,
+  ApiAiChatsRoute: ApiAiChatsRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
   ApiReferralRoute: ApiReferralRoute,
@@ -851,6 +913,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   CheckoutProRoute: CheckoutProRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  InviteCodeRoute: InviteCodeRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
