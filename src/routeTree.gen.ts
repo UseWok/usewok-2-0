@@ -34,6 +34,7 @@ import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
 import { Route as ApiAccountRouteImport } from './routes/api/account'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
+import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
@@ -172,6 +173,11 @@ const ApiAiChatRoute = ApiAiChatRouteImport.update({
   path: '/api/ai-chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
+  id: '/api/checkout',
+  path: '/api/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiContactRoute = ApiContactRouteImport.update({
   id: '/api/contact',
   path: '/api/contact',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -338,6 +346,7 @@ export interface FileRoutesById {
   '/admin/promotions': typeof AdminPromotionsRoute
   '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
+  '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -379,6 +388,7 @@ export interface FileRouteTypes {
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
     | '/api/tools-fetch'
@@ -418,6 +428,7 @@ export interface FileRouteTypes {
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
     | '/api/tools-fetch'
@@ -457,6 +468,7 @@ export interface FileRouteTypes {
     | '/admin/promotions'
     | '/api/account'
     | '/api/ai-chat'
+    | '/api/checkout'
     | '/api/contact'
     | '/api/referral'
     | '/api/tools-fetch'
@@ -497,6 +509,7 @@ export interface RootRouteChildren {
   AdminPromotionsRoute: typeof AdminPromotionsRoute
   ApiAccountRoute: typeof ApiAccountRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
+  ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiReferralRoute: typeof ApiReferralRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
@@ -689,6 +702,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/checkout': {
+      id: '/api/checkout'
+      path: '/api/checkout'
+      fullPath: '/api/checkout'
+      preLoaderRoute: typeof ApiCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/contact': {
       id: '/api/contact'
       path: '/api/contact'
@@ -801,6 +821,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminPromotionsRoute: AdminPromotionsRoute,
   ApiAccountRoute: ApiAccountRoute,
   ApiAiChatRoute: ApiAiChatRoute,
+  ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
   ApiReferralRoute: ApiReferralRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,

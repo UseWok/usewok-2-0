@@ -1,4 +1,17 @@
 (function(){
+// Checkout opens straight from the button: it shows its own loading state, then Stripe; leaving Stripe returns here.
+function ttCheckout(btn,plan,period){if(btn&&btn.hasAttribute('data-tt-busy'))return;
+  var back=location.href;if(/^\/workspace/.test(location.pathname)){var u=new URL(back);u.searchParams.set('modal','upgrade');back=u.toString();}
+  function load(){return window.ttToken?Promise.resolve():new Promise(function(r){var sc=document.createElement('script');sc.src='/tt-session.js?v=1';sc.onload=sc.onerror=function(){r();};document.head.appendChild(sc);});}
+  if(btn){btn.setAttribute('data-tt-busy','');btn.setAttribute('aria-busy','true');btn.style.opacity='.6';btn.style.pointerEvents='none';}
+  function reset(){if(btn){btn.removeAttribute('data-tt-busy');btn.removeAttribute('aria-busy');btn.style.opacity='';btn.style.pointerEvents='';}}
+  load().then(function(){var t=window.ttToken?window.ttToken():'';
+    if(!t){try{sessionStorage.setItem('uw.after-auth',location.pathname+location.search);}catch(e){}location.assign('/login');return;}
+    return fetch('/api/checkout',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({plan:plan,period:+period,back:back})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j};});})
+      .then(function(x){if(x.ok&&x.j.url){location.assign(x.j.url);return;}
+        if(x.status===401){location.assign('/login');return;}reset();alert(x.j&&x.j.error||'Unable to open the secure checkout.');});
+  }).catch(function(){reset();});}
 var d=document;
 function q(s,r){return (r||d).querySelector(s);}
 function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
@@ -131,9 +144,9 @@ if(secs.length){
   // Pro "Choose plan" opens the one-time Pro pass for the selected period (30, 90 or 365 days).
   // Each plan's "Choose plan" opens its own one-time pass for the selected period (30, 90 or 365 days).
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button'),sec=b&&b.closest('[data-testid^="billing plan "]');if(!sec)return;
-    var plan=WS[sec.getAttribute('data-testid').replace('billing plan ','')];if(!plan)return;
+    if(/onboarding/.test(location.pathname))return;var plan=WS[sec.getAttribute('data-testid').replace('billing plan ','')];if(!plan)return;
     if(b.closest('[data-testid="billing-period-tabs"]')||!/choose|plan|upgrade/i.test(b.textContent||''))return;
-    e.preventDefault();e.stopImmediatePropagation();window.location.assign('/checkout/pro?plan='+plan+'&period='+[30,90,365][pidx||0]);},true);
+    e.preventDefault();e.stopImmediatePropagation();ttCheckout(b,plan,[30,90,365][pidx||0]);},true);
 }
 
 // ---------- contact sales modal ----------
@@ -213,7 +226,7 @@ qa('[data-pricing=card]').forEach(function(card){
     var selected=active&&active.getAttribute('data-pricing-name');
     if(selected!=='monthly'&&selected!=='quarterly'&&selected!=='yearly')return;
     e.preventDefault();e.stopImmediatePropagation();
-    window.location.assign('/checkout/pro?plan='+plan+'&period='+(selected==='yearly'?'365':selected==='quarterly'?'90':'30'));
+    ttCheckout(action,plan,selected==='yearly'?365:selected==='quarterly'?90:30);
   },true);
 });
 })();

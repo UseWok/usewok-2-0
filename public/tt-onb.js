@@ -152,6 +152,6 @@ function ready(){
     S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();
     var H=d.documentElement;H.style.setProperty('--background','oklch(14.5% 0 0)');H.style.setProperty('--foreground','oklch(98.5% 0 0)');H.style.background='oklch(14.5% 0 0)';
     if(window.ttWsLoad)ttWsLoad(new Promise(function(r){setTimeout(r,1000);}));
-    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=WS;},1000);});
+    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=WS+(S.plan?'?modal=upgrade':'');},1000);});
 }
 })();

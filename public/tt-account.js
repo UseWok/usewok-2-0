@@ -7,7 +7,7 @@ var KEEP={'tt-lang':1,'tt-appearance':1,'tt-visitor':1,'tt-invite':1,'tt-acct':1
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
 function session(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var v=localStorage.getItem(k)||'';
   if(v.indexOf('base64-')===0)v=atob(v.slice(7));var s=JSON.parse(v);if(s&&s.user&&s.user.id)return s;}}}catch(e){}return null;}
-var S=session();
+var S=window.ttSession?window.ttSession():session();
 window.ttSignOutClean=function(){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token/.test(k))rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
   if(S&&S.access_token)try{fetch('/api/account',{method:'DELETE',headers:{authorization:'Bearer '+S.access_token},keepalive:true});}catch(e){}};
 // "Sign out" (desktop menu and phone settings) really ends the session before the page's own navigation

@@ -16,6 +16,18 @@
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
 
+## Next batch (requested 25 Nov, not done yet)
+- [ ] Emails with the 6-digit code and UseWok logo (notify.usewok.com) — waits on the owner finishing the email domain setup
+- [ ] Google profile photo not shown in the workspace
+- [ ] Default display name / username / workspace title from the email (support → support, support1…; "support workspace") and custom slug — waits on the slug example
+- [ ] Language: loader must end with everything translated (no flicker); URL /fr/<workspace id>
+- [ ] Idea lightbulb tooltip must stay inside the screen
+- [ ] Agent chat: private per account in the cloud, new discussion button
+- [ ] Referral page 404
+- [ ] Faster workspace loading
+- [ ] Check admin announcements (Black Friday etc.) update everywhere
+- [ ] Exact dark-blue Stripe button colour — waits on the owner's hex value
+
 ## Waiting on the owner
 - Stripe Climate 0.1%: enable it in the Stripe dashboard (Settings → Climate); Stripe then shows the badge on checkout itself (managed payments rejects custom checkout text).
 - Publish to put the account, referral and checkout changes on usewok.com.

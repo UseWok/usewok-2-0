@@ -36,6 +36,13 @@
       "when": 1795596139848,
       "tag": "0004_profile_avatar_from_google",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795604577843,
+      "tag": "0005_grant_admin_owner_account",
+      "breakpoints": true
     }
   ]
 }

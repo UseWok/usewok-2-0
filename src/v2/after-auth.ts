@@ -6,11 +6,13 @@ export function useAfterAuthRedirect() {
   useEffect(() => {
     let target: string | null = null;
     try { target = sessionStorage.getItem("uw.after-auth"); } catch { /* private mode */ }
-    if (!target || !target.startsWith("/")) return;
+    // Already signed in (e.g. "Log in" from the landing page): go straight to the workspace.
+    const dest = target && target.startsWith("/") ? target : window.location.pathname === "/login" ? "/workspace" : null;
+    if (!dest) return;
     const go = (signedIn: boolean) => {
       if (!signedIn) return;
       try { sessionStorage.removeItem("uw.after-auth"); } catch { /* ignore */ }
-      window.location.assign(target!);
+      window.location.assign(dest);
     };
     void supabase.auth.getUser().then(({ data }) => go(!!data.user));
     const { data } = supabase.auth.onAuthStateChange((_e, session) => go(!!session));
