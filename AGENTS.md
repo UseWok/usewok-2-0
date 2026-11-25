@@ -55,3 +55,5 @@ use the editor.
 - Friend referral = 10% off the first payment of a 1-month pack, applied server-side as a Stripe coupon when the code checksum is valid and the buyer has no paid/refunded order; why: the page discount must match Stripe.
 - Workspace address is /<lang>/<uuid> for every language (en included); the uuid is profiles.workspace_id and is also the default workspace slug (new workspaces use their own uuid); why: owner rule, per-account id at no cost.
 - Admin "coming soon" switch = public.site_gate (one row); public/tt-gate.js on workspace and onboarding pages asks /api/gate and sends non-admins to /coming-soon; why: owner can close the app after sign-in without touching pages.
+- The original hidden directory badges (src/lib/directory-badges.ts) are appended to the landing page; why: directories verify their backlink on usewok.com.
+- Every static page is served with X-Robots-Tag: noimageindex; why: owner rule, no page image in image search while pages stay indexed.

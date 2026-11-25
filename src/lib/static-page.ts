@@ -14,7 +14,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=2\"></script>" + SW_SNIPPET();
-const SNIPPET_VERSION = "s10";
+export const SNIPPET_VERSION = "s10";
 
 type StaticPageOptions = {
   snippet?: string;
@@ -33,6 +33,8 @@ export async function serveStaticPage(request: Request, file: string, options: S
   const headers = new Headers({
     "content-type": "text/html; charset=utf-8",
     "cache-control": "public, max-age=300, stale-while-revalidate=86400",
+    // Pages stay indexed, but none of their images may appear in image search (owner rule).
+    "x-robots-tag": "noimageindex",
   });
   const upstreamTag = res.headers.get("etag");
   if (upstreamTag) {
