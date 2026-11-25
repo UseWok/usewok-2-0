@@ -11,9 +11,9 @@ export const Route = createFileRoute('/checkout/return')({
   head: () => ({
     meta: [
       { title: 'UseWok Pro — Payment status' },
-      { name: 'description', content: 'Check your UseWok Pro test payment and access status.' },
+      { name: 'description', content: 'Check your UseWok Pro payment and access status.' },
       { property: 'og:title', content: 'UseWok Pro — Payment status' },
-      { property: 'og:description', content: 'Check your UseWok Pro test payment and access status.' },
+      { property: 'og:description', content: 'Check your UseWok Pro payment and access status.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
     ],

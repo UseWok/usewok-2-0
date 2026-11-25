@@ -3,6 +3,7 @@ import { getRequest } from '@tanstack/react-start/server';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from '@/lib/stripe.server';
 import { PRO_OFFERS, type ProPriceId } from '@/utils/pro-offers';
+import { isPaymentsEnvironment } from '@/utils/payment-environment';
 
 type CheckoutInput = {
   priceId: ProPriceId;
@@ -53,7 +54,7 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: CheckoutInput) => {
     if (!(data.priceId in PRO_OFFERS)) throw new Error('This price is not available');
-    if (data.environment !== 'sandbox') throw new Error('Only test payments are enabled');
+    if (!isPaymentsEnvironment(data.environment)) throw new Error('Invalid payment environment');
     return data;
   })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
@@ -175,7 +176,7 @@ export const getCheckoutReturn = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
     if (!/^cs_(test|live)_[a-zA-Z0-9]+$/.test(data.sessionId)) throw new Error('Invalid session ID');
-    if (data.environment !== 'sandbox') throw new Error('Only test payments are enabled');
+    if (!isPaymentsEnvironment(data.environment)) throw new Error('Invalid payment environment');
     return data;
   })
   .handler(async ({ data, context }): Promise<CheckoutReturnResult> => {

@@ -11,10 +11,10 @@ export const Route = createFileRoute('/checkout/pro')({
   }),
   head: () => ({
     meta: [
-      { title: 'UseWok Pro — Secure test checkout' },
-      { name: 'description', content: 'Complete your UseWok Pro test purchase with secure embedded checkout.' },
-      { property: 'og:title', content: 'UseWok Pro — Secure test checkout' },
-      { property: 'og:description', content: 'Complete your UseWok Pro test purchase with secure embedded checkout.' },
+      { title: 'UseWok Pro — Secure checkout' },
+      { name: 'description', content: 'Complete your UseWok Pro purchase with secure embedded checkout.' },
+      { property: 'og:title', content: 'UseWok Pro — Secure checkout' },
+      { property: 'og:description', content: 'Complete your UseWok Pro purchase with secure embedded checkout.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
     ],

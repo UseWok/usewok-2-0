@@ -173,7 +173,6 @@ export const Route = createFileRoute('/api/public/payments/webhook')({
         if (rawEnv !== 'sandbox' && rawEnv !== 'live') {
           return Response.json({ received: true, ignored: 'invalid env' });
         }
-        if (rawEnv !== 'sandbox') return Response.json({ received: true, ignored: 'live payments disabled' });
         const env: StripeEnv = rawEnv;
         try {
           await handleWebhook(request, env);

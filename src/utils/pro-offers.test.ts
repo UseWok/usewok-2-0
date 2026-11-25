@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PRO_OFFERS, proPriceIdForPeriod } from './pro-offers';
+import { isPaymentsEnvironment } from './payment-environment';
 
 describe('UseWok Pro test offers', () => {
   it('30-day pass is 169 € one-time, no discount', () => {
@@ -16,5 +17,13 @@ describe('UseWok Pro test offers', () => {
   });
   it('maps each pricing period to its pass', () => {
     expect([30, 90, 365].map(proPriceIdForPeriod)).toEqual(['pass_growth_30d', 'pass_growth_90d', 'pass_growth_365d']);
+  });
+  it('accepts both test and live Stripe environments after go-live', () => {
+    expect(isPaymentsEnvironment('sandbox')).toBe(true);
+    expect(isPaymentsEnvironment('live')).toBe(true);
+  });
+  it('rejects missing or unknown payment environments', () => {
+    expect(isPaymentsEnvironment(undefined)).toBe(false);
+    expect(isPaymentsEnvironment('production')).toBe(false);
   });
 });
