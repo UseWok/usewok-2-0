@@ -195,4 +195,18 @@ function open(){if(modal)return;prevOv=d.documentElement.style.overflow;prevMo=d
 }
 window.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-tt-contact]');if(!t)return;e.preventDefault();e.stopPropagation();open();},true);
 window.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal){e.stopPropagation();close();}},true);
+
+// Pro checkout follows the period already selected in the existing pricing grid.
+// Annual and all other plans keep their original destination.
+qa('[data-pricing=card]').forEach(function(card){
+  if((card.getAttribute('data-pricing-name')||'').toLowerCase()!=='pro')return;
+  var action=q('a[data-ph-action=start]',card);if(!action)return;
+  action.addEventListener('click',function(e){
+    var active=q('[data-pricing=button][data-pricing-status=active]');
+    var selected=active&&active.getAttribute('data-pricing-name');
+    if(selected!=='monthly'&&selected!=='quarterly')return;
+    e.preventDefault();e.stopImmediatePropagation();
+    window.location.assign('/checkout/pro?period='+(selected==='quarterly'?'90':'30'));
+  },true);
+});
 })();

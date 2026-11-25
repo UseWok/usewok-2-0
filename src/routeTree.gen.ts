@@ -38,6 +38,11 @@ import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicAuthOtpRequestRouteImport } from './routes/api/public/auth/otp/request'
+import { Route as ApiPublicAuthOtpVerifyRouteImport } from './routes/api/public/auth/otp/verify'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -184,6 +189,32 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutProRoute = CheckoutProRouteImport.update({
+  id: '/checkout/pro',
+  path: '/checkout/pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAuthOtpRequestRoute = ApiPublicAuthOtpRequestRouteImport.update({
+  id: '/api/public/auth/otp/request',
+  path: '/api/public/auth/otp/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAuthOtpVerifyRoute = ApiPublicAuthOtpVerifyRouteImport.update({
+  id: '/api/public/auth/otp/verify',
+  path: '/api/public/auth/otp/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -213,8 +244,13 @@ export interface FileRoutesByFullPath {
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/pro': typeof CheckoutProRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
+  '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -244,8 +280,13 @@ export interface FileRoutesByTo {
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/pro': typeof CheckoutProRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
+  '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -276,8 +317,13 @@ export interface FileRoutesById {
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/checkout/pro': typeof CheckoutProRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
+  '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -309,8 +355,13 @@ export interface FileRouteTypes {
     | '/api/tools-fetch'
     | '/api/translate'
     | '/blog/$slug'
+    | '/checkout/pro'
+    | '/checkout/return'
     | '/admin/'
     | '/blog/'
+    | '/api/public/payments/webhook'
+    | '/api/public/auth/otp/request'
+    | '/api/public/auth/otp/verify'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -340,8 +391,13 @@ export interface FileRouteTypes {
     | '/api/tools-fetch'
     | '/api/translate'
     | '/blog/$slug'
+    | '/checkout/pro'
+    | '/checkout/return'
     | '/admin'
     | '/blog'
+    | '/api/public/payments/webhook'
+    | '/api/public/auth/otp/request'
+    | '/api/public/auth/otp/verify'
   id:
     | '__root__'
     | '/'
@@ -371,8 +427,13 @@ export interface FileRouteTypes {
     | '/api/tools-fetch'
     | '/api/translate'
     | '/blog/$slug'
+    | '/checkout/pro'
+    | '/checkout/return'
     | '/admin/'
     | '/blog/'
+    | '/api/public/payments/webhook'
+    | '/api/public/auth/otp/request'
+    | '/api/public/auth/otp/verify'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -403,8 +464,13 @@ export interface RootRouteChildren {
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CheckoutProRoute: typeof CheckoutProRoute
+  CheckoutReturnRoute: typeof CheckoutReturnRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicAuthOtpRequestRoute: typeof ApiPublicAuthOtpRequestRoute
+  ApiPublicAuthOtpVerifyRoute: typeof ApiPublicAuthOtpVerifyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -612,6 +678,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/pro': {
+      id: '/checkout/pro'
+      path: '/checkout/pro'
+      fullPath: '/checkout/pro'
+      preLoaderRoute: typeof CheckoutProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/otp/request': {
+      id: '/api/public/auth/otp/request'
+      path: '/api/public/auth/otp/request'
+      fullPath: '/api/public/auth/otp/request'
+      preLoaderRoute: typeof ApiPublicAuthOtpRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/auth/otp/verify': {
+      id: '/api/public/auth/otp/verify'
+      path: '/api/public/auth/otp/verify'
+      fullPath: '/api/public/auth/otp/verify'
+      preLoaderRoute: typeof ApiPublicAuthOtpVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -643,8 +744,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiToolsFetchRoute: ApiToolsFetchRoute,
   ApiTranslateRoute: ApiTranslateRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CheckoutProRoute: CheckoutProRoute,
+  CheckoutReturnRoute: CheckoutReturnRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicAuthOtpRequestRoute: ApiPublicAuthOtpRequestRoute,
+  ApiPublicAuthOtpVerifyRoute: ApiPublicAuthOtpVerifyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

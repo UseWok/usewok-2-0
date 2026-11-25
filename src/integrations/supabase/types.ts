@@ -14,6 +14,592 @@ export type Database = {
   }
   public: {
     Tables: {
+      delivery_resources: {
+        Row: {
+          active: boolean
+          audience_fit: string
+          created_at: string
+          default_task_description: string | null
+          default_task_title: string | null
+          destination_url: string | null
+          estimated_cost_cents: number
+          id: string
+          name: string
+          notes: string | null
+          quality_status: string
+          resource_type: string
+          supported_network: string
+          tags: string[]
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          audience_fit?: string
+          created_at?: string
+          default_task_description?: string | null
+          default_task_title?: string | null
+          destination_url?: string | null
+          estimated_cost_cents?: number
+          id?: string
+          name: string
+          notes?: string | null
+          quality_status?: string
+          resource_type: string
+          supported_network?: string
+          tags?: string[]
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          audience_fit?: string
+          created_at?: string
+          default_task_description?: string | null
+          default_task_title?: string | null
+          destination_url?: string | null
+          estimated_cost_cents?: number
+          id?: string
+          name?: string
+          notes?: string | null
+          quality_status?: string
+          resource_type?: string
+          supported_network?: string
+          tags?: string[]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      email_auth_challenges: {
+        Row: {
+          attempts: number
+          consumed_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          resend_after: string
+        }
+        Insert: {
+          attempts?: number
+          consumed_at?: string | null
+          created_at?: string
+          email: string
+          expires_at: string
+          id?: string
+          resend_after: string
+        }
+        Update: {
+          attempts?: number
+          consumed_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          resend_after?: string
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          amount_paid_cents: number
+          archived_at: string | null
+          created_at: string
+          currency: string
+          customer_email: string | null
+          customer_id: string | null
+          ends_at: string | null
+          environment: string
+          fulfillment_status: string
+          id: string
+          metadata: Json
+          organization_id: string | null
+          parent_order_id: string | null
+          product_id: string | null
+          product_revision_id: string | null
+          purchased_at: string | null
+          starts_at: string | null
+          status: string
+          stripe_checkout_session_id: string | null
+          stripe_customer_id: string | null
+          stripe_invoice_id: string | null
+          stripe_payment_intent_id: string | null
+          stripe_subscription_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_paid_cents?: number
+          archived_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_email?: string | null
+          customer_id?: string | null
+          ends_at?: string | null
+          environment?: string
+          fulfillment_status?: string
+          id?: string
+          metadata?: Json
+          organization_id?: string | null
+          parent_order_id?: string | null
+          product_id?: string | null
+          product_revision_id?: string | null
+          purchased_at?: string | null
+          starts_at?: string | null
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_paid_cents?: number
+          archived_at?: string | null
+          created_at?: string
+          currency?: string
+          customer_email?: string | null
+          customer_id?: string | null
+          ends_at?: string | null
+          environment?: string
+          fulfillment_status?: string
+          id?: string
+          metadata?: Json
+          organization_id?: string | null
+          parent_order_id?: string | null
+          product_id?: string | null
+          product_revision_id?: string | null
+          purchased_at?: string | null
+          starts_at?: string | null
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_payment_intent_id?: string | null
+          stripe_subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_parent_order_id_fkey"
+            columns: ["parent_order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_product_revision_id_fkey"
+            columns: ["product_revision_id"]
+            isOneToOne: false
+            referencedRelation: "product_revisions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organizations: {
+        Row: {
+          active: boolean
+          archived_at: string | null
+          audience_confidence: number
+          audience_signals: Json
+          audience_source: string
+          audience_type: string
+          created_at: string
+          customer_owner_id: string | null
+          domain: string | null
+          id: string
+          internal_notes: string | null
+          name: string
+          needs_review: boolean
+          questionnaire_answers: Json
+          selected_social_networks: string[]
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          active?: boolean
+          archived_at?: string | null
+          audience_confidence?: number
+          audience_signals?: Json
+          audience_source?: string
+          audience_type?: string
+          created_at?: string
+          customer_owner_id?: string | null
+          domain?: string | null
+          id?: string
+          internal_notes?: string | null
+          name?: string
+          needs_review?: boolean
+          questionnaire_answers?: Json
+          selected_social_networks?: string[]
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          active?: boolean
+          archived_at?: string | null
+          audience_confidence?: number
+          audience_signals?: Json
+          audience_source?: string
+          audience_type?: string
+          created_at?: string
+          customer_owner_id?: string | null
+          domain?: string | null
+          id?: string
+          internal_notes?: string | null
+          name?: string
+          needs_review?: boolean
+          questionnaire_answers?: Json
+          selected_social_networks?: string[]
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: []
+      }
+      payment_events: {
+        Row: {
+          created_at: string
+          environment: string
+          error_message: string | null
+          event_type: string
+          id: string
+          payload: Json
+          processed_at: string | null
+          processing_status: string
+          stripe_event_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          environment?: string
+          error_message?: string | null
+          event_type: string
+          id?: string
+          payload?: Json
+          processed_at?: string | null
+          processing_status?: string
+          stripe_event_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          environment?: string
+          error_message?: string | null
+          event_type?: string
+          id?: string
+          payload?: Json
+          processed_at?: string | null
+          processing_status?: string
+          stripe_event_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount_total: number
+          created_at: string
+          currency: string
+          environment: string
+          id: string
+          mode: string | null
+          paid_at: string
+          price_id: string | null
+          status: string
+          stripe_customer_id: string | null
+          stripe_invoice_id: string | null
+          stripe_session_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          amount_total?: number
+          created_at?: string
+          currency?: string
+          environment?: string
+          id?: string
+          mode?: string | null
+          paid_at?: string
+          price_id?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_session_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          amount_total?: number
+          created_at?: string
+          currency?: string
+          environment?: string
+          id?: string
+          mode?: string | null
+          paid_at?: string
+          price_id?: string | null
+          status?: string
+          stripe_customer_id?: string | null
+          stripe_invoice_id?: string | null
+          stripe_session_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      pending_checkouts: {
+        Row: {
+          amount_total: number | null
+          checkout_session_id: string
+          claimed_at: string | null
+          claimed_by_user_id: string | null
+          created_at: string
+          currency: string | null
+          email: string | null
+          environment: string
+          id: string
+          mode: string | null
+          plan_id: string
+          purchase_ref: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount_total?: number | null
+          checkout_session_id: string
+          claimed_at?: string | null
+          claimed_by_user_id?: string | null
+          created_at?: string
+          currency?: string | null
+          email?: string | null
+          environment?: string
+          id?: string
+          mode?: string | null
+          plan_id: string
+          purchase_ref: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_total?: number | null
+          checkout_session_id?: string
+          claimed_at?: string | null
+          claimed_by_user_id?: string | null
+          created_at?: string
+          currency?: string | null
+          email?: string | null
+          environment?: string
+          id?: string
+          mode?: string | null
+          plan_id?: string
+          purchase_ref?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      product_resource_rules: {
+        Row: {
+          active: boolean
+          audience_condition: string
+          created_at: string
+          delivery_resource_id: string | null
+          feature_type: string | null
+          id: string
+          product_revision_id: string
+          quantity: number
+          required: boolean
+          social_network_condition: string | null
+          sort_order: number
+          task_description_override: string | null
+          task_title_override: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          audience_condition?: string
+          created_at?: string
+          delivery_resource_id?: string | null
+          feature_type?: string | null
+          id?: string
+          product_revision_id: string
+          quantity?: number
+          required?: boolean
+          social_network_condition?: string | null
+          sort_order?: number
+          task_description_override?: string | null
+          task_title_override?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          audience_condition?: string
+          created_at?: string
+          delivery_resource_id?: string | null
+          feature_type?: string | null
+          id?: string
+          product_revision_id?: string
+          quantity?: number
+          required?: boolean
+          social_network_condition?: string | null
+          sort_order?: number
+          task_description_override?: string | null
+          task_title_override?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_resource_rules_delivery_resource_id_fkey"
+            columns: ["delivery_resource_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_resources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_resource_rules_product_revision_id_fkey"
+            columns: ["product_revision_id"]
+            isOneToOne: false
+            referencedRelation: "product_revisions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_revisions: {
+        Row: {
+          active: boolean
+          active_from: string
+          configuration_snapshot: Json
+          created_at: string
+          created_by: string | null
+          id: string
+          product_id: string
+          revision_number: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          active_from?: string
+          configuration_snapshot: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          product_id: string
+          revision_number: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          active_from?: string
+          configuration_snapshot?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          product_id?: string
+          revision_number?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_revisions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          active: boolean
+          archived_at: string | null
+          code: string
+          created_at: string
+          default_duration_days: number
+          description: string | null
+          id: string
+          name: string
+          stripe_price_id: string | null
+          stripe_product_id: string | null
+          type: string
+          updated_at: string
+          upgrade_from_code: string | null
+        }
+        Insert: {
+          active?: boolean
+          archived_at?: string | null
+          code: string
+          created_at?: string
+          default_duration_days?: number
+          description?: string | null
+          id?: string
+          name: string
+          stripe_price_id?: string | null
+          stripe_product_id?: string | null
+          type: string
+          updated_at?: string
+          upgrade_from_code?: string | null
+        }
+        Update: {
+          active?: boolean
+          archived_at?: string | null
+          code?: string
+          created_at?: string
+          default_duration_days?: number
+          description?: string | null
+          id?: string
+          name?: string
+          stripe_price_id?: string | null
+          stripe_product_id?: string | null
+          type?: string
+          updated_at?: string
+          upgrade_from_code?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          active: boolean
+          avatar_url: string | null
+          created_at: string
+          display_name: string | null
+          email: string | null
+          full_name: string | null
+          id: string
+          preferences: Json
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          full_name?: string | null
+          id: string
+          preferences?: Json
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          avatar_url?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          preferences?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_contact_messages: {
         Row: {
           created_at: string
@@ -65,6 +651,66 @@ export type Database = {
         }
         Relationships: []
       }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean | null
+          canceled_at: string | null
+          created_at: string | null
+          currency: string | null
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          price_id: string | null
+          product_id: string | null
+          recurring_interval: string | null
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          unit_amount: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean | null
+          canceled_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string | null
+          product_id?: string | null
+          recurring_interval?: string | null
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          unit_amount?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean | null
+          canceled_at?: string | null
+          created_at?: string | null
+          currency?: string | null
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          price_id?: string | null
+          product_id?: string | null
+          recurring_interval?: string | null
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          unit_amount?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -109,6 +755,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      has_active_subscription: {
+        Args: { check_env?: string; user_uuid: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -116,9 +766,12 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_operator: { Args: { _uid: string }; Returns: boolean }
+      is_owner: { Args: { _uid: string }; Returns: boolean }
+      is_staff: { Args: { _uid: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "owner" | "operator"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -246,7 +899,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "owner", "operator"],
     },
   },
 } as const

@@ -8,6 +8,27 @@
       "when": 1795538610946,
       "tag": "0000_usewok_roles_admin_drafts_site_forms",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795590179027,
+      "tag": "0001_usewok_ops_role_values",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795590231358,
+      "tag": "0002_usewok_auth_profiles_and_pro_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795590418701,
+      "tag": "0003_usewok_email_code_challenges",
+      "breakpoints": true
     }
   ]
 }

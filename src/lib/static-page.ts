@@ -7,8 +7,15 @@ const SNIPPET =
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
 const SNIPPET_VERSION = "s4";
 
-export async function serveStaticPage(request: Request, file: string): Promise<Response> {
+type StaticPageOptions = {
+  snippet?: string;
+  version?: string;
+};
+
+export async function serveStaticPage(request: Request, file: string, options: StaticPageOptions = {}): Promise<Response> {
   const url = new URL(request.url);
+  const snippet = SNIPPET + (options.snippet ?? "");
+  const snippetVersion = options.version ?? SNIPPET_VERSION;
   const res = await fetch(new URL(file, url.origin));
   if (!res.ok || !res.body) return new Response("Not found", { status: 404 });
 
@@ -18,7 +25,7 @@ export async function serveStaticPage(request: Request, file: string): Promise<R
   });
   const upstreamTag = res.headers.get("etag");
   if (upstreamTag) {
-    const etag = `W/"${upstreamTag.replace(/^W\//, "").replace(/"/g, "")}-${SNIPPET_VERSION}"`;
+    const etag = `W/"${upstreamTag.replace(/^W\//, "").replace(/"/g, "")}-${snippetVersion}"`;
     headers.set("etag", etag);
     if (request.headers.get("if-none-match") === etag) {
       res.body.cancel().catch(() => {});
@@ -30,7 +37,7 @@ export async function serveStaticPage(request: Request, file: string): Promise<R
   const body = res.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       flush(controller) {
-        controller.enqueue(encoder.encode(SNIPPET));
+        controller.enqueue(encoder.encode(snippet));
       },
     }),
   );
