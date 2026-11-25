@@ -29,7 +29,7 @@ const WORKSPACE_HEAD =
   "var id=U.test(w.slug||'')?w.slug:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
   "var p=/^(en|fr|es|de|it|pt|nl|zh)$/.test(l)&&id?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
   "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';}catch(e){}};</script>" +
-  '<script src="/tt-session.js?v=1"></script><script src="/tt-account.js?v=5"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+  '<script src="/tt-session.js?v=1"></script><script src="/tt-gate.js?v=1"></script><script src="/tt-account.js?v=5"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
 
 export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 

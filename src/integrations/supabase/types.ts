@@ -645,6 +645,24 @@ export type Database = {
         }
         Relationships: []
       }
+      site_gate: {
+        Row: {
+          coming_soon: boolean
+          id: number
+          updated_at: string
+        }
+        Insert: {
+          coming_soon?: boolean
+          id?: number
+          updated_at?: string
+        }
+        Update: {
+          coming_soon?: boolean
+          id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_referral_events: {
         Row: {
           code: string

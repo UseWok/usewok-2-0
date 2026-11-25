@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AffiliateRouteImport } from './routes/affiliate'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as ComingSoonRouteImport } from './routes/coming-soon'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -39,6 +40,7 @@ import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
@@ -65,6 +67,11 @@ const AffiliateRoute = AffiliateRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComingSoonRoute = ComingSoonRouteImport.update({
+  id: '/coming-soon',
+  path: '/coming-soon',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -202,6 +209,11 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGateRoute = ApiGateRouteImport.update({
+  id: '/api/gate',
+  path: '/api/gate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReferralRoute = ApiReferralRouteImport.update({
   id: '/api/referral',
   path: '/api/referral',
@@ -268,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/affiliate': typeof AffiliateRoute
   '/app': typeof AppRoute
+  '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -294,6 +307,7 @@ export interface FileRoutesByFullPath {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/gate': typeof ApiGateRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -312,6 +326,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/affiliate': typeof AffiliateRoute
   '/app': typeof AppRoute
+  '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -338,6 +353,7 @@ export interface FileRoutesByTo {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/gate': typeof ApiGateRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -357,6 +373,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/affiliate': typeof AffiliateRoute
   '/app': typeof AppRoute
+  '/coming-soon': typeof ComingSoonRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -383,6 +400,7 @@ export interface FileRoutesById {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/gate': typeof ApiGateRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -403,6 +421,7 @@ export interface FileRouteTypes {
     | '/'
     | '/affiliate'
     | '/app'
+    | '/coming-soon'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -429,6 +448,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/gate'
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -447,6 +467,7 @@ export interface FileRouteTypes {
     | '/'
     | '/affiliate'
     | '/app'
+    | '/coming-soon'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -473,6 +494,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/gate'
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -491,6 +513,7 @@ export interface FileRouteTypes {
     | '/'
     | '/affiliate'
     | '/app'
+    | '/coming-soon'
     | '/contact'
     | '/dashboard'
     | '/forgot-password'
@@ -517,6 +540,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/gate'
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -536,6 +560,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AffiliateRoute: typeof AffiliateRoute
   AppRoute: typeof AppRoute
+  ComingSoonRoute: typeof ComingSoonRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -562,6 +587,7 @@ export interface RootRouteChildren {
   ApiAiChatsRoute: typeof ApiAiChatsRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
+  ApiGateRoute: typeof ApiGateRoute
   ApiReferralRoute: typeof ApiReferralRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
@@ -598,6 +624,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/coming-soon': {
+      id: '/coming-soon'
+      path: '/coming-soon'
+      fullPath: '/coming-soon'
+      preLoaderRoute: typeof ComingSoonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -789,6 +822,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gate': {
+      id: '/api/gate'
+      path: '/api/gate'
+      fullPath: '/api/gate'
+      preLoaderRoute: typeof ApiGateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/referral': {
       id: '/api/referral'
       path: '/api/referral'
@@ -880,6 +920,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AffiliateRoute: AffiliateRoute,
   AppRoute: AppRoute,
+  ComingSoonRoute: ComingSoonRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
@@ -906,6 +947,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiChatsRoute: ApiAiChatsRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
+  ApiGateRoute: ApiGateRoute,
   ApiReferralRoute: ApiReferralRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,
   ApiTranslateRoute: ApiTranslateRoute,

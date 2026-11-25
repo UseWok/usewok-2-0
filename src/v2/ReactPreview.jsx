@@ -3,6 +3,7 @@ import Pricing from "./admin-preview/Pricing";
 import Promotions from "./admin-preview/Promotions";
 import Announcements from "./admin-preview/Announcements";
 import AuthVisualPreview from "./AuthVisualPreview";
+import GateSwitch from "./admin-preview/GateSwitch";
 
 import React from "react";
 import { useLocation, Navigate } from "@/v2/router-shim";
@@ -40,6 +41,7 @@ function DraftSection({ section }) {
   if (status === "loading") return <p role="status">Chargement des brouillons V2…</p>;
   if (status === "error") return <div role="alert" className="rounded-lg border border-destructive p-3 text-sm">{error}<button className="ml-2 underline" onClick={() => window.location.reload()}>Recharger</button></div>;
   return <>
+    <GateSwitch />
     <div role="note" className="rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground">{mode === "cloud" ? "Cloud UseWok" : "Modifications conservées dans ce navigateur"} · les annonces et promotions enregistrées sont visibles sur le site et dans le workspace.</div>
     {section === "pricing" && <Pricing />}
     {section === "promotions" && <Promotions />}
