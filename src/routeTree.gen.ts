@@ -51,6 +51,8 @@ import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as ApiPublicAuthOtpRequestRouteImport } from './routes/api/public/auth/otp/request'
 import { Route as ApiPublicAuthOtpVerifyRouteImport } from './routes/api/public/auth/otp/verify'
 
@@ -265,6 +267,16 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicAuthOtpRequestRoute = ApiPublicAuthOtpRequestRouteImport.update({
   id: '/api/public/auth/otp/request',
   path: '/api/public/auth/otp/request',
@@ -319,6 +331,8 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -365,6 +379,8 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -412,6 +428,8 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -460,6 +478,8 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/blog/'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   fileRoutesByTo: FileRoutesByTo
@@ -506,6 +526,8 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   id:
@@ -552,6 +574,8 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/blog/'
     | '/api/public/payments/webhook'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   fileRoutesById: FileRoutesById
@@ -599,6 +623,8 @@ export interface RootRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   ApiPublicAuthOtpRequestRoute: typeof ApiPublicAuthOtpRequestRoute
   ApiPublicAuthOtpVerifyRoute: typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -899,6 +925,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/auth/otp/request': {
       id: '/api/public/auth/otp/request'
       path: '/api/public/auth/otp/request'
@@ -959,6 +999,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   ApiPublicAuthOtpRequestRoute: ApiPublicAuthOtpRequestRoute,
   ApiPublicAuthOtpVerifyRoute: ApiPublicAuthOtpVerifyRoute,
 }
