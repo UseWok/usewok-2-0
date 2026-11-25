@@ -54,3 +54,4 @@ use the editor.
 - Every Stripe line item carries a 0% exclusive tax rate (metadata usewok=zero) so Stripe always shows subtotal/discount/total; no tax is charged; why: owner wants the full summary with zero tax.
 - Friend referral = 10% off the first payment of a 1-month pack, applied server-side as a Stripe coupon when the code checksum is valid and the buyer has no paid/refunded order; why: the page discount must match Stripe.
 - Workspace address is /<lang>/<uuid> for every language (en included); the uuid is profiles.workspace_id and is also the default workspace slug (new workspaces use their own uuid); why: owner rule, per-account id at no cost.
+- Admin "coming soon" switch = public.site_gate (one row); public/tt-gate.js on workspace and onboarding pages asks /api/gate and sends non-admins to /coming-soon; why: owner can close the app after sign-in without touching pages.
