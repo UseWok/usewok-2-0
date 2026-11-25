@@ -15,8 +15,8 @@ d.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.targe
   if(t&&(t.hasAttribute('data-tt-ms-logout')||(t.textContent||'').trim()==='Sign out'))window.ttSignOutClean();},true);
 if(!S)return;
 var U=S.user,M=U.user_metadata||{},uid=U.id,email=U.email||'';
-// another account was used in this browser: its workspace data never leaks into this one
-var owner=ls('tt-owner');if(owner&&owner!==uid){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^tt[-_]/.test(k)&&!KEEP[k])rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});}catch(e){}ls('tt-avatar',null);}
+// another account (or the old demo, which had no owner) used this browser: its workspace data and photo never leak into this one
+var owner=ls('tt-owner');if(owner!==uid){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^tt[-_]/.test(k)&&!KEEP[k])rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});}catch(e){}ls('tt-avatar',null);}
 ls('tt-owner',uid);
 var cache={};try{cache=JSON.parse(ls('tt-profile-cache')||'{}')||{};}catch(e){}if(cache.id!==uid)cache={};
 function clean(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,64);}
@@ -49,6 +49,8 @@ function photo(src){if(!src)return;d.documentElement.style.setProperty('--tti1',
   [].forEach.call(d.querySelectorAll('img[data-slot=avatar-image],img[style*="--tti1"]'),function(i){i.src=src;i.style.setProperty('background-image','none','important');});}
 function paintPhoto(){var a=ls('tt-avatar');photo(a===null||a===''?initials(cur.name):a);}
 function apply(){swap({name:name,first:first(name),mail:email,ini:ini2(name)});paintPhoto();}
+// the demo photo must never paint, not even for a frame: the account's own photo (or its initials) is set before the body is parsed
+(function(){var a=ls('tt-avatar');photo(a===null||a===''?initials(name):a);})();
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',apply);else apply();
 // refresh from the cloud profile (name and photo), then keep it in sync when the name is edited in Settings
 fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;

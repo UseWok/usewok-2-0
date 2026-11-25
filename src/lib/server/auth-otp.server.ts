@@ -87,14 +87,11 @@ export async function requestEmailCode(email: string) {
 
   const { error } = await publicAuth().auth.signInWithOtp({
     email,
-    // Accounts are created with Google only; an email code signs in an existing account.
-    options: { shouldCreateUser: false },
+    // The email code both creates a new account and signs in an existing one.
+    options: { shouldCreateUser: true },
   });
   if (error) {
     await admin().from('email_auth_challenges').update({ consumed_at: now.toISOString() }).eq('id', challenge.id);
-    if (/signups? not allowed|user not found/i.test(error.message)) {
-      throw new AuthHttpError('No account uses this email. Create your account with Google.', 400);
-    }
     const retryAfter = error.status === 429 ? 60 : undefined;
     throw new AuthHttpError(error.message, error.status === 429 ? 429 : 400, retryAfter);
   }
@@ -129,7 +126,17 @@ export async function verifyEmailCode(email: string, token: string) {
   if (consumedError) throw new AuthHttpError('Unable to finish sign-in right now.', 500);
 
   return {
-    access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token,
+    session: {
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token,
+    },
+    next: destinationAfterEmailCode(data.user?.created_at),
   };
+}
+
+// An account created during this code exchange (codes live 10 minutes) is new: it goes through onboarding.
+export const NEW_EMAIL_ACCOUNT_WINDOW_MS = 15 * 60 * 1000;
+export function destinationAfterEmailCode(createdAt: string | undefined, now = Date.now()): '/onboarding' | '/workspace' {
+  const created = Date.parse(createdAt ?? '');
+  return Number.isFinite(created) && now - created < NEW_EMAIL_ACCOUNT_WINDOW_MS ? '/onboarding' : '/workspace';
 }

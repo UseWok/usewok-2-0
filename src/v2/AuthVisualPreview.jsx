@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation, useNavigate } from "./router-shim";
+import { Link, useLocation } from "./router-shim";
 import { MailCheck, Eye, EyeOff, ShoppingBag, Mail, Facebook, Music2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
@@ -11,7 +11,6 @@ const referenceIcons = {"∞": "data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj
 function Symbol({ kind }) { return <img className="uwav-stat-icon" alt="" src={referenceIcons[kind]} />; }
 export default function AuthVisualPreview() {
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const [show, setShow] = useState(false);
   const [note, setNote] = useState("");
   const [email, setEmail] = useState("");
@@ -20,35 +19,47 @@ export default function AuthVisualPreview() {
   const [busy, setBusy] = useState(false);
   const login = pathname === "/login";
   const reset = pathname === "/reset-password";
-  const sent = pathname === "/forgot-password" && new URLSearchParams(window.location.search).get("sent") === "1";
+  const [sentState, setSent] = useState(() => new URLSearchParams(window.location.search).get("sent") === "1");
+  const sent = pathname === "/forgot-password" && sentState;
+  const [failed, setFailed] = useState(false);
+  function fail(message) { setFailed(true); setNote(message); }
   async function google() {
     setNote("");
     const { error } = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth/callback" });
     if (error) setNote(error.message || "Google sign-in failed. No session was created.");
   }
   async function signIn() {
-    setNote("");
+    setNote(""); setFailed(false);
+    if (!email.trim() || !password) { fail("Enter your email and password."); return; }
     setBusy(true);
     const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setBusy(false);
-    if (error || !data.session) { setNote(error?.message || "Sign-in failed. No session was created."); return; }
+    if (error || !data.session) {
+      setBusy(false);
+      const m = error?.message || "";
+      fail(/invalid login credentials/i.test(m) ? "Incorrect email or password." : /email not confirmed/i.test(m) ? "Confirm your email address first, then sign in." : m || "Sign-in failed. Please try again.");
+      return;
+    }
     window.location.assign("/workspace");
   }
   async function sendReset() {
-    setNote("");
+    setNote(""); setFailed(false);
+    if (!email.trim()) { fail("Enter your email address."); return; }
     setBusy(true);
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + "/reset-password" });
     setBusy(false);
-    if (error) { setNote(error.message || "Reset email failed. Nothing was sent."); return; }
-    navigate("/forgot-password?sent=1");
+    if (error) { fail(error.message || "Reset email failed. Nothing was sent."); return; }
+    window.history.replaceState(window.history.state, "", "/forgot-password?sent=1");
+    setSent(true);
   }
   async function choosePassword() {
     setNote("");
-    if (password !== confirm) { setNote("Passwords do not match."); return; }
+    setFailed(false);
+    if (password.length < 6) { fail("Use at least 6 characters."); return; }
+    if (password !== confirm) { fail("Passwords do not match."); return; }
     setBusy(true);
     const { data, error } = await supabase.auth.updateUser({ password });
     setBusy(false);
-    if (error || !data.user) { setNote(error?.message || "Password was not changed."); return; }
+    if (error || !data.user) { fail(error?.message || "Password was not changed."); return; }
     window.location.assign("/login");
   }
   return <div className="uwav" key={pathname}>
@@ -66,7 +77,7 @@ export default function AuthVisualPreview() {
             <button className="uwav-primary" type="button" disabled={busy} onClick={signIn}>{busy ? "Signing in…" : "Sign in"}</button>
           </div>
           <Link className="uwav-center-link" to="/signup">No account yet? Create one</Link>
-          {note && <small className="uwav-note uwav-action-status" role="status">{note}</small>}
+          {note && <small className="uwav-note uwav-action-status" role="alert" data-error={failed ? "" : undefined}>{note}</small>}
         </div></section>
         <aside className="uwav-ambient"><div className="uwav-wave" aria-hidden="true" /><div className="uwav-wave uwav-wave-b" aria-hidden="true" /><div className="uwav-veil" aria-hidden="true" /><div className="uwav-ambient-inner">
           <h2>Welcome back.<br/>Everything's where you left it.</h2>
@@ -76,7 +87,7 @@ export default function AuthVisualPreview() {
       </div>
     </div> : <section className="uwav-recovery">
       <Brand />
-      {reset ? <><header><h1>Choose a new password</h1><p>This saves a new password only after the isolated authentication service accepts it.</p></header><div className="uwav-fields"><label>New password<input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label><label>Confirm<input type="password" autoComplete="new-password" value={confirm} onChange={(event) => setConfirm(event.target.value)} /></label><button type="button" className="uwav-primary" disabled={busy} onClick={choosePassword}>{busy ? "Saving…" : "Save password"}</button></div>{note && <small className="uwav-note uwav-action-status" role="alert">{note}</small>}<Link to="/login">Back to sign in</Link></> : sent ? <><div className="uwav-mail"><MailCheck size={24}/></div><header><h1>Check your inbox</h1><p>If an account exists for this address, a reset link was sent. The link expires in one hour.</p></header><Link to="/login">Back to sign in</Link><button type="button" className="uwav-resend" onClick={() => navigate("/forgot-password")}>Send it again</button></> : <><header><h1>Forgot your password?</h1><p>Enter your email and we'll send you a link to choose a new one.</p></header><div className="uwav-fields"><label>Email<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label><button type="button" className="uwav-primary" disabled={busy} onClick={sendReset}>{busy ? "Sending…" : "Send reset link"}</button></div>{note && <small className="uwav-note uwav-action-status" role="alert">{note}</small>}<Link to="/login">Back to sign in</Link></>}
+      {reset ? <><header><h1>Choose a new password</h1><p>This saves a new password only after the isolated authentication service accepts it.</p></header><div className="uwav-fields"><label>New password<input type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label><label>Confirm<input type="password" autoComplete="new-password" value={confirm} onChange={(event) => setConfirm(event.target.value)} /></label><button type="button" className="uwav-primary" disabled={busy} onClick={choosePassword}>{busy ? "Saving…" : "Save password"}</button></div>{note && <small className="uwav-note uwav-action-status" role="alert" data-error={failed ? "" : undefined}>{note}</small>}<Link to="/login">Back to sign in</Link></> : sent ? <><div className="uwav-mail"><MailCheck size={24}/></div><header><h1>Check your inbox</h1><p>If an account exists for this address, a reset link was sent. The link expires in one hour.</p></header><Link to="/login">Back to sign in</Link><button type="button" className="uwav-resend" onClick={() => { window.history.replaceState(window.history.state, "", "/forgot-password"); setNote(""); setSent(false); }}>Send it again</button></> : <><header><h1>Forgot your password?</h1><p>Enter your email and we'll send you a link to choose a new one.</p></header><div className="uwav-fields"><label>Email<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label><button type="button" className="uwav-primary" disabled={busy} onClick={sendReset}>{busy ? "Sending…" : "Send reset link"}</button></div>{note && <small className="uwav-note uwav-action-status" role="alert" data-error={failed ? "" : undefined}>{note}</small>}<Link to="/login">Back to sign in</Link></>}
       
     </section>}
   </div>;

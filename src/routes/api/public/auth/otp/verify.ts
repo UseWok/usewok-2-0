@@ -9,8 +9,8 @@ export const Route = createFileRoute('/api/public/auth/otp/verify')({
           const body = await request.json() as { email?: unknown; token?: unknown };
           const email = normalizeEmail(body.email);
           const token = normalizeToken(body.token);
-          const session = await verifyEmailCode(email, token);
-          return Response.json({ session });
+          const result = await verifyEmailCode(email, token);
+          return Response.json(result, { headers: { 'cache-control': 'no-store' } });
         } catch (error) {
           const status = error instanceof AuthHttpError ? error.status : 500;
           const message = error instanceof Error ? error.message : 'Unable to verify this code right now.';

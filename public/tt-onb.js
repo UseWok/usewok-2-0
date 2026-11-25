@@ -138,7 +138,20 @@ function ready(){
   var main=q('[data-testid="signup prepare"]'),enter=btn('Enter the app',main);
   qa('button[aria-pressed]',main).forEach(function(b){b.setAttribute('aria-pressed','false');setOn(b,false);
     b.addEventListener('click',function(e){e.preventDefault();var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');setOn(b,on);});});
-  if(enter)enter.addEventListener('click',function(e){e.preventDefault();S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;
-    try{sessionStorage.setItem('tt-frame','/usewok-workspace.html');sessionStorage.setItem('tt-wsl-once','1');}catch(x){}go('/usewok-workspace.html');});
+  // the workspace starts loading as soon as this page appears; "Enter the app" stays greyed until it is ready,
+  // then a click plays the workspace loading screen (dark theme) for one second and opens it from cache
+  var WS='/workspace',ok=false;
+  if(enter){enter.setAttribute('aria-disabled','true');enter.style.opacity='.5';enter.style.cursor='default';enter.style.transition='opacity .3s ease';}
+  function unlock(){if(ok)return;ok=true;if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}}
+  function warm(){return fetch(WS,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
+      var src=[],re=/<(?:script|link)\b[^>]*?(?:src|href)=["']?(\/tt-[^"'\s>]+)/g,m;while((m=re.exec(h)))src.push(m[1]);
+      return Promise.all(src.slice(0,200).map(function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.blob();}).catch(function(){});}));});}
+  var lw=new Promise(function(r){if(window.ttWsLoad)return r();var sc=d.createElement('script');sc.src='/tt-wsload.js?v=9';sc.onload=sc.onerror=function(){r();};d.head.appendChild(sc);});
+  Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(unlock,unlock);
+  if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(!ok||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
+    S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();
+    var H=d.documentElement;H.style.setProperty('--background','oklch(14.5% 0 0)');H.style.setProperty('--foreground','oklch(98.5% 0 0)');H.style.background='oklch(14.5% 0 0)';
+    if(window.ttWsLoad)ttWsLoad(new Promise(function(r){setTimeout(r,1000);}));
+    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=WS;},1000);});
 }
 })();

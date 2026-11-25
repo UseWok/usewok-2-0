@@ -11,7 +11,8 @@
 - [ ] Publish the live-enabled checkout with user approval; no publish performed
 - [ ] Complete one manual preview card payment: Stripe ignores automated submit clicks, so end-to-end card confirmation remains unverified
 - [ ] Custom UseWok signup/recovery email templates — blocked until the user completes the sender-domain setup
-- [ ] Workspace/onboarding are static demo pages; real data needs the remaining schema
+- [ ] Workspace analytics content (Explorer, Defense, Strategist) still the saved snapshot — owner said later
+- [ ] Branded sign-up / recovery emails from notify.usewok.com — waiting for the owner to finish the email domain setup
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
 

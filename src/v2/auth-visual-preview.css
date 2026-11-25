@@ -191,4 +191,7 @@
     height: 24px;
     border-radius: 22.5%;
     object-fit: cover;
-  }
+  }/* Sign-in messages: shown under the form without moving it, errors in red. */
+.uwav .uwav-login {position:relative;}
+.uwav .uwav-login>.uwav-note {position:absolute;left:0;right:0;top:calc(100% + 12px);}
+.uwav .uwav-note[data-error] {color:#f87171;}

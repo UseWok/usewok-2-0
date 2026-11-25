@@ -19,7 +19,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function ok(u){return /^(https:\/\/|\/)/.test(u||'');}
 var LOC={en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',pt:'pt-PT',nl:'nl-NL',zh:'zh-CN'};
 function day(s){var l=(d.documentElement.lang||'en').slice(0,2),t=Date.parse(/Z|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z');return isNaN(t)?'':new Date(t).toLocaleDateString(LOC[l]||'en-US',{day:'numeric',month:'short',year:'numeric'});}
-function link(i){return '/usewok-workspace.html?view=changelog'+(i<0?'':'#'+encodeURIComponent(NEWS[i].id));}
+function link(i){return '/workspace?view=changelog'+(i<0?'':'#'+encodeURIComponent(NEWS[i].id));}
 // the workspace badge (New = brand-solid, Improved = eu)
 var BADGE='group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-3xl border border-transparent font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-instant ease-smooth focus-visible:border-ring [&>svg]:pointer-events-none [&>svg]:size-3! px-1.5 text-micro ';
 function badge(t){if(t==='none')return '';var imp=t==='improved';

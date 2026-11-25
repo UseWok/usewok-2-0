@@ -26,6 +26,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UsewokWorkspaceDothtmlRouteImport } from './routes/usewok-workspace[.]html'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
@@ -129,6 +130,11 @@ const SignupRoute = SignupRouteImport.update({
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsewokWorkspaceDothtmlRoute = UsewokWorkspaceDothtmlRouteImport.update({
+  id: '/usewok-workspace.html',
+  path: '/usewok-workspace.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceRoute = WorkspaceRouteImport.update({
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -284,6 +291,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
+  '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -363,6 +372,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/terms'
+    | '/usewok-workspace.html'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -401,6 +411,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/terms'
+    | '/usewok-workspace.html'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -439,6 +450,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/signup'
     | '/terms'
+    | '/usewok-workspace.html'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -478,6 +490,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
+  UsewokWorkspaceDothtmlRoute: typeof UsewokWorkspaceDothtmlRoute
   WorkspaceRoute: typeof WorkspaceRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminPricingRoute: typeof AdminPricingRoute
@@ -618,6 +631,13 @@ declare module '@tanstack/react-router' {
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/usewok-workspace.html': {
+      id: '/usewok-workspace.html'
+      path: '/usewok-workspace.html'
+      fullPath: '/usewok-workspace.html'
+      preLoaderRoute: typeof UsewokWorkspaceDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace': {
@@ -774,6 +794,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
+  UsewokWorkspaceDothtmlRoute: UsewokWorkspaceDothtmlRoute,
   WorkspaceRoute: WorkspaceRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminPricingRoute: AdminPricingRoute,

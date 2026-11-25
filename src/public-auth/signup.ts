@@ -76,16 +76,17 @@ async function requestCode(email: string): Promise<void> {
   if (!response.ok) throw new Error(result.error ?? 'Unable to send a code right now.');
 }
 
-async function verifyCode(email: string, token: string): Promise<void> {
+async function verifyCode(email: string, token: string): Promise<string> {
   const response = await fetch('/api/public/auth/otp/verify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, token }),
   });
-  const result = await response.json() as { error?: string; session?: { access_token: string; refresh_token: string } };
+  const result = await response.json() as { error?: string; next?: string; session?: { access_token: string; refresh_token: string } };
   if (!response.ok || !result.session) throw new Error(result.error ?? 'Invalid or expired code.');
   const { error } = await auth().auth.setSession(result.session);
   if (error) throw error;
+  return result.next === '/workspace' ? '/workspace' : '/onboarding';
 }
 
 function addVerificationStyles() {
@@ -219,8 +220,7 @@ function showVerification(email: string, originalNodes: Node[]) {
     }
     busy(verifyButton, true, "Verify and continue", "Verifying…");
     try {
-      await verifyCode(email, token);
-      window.location.assign("/onboarding");
+      window.location.assign(await verifyCode(email, token));
     } catch (error) {
       busy(verifyButton, false, "Verify and continue", "Verifying…");
       showVerifyError(message(error));
