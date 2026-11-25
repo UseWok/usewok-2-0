@@ -77,9 +77,12 @@ export function getStripeErrorMessage(error: unknown): string {
 export async function verifyWebhook(req: Request, env: StripeEnv): Promise<{ id: string; type: string; data: { object: any } }> {
   const signature = req.headers.get('stripe-signature');
   const body = await req.text();
-  const secret = env === 'sandbox'
-    ? getEnv('PAYMENTS_SANDBOX_WEBHOOK_SECRET')
-    : getEnv('PAYMENTS_LIVE_WEBHOOK_SECRET');
+  // Live: the Lovable-managed secret, or the signing secret of the endpoint added in the owner's Stripe account.
+  const secrets = (env === 'sandbox'
+    ? [process.env['PAYMENTS_SANDBOX_WEBHOOK_SECRET']]
+    : [process.env['PAYMENTS_LIVE_WEBHOOK_SECRET'], process.env['STRIPE_WEBHOOK_SECRET']]
+  ).filter((v): v is string => !!v);
+  if (!secrets.length) throw new Error(`Webhook secret for ${env} is not configured`);
 
   if (!signature || !body) throw new Error('Missing signature or body');
 
@@ -95,20 +98,20 @@ export async function verifyWebhook(req: Request, env: StripeEnv): Promise<{ id:
   const age = Math.abs(Date.now() / 1000 - Number(timestamp));
   if (age > 300) throw new Error('Webhook timestamp too old');
 
-  const key = await crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const signed = await crypto.subtle.sign(
-    'HMAC',
-    key,
-    new TextEncoder().encode(`${timestamp}.${body}`),
-  );
-  const expected = Buffer.from(new Uint8Array(signed)).toString('hex');
-  if (!v1Signatures.includes(expected)) throw new Error('Invalid webhook signature');
+  let valid = false;
+  for (const secret of secrets) {
+    const key = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const signed = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${timestamp}.${body}`));
+    const expected = Buffer.from(new Uint8Array(signed)).toString('hex');
+    if (v1Signatures.includes(expected)) { valid = true; break; }
+  }
+  if (!valid) throw new Error('Invalid webhook signature');
 
   return JSON.parse(body);
 }

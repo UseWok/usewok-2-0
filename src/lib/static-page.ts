@@ -9,6 +9,8 @@ const SNIPPET_VERSION = "s4";
 
 type StaticPageOptions = {
   snippet?: string;
+  /** Injected right after the opening <html> tag so it runs before the page body starts painting. */
+  headSnippet?: string;
   version?: string;
 };
 
@@ -34,9 +36,33 @@ export async function serveStaticPage(request: Request, file: string, options: S
   }
 
   const encoder = new TextEncoder();
+  const headSnippet = options.headSnippet;
+  let pending: Uint8Array | null = headSnippet ? new Uint8Array(0) : null;
   const body = res.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        if (!pending || !headSnippet) return controller.enqueue(chunk);
+        const merged = new Uint8Array(pending.length + chunk.length);
+        merged.set(pending);
+        merged.set(chunk, pending.length);
+        // ASCII-only scan of the first bytes: find the end of the <html ...> tag.
+        const text = new TextDecoder("latin1").decode(merged.subarray(0, Math.min(merged.length, 8192)));
+        const start = text.search(/<html[\s>]/i);
+        const end = start >= 0 ? text.indexOf(">", start) : -1;
+        if (end >= 0) {
+          controller.enqueue(merged.subarray(0, end + 1));
+          controller.enqueue(encoder.encode(headSnippet));
+          controller.enqueue(merged.subarray(end + 1));
+          pending = null;
+        } else if (merged.length > 8192) {
+          controller.enqueue(merged);
+          pending = null;
+        } else {
+          pending = merged;
+        }
+      },
       flush(controller) {
+        if (pending && pending.length) controller.enqueue(pending);
         controller.enqueue(encoder.encode(snippet));
       },
     }),

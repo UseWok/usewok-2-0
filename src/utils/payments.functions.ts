@@ -125,6 +125,11 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
         customer: customerId,
         client_reference_id: context.userId,
         managed_payments: { enabled: true },
+        // Live sessions use the branding saved in the owner's Stripe account as-is.
+        // The test account has none, so it mirrors those live colours.
+        ...(data.environment === 'sandbox' && {
+          branding_settings: { background_color: '#f4f5f7', button_color: '#ffffff', display_name: 'UseWok' },
+        }),
         metadata: {
           userId: context.userId,
           priceId: data.priceId,

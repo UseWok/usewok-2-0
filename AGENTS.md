@@ -39,3 +39,6 @@ use the editor.
 - The static signup page uses the browser bundle generated from src/public-auth/signup.ts by `bun run build:auth`; OTP and Stripe test logic stay in TanStack server routes/functions so the saved design remains unchanged.
 - Google sign-in (login and signup) returns to /auth/callback, which sends first-session accounts to /onboarding and known accounts to /workspace; why: no bounce through the login page and unknown accounts always onboard.
 - Pro passes (30/90/365 days) are one-time Stripe charges shown as reference price minus a coupon; why: buyers see the real saving in Stripe.
+- /workspace (saved HTML) is gated by a head script that requires a stored sign-in session (skipped inside the editor frame) and shows a dark loader until parsed; why: no demo access, no white flash on the 3.4 MB page.
+- Stripe live checkout uses the owner's account branding untouched; only sandbox sessions pass branding_settings mirroring it; managed payments decides payment methods (payment_method_types is rejected); why: pixel-identical live branding.
+- Live webhook verification accepts PAYMENTS_LIVE_WEBHOOK_SECRET or STRIPE_WEBHOOK_SECRET; why: the Lovable-managed live endpoint could not be recreated.

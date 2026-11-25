@@ -22,6 +22,8 @@ export const Route = createFileRoute("/login")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Warm the browser cache with the workspace while the person signs in.
+    links: [{ rel: "prefetch", href: "/workspace" }],
   }),
   component: Page,
 });

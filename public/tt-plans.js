@@ -128,6 +128,10 @@ if(secs.length){
   new MutationObserver(function(){per(pidx);}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role="tab"]');if(b)per(qa('[role="tab"]',b.parentNode).indexOf(b));},true);
   var sv=0;try{sv=+localStorage.getItem('tt-period')||0;}catch(e){}per(sv);
+  // Pro "Choose plan" opens the one-time Pro pass for the selected period (30, 90 or 365 days).
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!b.closest('[data-testid="billing plan professional"]'))return;
+    if(b.closest('[data-testid="billing-period-tabs"]')||!/choose|plan|upgrade/i.test(b.textContent||''))return;
+    e.preventDefault();e.stopImmediatePropagation();window.location.assign('/checkout/pro?period='+[30,90,365][pidx||0]);},true);
 }
 
 // ---------- contact sales modal ----------
