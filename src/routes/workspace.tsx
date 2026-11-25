@@ -20,14 +20,14 @@ const WORKSPACE_HEAD =
   `<style>html[data-tt-loading]{background:${DARK_BG}!important}` +
   `#tt-wsl{--background:${DARK_BG};--foreground:oklch(98.5% 0 0)}</style>` +
   "<script>(function(){try{var f=window.parent!==window,ok=f;if(!ok){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k)){ok=true;break;}}}" +
-  "if(!ok){location.replace('/login');return;}sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
+  "if(!ok){location.replace('/login');return;}if(!f&&localStorage.getItem('tt-onb-pending')){location.replace('/onboarding');return;}sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
   `var H=document.documentElement;H.style.background='${DARK_BG}';addEventListener('load',function(){H.style.background='';});})();</script>` +
   '<script src="/tt-session.js?v=1"></script><script src="/tt-account.js?v=3"></script>';
 
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w7" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w8" }),
     },
   },
 });

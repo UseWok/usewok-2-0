@@ -24,3 +24,14 @@ export type ProPriceId = keyof typeof PRO_OFFERS;
 export function proPriceIdForPeriod(period: number): ProPriceId {
   return period === 365 ? 'pass_growth_365d' : period === 90 ? 'pass_growth_90d' : 'pass_growth_30d';
 }
+
+const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+
+// Shown only on the Pro 1-month checkout: what 1 month costs when taking the 3-month pack, and the saving.
+export function proMonthlyUpsell(): { perMonth: string; save: string; message: string } {
+  const m = PRO_OFFERS.pass_growth_30d.amount;
+  const q = PRO_OFFERS.pass_growth_90d.amount;
+  const perMonth = eur(Math.round(q / 3));
+  const save = eur(m * 3 - q);
+  return { perMonth, save, message: `Save ${save} with the 3-month pack: ${perMonth}/month instead of ${eur(m)}.` };
+}

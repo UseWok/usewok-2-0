@@ -1,5 +1,5 @@
 import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
-import { PRO_OFFERS, type ProPriceId } from '@/utils/pro-offers';
+import { PRO_OFFERS, proMonthlyUpsell, type ProPriceId } from '@/utils/pro-offers';
 import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS } from '@/utils/checkout-settings';
 
 export type ProCheckoutInput = {
@@ -97,9 +97,11 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
       }
 
       const session = await stripe.checkout.sessions.create({
-        line_items: [discount > 0
-          ? { price_data: { currency: offer.currency, product: productId, unit_amount: offer.listAmount }, quantity: 1 }
-          : { price: stripePrice.id, quantity: 1 }],
+        // Name only, no description; the struck-through reference price only on discounted packs.
+        line_items: [{ price_data: { currency: offer.currency, product_data: { name: stripeProduct.name }, unit_amount: discount > 0 ? offer.listAmount : offer.amount }, quantity: 1 }],
+        ...(data.priceId === 'pass_growth_30d' && {
+          custom_text: { submit: { message: `${proMonthlyUpsell().message} [Switch to 3 months](${new URL('/checkout/pro?plan=pro&period=90', returnUrl).toString()})` } },
+        }),
         ...(couponId && { discounts: [{ coupon: couponId }] }),
         mode: 'payment',
         // Stripe-hosted page: the only mode that shows the brand icon. Leaving it returns to pricing (no 404).

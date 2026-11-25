@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRO_OFFERS, passPriceId, proPriceIdForPeriod } from './pro-offers';
+import { PRO_OFFERS, passPriceId, proMonthlyUpsell, proPriceIdForPeriod } from './pro-offers';
 import { isPaymentsEnvironment } from './payment-environment';
 
 describe('UseWok Pro test offers', () => {
@@ -36,5 +36,11 @@ describe('Starter and Business passes', () => {
   it('show the monthly price times the months as reference', () => {
     expect(PRO_OFFERS.pass_starter_365d.listAmount).toBe(8900 * 12);
     expect(PRO_OFFERS.pass_business_90d.listAmount).toBe(29900 * 3);
+  });
+});
+
+describe('Pro 1-month upsell', () => {
+  it('shows 1 month at €116.33 on the 3-month pack and a €158 saving', () => {
+    expect(proMonthlyUpsell()).toMatchObject({ perMonth: '€116.33', save: '€158.00' });
   });
 });

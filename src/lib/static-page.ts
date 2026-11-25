@@ -13,8 +13,8 @@ function SW_SNIPPET(): string {
     "navigator.serviceWorker.register('/tt-sw.js?v=2',{scope:'/'}).catch(function(){});}catch(e){}})();</script>";
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
-const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=1\"></script>" + SW_SNIPPET();
-const SNIPPET_VERSION = "s8";
+const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=2\"></script>" + SW_SNIPPET();
+const SNIPPET_VERSION = "s9";
 
 type StaticPageOptions = {
   snippet?: string;

@@ -2,6 +2,8 @@
 // Onboarding: profile → looking for → business → team (one page, animated steps), then the plan
 // page, then the "preparing your workspace" page. Answers are kept locally and reused by the workspace.
 var d=document,KEY='tt-onb';
+// onboarding not finished yet: login, get started and the workspace send back here until "Enter the app"
+try{localStorage.setItem('tt-onb-pending','1');}catch(e){}
 function q(s,r){return (r||d).querySelector(s);}
 function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function txt(b){return b.textContent.replace(/\s+/g,' ').trim();}
@@ -19,6 +21,10 @@ function busy(b){if(!b||b.hasAttribute('data-busy'))return false;b.setAttribute(
   var s=d.createElement('span');s.className='tt-onb-spin';s.setAttribute('aria-hidden','true');b.appendChild(s);return true;}
 function goBusy(b,p){if(b&&!busy(b))return;requestAnimationFrame(function(){setTimeout(function(){go(p);},60);});}
 function setOn(b,on){b.classList.toggle('border-transparent',!on);b.classList.toggle('border-foreground',on);}
+// the sign-in account's own photo (Google or other provider), even a generic one
+function gpic(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(!/^sb-.+-auth-token$/.test(k))continue;
+  var o=JSON.parse(localStorage.getItem(k)||'{}'),u=(o&&(o.user||(o.currentSession&&o.currentSession.user)))||{},m=u.user_metadata||{};
+  var p=m.avatar_url||m.picture||'';if(p)return String(p);}}catch(e){}return '';}
 // no picture yet: the same letter tile as a workspace without a logo (H, AV…), in the same violet
 function initials(n){var w=String(n||'').trim().split(/\s+/),t=((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="'+(t.length>1?40:41)+'" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" letter-spacing="-.3" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
@@ -69,7 +75,7 @@ function steps(){
   if(window.ttCountry){country(ttCountry.find(S.country||'fr'));if(S.dial)dial(ttCountry.find(S.dial));
     cTrig.addEventListener('click',function(e){e.preventDefault();ttCountry.open(cTrig,S.country,function(c){country(c);sync();});});
     dTrig.addEventListener('click',function(e){e.preventDefault();ttCountry.open(dTrig,S.dial,function(c){S.dialSet=1;dial(c);sync();},1);});}
-  function avatar(){var src=S.avatar||initials(S.name);if(av)av.src=src;if(pAv)pAv.src=src;if(rm)rm.style.visibility=S.avatar?'':'hidden';}
+  function avatar(){var src=S.avatar||gpic()||initials(S.name);if(av)av.src=src;if(pAv)pAv.src=src;if(rm)rm.style.visibility=S.avatar?'':'hidden';}
   if(file)file.addEventListener('change',function(){var f=file.files&&file.files[0];if(!f)return;var fr=new FileReader(),im=new Image();
     im.onload=function(){var c=d.createElement('canvas'),k=Math.min(im.naturalWidth,im.naturalHeight);c.width=c.height=256;c.getContext('2d').drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,256,256);
       S.avatar=c.toDataURL('image/jpeg',.86);avatar();save();};fr.onload=function(){im.src=String(fr.result);};fr.readAsDataURL(f);file.value='';});
@@ -149,7 +155,7 @@ function ready(){
   var lw=new Promise(function(r){if(window.ttWsLoad)return r();var sc=d.createElement('script');sc.src='/tt-wsload.js?v=9';sc.onload=sc.onerror=function(){r();};d.head.appendChild(sc);});
   Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(unlock,unlock);
   if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(!ok||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
-    S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();
+    S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();try{localStorage.removeItem('tt-onb-pending');}catch(x){}
     var H=d.documentElement;H.style.setProperty('--background','oklch(14.5% 0 0)');H.style.setProperty('--foreground','oklch(98.5% 0 0)');H.style.background='oklch(14.5% 0 0)';
     if(window.ttWsLoad)ttWsLoad(new Promise(function(r){setTimeout(r,1000);}));
     setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=WS+(S.plan?'?modal=upgrade':'');},1000);});

@@ -12,7 +12,10 @@ export function useAfterAuthRedirect() {
     const go = (signedIn: boolean) => {
       if (!signedIn) return;
       try { sessionStorage.removeItem("uw.after-auth"); } catch { /* ignore */ }
-      window.location.replace(dest);
+      let pending = false;
+      try { pending = !!localStorage.getItem("tt-onb-pending"); } catch { /* ignore */ }
+      // Onboarding not finished: back to it, never the workspace.
+      window.location.replace(pending && dest === "/workspace" ? "/onboarding" : dest);
     };
     void supabase.auth.getUser().then(({ data }) => go(!!data.user));
     const { data } = supabase.auth.onAuthStateChange((_e, session) => go(!!session));
