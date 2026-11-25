@@ -31,7 +31,7 @@
 - [ ] Idea lightbulb tooltip must stay inside the screen
 - [ ] Agent chat: private per account in the cloud, new discussion button
 - [ ] Referral page 404
-- [ ] Faster workspace loading
+- [x] Faster workspace loading: device cache (public/tt-sw.js, real site only) + logo file 1.6 MB → 210 KB; refreshes download ~0 KB instead of ~5 MB (verified locally; takes effect after publish)
 
 ## Waiting on the owner
 - Stripe Climate 0.1%: enable it in the Stripe dashboard (Settings → Climate); Stripe then shows the badge on checkout itself (managed payments rejects custom checkout text).

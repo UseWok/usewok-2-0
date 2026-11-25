@@ -27,7 +27,7 @@ const WORKSPACE_HEAD =
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w5" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w6" }),
     },
   },
 });

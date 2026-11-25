@@ -5,9 +5,16 @@
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
-// These two run before the saved page's own link router, so a signed-in visitor never requests /login.
-const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=1\"></script>";
-const SNIPPET_VERSION = "s6";
+// Registers the device cache (public/tt-sw.js) on the real site only: never inside the editor frame
+// or the preview, so editing always shows the latest files. localStorage "tt-sw-test" enables it for local checks.
+function SW_SNIPPET(): string {
+  return "<script>(function(){try{if(window.parent!==window||!('serviceWorker' in navigator))return;" +
+    "if(!/(^|\\.)usewok\\.com$|^usewok-2-0\\.lovable\\.app$/.test(location.hostname)&&!localStorage.getItem('tt-sw-test'))return;" +
+    "navigator.serviceWorker.register('/tt-sw.js?v=1',{scope:'/'}).catch(function(){});}catch(e){}})();</script>";
+}
+// These run before the saved page's own link router, so a signed-in visitor never requests /login.
+const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=1\"></script>" + SW_SNIPPET();
+const SNIPPET_VERSION = "s7";
 
 type StaticPageOptions = {
   snippet?: string;
