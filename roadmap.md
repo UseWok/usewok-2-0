@@ -5,7 +5,9 @@
 - [x] Admin promotions, announcements, pricing on Cloud (needs an admin account to verify)
 - [x] Page endpoints: ai-chat, translate, contact, referral, tools-fetch
 - [x] Site "Login"/"Sign in" links go to /login; page link router follows internal addresses
-- [ ] Signup page is a mock (no code step, form goes to /onboarding) — waits on user decision
-- [ ] Workspace/onboarding are static demo pages; real data needs the full schema
-- [ ] Full 228-migration schema, 55 server functions, Stripe test mode — next batches
+- [x] Signup email code: real sending, 6-digit UI, paste/backspace, 600-second server expiry, 60-second resend limit, five attempts; real send/resend/wrong/expired tested, valid-code completion not tested without inbox access
+- [x] Stripe test Pro passes: 169 EUR / 30 days and 349 EUR / 90 days, no renewal; embedded checkout and signed webhook with idempotent entitlement + refund; automated card submission stayed on Processing twice and needs one manual preview attempt
+- [ ] Custom UseWok signup/recovery email templates — blocked until the user completes the sender-domain setup
+- [ ] Workspace/onboarding are static demo pages; real data needs the remaining schema
+- [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key

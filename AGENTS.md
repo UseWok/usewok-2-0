@@ -36,3 +36,4 @@ use the editor.
 - Original React screens are copied verbatim as .jsx under src/ (allowJs, checkJs off); react-router-dom imports go through src/v2/router-shim.jsx; why: design lock, the user's code must stay identical.
 - src/styles.css tokens are the original HSL channels used as hsl(var(--x)); why: the original admin/auth Tailwind classes depend on them.
 - Static-page endpoints live at fixed /api/* paths (ai-chat, translate, contact, referral, tools-fetch) because the frozen page scripts call those URLs.
+- The static signup page uses the browser bundle generated from src/public-auth/signup.ts by `bun run build:auth`; OTP and Stripe test logic stay in TanStack server routes/functions so the saved design remains unchanged.
