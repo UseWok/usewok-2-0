@@ -12,7 +12,7 @@ export function useAfterAuthRedirect() {
     const go = (signedIn: boolean) => {
       if (!signedIn) return;
       try { sessionStorage.removeItem("uw.after-auth"); } catch { /* ignore */ }
-      window.location.assign(dest);
+      window.location.replace(dest);
     };
     void supabase.auth.getUser().then(({ data }) => go(!!data.user));
     const { data } = supabase.auth.onAuthStateChange((_e, session) => go(!!session));

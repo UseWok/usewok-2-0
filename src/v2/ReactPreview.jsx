@@ -40,7 +40,7 @@ function DraftSection({ section }) {
   if (status === "loading") return <p role="status">Chargement des brouillons V2…</p>;
   if (status === "error") return <div role="alert" className="rounded-lg border border-destructive p-3 text-sm">{error}<button className="ml-2 underline" onClick={() => window.location.reload()}>Recharger</button></div>;
   return <>
-    <div role="note" className="rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground">{mode === "supabase-local" ? "Supabase local" : "Brouillons conservés dans ce navigateur"} · V2 uniquement · aucune publication, facturation ou notification client.</div>
+    <div role="note" className="rounded-lg border border-border px-3 py-2 text-xs text-muted-foreground">{mode === "cloud" ? "Cloud UseWok" : "Modifications conservées dans ce navigateur"} · les annonces et promotions enregistrées sont visibles sur le site et dans le workspace.</div>
     {section === "pricing" && <Pricing />}
     {section === "promotions" && <Promotions />}
     {section === "announcements" && <Announcements />}

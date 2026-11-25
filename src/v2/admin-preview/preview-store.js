@@ -11,8 +11,8 @@ const supabaseHost=()=>{try{return new URL(import.meta.env.VITE_SUPABASE_URL||''
 const allowed=()=>supabaseHost()!==LIVE_BACKEND;
 let data=initialDraft(DEFAULT_PLANS),revision=0, status='loading',error='',loaded=false,client=null,queue=Promise.resolve();
 const listeners=new Set();
-let state={...data,status,error,mode:remote?'supabase-local':'browser'};
-const publish=()=>{state={...data,status,error,mode:remote?'supabase-local':'browser'};listeners.forEach(fn=>fn())};
+let state={...data,status,error,mode:remote?'cloud':'browser'};
+const publish=()=>{state={...data,status,error,mode:remote?'cloud':'browser'};listeners.forEach(fn=>fn())};
 const subscribe=fn=>{listeners.add(fn);return()=>listeners.delete(fn)};
 const snapshot=()=>state;
 async function load(){

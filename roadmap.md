@@ -2,7 +2,7 @@
 - [x] Public pages, blog and assets
 - [x] Lovable Cloud; roles + admin drafts tables
 - [x] Login / forgot / reset screens on Cloud auth
-- [x] Admin promotions, announcements, pricing on Cloud (needs an admin account to verify)
+- [x] Admin promotions, announcements, pricing on Cloud (announcement create → public config → workspace → delete verified in-browser)
 - [x] Page endpoints: ai-chat, translate, contact, referral, tools-fetch
 - [x] Site "Login"/"Sign in" links go to /login; page link router follows internal addresses
 - [x] Signup email code: real sending, 6-digit UI, paste/backspace, 600-second server expiry, 60-second resend limit, five attempts; real send/resend/wrong/expired tested, valid-code completion not tested without inbox access
@@ -16,6 +16,13 @@
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
 
+## Current request (25 Nov)
+- [x] Stripe checkout for Starter, Pro and Business across monthly, 3-month and yearly periods; pill branding and requested payment methods (all nine test prices checked; hosted page visually checked, no payment made)
+- [x] Login links detect an active session and go straight to /workspace without showing /login
+- [x] Pricing defaults to the 3-month period; visible "Quarterly" wording replaced by "3 months"
+- [x] Mobile navigation: scroll inside the open panel, keep it within the screen, rounded bottom corners (390×844 verified)
+- [x] Admin announcements, including Black Friday: creation/publication/workspace display/deletion verified end to end
+
 ## Next batch (requested 25 Nov, not done yet)
 - [ ] Emails with the 6-digit code and UseWok logo (notify.usewok.com) — waits on the owner finishing the email domain setup
 - [ ] Google profile photo not shown in the workspace
@@ -25,8 +32,6 @@
 - [ ] Agent chat: private per account in the cloud, new discussion button
 - [ ] Referral page 404
 - [ ] Faster workspace loading
-- [ ] Check admin announcements (Black Friday etc.) update everywhere
-- [ ] Exact dark-blue Stripe button colour — waits on the owner's hex value
 
 ## Waiting on the owner
 - Stripe Climate 0.1%: enable it in the Stripe dashboard (Settings → Climate); Stripe then shows the badge on checkout itself (managed payments rejects custom checkout text).

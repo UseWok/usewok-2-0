@@ -5,7 +5,9 @@
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
-const SNIPPET_VERSION = "s4";
+// These two run before the saved page's own link router, so a signed-in visitor never requests /login.
+const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=1\"></script>";
+const SNIPPET_VERSION = "s6";
 
 type StaticPageOptions = {
   snippet?: string;
@@ -36,7 +38,7 @@ export async function serveStaticPage(request: Request, file: string, options: S
   }
 
   const encoder = new TextEncoder();
-  const headSnippet = options.headSnippet;
+  const headSnippet = AUTH_SNIPPET + (options.headSnippet ?? "");
   let pending: Uint8Array | null = headSnippet ? new Uint8Array(0) : null;
   const body = res.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({

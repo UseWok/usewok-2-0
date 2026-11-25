@@ -27,6 +27,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UsewokWorkspaceDothtmlRouteImport } from './routes/usewok-workspace[.]html'
+import { Route as UwSiteConfigDotjsRouteImport } from './routes/uw-site-config[.]js'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
@@ -136,6 +137,11 @@ const TermsRoute = TermsRouteImport.update({
 const UsewokWorkspaceDothtmlRoute = UsewokWorkspaceDothtmlRouteImport.update({
   id: '/usewok-workspace.html',
   path: '/usewok-workspace.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UwSiteConfigDotjsRoute = UwSiteConfigDotjsRouteImport.update({
+  id: '/uw-site-config.js',
+  path: '/uw-site-config.js',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceRoute = WorkspaceRouteImport.update({
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
+  '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -299,6 +306,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
+  '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -340,6 +348,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/terms': typeof TermsRoute
   '/usewok-workspace.html': typeof UsewokWorkspaceDothtmlRoute
+  '/uw-site-config.js': typeof UwSiteConfigDotjsRoute
   '/workspace': typeof WorkspaceRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/usewok-workspace.html'
+    | '/uw-site-config.js'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/usewok-workspace.html'
+    | '/uw-site-config.js'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -462,6 +473,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/terms'
     | '/usewok-workspace.html'
+    | '/uw-site-config.js'
     | '/workspace'
     | '/admin/announcements'
     | '/admin/pricing'
@@ -503,6 +515,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   TermsRoute: typeof TermsRoute
   UsewokWorkspaceDothtmlRoute: typeof UsewokWorkspaceDothtmlRoute
+  UwSiteConfigDotjsRoute: typeof UwSiteConfigDotjsRoute
   WorkspaceRoute: typeof WorkspaceRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminPricingRoute: typeof AdminPricingRoute
@@ -651,6 +664,13 @@ declare module '@tanstack/react-router' {
       path: '/usewok-workspace.html'
       fullPath: '/usewok-workspace.html'
       preLoaderRoute: typeof UsewokWorkspaceDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uw-site-config.js': {
+      id: '/uw-site-config.js'
+      path: '/uw-site-config.js'
+      fullPath: '/uw-site-config.js'
+      preLoaderRoute: typeof UwSiteConfigDotjsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace': {
@@ -815,6 +835,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   TermsRoute: TermsRoute,
   UsewokWorkspaceDothtmlRoute: UsewokWorkspaceDothtmlRoute,
+  UwSiteConfigDotjsRoute: UwSiteConfigDotjsRoute,
   WorkspaceRoute: WorkspaceRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminPricingRoute: AdminPricingRoute,

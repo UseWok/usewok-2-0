@@ -1,5 +1,6 @@
 import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
 import { PRO_OFFERS, type ProPriceId } from '@/utils/pro-offers';
+import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS } from '@/utils/checkout-settings';
 
 export type ProCheckoutInput = {
   priceId: ProPriceId;
@@ -108,14 +109,14 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
         customer: customerId,
         client_reference_id: userId,
         // No tax is collected (owner rule). Apple Pay / Link appear at the top, card and others below.
-        payment_method_types: ['card', 'link'],
+        payment_method_types: [...CHECKOUT_PAYMENT_METHODS],
         // The owner's Stripe branding, applied identically in test and live, with the UseWok logo as icon.
         branding_settings: {
           display_name: 'UseWok',
           background_color: '#2d2f34',
           button_color: '#1502cf',
           font_family: 'inter',
-          border_style: 'rounded',
+          border_style: CHECKOUT_BORDER_STYLE,
           icon: { type: 'url', url: 'https://usewok.com/logo.png' },
         },
         metadata: {

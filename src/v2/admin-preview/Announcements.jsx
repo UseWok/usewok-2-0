@@ -42,8 +42,8 @@ export default function Announcements() {
                 key={a.id}
                 item={a}
                 onEdit={() => setEdit(pick(a))}
-                onToggle={(v) => run(save({ data: { ...pick(a), active: v } }), v ? "Annonce activée dans le brouillon" : "Annonce désactivée dans le brouillon")}
-                onDelete={() => { if (window.confirm("Supprimer ce brouillon d’annonce ?")) run(remove({ data: { id: a.id } }), "Brouillon d’annonce supprimé"); }}
+                onToggle={(v) => run(save({ data: { ...pick(a), active: v } }), v ? "Annonce activée sur le site" : "Annonce désactivée sur le site")}
+                onDelete={() => { if (window.confirm("Supprimer cette annonce ?")) run(remove({ data: { id: a.id } }), "Annonce supprimée du site"); }}
               />
             ))}
           </ul>
@@ -55,7 +55,7 @@ export default function Announcements() {
         open={edit !== undefined}
         item={edit ? { ...edit, active: announcements.find((a) => a.id === edit.id)?.active ?? true } : null}
         onClose={() => setEdit(undefined)}
-        onSave={async (a) => { await save({ data: a }); toast.success("Brouillon d’annonce enregistré"); }}
+        onSave={async (a) => { await save({ data: a }); toast.success("Annonce enregistrée et publiée"); }}
       />
     </>
   );

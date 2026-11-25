@@ -22,19 +22,19 @@ export default function Promotions() {
 
   const onSave = async (p) => {
     await save({ data: p });
-    toast.success("Brouillon de promotion enregistré");
+    toast.success("Promotion enregistrée et publiée");
   };
   const toggle = async (p, active) => {
     const { id, event, name, kind, value, applies_to, starts_at, ends_at, show_banner, code } = p;
     try {
     await save({ data: { id, event: event || "black_friday", name, kind, value, applies_to, starts_at, ends_at, show_banner: show_banner !== false, active, code: code || "" } });
-    toast.success(active ? "Promotion activée dans le brouillon" : "Promotion désactivée dans le brouillon");
+    toast.success(active ? "Promotion activée sur le site" : "Promotion désactivée sur le site");
     } catch (e) { toast.error(e.message || "Modification impossible"); }
   };
   const del = async (p) => {
     if (!window.confirm("Supprimer ce brouillon de promotion ?")) return;
     try { await remove({ data: { id: p.id } });
-    toast.success("Brouillon de promotion supprimé");
+    toast.success("Promotion supprimée du site");
     } catch (e) { toast.error(e.message || "Suppression impossible"); }
   };
 
@@ -42,7 +42,7 @@ export default function Promotions() {
     <>
       <header className="flex flex-col gap-1">
         <h1 className="text-xl font-semibold">Promotions</h1>
-        <p className="text-sm text-muted-foreground">Aperçu des promotions du workspace, du site, de la page tarifs et du paiement. Brouillons V2 : aucune remise appliquée au paiement.</p>
+        <p className="text-sm text-muted-foreground">Les campagnes enregistrées s’affichent sur le site, la page tarifs et dans le workspace. Elles ne modifient pas le montant Stripe.</p>
       </header>
       <SettingsGroup
         title="Campagnes"

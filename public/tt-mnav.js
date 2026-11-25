@@ -19,6 +19,11 @@ var css='@media screen and (max-width:991px){'+
 '.tt-mb--in:hover{background:color-mix(in srgb,var(--neutral--dark,#0a0a0a) 9%,transparent)}'+
 '.tt-mb--go{background:linear-gradient(90deg,#b4a6ff 0%,#9583ff 55%,#7d68f2 100%);color:#fff;font-weight:600;box-shadow:0 .9em 2em -.9em rgba(125,104,242,.7),inset 0 1px 0 rgba(255,255,255,.3)}'+
 '.tt-mb--go:hover{filter:brightness(1.04)}'+
+// Keep the open panel inside the phone viewport and make the panel itself the only scroller.
+'html:has(body[data-nav-status=open]),body[data-nav-status=open]{overflow:hidden!important;overscroll-behavior:none!important}'+
+'body[data-nav-status=open] .nav_menu_outer{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;transform:none!important;overflow:hidden!important}'+
+'body[data-nav-status=open] .nav_menu_container{box-sizing:border-box!important;max-height:calc(100dvh - 16px)!important;margin-bottom:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;border-radius:18px!important}'+
+'body[data-nav-status=open] .menu_bg{touch-action:none!important}'+
 '}'+
 // phones, at the very top of the page: no blur under the bar, and the bar sits a hair closer to the centre
 '@media screen and (max-width:767px){'+
