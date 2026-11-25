@@ -10,11 +10,11 @@ const SNIPPET =
 function SW_SNIPPET(): string {
   return "<script>(function(){try{if(window.parent!==window||!('serviceWorker' in navigator))return;" +
     "if(!/(^|\\.)usewok\\.com$|^usewok-2-0\\.lovable\\.app$/.test(location.hostname)&&!localStorage.getItem('tt-sw-test'))return;" +
-    "navigator.serviceWorker.register('/tt-sw.js?v=1',{scope:'/'}).catch(function(){});}catch(e){}})();</script>";
+    "navigator.serviceWorker.register('/tt-sw.js?v=2',{scope:'/'}).catch(function(){});}catch(e){}})();</script>";
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=1\"></script>" + SW_SNIPPET();
-const SNIPPET_VERSION = "s7";
+const SNIPPET_VERSION = "s8";
 
 type StaticPageOptions = {
   snippet?: string;
