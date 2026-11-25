@@ -594,6 +594,7 @@ export type Database = {
           preferences: Json
           updated_at: string
           username: string | null
+          workspace_id: string
         }
         Insert: {
           active?: boolean
@@ -606,6 +607,7 @@ export type Database = {
           preferences?: Json
           updated_at?: string
           username?: string | null
+          workspace_id?: string
         }
         Update: {
           active?: boolean
@@ -618,6 +620,7 @@ export type Database = {
           preferences?: Json
           updated_at?: string
           username?: string | null
+          workspace_id?: string
         }
         Relationships: []
       }

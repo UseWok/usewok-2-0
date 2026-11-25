@@ -148,16 +148,23 @@ function ready(){
   // then a click plays the workspace loading screen (dark theme) for one second and opens it from cache
   var WS='/workspace',ok=false;
   if(enter){enter.setAttribute('aria-disabled','true');enter.style.opacity='.5';enter.style.cursor='default';enter.style.transition='opacity .3s ease';}
-  function unlock(){if(ok)return;ok=true;if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}}
+  var target=WS+(S.plan?'?modal=upgrade':''),want=false;
+  // Chrome/Edge: once the workspace is downloaded, it is also fully built in the background (prerender),
+  // so "Enter the app" swaps to a page that is already displayed. Other browsers open it from cache as before.
+  function prerender(){try{if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')))return;
+    var sr=d.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{source:'list',urls:[target],eagerness:'immediate'}]});d.head.appendChild(sr);}catch(e){}}
+  function unlock(){if(ok)return;ok=true;prerender();if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}if(want)open();}
   function warm(){return fetch(WS,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
       var src=[],re=/<(?:script|link)\b[^>]*?(?:src|href)=["']?(\/tt-[^"'\s>]+)/g,m;while((m=re.exec(h)))src.push(m[1]);
       return Promise.all(src.slice(0,200).map(function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.blob();}).catch(function(){});}));});}
   var lw=new Promise(function(r){if(window.ttWsLoad)return r();var sc=d.createElement('script');sc.src='/tt-wsload.js?v=9';sc.onload=sc.onerror=function(){r();};d.head.appendChild(sc);});
   Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(unlock,unlock);
-  if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(!ok||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
+  // a click while it is still getting ready is kept: the workspace opens by itself as soon as it is ready
+  if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(enter.hasAttribute('data-busy'))return;if(!ok){want=true;return;}open();});
+  function open(){if(!enter||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
     S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();try{localStorage.removeItem('tt-onb-pending');}catch(x){}
     var H=d.documentElement;H.style.setProperty('--background','oklch(14.5% 0 0)');H.style.setProperty('--foreground','oklch(98.5% 0 0)');H.style.background='oklch(14.5% 0 0)';
     if(window.ttWsLoad)ttWsLoad(new Promise(function(r){setTimeout(r,1000);}));
-    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=WS+(S.plan?'?modal=upgrade':'');},1000);});
+    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=target;},1000);}
 }
 })();

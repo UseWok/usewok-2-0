@@ -27,7 +27,7 @@
 - [ ] Emails with the 6-digit code and UseWok logo (notify.usewok.com) — waits on the owner finishing the email domain setup
 - [x] Google profile photo: served inline by /api/account (provider URLs verified reachable); real sign-in not re-tested
 - [x] Display name / unique username (support, support1…) / "Support workspace" from the email
-- [ ] Custom workspace slug — waits on the owner's example
+- [x] Workspace id: per-account cloud UUID as slug and in the address /<lang>/<uuid> (en included)
 - [x] Language: loader waits for a second translation wave; URL /fr/<workspace id>
 - [x] Idea lightbulb tooltip kept inside the screen
 - [x] Agent chat: private per account in the cloud (ai_chats), new discussion when asking from outside the open panel, demo history hidden
@@ -37,3 +37,10 @@
 ## Waiting on the owner
 - Stripe Climate 0.1%: enable it in the Stripe dashboard (Settings → Climate); Stripe then shows the badge on checkout itself (managed payments rejects custom checkout text).
 - Publish to put the account, referral and checkout changes on usewok.com.
+
+## Request (25 Nov, afternoon)
+- [x] Referral line: smooth fold when leaving monthly, base price roll plays in full (workspace + pricing page)
+- [x] Referral 10% applied in Stripe (monthly, first payment) — test session checked visually
+- [x] Stripe summary with Subtotal / discount / VAT 0% / Total on every pack
+- [x] "Enter the app": click kept while getting ready, workspace prerendered in Chrome/Edge (prerender not verifiable in automated browser)
+- [ ] Branded emails with the 6-digit code from notify.usewok.com — the domain exists in the workspace but is not linked to this project yet (owner must pick it in the email setup dialog)

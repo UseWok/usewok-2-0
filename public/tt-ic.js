@@ -55,7 +55,7 @@
 (function(){
 // Opens the support chat on its own once, after the visitor came from "Contact support" and created an account:
 // only inside the workspace, never on the site pages.
-var K='tt-open-support';function f(){try{if(!localStorage.getItem(K)||!window.ttIC)return;if(!/^\/(workspace|usewok-workspace\.html|(fr|es|de|it|pt|nl|zh)\/[\w-]+)\/?$/.test(location.pathname))return;localStorage.removeItem(K);}catch(e){return;}
+var K='tt-open-support';function f(){try{if(!localStorage.getItem(K)||!window.ttIC)return;if(!/^\/(workspace|usewok-workspace\.html|(en|fr|es|de|it|pt|nl|zh)\/[\w-]+)\/?$/.test(location.pathname))return;localStorage.removeItem(K);}catch(e){return;}
   setTimeout(function(){window.ttIC.open('conv');},1200);}
 if(document.readyState==='complete')f();else addEventListener('load',f);
 })();

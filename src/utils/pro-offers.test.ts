@@ -44,3 +44,23 @@ describe('Pro 1-month upsell', () => {
     expect(proMonthlyUpsell()).toMatchObject({ perMonth: '€116.33', save: '€158.00' });
   });
 });
+
+import { referralDiscount } from './pro-offers';
+import { isValidReferralCode } from '@/lib/referral-code';
+
+describe('friend referral', () => {
+  it('takes 10% off monthly packs only, rounded to the euro as the pages show it', () => {
+    expect(referralDiscount('pass_starter_30d')).toBe(900); // 89 € → 80 €
+    expect(referralDiscount('pass_growth_30d')).toBe(1700); // 169 € → 152 €
+    expect(referralDiscount('pass_business_30d')).toBe(3000); // 299 € → 269 €
+    expect(referralDiscount('pass_growth_90d')).toBe(0);
+    expect(referralDiscount('pass_business_365d')).toBe(0);
+  });
+  it('accepts only well-formed codes with a correct check character', () => {
+    // UW + ABCDE: sum = 10*3+11*4+12*5+13*6+14*7 = 310 → 310 % 34 = 4 → "4"
+    expect(isValidReferralCode('UWABCDE4')).toBe(true);
+    expect(isValidReferralCode('UWABCDE5')).toBe(false);
+    expect(isValidReferralCode('uwabcde4')).toBe(false);
+    expect(isValidReferralCode(undefined)).toBe(false);
+  });
+});

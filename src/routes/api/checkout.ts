@@ -6,6 +6,7 @@ const Body = z.object({
   plan: z.enum(["starter", "pro", "business"]),
   period: z.union([z.literal(30), z.literal(90), z.literal(365)]),
   back: z.string().max(500).optional(),
+  ref: z.string().max(16).optional(),
 });
 
 // Static pages (pricing, workspace) open Stripe directly: the button keeps its own loading state and the
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/api/checkout")({
             cancelUrl: safeBackUrl(origin, parsed.data.back),
             userId: auth.user.id,
             email: auth.user.email,
+            referralCode: parsed.data.ref,
           });
           return Response.json({ url }, { headers: { "cache-control": "no-store" } });
         } catch (e) {

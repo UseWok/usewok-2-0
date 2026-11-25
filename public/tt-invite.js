@@ -59,30 +59,57 @@ var CSS='[data-tt-rf]>[data-tt-rfo]{display:none!important}'+
 var st=d.createElement('style');st.textContent=CSS;(d.head||d.documentElement).appendChild(st);
 var WS={starter:'starter',professional:'pro',business:'business'},viewed=false;
 // the discount is on monthly only: the period is read from the tab the person last clicked, never assumed
-var tabIdx=null,pubMon=null;
+var tabIdx=null,pubMon=null,pend=null;
+// The switch is handled in the same click, before the page rolls its own price digits: leaving monthly, the original
+// price comes back first (so its roll plays in full) and the green line folds away smoothly; back to monthly, the
+// referral price fades in and the green line unfolds. Nothing is rebuilt when nothing changed.
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role=tab]');
-  if(t)tabIdx=[].indexOf.call(t.parentNode.querySelectorAll('[role=tab]'),t);
-  var b=e.target.closest&&e.target.closest('[data-pricing=button]');if(b)pubMon=b.getAttribute('data-pricing-name')==='monthly';},true);
+  if(t){tabIdx=[].indexOf.call(t.parentNode.querySelectorAll('[role=tab]'),t);pend={list:t.parentNode,idx:tabIdx,at:Date.now()};apply();}
+  var b=e.target.closest&&e.target.closest('[data-pricing=button]');if(b){pubMon=b.getAttribute('data-pricing-name')==='monthly';apply();}},true);
 // each pack card reads the tabs of its own window (the upgrade window and Billing each have theirs)
 function monthlyTabs(s){var c=s;while(c&&c!==d.body&&!(c.querySelector&&c.querySelector('[data-testid="billing-period-tabs"]')))c=c.parentElement;
-  var tl=c&&c!==d.body&&c.querySelector('[data-testid="billing-period-tabs"]'),t=tl&&tl.querySelector('[role=tab][aria-selected=true]');
+  var tl=c&&c!==d.body&&c.querySelector('[data-testid="billing-period-tabs"]');
+  if(tl&&pend&&Date.now()-pend.at<600&&tl.contains(pend.list))return pend.idx===0;
+  var t=tl&&tl.querySelector('[role=tab][aria-selected=true]');
   if(t)return [].indexOf.call(tl.querySelectorAll('[role=tab]'),t)===0;if(tabIdx!==null)return tabIdx===0;return !(+ls('tt-period'));}
+var EASE='cubic-bezier(.16,1,.3,1)';
+function fold(n){if(n._out)return;n._out=1;n.style.overflow='hidden';n.style.maxHeight=n.scrollHeight+'px';void n.offsetHeight;
+  n.style.transition='max-height .28s '+EASE+',opacity .18s ease,margin-top .28s '+EASE;n.style.maxHeight='0px';n.style.opacity='0';n.style.marginTop='0px';
+  setTimeout(function(){n.remove();},320);}
+function unfold(n){n.style.overflow='hidden';n.style.maxHeight='0px';n.style.opacity='0';void n.offsetHeight;
+  n.style.transition='max-height .3s '+EASE+',opacity .25s ease .05s';n.style.maxHeight=n.scrollHeight+'px';n.style.opacity='1';
+  setTimeout(function(){if(!n._out){n.style.maxHeight='';n.style.overflow='';}},340);}
+function fadeIn(n){n.style.opacity='0';void n.offsetHeight;n.style.transition='opacity .22s ease';n.style.opacity='1';}
 function apply(){var x=get(),P=window.ttPlans;if(!P)return;
   // the workspace pack cards (plan choice after sign-up, upgrade window)
   [].forEach.call(d.querySelectorAll('[data-testid^="billing plan "]'),function(s){var k=WS[s.getAttribute('data-testid').replace('billing plan ','')],p=P[k],box=s.querySelector('[class*="@container/price"]'),mon=monthlyTabs(s);if(!p||!box)return;
-    [].forEach.call(box.querySelectorAll('[data-tt-rfp],[data-tt-rfn]'),function(n){n.remove();});box.removeAttribute('data-tt-rf');if(!x||!mon)return;
+    var v=p.price[0],key=lang()+'|'+v,on=!!(x&&mon),has=box.hasAttribute('data-tt-rf'),row=box.querySelector(':scope>p:not([data-tt-rfp]):not([data-tt-rfn])');
+    if(on&&has&&box.getAttribute('data-tt-rfk')===key&&box.querySelector('[data-tt-rfp]')&&row&&row.hasAttribute('data-tt-rfo'))return;
+    var anim=on!==has;
+    [].forEach.call(box.querySelectorAll('[data-tt-rfp]'),function(n){n.remove();});
+    [].forEach.call(box.querySelectorAll('[data-tt-rfn]'),function(n){if(anim&&!on)fold(n);else n.remove();});
+    box.removeAttribute('data-tt-rf');box.removeAttribute('data-tt-rfk');
+    // the original price is shown again and its styles are settled now, so the page's own roll animates from here
+    [].forEach.call(box.querySelectorAll('[data-tt-rfo]'),function(r){r.removeAttribute('data-tt-rfo');void r.offsetHeight;});
+    if(!on||!row)return;
     // the original price row is hidden and the discounted one takes its exact place, same size, same "/ period"
-    var row=box.querySelector(':scope>p:not([data-tt-rfp]):not([data-tt-rfn])');if(!row)return;row.setAttribute('data-tt-rfo','');
-    var per=row.querySelector('[data-tt-per]')||row.querySelector(':scope>span.text-body'),big=row.querySelector('.text-display'),v=p.price[0],nv=Math.round(v*(1-OFF));
+    row.setAttribute('data-tt-rfo','');
+    var per=row.querySelector('[data-tt-per]')||row.querySelector(':scope>span.text-body'),big=row.querySelector('.text-display'),nv=Math.round(v*(1-OFF));
     row.insertAdjacentHTML('beforebegin','<p data-tt-rfp><s>'+eur(v)+'</s><b class="'+(big?big.className:'text-display')+'">'+eur(nv)+'</b><span class="text-body leading-none text-muted-foreground" data-tt-per>'+(per?per.textContent:'')+'</span></p>');
-    box.insertAdjacentHTML('beforeend','<p data-tt-rfn>'+note(v)+'</p>');box.setAttribute('data-tt-rf','');seen();});
+    box.insertAdjacentHTML('beforeend','<p data-tt-rfn>'+note(v)+'</p>');box.setAttribute('data-tt-rf','');box.setAttribute('data-tt-rfk',key);
+    if(anim){fadeIn(box.querySelector('[data-tt-rfp]'));var nn=box.querySelectorAll('[data-tt-rfn]');unfold(nn[nn.length-1]);}seen();});
   // the public pricing page
   var act=d.querySelector('[data-pricing=button][data-pricing-status=active]'),pm=pubMon!==null?pubMon:(!act||act.getAttribute('data-pricing-name')==='monthly');
   [].forEach.call(d.querySelectorAll('[data-pricing=card]'),function(card){var p=P[(card.getAttribute('data-pricing-name')||'').toLowerCase()],row=card.querySelector('.pricing_price__row');if(!p||!row)return;
-    [].forEach.call(card.querySelectorAll('.tt-rf-pp,.tt-rf-pn'),function(n){n.remove();});card.removeAttribute('data-tt-rf');if(!x||!pm)return;
-    var fs=getComputedStyle(card.querySelector('.pricing_digit__wrap')||row).fontSize,v=p.price[0],per=card.querySelector('.pricing_freq__row .text-a50');
+    var v=p.price[0],key=lang()+'|'+v,on=!!(x&&pm),has=card.hasAttribute('data-tt-rf');
+    if(on&&has&&card.getAttribute('data-tt-rfk')===key&&card.querySelector('.tt-rf-pp'))return;
+    var anim=on!==has;
+    [].forEach.call(card.querySelectorAll('.tt-rf-pp'),function(n){n.remove();});
+    [].forEach.call(card.querySelectorAll('.tt-rf-pn'),function(n){if(anim&&!on)fold(n);else n.remove();});
+    card.removeAttribute('data-tt-rf');card.removeAttribute('data-tt-rfk');void row.offsetHeight;if(!on)return;
+    var fs=getComputedStyle(card.querySelector('.pricing_digit__wrap')||row).fontSize,per=card.querySelector('.pricing_freq__row .text-a50');
     row.insertAdjacentHTML('afterend','<div class=tt-rf-pp style="font-size:'+fs+'"><s>'+eur(v)+'</s><b>'+eur(Math.round(v*(1-OFF)))+'</b><em>'+(per?per.textContent:'')+'</em></div><div class=tt-rf-pn>'+note(v)+'</div>');
-    card.setAttribute('data-tt-rf','');seen();});}
+    card.setAttribute('data-tt-rf','');card.setAttribute('data-tt-rfk',key);if(anim){var pp=card.querySelector('.tt-rf-pp');fadeIn(pp);unfold(pp.nextElementSibling);}seen();});}
 function seen(){if(viewed)return;viewed=true;track('plan_view');}
 function later(){setTimeout(apply,40);}
 d.addEventListener('click',function(e){later();var x=get();if(!x||!e.target.closest)return;

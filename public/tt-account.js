@@ -29,9 +29,11 @@ function first(n){return n.split(' ')[0]||n;}
 ls('tt-display-name',name);
 if(cache.avatar!==undefined&&ls('tt-avatar')===null)ls('tt-avatar',cache.avatar);
 // the workspace (and so the referral code) is this account's own
+// the default workspace's slug and address use its cloud identifier (a UUID, unique per account)
+var UU=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 var wsId='u-'+uid.replace(/-/g,'').slice(0,20),WS=null;try{WS=JSON.parse(ls('tt-ws')||'null');}catch(e){}
 if(!WS||!WS.list||!WS.list.length||WS.list.some(function(w){return w.id===DEMO_WS;})){
-  var wn=(pretty(email)||name)+' workspace';WS={list:[{id:wsId,name:wn,slug:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
+  var wn=(pretty(email)||name)+' workspace',own=ls('tt-wsid')||'';WS={list:[{id:wsId,name:wn,slug:UU.test(own)?own:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
   ls('tt-ws',JSON.stringify(WS));}
 function initials(n){var w=String(n||'').trim().split(/\s+/),t=((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="'+(t.length>1?40:41)+'" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
@@ -61,8 +63,10 @@ fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no
   ls('tt-profile-cache',JSON.stringify({id:uid,name:n,avatar:p.avatar||'',username:p.username||''}));
   if(p.username&&!ls('tt-username')){ls('tt-username',p.username);var ui=d.querySelector('#settings-profile-username input');if(ui&&!ui.value){ui.value=p.username;ui.dispatchEvent(new Event('input',{bubbles:true}));}}
   if(old===null||old===(cache.avatar||''))ls('tt-avatar',p.avatar||'');
-  if(n!==name){var c0=WS&&WS.list[0];if(false&&c0){ls('tt-ws',JSON.stringify(WS));if(window.ttWS&&ttWS.save)try{WS.list.forEach(function(w,i){var l=ttWS.list()[i];if(l&&l.id===w.id)l.name=w.name;});ttWS.save();}catch(e){}}
-    name=n;ls('tt-display-name',n);}
+  if(UU.test(p.workspaceId||'')){ls('tt-wsid',p.workspaceId);var fix=function(L){var c=false;(L||[]).forEach(function(w){if(w.id===wsId&&w.slug!==p.workspaceId){w.slug=p.workspaceId;c=true;}});return c;};
+    if(window.ttWS&&ttWS.list){if(fix(ttWS.list()))try{ttWS.save();}catch(e){}}else{var W=null;try{W=JSON.parse(ls('tt-ws')||'null');}catch(e){}if(W&&fix(W.list))ls('tt-ws',JSON.stringify(W));}
+    if(window.ttLangUrl)ttLangUrl();}
+  if(n!==name){name=n;ls('tt-display-name',n);}
   var go=function(){apply();};if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',go);else go();}).catch(function(){});
 var sentUser=null;function syncUser(){var u=(ls('tt-username')||'').trim();var c={};try{c=JSON.parse(ls('tt-profile-cache')||'{}');}catch(e){}
   if(!/^[a-zA-Z0-9_.-]{3,32}$/.test(u)||u===c.username||u===sentUser)return;sentUser=u;

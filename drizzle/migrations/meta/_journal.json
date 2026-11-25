@@ -57,6 +57,13 @@
       "when": 1795610683186,
       "tag": "0007_profiles_username",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795612353253,
+      "tag": "0008_profiles_workspace_id",
+      "breakpoints": true
     }
   ]
 }

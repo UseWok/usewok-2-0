@@ -10,6 +10,7 @@ type CheckoutInput = {
   returnUrl: string;
   cancelUrl?: string;
   environment: StripeEnv;
+  referralCode?: string | undefined;
 };
 
 type CheckoutSessionResult = { url: string } | { error: string };
@@ -48,6 +49,7 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
         cancelUrl: safeBackUrl(requestOrigin, data.cancelUrl),
         userId: context.userId,
         email,
+        referralCode: typeof data.referralCode === 'string' ? data.referralCode : undefined,
       });
     } catch (error) {
       return { error: errorMessage(error) };

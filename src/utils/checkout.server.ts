@@ -1,5 +1,6 @@
 import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
-import { PRO_OFFERS, proMonthlyUpsell, type ProPriceId } from '@/utils/pro-offers';
+import { PRO_OFFERS, proMonthlyUpsell, referralDiscount, type ProPriceId } from '@/utils/pro-offers';
+import { isValidReferralCode } from '@/lib/referral-code';
 import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS } from '@/utils/checkout-settings';
 
 export type ProCheckoutInput = {
@@ -9,6 +10,7 @@ export type ProCheckoutInput = {
   cancelUrl: string;
   userId: string;
   email: string;
+  referralCode?: string | undefined;
 };
 
 // Same-origin only; anything else falls back to the workspace pricing view.
@@ -51,7 +53,23 @@ async function resolveOrCreateCustomer(
   return created.id;
 }
 
-export async function startProCheckout({ priceId, environment, returnUrl, cancelUrl, userId, email }: ProCheckoutInput): Promise<{ url: string }> {
+// A 0% rate so Stripe always shows the full summary (subtotal, discount, total) while no tax is charged (owner rule).
+const zeroTaxRate = new Map<StripeEnv, string>();
+async function getZeroTaxRate(stripe: ReturnType<typeof createStripeClient>, env: StripeEnv): Promise<string> {
+  const known = zeroTaxRate.get(env);
+  if (known) return known;
+  for await (const rate of stripe.taxRates.list({ active: true, limit: 100 })) {
+    if (rate.metadata?.['usewok'] === 'zero' && rate.percentage === 0 && !rate.inclusive) {
+      zeroTaxRate.set(env, rate.id);
+      return rate.id;
+    }
+  }
+  const created = await stripe.taxRates.create({ display_name: 'VAT', percentage: 0, inclusive: false, metadata: { usewok: 'zero' } });
+  zeroTaxRate.set(env, created.id);
+  return created.id;
+}
+
+export async function startProCheckout({ priceId, environment, returnUrl, cancelUrl, userId, email, referralCode }: ProCheckoutInput): Promise<{ url: string }> {
   const data = { priceId, environment };
       const offer = PRO_OFFERS[data.priceId];
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
@@ -96,9 +114,27 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
         }
       }
 
+      // Friend referral: 10% off the first payment of a 1-month pack, applied by Stripe and shown in its summary.
+      let refOff = 0;
+      if (discount <= 0 && isValidReferralCode(referralCode) && referralDiscount(data.priceId) > 0) {
+        const { count } = await supabaseAdmin.from('orders').select('id', { count: 'exact', head: true })
+          .eq('customer_id', userId).eq('environment', data.environment).in('status', ['paid', 'refunded']);
+        if (!count) {
+          refOff = referralDiscount(data.priceId);
+          couponId = `usewok_referral10_${data.priceId}_${refOff}`;
+          try {
+            await stripe.coupons.retrieve(couponId);
+          } catch {
+            await stripe.coupons.create({ id: couponId, amount_off: refOff, currency: offer.currency, duration: 'once', name: 'Friend referral -10%' });
+          }
+        }
+      }
+      const chargedAmount = offer.amount - refOff;
+      const taxRate = await getZeroTaxRate(stripe, data.environment);
+
       const session = await stripe.checkout.sessions.create({
         // Name only, no description; the struck-through reference price only on discounted packs.
-        line_items: [{ price_data: { currency: offer.currency, product_data: { name: stripeProduct.name }, unit_amount: discount > 0 ? offer.listAmount : offer.amount }, quantity: 1 }],
+        line_items: [{ price_data: { currency: offer.currency, product_data: { name: stripeProduct.name }, unit_amount: discount > 0 ? offer.listAmount : offer.amount }, quantity: 1, tax_rates: [taxRate] }],
         ...(data.priceId === 'pass_growth_30d' && {
           custom_text: { submit: { message: `${proMonthlyUpsell().message} [Switch to 3 months](${new URL('/checkout/pro?plan=pro&period=90', returnUrl).toString()})` } },
         }),
@@ -110,7 +146,7 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
         cancel_url: cancelUrl,
         customer: customerId,
         client_reference_id: userId,
-        // No tax is collected (owner rule). Apple Pay / Link appear at the top, card and others below.
+        // No tax is collected (owner rule; the 0% rate only makes Stripe show the subtotal). Apple Pay / Link appear at the top, card and others below.
         payment_method_types: [...CHECKOUT_PAYMENT_METHODS],
         // The owner's Stripe branding, applied identically in test and live, with the UseWok logo as icon.
         branding_settings: {
@@ -127,6 +163,7 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
           accessDays: String(offer.days),
           purchaseRef,
           managed_payments: 'false',
+          ...(refOff > 0 && { referralCode: referralCode! }),
         },
         payment_intent_data: {
           description: stripeProduct.name,
@@ -145,7 +182,7 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
         email,
         plan_id: data.priceId,
         mode: 'payment',
-        amount_total: offer.amount,
+        amount_total: chargedAmount,
         currency: offer.currency,
         environment: data.environment,
         status: 'pending',

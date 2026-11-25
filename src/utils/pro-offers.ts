@@ -35,3 +35,11 @@ export function proMonthlyUpsell(): { perMonth: string; save: string; message: s
   const save = eur(m * 3 - q);
   return { perMonth, save, message: `Save ${save} with the 3-month pack: ${perMonth}/month instead of ${eur(m)}.` };
 }
+
+// Friend referral: 10% off the first payment of a 1-month pack only, rounded to the euro like the pages show it.
+export const REFERRAL_RATE = 0.1;
+export function referralDiscount(priceId: ProPriceId): number {
+  const offer = PRO_OFFERS[priceId];
+  if (offer.days !== 30) return 0;
+  return offer.amount - Math.round((offer.amount / 100) * (1 - REFERRAL_RATE)) * 100;
+}
