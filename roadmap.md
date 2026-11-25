@@ -14,3 +14,7 @@
 - [ ] Workspace/onboarding are static demo pages; real data needs the remaining schema
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
+
+## Waiting on the owner
+- Stripe Climate 0.1%: enable it in the Stripe dashboard (Settings → Climate); Stripe then shows the badge on checkout itself (managed payments rejects custom checkout text).
+- Publish to put the account, referral and checkout changes on usewok.com.

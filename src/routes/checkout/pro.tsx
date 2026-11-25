@@ -2,7 +2,7 @@ import { passPriceId, type PassPlan, type ProPriceId } from '@/utils/pro-offers'
 import { useEffect, useState } from 'react';
 import { ClientOnly, Link, createFileRoute } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
-import { StripeEmbeddedCheckout } from '@/components/StripeEmbeddedCheckout';
+import { StripeHostedCheckout } from '@/components/StripeHostedCheckout';
 import { PaymentTestModeBanner } from '@/components/PaymentTestModeBanner';
 
 export const Route = createFileRoute('/checkout/pro')({
@@ -64,5 +64,5 @@ function AuthenticatedCheckout({ priceId, returnUrl }: { priceId: ProPriceId; re
       </div>
     );
   }
-  return <StripeEmbeddedCheckout priceId={priceId} returnUrl={returnUrl} />;
+  return <StripeHostedCheckout priceId={priceId} returnUrl={returnUrl} />;
 }

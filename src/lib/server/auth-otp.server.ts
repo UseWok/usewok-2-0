@@ -87,10 +87,14 @@ export async function requestEmailCode(email: string) {
 
   const { error } = await publicAuth().auth.signInWithOtp({
     email,
-    options: { shouldCreateUser: true },
+    // Accounts are created with Google only; an email code signs in an existing account.
+    options: { shouldCreateUser: false },
   });
   if (error) {
     await admin().from('email_auth_challenges').update({ consumed_at: now.toISOString() }).eq('id', challenge.id);
+    if (/signups? not allowed|user not found/i.test(error.message)) {
+      throw new AuthHttpError('No account uses this email. Create your account with Google.', 400);
+    }
     const retryAfter = error.status === 429 ? 60 : undefined;
     throw new AuthHttpError(error.message, error.status === 429 ? 429 : 400, retryAfter);
   }

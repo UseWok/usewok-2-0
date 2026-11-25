@@ -11,7 +11,7 @@ type CheckoutInput = {
   environment: StripeEnv;
 };
 
-type CheckoutSessionResult = { clientSecret: string } | { error: string };
+type CheckoutSessionResult = { url: string } | { error: string };
 
 function errorMessage(error: unknown): string {
   const stripeMessage = getStripeErrorMessage(error);
@@ -120,16 +120,23 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
           : { price: stripePrice.id, quantity: 1 }],
         ...(couponId && { discounts: [{ coupon: couponId }] }),
         mode: 'payment',
-        ui_mode: 'embedded_page',
-        return_url: data.returnUrl,
+        // Stripe-hosted page: the only mode that shows the brand icon. Leaving it returns to pricing (no 404).
+        ui_mode: 'hosted_page',
+        success_url: data.returnUrl,
+        cancel_url: `${requestOrigin}/pricing`,
         customer: customerId,
         client_reference_id: context.userId,
         managed_payments: { enabled: true },
-        // Live sessions use the branding saved in the owner's Stripe account as-is.
-        // The test account has none, so it mirrors those live colours.
-        ...(data.environment === 'sandbox' && {
-          branding_settings: { background_color: '#f4f5f7', button_color: '#ffffff', display_name: 'UseWok' },
-        }),
+        // The owner's Stripe branding, applied identically in test and live, with the UseWok logo as icon.
+        branding_settings: {
+          display_name: 'UseWok',
+          background_color: '#2d2f34',
+          button_color: '#1502cf',
+          font_family: 'inter',
+          border_style: 'rounded',
+          icon: { type: 'url', url: 'https://usewok.com/logo.png' },
+        },
+        // Stripe Climate's badge is shown by Stripe itself once Climate is enabled on the account (custom_text is rejected with managed payments).
         metadata: {
           userId: context.userId,
           priceId: data.priceId,
@@ -162,9 +169,9 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
         claimed_at: new Date().toISOString(),
       });
       if (pendingError) throw pendingError;
-      if (!session.client_secret) throw new Error('Stripe did not return a client secret');
+      if (!session.url) throw new Error('Stripe did not return a checkout page');
 
-      return { clientSecret: session.client_secret };
+      return { url: session.url };
     } catch (error) {
       return { error: errorMessage(error) };
     }

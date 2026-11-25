@@ -31,6 +31,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
+import { Route as ApiAccountRouteImport } from './routes/api/account'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
@@ -155,6 +156,11 @@ const AdminPromotionsRoute = AdminPromotionsRouteImport.update({
   path: '/admin/promotions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAccountRoute = ApiAccountRouteImport.update({
+  id: '/api/account',
+  path: '/api/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAiChatRoute = ApiAiChatRouteImport.update({
   id: '/api/ai-chat',
   path: '/api/ai-chat',
@@ -244,6 +250,7 @@ export interface FileRoutesByFullPath {
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -281,6 +288,7 @@ export interface FileRoutesByTo {
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -319,6 +327,7 @@ export interface FileRoutesById {
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
+  '/api/account': typeof ApiAccountRoute
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/contact': typeof ApiContactRoute
   '/api/referral': typeof ApiReferralRoute
@@ -358,6 +367,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
+    | '/api/account'
     | '/api/ai-chat'
     | '/api/contact'
     | '/api/referral'
@@ -395,6 +405,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
+    | '/api/account'
     | '/api/ai-chat'
     | '/api/contact'
     | '/api/referral'
@@ -432,6 +443,7 @@ export interface FileRouteTypes {
     | '/admin/announcements'
     | '/admin/pricing'
     | '/admin/promotions'
+    | '/api/account'
     | '/api/ai-chat'
     | '/api/contact'
     | '/api/referral'
@@ -470,6 +482,7 @@ export interface RootRouteChildren {
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
+  ApiAccountRoute: typeof ApiAccountRoute
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiReferralRoute: typeof ApiReferralRoute
@@ -642,6 +655,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPromotionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/account': {
+      id: '/api/account'
+      path: '/api/account'
+      fullPath: '/api/account'
+      preLoaderRoute: typeof ApiAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/ai-chat': {
       id: '/api/ai-chat'
       path: '/api/ai-chat'
@@ -758,6 +778,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
+  ApiAccountRoute: ApiAccountRoute,
   ApiAiChatRoute: ApiAiChatRoute,
   ApiContactRoute: ApiContactRoute,
   ApiReferralRoute: ApiReferralRoute,

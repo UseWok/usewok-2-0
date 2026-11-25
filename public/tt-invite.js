@@ -28,13 +28,13 @@ function visitor(){var v=ls(VK);if(!v||!/^[a-z0-9]{8,32}$/.test(v)){v=(Math.rand
 function track(ev,plan){var x=get();if(!x)return Promise.resolve();var b={code:x.code,event:ev,visitor:visitor(),lang:lang()};if(plan)b.plan=plan;
   return fetch('/api/referral',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b),keepalive:true}).catch(function(){});}
 window.ttInvite={valid:valid,lang:lang,theme:theme,fromUrl:fromUrl,save:save,get:get,track:track};
-if(/\/invite\.html$/.test(location.pathname))return;
+if(/\/invite(\.html)?$/.test(location.pathname))return;
 
 // ---------- the sign-up journey ----------
 // the sign-up page starts a new account: armed only when it was opened from the invitation
-if(/\/signup\.html$/.test(location.pathname)){var c=fromUrl();if(c&&armed()===c)ss(ARM,JSON.stringify({code:c,at:Date.now()}));else ss(ARM,null);ss('tt-acct-new','1');return;}
+if(/\/signup(\.html)?$/.test(location.pathname)){var c=fromUrl();if(c&&armed()===c)ss(ARM,JSON.stringify({code:c,at:Date.now()}));else ss(ARM,null);ss('tt-acct-new','1');return;}
 // the account is created when onboarding opens after sign-up: it gets its own id, and the invitation only if armed
-if(/\/onboarding\.html$/.test(location.pathname)&&ss('tt-acct-new')){ss('tt-acct-new',null);var id=newId(),ac=armed();ls(AK,id);
+if(/\/onboarding(\.html)?$/.test(location.pathname)&&ss('tt-acct-new')){ss('tt-acct-new',null);var id=newId(),ac=armed();ls(AK,id);
   if(ac){ls(KEY,JSON.stringify({code:ac,at:Date.now(),acct:id}));ss(ARM,null);track('signup');}}
 
 // ---------- prices: monthly only, rounded to the euro ----------
