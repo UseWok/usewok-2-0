@@ -10,10 +10,10 @@ export const Route = createFileRoute('/checkout/return')({
   ),
   head: () => ({
     meta: [
-      { title: 'UseWok Pro — Payment status' },
-      { name: 'description', content: 'Check your UseWok Pro payment and access status.' },
-      { property: 'og:title', content: 'UseWok Pro — Payment status' },
-      { property: 'og:description', content: 'Check your UseWok Pro payment and access status.' },
+      { title: 'UseWok — Payment status' },
+      { name: 'description', content: 'Check your UseWok payment and access status.' },
+      { property: 'og:title', content: 'UseWok — Payment status' },
+      { property: 'og:description', content: 'Check your UseWok payment and access status.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
     ],
@@ -58,7 +58,7 @@ function CheckoutReturnPage() {
           <p className="text-muted-foreground">Stripe reports “{result.paymentStatus}”. Your access will appear as soon as confirmation is recorded.</p>
         </>}
         {result?.status === 'paid' && <>
-          <h1 className="text-2xl font-semibold">Your Pro access is active</h1>
+          <h1 className="text-2xl font-semibold">Your access is active</h1>
           <p className="text-muted-foreground">Your one-time access is confirmed{result.accessEndsAt ? ` until ${new Date(result.accessEndsAt).toLocaleDateString('en-GB')}` : ''}. No automatic renewal was created.</p>
         </>}
         {error && <p role="alert" className="text-destructive">{error}</p>}

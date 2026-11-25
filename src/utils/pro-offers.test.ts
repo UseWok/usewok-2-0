@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRO_OFFERS, proPriceIdForPeriod } from './pro-offers';
+import { PRO_OFFERS, passPriceId, proPriceIdForPeriod } from './pro-offers';
 import { isPaymentsEnvironment } from './payment-environment';
 
 describe('UseWok Pro test offers', () => {
@@ -25,5 +25,16 @@ describe('UseWok Pro test offers', () => {
   it('rejects missing or unknown payment environments', () => {
     expect(isPaymentsEnvironment(undefined)).toBe(false);
     expect(isPaymentsEnvironment('production')).toBe(false);
+  });
+});
+
+describe('Starter and Business passes', () => {
+  it('charge the advertised one-time prices', () => {
+    expect([30, 90, 365].map((p) => PRO_OFFERS[passPriceId('starter', p)].amount)).toEqual([8900, 18900, 49900]);
+    expect([30, 90, 365].map((p) => PRO_OFFERS[passPriceId('business', p)].amount)).toEqual([29900, 62900, 179900]);
+  });
+  it('show the monthly price times the months as reference', () => {
+    expect(PRO_OFFERS.pass_starter_365d.listAmount).toBe(8900 * 12);
+    expect(PRO_OFFERS.pass_business_90d.listAmount).toBe(29900 * 3);
   });
 });

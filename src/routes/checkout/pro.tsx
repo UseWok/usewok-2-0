@@ -1,4 +1,4 @@
-import { proPriceIdForPeriod, type ProPriceId } from '@/utils/pro-offers';
+import { passPriceId, type PassPlan, type ProPriceId } from '@/utils/pro-offers';
 import { useEffect, useState } from 'react';
 import { ClientOnly, Link, createFileRoute } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -6,15 +6,16 @@ import { StripeEmbeddedCheckout } from '@/components/StripeEmbeddedCheckout';
 import { PaymentTestModeBanner } from '@/components/PaymentTestModeBanner';
 
 export const Route = createFileRoute('/checkout/pro')({
-  validateSearch: (search: Record<string, unknown>): { period: 30 | 90 | 365 } => ({
+  validateSearch: (search: Record<string, unknown>): { plan: PassPlan; period: 30 | 90 | 365 } => ({
+    plan: search['plan'] === 'starter' || search['plan'] === 'business' ? search['plan'] : 'pro',
     period: String(search['period']) === '365' ? 365 : String(search['period']) === '90' ? 90 : 30,
   }),
   head: () => ({
     meta: [
-      { title: 'UseWok Pro — Secure checkout' },
-      { name: 'description', content: 'Complete your UseWok Pro purchase with secure embedded checkout.' },
-      { property: 'og:title', content: 'UseWok Pro — Secure checkout' },
-      { property: 'og:description', content: 'Complete your UseWok Pro purchase with secure embedded checkout.' },
+      { title: 'UseWok — Secure checkout' },
+      { name: 'description', content: 'Complete your UseWok pass purchase with secure embedded checkout.' },
+      { property: 'og:title', content: 'UseWok — Secure checkout' },
+      { property: 'og:description', content: 'Complete your UseWok pass purchase with secure embedded checkout.' },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary' },
     ],
@@ -23,8 +24,8 @@ export const Route = createFileRoute('/checkout/pro')({
 });
 
 function ProCheckoutPage() {
-  const { period } = Route.useSearch();
-  const priceId = proPriceIdForPeriod(period);
+  const { plan, period } = Route.useSearch();
+  const priceId = passPriceId(plan, period);
   const returnUrl = typeof window === 'undefined'
     ? ''
     : `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`;

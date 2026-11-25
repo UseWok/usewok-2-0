@@ -129,9 +129,11 @@ if(secs.length){
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role="tab"]');if(b)per(qa('[role="tab"]',b.parentNode).indexOf(b));},true);
   var sv=0;try{sv=+localStorage.getItem('tt-period')||0;}catch(e){}per(sv);
   // Pro "Choose plan" opens the one-time Pro pass for the selected period (30, 90 or 365 days).
-  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!b.closest('[data-testid="billing plan professional"]'))return;
+  // Each plan's "Choose plan" opens its own one-time pass for the selected period (30, 90 or 365 days).
+  d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button'),sec=b&&b.closest('[data-testid^="billing plan "]');if(!sec)return;
+    var plan=WS[sec.getAttribute('data-testid').replace('billing plan ','')];if(!plan)return;
     if(b.closest('[data-testid="billing-period-tabs"]')||!/choose|plan|upgrade/i.test(b.textContent||''))return;
-    e.preventDefault();e.stopImmediatePropagation();window.location.assign('/checkout/pro?period='+[30,90,365][pidx||0]);},true);
+    e.preventDefault();e.stopImmediatePropagation();window.location.assign('/checkout/pro?plan='+plan+'&period='+[30,90,365][pidx||0]);},true);
 }
 
 // ---------- contact sales modal ----------
@@ -203,14 +205,15 @@ window.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal){e.stop
 // Pro checkout follows the period already selected in the existing pricing grid.
 // Every Pro period (30, 90, 365 days) is a one-time pass; other plans keep their original destination.
 qa('[data-pricing=card]').forEach(function(card){
-  if((card.getAttribute('data-pricing-name')||'').toLowerCase()!=='pro')return;
+  var plan=(card.getAttribute('data-pricing-name')||'').toLowerCase();
+  if(plan!=='pro'&&plan!=='starter'&&plan!=='business')return;
   var action=q('a[data-ph-action=start]',card);if(!action)return;
   action.addEventListener('click',function(e){
     var active=q('[data-pricing=button][data-pricing-status=active]');
     var selected=active&&active.getAttribute('data-pricing-name');
     if(selected!=='monthly'&&selected!=='quarterly'&&selected!=='yearly')return;
     e.preventDefault();e.stopImmediatePropagation();
-    window.location.assign('/checkout/pro?period='+(selected==='yearly'?'365':selected==='quarterly'?'90':'30'));
+    window.location.assign('/checkout/pro?plan='+plan+'&period='+(selected==='yearly'?'365':selected==='quarterly'?'90':'30'));
   },true);
 });
 })();
