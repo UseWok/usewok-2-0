@@ -280,14 +280,14 @@ googleButton?.addEventListener("click", async () => {
   busy(googleButton, true, "Connect with Google", "Connecting…");
   try {
     const result = await createLovableAuth().signInWithOAuth("google", {
-      redirect_uri: `${window.location.origin}/signup`,
+      redirect_uri: `${window.location.origin}/auth/callback`,
     });
     if (result.redirected) return;
     if (result.error) throw result.error;
     if (result.tokens) {
       const { error } = await auth().auth.setSession(result.tokens);
       if (error) throw error;
-      window.location.assign("/onboarding");
+      window.location.assign("/auth/callback");
       return;
     }
     throw new Error("No authentication session was returned.");

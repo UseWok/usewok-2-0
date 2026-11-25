@@ -197,16 +197,16 @@ window.addEventListener('click',function(e){var t=e.target.closest&&e.target.clo
 window.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal){e.stopPropagation();close();}},true);
 
 // Pro checkout follows the period already selected in the existing pricing grid.
-// Annual and all other plans keep their original destination.
+// Every Pro period (30, 90, 365 days) is a one-time pass; other plans keep their original destination.
 qa('[data-pricing=card]').forEach(function(card){
   if((card.getAttribute('data-pricing-name')||'').toLowerCase()!=='pro')return;
   var action=q('a[data-ph-action=start]',card);if(!action)return;
   action.addEventListener('click',function(e){
     var active=q('[data-pricing=button][data-pricing-status=active]');
     var selected=active&&active.getAttribute('data-pricing-name');
-    if(selected!=='monthly'&&selected!=='quarterly')return;
+    if(selected!=='monthly'&&selected!=='quarterly'&&selected!=='yearly')return;
     e.preventDefault();e.stopImmediatePropagation();
-    window.location.assign('/checkout/pro?period='+(selected==='quarterly'?'90':'30'));
+    window.location.assign('/checkout/pro?period='+(selected==='yearly'?'365':selected==='quarterly'?'90':'30'));
   },true);
 });
 })();

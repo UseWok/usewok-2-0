@@ -95,9 +95,29 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
       const stripeProduct = await stripe.products.retrieve(productId);
       const customerId = await resolveOrCreateCustomer(stripe, { email, userId: context.userId });
       const purchaseRef = crypto.randomUUID();
+      // Show the reference price struck through with the saving, so the buyer sees list − discount = total.
+      const discount = offer.listAmount - offer.amount;
+      let couponId: string | undefined;
+      if (discount > 0) {
+        couponId = `usewok_${data.priceId}_save_${discount}`;
+        try {
+          await stripe.coupons.retrieve(couponId);
+        } catch {
+          await stripe.coupons.create({
+            id: couponId,
+            amount_off: discount,
+            currency: offer.currency,
+            duration: 'once',
+            name: `Save ${Math.round((discount / offer.listAmount) * 100)}%`,
+          });
+        }
+      }
 
       const session = await stripe.checkout.sessions.create({
-        line_items: [{ price: stripePrice.id, quantity: 1 }],
+        line_items: [discount > 0
+          ? { price_data: { currency: offer.currency, product: productId, unit_amount: offer.listAmount, tax_behavior: stripePrice.tax_behavior ?? undefined }, quantity: 1 }
+          : { price: stripePrice.id, quantity: 1 }],
+        ...(couponId && { discounts: [{ coupon: couponId }] }),
         mode: 'payment',
         ui_mode: 'embedded_page',
         return_url: data.returnUrl,

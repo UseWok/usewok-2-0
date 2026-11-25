@@ -36,6 +36,7 @@ import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
@@ -179,6 +180,11 @@ const ApiTranslateRoute = ApiTranslateRouteImport.update({
   path: '/api/translate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByTo {
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -316,6 +324,7 @@ export interface FileRoutesById {
   '/api/referral': typeof ApiReferralRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -354,6 +363,7 @@ export interface FileRouteTypes {
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/api/referral'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
     | '/checkout/return'
@@ -463,6 +475,7 @@ export interface RootRouteChildren {
   ApiReferralRoute: typeof ApiReferralRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CheckoutProRoute: typeof CheckoutProRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
@@ -664,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTranslateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -743,6 +763,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiReferralRoute: ApiReferralRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,
   ApiTranslateRoute: ApiTranslateRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   BlogSlugRoute: BlogSlugRoute,
   CheckoutProRoute: CheckoutProRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,

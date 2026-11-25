@@ -23,8 +23,7 @@ export default function AuthVisualPreview() {
   const sent = pathname === "/forgot-password" && new URLSearchParams(window.location.search).get("sent") === "1";
   async function google() {
     setNote("");
-    try { sessionStorage.setItem("uw.after-auth", "/workspace"); } catch {}
-    const { error } = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/login" });
+    const { error } = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth/callback" });
     if (error) setNote(error.message || "Google sign-in failed. No session was created.");
   }
   async function signIn() {

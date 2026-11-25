@@ -37,3 +37,5 @@ use the editor.
 - src/styles.css tokens are the original HSL channels used as hsl(var(--x)); why: the original admin/auth Tailwind classes depend on them.
 - Static-page endpoints live at fixed /api/* paths (ai-chat, translate, contact, referral, tools-fetch) because the frozen page scripts call those URLs.
 - The static signup page uses the browser bundle generated from src/public-auth/signup.ts by `bun run build:auth`; OTP and Stripe test logic stay in TanStack server routes/functions so the saved design remains unchanged.
+- Google sign-in (login and signup) returns to /auth/callback, which sends first-session accounts to /onboarding and known accounts to /workspace; why: no bounce through the login page and unknown accounts always onboard.
+- Pro passes (30/90/365 days) are one-time Stripe charges shown as reference price minus a coupon; why: buyers see the real saving in Stripe.

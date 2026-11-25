@@ -1,3 +1,4 @@
+import { proPriceIdForPeriod, type ProPriceId } from '@/utils/pro-offers';
 import { useEffect, useState } from 'react';
 import { ClientOnly, Link, createFileRoute } from '@tanstack/react-router';
 import { supabase } from '@/integrations/supabase/client';
@@ -5,8 +6,8 @@ import { StripeEmbeddedCheckout } from '@/components/StripeEmbeddedCheckout';
 import { PaymentTestModeBanner } from '@/components/PaymentTestModeBanner';
 
 export const Route = createFileRoute('/checkout/pro')({
-  validateSearch: (search: Record<string, unknown>): { period: 30 | 90 } => ({
-    period: search['period'] === 90 || search['period'] === '90' ? 90 : 30,
+  validateSearch: (search: Record<string, unknown>): { period: 30 | 90 | 365 } => ({
+    period: String(search['period']) === '365' ? 365 : String(search['period']) === '90' ? 90 : 30,
   }),
   head: () => ({
     meta: [
@@ -23,7 +24,7 @@ export const Route = createFileRoute('/checkout/pro')({
 
 function ProCheckoutPage() {
   const { period } = Route.useSearch();
-  const priceId = period === 90 ? 'pass_growth_90d' : 'pass_growth_30d';
+  const priceId = proPriceIdForPeriod(period);
   const returnUrl = typeof window === 'undefined'
     ? ''
     : `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`;
@@ -41,7 +42,7 @@ function ProCheckoutPage() {
   );
 }
 
-function AuthenticatedCheckout({ priceId, returnUrl }: { priceId: 'pass_growth_30d' | 'pass_growth_90d'; returnUrl: string }) {
+function AuthenticatedCheckout({ priceId, returnUrl }: { priceId: ProPriceId; returnUrl: string }) {
   const [state, setState] = useState<'loading' | 'anonymous' | 'ready'>('loading');
 
   useEffect(() => {

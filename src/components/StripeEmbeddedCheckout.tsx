@@ -3,7 +3,7 @@ import { getStripe, getStripeEnvironment } from '@/lib/stripe';
 import { createCheckoutSession } from '@/utils/payments.functions';
 
 interface StripeEmbeddedCheckoutProps {
-  priceId: 'pass_growth_30d' | 'pass_growth_90d';
+  priceId: import('@/utils/pro-offers').ProPriceId;
   returnUrl: string;
 }
 

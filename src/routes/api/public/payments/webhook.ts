@@ -36,7 +36,8 @@ async function fulfillCheckout(session: any, env: StripeEnv) {
   const priceId = text(session.metadata?.priceId);
   if (!userId || userId !== pending.claimed_by_user_id) throw new Error('Checkout account mismatch');
   if (!priceId || priceId !== pending.plan_id) throw new Error('Checkout price mismatch');
-  if (session.amount_total !== pending.amount_total || session.currency !== pending.currency) throw new Error('Checkout amount mismatch');
+  const netBeforeTax = (session.amount_subtotal ?? 0) - (session.total_details?.amount_discount ?? 0);
+  if (netBeforeTax !== pending.amount_total || session.currency !== pending.currency) throw new Error('Checkout amount mismatch');
 
   const { data: product, error: productError } = await getSupabase()
     .from('products')
