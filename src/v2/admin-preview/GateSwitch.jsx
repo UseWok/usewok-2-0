@@ -11,8 +11,8 @@ export default function GateSwitch() {
   const set = async (v) => {
     const prev = on;
     setOn(v);
-    const { error } = await supabase.from("site_gate").update({ coming_soon: v, updated_at: new Date().toISOString() }).eq("id", 1);
-    if (error) { setOn(prev); toast.error("Modification impossible"); return; }
+    const { data, error } = await supabase.from("site_gate").update({ coming_soon: v, updated_at: new Date().toISOString() }).eq("id", 1).select("coming_soon").maybeSingle();
+    if (error || !data || data.coming_soon !== v) { setOn(prev); toast.error("Modification impossible"); return; }
     toast.success(v ? "Accès bloqué : page « Bientôt disponible » active" : "Accès ouvert à tous");
   };
   return (

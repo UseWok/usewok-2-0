@@ -87,3 +87,13 @@
 - [x] Workspace micro-refinements (point 6)
 - [ ] Workspace load/session performance pass (point 4) — still to do
 - [ ] Six-digit OTP — waits on owner setting Email OTP length = 6
+
+## Briefs 26 Nov 15:20 (corrections, AI Strategist, Workspace navigation)
+- [x] Support welcome header: rounded logo + "UseWok"
+- [x] Onboarding button: spinner only, centered, no text
+- [x] Coming Soon admin switch: save now confirmed against Cloud (silent RLS no-op detected)
+- [ ] Legacy interface flash on chat/onboarding (root cause)
+- [ ] Home/Explorer extraction audit; competitor detection; genuine competitor logos & mini charts
+- [ ] AI Strategist: header, Human Review policies (Cloud + server), personalized Calendar, 40/60 strategy, one-time agent animation, month animations
+- [ ] Settings → Customize competitor selection with pack limits
+- [ ] Workspace route recovery, session restore, Stripe cancel return <500 ms with measured timings
