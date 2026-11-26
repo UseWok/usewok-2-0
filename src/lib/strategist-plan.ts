@@ -14,7 +14,7 @@ export function rankOpportunities(rows: ScanRow[], brand: string): Opportunity[]
   const by = new Map<string, Opportunity>();
   for (const r of rows) {
     if (r.status !== 'ok') continue;
-    const q = String(r.prompt ?? '').split('\n')[0].trim();
+    const q = (String(r.prompt ?? '').split('\n')[0] ?? '').trim();
     if (!q) continue;
     const rival = r.competitor_domain && r.competitor_domain !== brand ? String(r.competitor_domain) : null;
     const mentioned = r.mentions_brand === true;

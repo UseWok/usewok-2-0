@@ -13,6 +13,6 @@ describe('strategist plan', () => {
       { prompt: 'C?', status: 'failed', mentions_brand: false },
     ], 'usewok.com');
     expect(r.map((o) => o.q)).toEqual(['B?', 'A?']);
-    expect(r[0].rival).toBe('semrush.com');
+    expect(r[0]?.rival).toBe('semrush.com');
   });
 });
