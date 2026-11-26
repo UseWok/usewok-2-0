@@ -5,8 +5,9 @@
 - [x] Disposable account/workspace deletion: ownership and confirmation rejected, active packs stopped, financial records retained, support job removed, deleted token 401 and workspace URL 404
 - [x] Cloud onboarding resumes after refresh, completion persists; customer routes and operations remain closed independently of Coming Soon
 - [x] English default and explicit language persistence; workspace menu and purchase-button changes only, frozen snapshots byte-identical
-- [x] Browser/session/deletion/onboarding and Stripe sandbox promotion verified; final card-payment fulfillment remains unverified
-- [ ] OTP length 6 — hosted setting unavailable to agent; identify exact required owner action
+- [x] Stripe card 4242 payment completed in browser: EUR 169 paid, event processed, order/payment stored, 30-day pack confirmed in return UI; customer Workspace remains closed
+- [x] OTP length 6 confirmed by real provider output; six-digit verification and session creation passed through UI using provider-generated test token and internal auth transport; reused code rejected; two invisible signup wiring blockers corrected
+- [ ] Real inbox OTP delivery remains unverified: no inbox access and no managed delivery log for disposable recipient; generated provider token verification is not a received-email test
 - [x] Public pages, blog and assets
 - [x] Lovable Cloud; roles + admin drafts tables
 - [x] Login / forgot / reset screens on Cloud auth
@@ -17,7 +18,7 @@
 - [x] Stripe Pro passes: 169 EUR / 30 days, 349 EUR / 90 days, 999 EUR / 1 year (one-time, saving shown), no renewal; embedded checkout and signed webhook with idempotent entitlement + refund; test and live environments accepted; go-live steps complete
 - [ ] Live Stripe app webhook is missing: edit_webhook and rotate_webhook_secret both report no live registration; live payment confirmation cannot be claimed working until provisioning is restored
 - [ ] Publish the live-enabled checkout with user approval; no publish performed
-- [ ] Complete one manual preview card payment: Stripe ignores automated submit clicks, so end-to-end card confirmation remains unverified
+- [x] Complete preview card payment: 26 Nov browser 4242 succeeded, return page and Cloud order/payment/event verified in sandbox
 - [ ] Workspace analytics content (Explorer, Defense, Strategist) still the saved snapshot — owner said later
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key

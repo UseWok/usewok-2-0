@@ -28,6 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Saved-page browser bundles use IIFE format and the shared browser auth configuration; why: avoid global dependency collisions and inaccessible server-only auth URLs.
+- Saved HTML connect-src permits the configured HTTPS auth origin only; why: session installation must reach auth without broadly relaxing the frozen page security policy.
 
 ## UseWok migration
 - Public pages are the user's own saved HTML in public/*.html, served at clean URLs by thin server routes via src/lib/static-page.ts; why: preserves the original design byte-for-byte.
