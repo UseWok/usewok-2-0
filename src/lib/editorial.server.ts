@@ -12,7 +12,7 @@ const LINK_REL = new Set(["nofollow", "sponsored", "ugc", "noopener", "noreferre
 
 // Allow-list of the formatting the editor produces; scripts, styles and event handlers never survive.
 export function cleanBody(html: string, sponsored: boolean): string {
-  return sanitizeHtml(html, {
+  return blogTables(sanitizeHtml(html, {
     allowedTags: ["h2", "h3", "h4", "h5", "h6", "p", "br", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "code", "pre", "hr",
       "table", "thead", "tbody", "tr", "th", "td", "img", "figure", "figcaption"],
     allowedAttributes: { a: ["href", "target", "rel", "title"], img: ["src", "alt", "width", "height", "loading"], th: ["colspan", "rowspan"], td: ["colspan", "rowspan"], "*": ["id"] },
@@ -30,6 +30,23 @@ export function cleanBody(html: string, sponsored: boolean): string {
         return { tagName: "a", attribs: out };
       },
     },
+  }));
+}
+
+/** Gives editor tables the blog's own table design: rounded card, header row, bold first column, row hover. */
+export function blogTables(html: string): string {
+  return html.replace(/<table>([\s\S]*?)<\/table>/g, (_m, inner: string) => {
+    let rows = [...inner.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((r) => r[1]!.replace(/<(t[hd])([^>]*)>\s*<p>([\s\S]*?)<\/p>\s*<\/\1>/g, '<$1$2>$3</$1>'));
+    if (!rows.length) return '';
+    const cell = /<(t[hd])([^>]*)>([\s\S]*?)<\/\1>/g;
+    const cols = Math.max(...rows.map((r) => (r.match(/<t[hd][\s>]/g) || []).length));
+    const head = rows[0]!.includes('<th') ? rows.shift()! : null;
+    const thead = head ? '<thead><tr>' + head.replace(cell, (_x, _t, a, c) => `<th scope="col"${a}>${c}</th>`) + '</tr></thead>' : '';
+    const tbody = '<tbody>' + rows.map((r) => {
+      let i = 0;
+      return '<tr>' + r.replace(cell, (_x, _t, a, c) => (i++ === 0 ? `<th scope="row"${a}>${c}</th>` : `<td${a}>${c}</td>`)) + '</tr>';
+    }).join('') + '</tbody>';
+    return `<div data-table="wrap" data-table-cols="${cols}"><div data-table="scroll" tabindex="0"><table data-table="table">${thead}${tbody}</table></div></div>`;
   });
 }
 

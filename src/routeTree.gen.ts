@@ -44,6 +44,7 @@ import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiCreditsRouteImport } from './routes/api/credits'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiGifsRouteImport } from './routes/api/gifs'
 import { Route as ApiHomeMetricsRouteImport } from './routes/api/home-metrics'
@@ -252,6 +253,11 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCreditsRoute = ApiCreditsRouteImport.update({
+  id: '/api/credits',
+  path: '/api/credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiGateRoute = ApiGateRouteImport.update({
   id: '/api/gate',
   path: '/api/gate',
@@ -451,6 +457,7 @@ export interface FileRoutesByFullPath {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/credits': typeof ApiCreditsRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -520,6 +527,7 @@ export interface FileRoutesByTo {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/credits': typeof ApiCreditsRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -590,6 +598,7 @@ export interface FileRoutesById {
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
+  '/api/credits': typeof ApiCreditsRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -661,6 +670,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/credits'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -730,6 +740,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/credits'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -799,6 +810,7 @@ export interface FileRouteTypes {
     | '/api/ai-chats'
     | '/api/checkout'
     | '/api/contact'
+    | '/api/credits'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -869,6 +881,7 @@ export interface RootRouteChildren {
   ApiAiChatsRoute: typeof ApiAiChatsRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
+  ApiCreditsRoute: typeof ApiCreditsRoute
   ApiGateRoute: typeof ApiGateRoute
   ApiGifsRoute: typeof ApiGifsRoute
   ApiHomeMetricsRoute: typeof ApiHomeMetricsRoute
@@ -1149,6 +1162,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/credits': {
+      id: '/api/credits'
+      path: '/api/credits'
+      fullPath: '/api/credits'
+      preLoaderRoute: typeof ApiCreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/gate': {
       id: '/api/gate'
       path: '/api/gate'
@@ -1425,6 +1445,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiChatsRoute: ApiAiChatsRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
+  ApiCreditsRoute: ApiCreditsRoute,
   ApiGateRoute: ApiGateRoute,
   ApiGifsRoute: ApiGifsRoute,
   ApiHomeMetricsRoute: ApiHomeMetricsRoute,

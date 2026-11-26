@@ -8,11 +8,10 @@ describe('Stripe checkout presentation', () => {
   it('preserves pack/referral discounts without incompatible promotion-code configuration', () => {
     expect(checkoutDiscountOptions('friend10')).toEqual({ discounts: [{ coupon: 'friend10' }] });
   });
-  it('offers card, Link and the requested methods, without Klarna or Amazon Pay', () => {
+  it('offers card, Link and the requested methods, without Klarna, Amazon Pay or PayPal', () => {
     expect([...CHECKOUT_PAYMENT_METHODS]).toEqual([
       'card',
       'link',
-      'paypal',
       'revolut_pay',
       'pay_by_bank',
     ]);
