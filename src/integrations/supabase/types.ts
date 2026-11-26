@@ -1179,6 +1179,16 @@ export type Database = {
     }
     Functions: {
       account_session_active: { Args: never; Returns: boolean }
+      account_sessions: {
+        Args: { _user: string }
+        Returns: {
+          id: string
+          ip: string
+          last_activity: string
+          not_after: string
+          user_agent: string
+        }[]
+      }
       ai_credit_balance: {
         Args: { _allowance: number; _workspace: string }
         Returns: number

@@ -60,6 +60,7 @@ import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
 import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/deletion'
+import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
@@ -325,6 +326,11 @@ const ApiAccountDeletionRoute = ApiAccountDeletionRouteImport.update({
   path: '/deletion',
   getParentRoute: () => ApiAccountRoute,
 } as any)
+const ApiAccountSessionsRoute = ApiAccountSessionsRouteImport.update({
+  id: '/sessions',
+  path: '/sessions',
+  getParentRoute: () => ApiAccountRoute,
+} as any)
 const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
   id: '/api/admin/articles',
   path: '/api/admin/articles',
@@ -426,6 +432,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
+  '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -488,6 +495,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
+  '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -551,6 +559,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
+  '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -615,6 +624,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/blog/'
     | '/api/account/deletion'
+    | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -677,6 +687,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog'
     | '/api/account/deletion'
+    | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -739,6 +750,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/blog/'
     | '/api/account/deletion'
+    | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -1171,6 +1183,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAccountDeletionRouteImport
       parentRoute: typeof ApiAccountRoute
     }
+    '/api/account/sessions': {
+      id: '/api/account/sessions'
+      path: '/sessions'
+      fullPath: '/api/account/sessions'
+      preLoaderRoute: typeof ApiAccountSessionsRouteImport
+      parentRoute: typeof ApiAccountRoute
+    }
     '/api/admin/articles': {
       id: '/api/admin/articles'
       path: '/api/admin/articles'
@@ -1239,10 +1258,12 @@ declare module '@tanstack/react-router' {
 
 interface ApiAccountRouteChildren {
   ApiAccountDeletionRoute: typeof ApiAccountDeletionRoute
+  ApiAccountSessionsRoute: typeof ApiAccountSessionsRoute
 }
 
 const ApiAccountRouteChildren: ApiAccountRouteChildren = {
   ApiAccountDeletionRoute: ApiAccountDeletionRoute,
+  ApiAccountSessionsRoute: ApiAccountSessionsRoute,
 }
 
 const ApiAccountRouteWithChildren = ApiAccountRoute._addFileChildren(
