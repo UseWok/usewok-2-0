@@ -93,7 +93,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
             reauthentication: {
               subject: 'Your verification code',
               render: (data) =>
-                React.createElement(ReauthenticationEmail, { token: data.token ?? '' }),
+                React.createElement(ReauthenticationEmail, { token: pickCode(data) }),
             },
           },
         })
