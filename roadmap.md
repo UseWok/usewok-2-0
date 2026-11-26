@@ -45,3 +45,10 @@
 - [x] Apply uploaded recovery and verification emails; dynamic clickable recipient, provider-token mapping tested; both previews captured
 - [ ] Complete real inbox signup/code and recovery check — no inbox access; provider-token mapping tests pass, server enforces 10-minute signup codes; unlimited free usage not guaranteed
 - [x] Workspace waits for DOM and visible assets instead of hidden support frames; prefetch starts at pack selection; signed-in local reveal checked at 3.53 s, real Stripe return not exercised
+
+## Four improvements (26 Nov, uploaded brief)
+- [ ] Measure and optimize website/workspace loading without changing the design
+- [ ] Verify and fix six-digit email OTP end to end, including invalid codes and resend
+- [ ] Admin reply identities: Antoine Valton — Founder using "antoine le vrai founder.png", and UseWok Team with the official logo; persist per message
+- [ ] Working GIF search/send/receive/persistence and large standalone emojis in admin and customer chat
+- [ ] Run build, browser and backend checks; do not publish
