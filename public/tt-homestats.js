@@ -158,7 +158,7 @@ function load(){
  Promise.resolve().then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
   if(!token||!String(token).trim()||controller.signal.aborted)throw new Error('Unavailable');
   return fetch('/api/home-metrics',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:controller.signal});
- }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);});
+ }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;window.ttHomeMetrics=payload;d.dispatchEvent(new CustomEvent('tt-home-metrics',{detail:payload}));render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);});
 }
 load();
 })();

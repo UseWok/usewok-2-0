@@ -65,8 +65,12 @@ export const Route = createFileRoute("/api/account")({
           const { data: row } = await c.admin.from("profiles").select("workspace_id").eq("id", c.user.id).maybeSingle();
           workspaceId = row?.workspace_id ?? "";
         }
-        const avatar = await inlineAvatar(profile?.avatar_url || meta["avatar_url"] || meta["picture"]);
-        return Response.json({ name, email, avatar, username, workspace: workspaceTitle(email), workspaceId }, { headers: noStore });
+        const [avatar, workspaceResult] = await Promise.all([
+          inlineAvatar(profile?.avatar_url || meta["avatar_url"] || meta["picture"]),
+          workspaceId ? c.admin.from("organizations").select("name, slug").eq("id", workspaceId).eq("customer_owner_id", c.user.id).maybeSingle() : Promise.resolve({ data: null }),
+        ]);
+        const workspace = workspaceResult.data;
+        return Response.json({ name, email, avatar, username, workspace: workspace?.name || workspaceTitle(email), workspaceId, workspaceSlug: workspace?.slug || workspaceId }, { headers: noStore });
       },
       POST: async ({ request }) => {
         const c = await caller(request);

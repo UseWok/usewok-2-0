@@ -60,7 +60,7 @@ fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no
   ls('tt-profile-cache',JSON.stringify({id:uid,name:n,avatar:p.avatar||'',username:p.username||''}));
   if(p.username&&!ls('tt-username')){ls('tt-username',p.username);var ui=d.querySelector('#settings-profile-username input');if(ui&&!ui.value){ui.value=p.username;ui.dispatchEvent(new Event('input',{bubbles:true}));}}
   if(old===null||old===(cache.avatar||''))ls('tt-avatar',p.avatar||'');
-  if(UU.test(p.workspaceId||'')){ls('tt-wsid',p.workspaceId);var fix=function(L){var c=false;(L||[]).forEach(function(w){if(w.id===wsId&&w.slug!==p.workspaceId){w.slug=p.workspaceId;c=true;}});return c;};
+  if(UU.test(p.workspaceId||'')){ls('tt-wsid',p.workspaceId);var nextSlug=p.workspaceSlug||p.workspaceId,nextName=String(p.workspace||'').trim();var fix=function(L){var c=false;(L||[]).forEach(function(w){if(w.id===wsId){if(w.slug!==nextSlug){w.slug=nextSlug;c=true;}if(nextName&&w.name!==nextName){w.name=nextName;c=true;}}});return c;};
     if(window.ttWS&&ttWS.list){if(fix(ttWS.list()))try{ttWS.save();}catch(e){}}else{var W=null;try{W=JSON.parse(ls('tt-ws')||'null');}catch(e){}if(W&&fix(W.list))ls('tt-ws',JSON.stringify(W));}
     if(window.ttLangUrl)ttLangUrl();}
   if(n!==name){name=n;ls('tt-display-name',n);}

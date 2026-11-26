@@ -389,6 +389,7 @@ export type Database = {
           needs_review: boolean
           questionnaire_answers: Json
           selected_social_networks: string[]
+          slug: string | null
           updated_at: string
           website_url: string | null
         }
@@ -408,6 +409,7 @@ export type Database = {
           needs_review?: boolean
           questionnaire_answers?: Json
           selected_social_networks?: string[]
+          slug?: string | null
           updated_at?: string
           website_url?: string | null
         }
@@ -427,6 +429,7 @@ export type Database = {
           needs_review?: boolean
           questionnaire_answers?: Json
           selected_social_networks?: string[]
+          slug?: string | null
           updated_at?: string
           website_url?: string | null
         }

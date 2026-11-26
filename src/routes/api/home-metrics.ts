@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { accountAccess, accountCaller, PRIVATE_HEADERS } from '@/lib/account-access.server';
 import { buildHomeMetrics } from '@/lib/server/home-metrics.server';
+import { buildHomeInsights } from '@/lib/server/home-insights.server';
 import { activePack } from '@/lib/server/credits.server';
 import { domainOf, latestRun } from '@/lib/server/scan.server';
 import { PACK_COMPETITORS } from '@/lib/entitlements';
@@ -50,11 +51,12 @@ export const Route = createFileRoute('/api/home-metrics')({
           .filter((d: any) => d !== brandId)
           .slice(0, PACK_COMPETITORS[pack]) as string[];
 
-        return Response.json(buildHomeMetrics(observations, {
+        const metrics = buildHomeMetrics(observations, {
           workspaceId, brandId, brandDomain: brandId,
           brandName: String(c.profile.display_name ?? ''),
           competitorIds: tracked, pack, status: STATUS[run?.status ?? 'missing'] ?? 'empty',
-        }), { headers: PRIVATE_HEADERS });
+        });
+        return Response.json({ ...metrics, insights: buildHomeInsights(rows ?? [], brandId) }, { headers: PRIVATE_HEADERS });
       },
     },
   },

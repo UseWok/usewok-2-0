@@ -49,8 +49,8 @@ function skeleton(o){var c='';for(var i=0;i<35;i++)c+='<div class="h-44 space-y-
   return '<section class="overflow-hidden rounded-card border border-border bg-card" data-testid="content calendar skeleton" aria-busy=true>'+
     header(o,'<div data-slot=skeleton aria-hidden=true class="rounded-md '+SK+' h-4 w-24"></div>')+'<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 t-skeleton-wave">'+c+'</div></section>';}
 // the platform list, in the dark glass of the component's select
-function popup(opts,cur){return '<div class="tt-cal-pop" role=presentation><div class="'+POP+'" data-slot=select-content><div role=listbox class="scroll-my-1 p-1 base-ui-disable-scrollbar">'+opts.map(function(p){var on=p.k===cur;
+function popup(opts,cur){return '<div class="tt-cal-pop" role=presentation><div class="'+POP+'" data-slot=select-content><div role=listbox class="scroll-my-1 base-ui-disable-scrollbar">'+opts.map(function(p){var on=p.k===cur;
   return '<div role=option aria-selected='+on+(on?' data-selected':'')+' tabindex=-1 data-slot=select-item data-cal-opt="'+p.k+'" class="'+ITEM+'"><div class="flex flex-1 shrink-0 items-center gap-1.5 whitespace-nowrap">'+(p.src?tile(p.src,p.n.slice(0,2).toUpperCase()):'')+esc(p.n)+'</div>'+
-    (p.sub?'<span class="ml-3 flex size-4 items-center justify-center opacity-60" aria-hidden=true style="rotate:-90deg">'+I.chev+'</span>':'')+'<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center" data-tick aria-hidden=true>'+I.tick+'</span></div>';}).join('')+'</div></div></div>';}
+    (p.sub?'<span class="ml-auto flex size-3.5 items-center justify-center opacity-60" aria-hidden=true>'+I.next+'</span>':'')+'</div>';}).join('')+'</div></div></div>';}
 window.ttStCal={section:section,skeleton:skeleton,popup:popup};
 })();

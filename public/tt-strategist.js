@@ -9,7 +9,7 @@ var M=ttStData.meta,WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],D,last=null,r
 // Human Review policy: saved in the cloud per account; manual approval until the customer consents to automatic publishing
 var POL={mode:'manual',review_hours:48},PL={manual:'Manual approval',window:'Review window',autopilot:'Full autopilot'};
 function tok(){return Promise.resolve(typeof window.ttToken==='function'?window.ttToken():null);}
-function polLabel(){return 'Human Review';}
+function polLabel(){return PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'');}
 tok().then(function(t){if(!t)return;return fetch('/api/strategist/policy',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){if(v&&v.mode){POL=v;if(D)setReview(v.mode!=='autopilot',true);}});}).catch(function(){});
 var PLAY='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" data-icon=inline-start><path d="M5.5 3.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L6.7 2.9a.8.8 0 0 0-1.2.7z"/></svg>';
 var BTN='group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--press-dur)] ease-[var(--press-ease)] outline-none select-none focus-visible:!shadow-none motion-safe:active:scale-[var(--press-scale)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 bg-background hover:bg-secondary hover:text-secondary-foreground dark:bg-secondary shadow-control hover:shadow-affordance-raised-hover active:shadow-affordance-press h-control-sm gap-1 rounded-md px-2.5 text-caption has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*=\'size-\'])]:size-3.5';
@@ -95,42 +95,40 @@ function setTab(){if(!hd)return;[].forEach.call(hd.querySelectorAll('[data-st-ta
 var list=null;
 var sub=null;function closeSub(){if(!sub)return;var l=sub;sub=null;l.removeAttribute('data-open');setTimeout(function(){l.remove();},160);}
 function closeList(){closeSub();if(!list)return;var l=list;list=null;l.removeAttribute('data-open');[].forEach.call(root.querySelectorAll('[data-cal=filter],[data-cal=review]'),function(t){t.setAttribute('aria-expanded','false');});setTimeout(function(){l.remove();},160);}
-function mkPop(opt,cur){var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,cur);var l=w.firstChild;d.body.appendChild(l);
+function mkPop(opt,cur,isSub){var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,cur);var l=w.firstChild;if(isSub)l.setAttribute('data-sub','');d.body.appendChild(l);
   l.addEventListener('pointermove',function(e){var o=e.target.closest('[data-cal-opt]');[].forEach.call(l.querySelectorAll('[data-cal-opt]'),function(x){x.toggleAttribute('data-highlighted',x===o);});});
   l.addEventListener('pointerleave',function(){[].forEach.call(l.querySelectorAll('[data-highlighted]'),function(x){x.removeAttribute('data-highlighted');});});
   requestAnimationFrame(function(){l.setAttribute('data-open','');});return l;}
 function openReview(t){closeList();list=mkPop([{k:'manual',n:PL.manual},{k:'window',n:PL.window+(POL.mode==='window'?' · '+POL.review_hours+'h':''),sub:1},{k:'autopilot',n:PL.autopilot}],POL.mode);
   var r=t.getBoundingClientRect(),pw=Math.max(r.width,list.offsetWidth);list.style.minWidth=r.width+'px';
   list.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+'px';list.style.top=(r.bottom+4)+'px';t.setAttribute('aria-expanded','true');
+  list.addEventListener('pointerover',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;if(o.getAttribute('data-cal-opt')==='window')openHours(o);else closeSub();});
   list.addEventListener('click',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;var k=o.getAttribute('data-cal-opt');
     if(k==='window'){openHours(o);return;}savePolicy(k,POL.review_hours);});}
 // the review window's durations open beside it, like the profile menu's submenus
-function openHours(o){closeSub();var l=list;sub=mkPop([{k:'24',n:'24 hours'},{k:'48',n:'48 hours (recommended)'},{k:'72',n:'72 hours'}],POL.mode==='window'?String(POL.review_hours):'');
+function openHours(o){if(sub)return;closeSub();var l=list;sub=mkPop([{k:'24',n:'24 hours'},{k:'48',n:'48 hours'},{k:'72',n:'72 hours'}],POL.mode==='window'?String(POL.review_hours):'',true);
   var r=o.getBoundingClientRect(),w=sub.offsetWidth,x=r.right+6;if(x+w>innerWidth-8)x=Math.max(8,r.left-w-6);sub.style.left=x+'px';sub.style.top=Math.min(innerHeight-sub.offsetHeight-8,r.top-4)+'px';
   sub.addEventListener('click',function(e){var p=e.target.closest('[data-cal-opt]');if(p)savePolicy('window',+p.getAttribute('data-cal-opt'));});}
 function savePolicy(mode,hours){closeList();if(mode===POL.mode&&(mode!=='window'||hours===POL.review_hours))return;
-  // automatic publishing only with the customer's explicit consent
-  if(mode!=='manual'&&!confirm(mode==='window'?'Allow UseWok to publish content automatically '+hours+' hours after it is ready for review, unless you request changes, reject it or pause publishing?':'Allow UseWok to publish scheduled content automatically after the mandatory quality checks, without your approval?'))return;
+  // The explicit menu selection is the customer's consent; no extra confirmation dialog.
   tok().then(function(t){if(!t)throw new Error('Please sign in again.');return fetch('/api/strategist/policy',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({mode:mode,review_hours:hours,consent:mode!=='manual'})});})
     .then(function(r){return r.json().then(function(v){if(!r.ok)throw new Error(v.error||'Unable to save');return v;});})
     .then(function(v){POL=v;setReview(v.mode!=='autopilot');var b=root.querySelector('[data-cal=review]>span');if(b)b.textContent=polLabel();window.ttSP&&ttSP.toast(PL[v.mode]+(v.mode==='window'?' · '+v.review_hours+'h':'')+' saved');})
     .catch(function(e){alert(e.message);});}
-function openList(t){var opt=[{k:'all',n:KL.all},{k:'articles',n:KL.articles},{k:'posts',n:KL.posts}];
-  var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,kind);list=w.firstChild;d.body.appendChild(list);
+function openList(t){var opt=[{k:'all',n:KL.all},{k:'articles',n:KL.articles},{k:'posts',n:KL.posts}];list=mkPop(opt,kind);
   var r=t.getBoundingClientRect(),pw=Math.max(r.width,list.offsetWidth);list.style.minWidth=r.width+'px';
   list.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+'px';list.style.top=(r.bottom+4)+'px';t.setAttribute('aria-expanded','true');
-  requestAnimationFrame(function(){if(list)list.setAttribute('data-open','');});
-  list.addEventListener('pointermove',function(e){var o=e.target.closest('[data-cal-opt]');[].forEach.call(list.querySelectorAll('[data-cal-opt]'),function(x){x.toggleAttribute('data-highlighted',x===o);});});
-  list.addEventListener('pointerleave',function(){[].forEach.call(list.querySelectorAll('[data-highlighted]'),function(x){x.removeAttribute('data-highlighted');});});
   list.addEventListener('click',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;kind=o.getAttribute('data-cal-opt');closeList();ttStAnim.stop();applyFilter();});}
 addEventListener('keydown',function(e){if(!list)return;var L=sub||list,o=[].slice.call(L.querySelectorAll('[data-cal-opt]')),h=L.querySelector('[data-highlighted]'),i=o.indexOf(h);
   if(e.key==='Escape'){closeList();return;}
+  if(e.key==='ArrowRight'&&h&&h.getAttribute('data-cal-opt')==='window'){e.preventDefault();openHours(h);return;}
+  if(e.key==='ArrowLeft'&&sub){e.preventDefault();closeSub();return;}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:o.length-1)+(i<0&&e.key==='ArrowUp'?1:0))%o.length;o.forEach(function(x,k){x.toggleAttribute('data-highlighted',k===i);});}
   if(e.key==='Enter'&&h){e.preventDefault();h.click();}});
 addEventListener('pointerdown',function(e){if(list&&!list.contains(e.target)&&!(sub&&sub.contains(e.target))&&!e.target.closest('[data-cal=filter],[data-cal=review]'))closeList();});
 addEventListener('scroll',closeList,true);addEventListener('resize',closeList);
 
-function setReview(on,quiet){review=on;var hd2=root.querySelector('.tt-st-pop__h b');if(hd2)hd2.textContent=PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'');
+function setReview(on,quiet){review=on;var trigger=root.querySelector('[data-cal=review]>span');if(trigger)trigger.textContent=polLabel();var hd2=root.querySelector('.tt-st-pop__h b');if(hd2)hd2.textContent=polLabel();
   // the status dots change one after the other, like a wave across the month
   var k=0;D.items.forEach(function(it){var b=root.querySelector('[data-i="'+it.i+'"]');if(!b)return;var v=st(it);if(!it.pub)b.style.setProperty('--d',(k++)*14+'ms');b.setAttribute('data-s',v);b.querySelector('.tt-st-dot').title=STL[v];});
   var sm=root.querySelector('.tt-st-kp');if(sm)sm.innerHTML=strip();

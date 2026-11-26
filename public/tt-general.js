@@ -31,11 +31,13 @@ var st=d.createElement('style');st.textContent=
 '[data-tt-ini]{display:grid!important;place-items:center!important;background:#efeafe!important;background-image:none!important;color:#6d3fe0!important;font-weight:700!important;letter-spacing:-.01em;text-align:center}'+
 'html.dark [data-tt-ini],.surface-inverted [data-tt-ini],#tt-ws-sub [data-tt-ini]{background:rgb(139 108 255/.24)!important;color:#cbbdff!important}'+
 // no more blurring of names or emails: the setting is gone
-'#settings-general-hide-personal-information{display:none!important}';
+'#settings-general-hide-personal-information{display:none!important}'+
+'.tt-inline-spin{display:inline-block;width:12px;height:12px;box-sizing:border-box;border:1.5px solid color-mix(in oklch,var(--muted-foreground) 28%,transparent);border-top-color:var(--foreground);border-radius:50%;animation:ttInlineSpin .7s linear infinite;vertical-align:-2px;margin-right:6px}'+
+'@keyframes ttInlineSpin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.tt-inline-spin{animation-duration:1.4s}}';
 d.head.appendChild(st);
 
 // ---------- status line under an input ----------
-function msg(i,t,bad){var s=i.parentNode.querySelector('[role="status"]');if(!s)return;s.textContent=t||'';s.classList.add('text-caption');
+function msg(i,t,bad){var s=i.parentNode.querySelector('[role="status"]');if(!s)return;s.textContent=t||'';s.style.opacity=t?'1':'0';s.classList.add('text-caption');
   s.classList.toggle('text-destructive',!!bad);s.classList.toggle('text-muted-foreground',!bad);
   if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');clearTimeout(i.__t);if(t&&!bad)i.__t=setTimeout(function(){s.textContent='';},2000);}
 
@@ -65,9 +67,20 @@ addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[
 var tIn=q('#settings-general-workspace-name input',P),sIn=q('#settings-general-workspace-slug input',P),sDesc=q('#settings-general-workspace-slug label',P).parentNode.querySelector('p');
 sIn.setAttribute('maxlength','48');tIn.setAttribute('maxlength','64');
 function url(){sDesc.textContent='app.usewok.io/'+(sIn.value||ttWS.cur().slug);}
-function saveT(){var w=ttWS.cur(),v=tIn.value.trim();if(!v){msg(tIn,'Title is required.',1);return;}tIn.value=v;msg(tIn,'');if(v===w.name)return;w.name=v;ttWS.save();renderLogo();msg(tIn,'Saved');}
-function vS(){var v=sIn.value;if(v.length<3){msg(sIn,'At least 3 characters.',1);return false;}if(ttWS.taken(v,ttWS.cur().id)){msg(sIn,'This slug is already used.',1);return false;}msg(sIn,'');return true;}
-function saveS(){var w=ttWS.cur();sIn.value=sIn.value.replace(/^-+|-+$/g,'');url();if(!vS())return;if(sIn.value===w.slug)return;w.slug=sIn.value;ttWS.save();msg(sIn,'Saved');}
+function busy(i,on,label){i.readOnly=on;i.setAttribute('aria-busy',on?'true':'false');var status=i.parentNode.querySelector('[role="status"]');if(on&&status)status.innerHTML='<span class="tt-inline-spin" aria-hidden="true"></span>'+label;}
+function errorText(e){return e.message==='slug_taken'?'This slug is already used.':e.message==='slug_reserved'?'This slug is reserved.':e.message==='invalid'?'Use 3–48 lowercase letters, numbers and hyphens.':'Unable to save. Please try again.';}
+function saveField(i,kind){if(i.__saving)return;var w=ttWS.cur(),isTitle=kind==='name',v=i.value.trim();if(isTitle&&!v){msg(i,'Title is required.',1);return;}
+  if(!isTitle){v=v.replace(/^-+|-+$/g,'');i.value=v;url();if(!vS())return;}
+  var before=isTitle?w.name:(w.slug||w.id);if(v===before){msg(i,'');return;}
+  var body={id:w.id};body[kind]=v;i.__saving=true;busy(i,true,'Saving');i.removeAttribute('aria-invalid');
+  window.ttWorkspaceApi('PATCH',body).then(function(res){var confirmed=res.workspace;if(!confirmed)throw new Error('failed');var value=isTitle?confirmed.name:(confirmed.slug||confirmed.id);
+    if(isTitle)w.name=value;else w.slug=value;i.value=value;ttWS.save();ttWS.render&&ttWS.render();if(!isTitle&&window.ttLangUrl)ttLangUrl();url();renderLogo();msg(i,'Saved');})
+  .catch(function(e){i.value=before;if(!isTitle)url();msg(i,errorText(e),1);})
+  .finally(function(){i.__saving=false;busy(i,false,'');});
+}
+function saveT(){saveField(tIn,'name');}
+function vS(){var v=sIn.value;if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v)||v.length<3||v.length>48){msg(sIn,'Use 3–48 lowercase letters, numbers and hyphens.',1);return false;}if(ttWS.taken(v,ttWS.cur().id)){msg(sIn,'This slug is already used.',1);return false;}msg(sIn,'');return true;}
+function saveS(){saveField(sIn,'slug');}
 // the slug follows the title as you type, until you write one yourself
 var autoS=true;
 function freeSlug(base){var s=base.slice(0,48)||'workspace',k=2;while(ttWS.taken(s,ttWS.cur().id))s=base.slice(0,44)+'-'+(k++);return s;}

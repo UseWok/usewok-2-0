@@ -44,10 +44,10 @@ const WORKSPACE_HEAD =
   // Tooltips (idea lightbulb included) are kept inside the screen, whatever their length or language.
     // The address always shows the language and the workspace's own cloud identifier (/en/<uuid>, /fr/<uuid>…).
   "<script>window.ttLangUrl=function(){try{var U=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,l=(localStorage.getItem('tt-lang')||'en').slice(0,2),ws=JSON.parse(localStorage.getItem('tt-ws')||'null')||{},w=(ws.list||[]).filter(function(x){return x.id===ws.cur;})[0]||{},own=localStorage.getItem('tt-wsid')||'';" +
-  "var id=U.test(w.slug||'')?w.slug:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
+  "var candidate=String(w.slug||''),id=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(candidate)&&candidate.length<=48?candidate:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
   "var p=/^(en|fr|es|de|it|pt|nl|zh)$/.test(l)&&id?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
   "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';t.style.setProperty('--tt-tip-arrow',Math.max(5,Math.min(w-5,cx-(x-half)))+'px');}catch(e){}};</script>" +
-  '<script src="/tt-gate.js?v=3"></script><script src="/tt-account.js?v=6"></script><script src="/tt-workspaces.js?v=1" defer></script><script src="/tt-security.js?v=1" defer></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+  '<script src="/tt-gate.js?v=3"></script><script src="/tt-account.js?v=6"></script><script src="/tt-workspaces.js?v=1" defer></script><script src="/tt-security.js?v=2" defer></script><script src="/tt-insights.js?v=1" defer></script><script>window.ttLangUrl&&ttLangUrl();</script>';
 
 export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 export { workspaceHtml };

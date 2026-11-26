@@ -97,3 +97,12 @@
 - [ ] AI Strategist: header, Human Review policies (Cloud + server), personalized Calendar, 40/60 strategy, one-time agent animation, month animations
 - [ ] Settings → Customize competitor selection with pack limits
 - [~] Workspace: access checks parallelised, page prep cached, invalid workspace address → own workspace; client-side loading and measured timings still open
+
+## Continuation brief (26 Nov 17:49, no publication)
+- [x] AI Strategist free day: paid day-detail shell reused; only requested copy and CTA changed
+- [x] Human Review and Articles/Posts: profile-popover styling/interactions, dynamic selection, review-duration API wiring
+- [x] Security: original table, rows and both revocation dialogs reused; demo values removed; real-session API retained
+- [x] Slug/Title inline Cloud saves: validation, spinner, deduplication, ownership, unique slugs and URL propagation
+- [x] Home: eight existing card structures retained; Extension fixed first; seven evidence-only insights, session-stable order, no inference
+- [~] Verification: 101 tests, typecheck, build, desktop visuals, Cloud title/slug persistence and unique-slug rejection passed; real authenticated policy saves, session revocation and slug API/browser flow remain blocked because the disposable auth token has no session_id
+- [x] Responsive mobile visual check: both dropdowns stay within 390 px; free day sheet fits 374 × 828; pricing CTA opens the existing upgrade portal

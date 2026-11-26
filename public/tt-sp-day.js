@@ -21,13 +21,11 @@ function close(){if(!el)return;ttSPMenu.close();var a=el,b=ov;el=ov=null;a.remov
 function open(it,c){var S=ttSP,I=S.I;if(el)close();ctx={it:it,c:c};tab='all';back=d.activeElement;
   ov=d.createElement('div');ov.className='tt-sp-ov';el=d.createElement('div');el.className='tt-sp-sheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',S.date(it,c.D));el.tabIndex=-1;
   var free=!paid(),esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];});};
-  if(free){el.innerHTML='<header class=tt-sp-sh><span class=tt-sp-chip>'+I.cal+'<time>'+S.date(it,c.D)+'</time></span><button type=button class=tt-sp-x data-act=close aria-label=Close>'+I.x+'</button></header>'+
-    '<div style="padding:20px 24px;display:flex;flex-direction:column;gap:12px"><span style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.6">Your next opportunity</span>'+
-    '<h3 style="margin:0;font-size:18px;line-height:1.35;font-weight:600">'+esc(it.title)+'</h3>'+
-    '<p style="margin:0;font-size:14px;line-height:1.5;opacity:.7">Your agents found this gap from your AI visibility scans. Activate your strategy to get the article and its posts written and published for you.</p>'+
-    '<button type=button data-act=activate data-slot=button style="align-self:flex-start;margin-top:4px;height:36px;padding:0 16px;border-radius:20px;border:0;background:#111;color:#fff;font-size:14px;font-weight:500;cursor:pointer">Activate your strategy</button></div>';}
-  else el.innerHTML='<header class=tt-sp-sh><span class=tt-sp-chip>'+I.cal+'<time>'+S.date(it,c.D)+'</time></span><button type=button class=tt-sp-x data-act=close aria-label=Close>'+I.x+'</button></header>'+
-    '<div class=tt-sp-tools><div class=tt-sp-tabs role=tablist aria-label="Show"></div><span class=tt-sp-rev hidden><i></i>Waiting for your approval</span></div><div class=tt-sp-grid></div>';
+  var shell='<header class=tt-sp-sh><span class=tt-sp-chip>'+I.cal+'<time>'+S.date(it,c.D)+'</time></span><button type=button class=tt-sp-x data-act=close aria-label=Close>'+I.x+'</button></header>';
+  if(free){el.innerHTML=shell+'<div class=tt-sp-grid><article class="tt-sp-card tt-sp-card--flat" style="grid-column:1/-1">'+
+    '<section class=tt-sp-pv><div class=tt-sp-page__b><strong>Your next opportunity</strong><p>Your AI agents can plan and publish content tailored to your brand.</p></div></section>'+
+    '<footer class=tt-sp-ft><span></span><span class=tt-sp-fa><button type=button class="tt-sp-btn tt-sp-btn--pri" data-act=activate>Activate your strategy</button></span></footer></article></div>';}
+  else el.innerHTML=shell+'<div class=tt-sp-tools><div class=tt-sp-tabs role=tablist aria-label="Show"></div><span class=tt-sp-rev hidden><i></i>Waiting for your approval</span></div><div class=tt-sp-grid></div>';
   d.body.appendChild(ov);d.body.appendChild(el);d.documentElement.setAttribute('data-tt-sp','');if(!free)draw();
   requestAnimationFrame(function(){ov.setAttribute('data-on','');el.setAttribute('data-on','');el.focus({preventScroll:true});});
   ov.addEventListener('click',close);
@@ -37,7 +35,7 @@ function open(it,c){var S=ttSP,I=S.I;if(el)close();ctx={it:it,c:c};tab='all';bac
     var card=t.closest('.tt-sp-card'),kind=card&&card.getAttribute('data-kind'),n=card&&card.getAttribute('data-n');
     if(a==='approve'){c.approve(it);draw();return;}
     if(a==='menu'){ttSPMenu.open(t,items(it,c,kind,n,draw));return;}
-    if(card)ttSPDetail.open(it,c,kind==='echo'?'echoes':'article',draw);});
+    if(card&&kind)ttSPDetail.open(it,c,kind==='echo'?'echoes':'article',draw);});
   el.addEventListener('keydown',function(e){var card=e.target.classList&&e.target.classList.contains('tt-sp-card')&&e.target;if(card&&(e.key==='Enter'||e.key===' ')){e.preventDefault();card.click();}});}
 addEventListener('keydown',function(e){if(e.key==='Escape'&&el&&!ttSPMenu.isOpen()&&!ttSPDetail.isOpen()){e.preventDefault();close();}});
 window.ttSPDay={open:open,close:close,items:items};

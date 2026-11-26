@@ -42,6 +42,9 @@ html.dark,.dark{--foreground-strong:#fff;--skeleton-fill:var(--muted)}
 /* the filter list opens from its trigger */
 .tt-cal-pop{position:fixed;z-index:60;opacity:0;transform:translateY(-4px) scale(.96);transform-origin:0 0;pointer-events:none;transition:opacity .12s ease,transform .16s cubic-bezier(.2,0,0,1)}
 .tt-cal-pop[data-open]{opacity:1;transform:none;pointer-events:auto}
-.tt-cal-pop [data-slot=select-item]{transition:background-color .1s ease}
-.tt-cal-pop [data-slot=select-item]:not([data-selected])>[data-tick]{display:none}
+.tt-cal-pop>[data-slot=select-content]{width:280px;box-sizing:border-box;padding:8px;border-radius:16px;max-height:min(var(--available-height,70vh),640px)}
+.tt-cal-pop[data-sub]>[data-slot=select-content]{width:296px}
+.tt-cal-pop [data-slot=select-item]{box-sizing:border-box;min-height:32px;gap:12px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:20px;font-weight:400;transition:background-color .1s ease}
+.tt-cal-pop [data-slot=select-item][data-selected]{background-color:rgb(255 255 255/.08)}
+.tt-cal-pop [data-slot=select-item][data-highlighted]{background-color:rgb(255 255 255/.08)}
 @media (prefers-reduced-motion:reduce){.tt-cal-pop{transition:none}}

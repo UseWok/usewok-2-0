@@ -14,11 +14,20 @@ function device(ua: string | null): string {
   return [os, br].filter(Boolean).join(" · ") || "Unknown device";
 }
 
+function maskedIp(value: string | null): string {
+  const ip = value ?? "";
+  if (!ip) return "";
+  if (/x/i.test(ip)) return ip;
+  if (ip.includes(":")) return `${ip.split(":").filter(Boolean).slice(0, 3).join(":")}:xxxx`;
+  const parts = ip.split(".");
+  return parts.length === 4 ? `${parts[0]}.${parts[1]}.xxx.xxx` : "";
+}
+
 async function list(c: NonNullable<Awaited<ReturnType<typeof accountCaller>>>) {
   const { data, error } = await c.admin.rpc("account_sessions", { _user: c.user.id });
   if (error) throw new Error("sessions");
   return (data ?? []).map((s) => ({
-    id: s.id, device: device(s.user_agent), ip: s.ip ?? "", lastActivity: s.last_activity, notAfter: s.not_after, current: s.id === c.sessionId,
+    id: s.id, device: device(s.user_agent), ip: maskedIp(s.ip), lastActivity: s.last_activity, notAfter: s.not_after, current: s.id === c.sessionId,
   }));
 }
 
