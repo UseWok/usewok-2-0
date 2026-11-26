@@ -29,7 +29,7 @@
 - [ ] Live Stripe app webhook is missing: edit_webhook and rotate_webhook_secret both report no live registration; live payment confirmation cannot be claimed working until provisioning is restored
 - [ ] Publish the live-enabled checkout with user approval; no publish performed
 - [x] Complete preview card payment: 26 Nov browser 4242 succeeded, return page and Cloud order/payment/event verified in sandbox
-- [ ] Workspace analytics content (Explorer, Defense, Strategist) still the saved snapshot — owner said later
+- [ ] Workspace analytics content: Strategist calendar now fed by real scan questions + 40/60; remaining: free-user day modal, signature agent animation, Explorer/Defense data, Workspace speed
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
 

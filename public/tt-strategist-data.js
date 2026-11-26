@@ -47,10 +47,17 @@ function topics(B){return [
   ['What Perplexity reads before it answers','Perplexity sources','Which websites does Perplexity trust the most?','perplexity','similarweb'],
   ['Internal links that help AI find you','Internal linking','Does internal linking help AI assistants find content?','chatgpt','ahrefs']];}
 
-function make(brand,slug,now){now=now||new Date();slug=slug||slugify(brand);
-  var y=now.getFullYear(),m=now.getMonth(),n=new Date(y,m+1,0).getDate(),R=rng(hash(brand+'|'+y+'-'+m)),T=topics(brand),ord=[],i;
+function mkey(m){m=String(m||'').toLowerCase();return /claude/.test(m)?'claude':/gemini/.test(m)?'gemini':/perplexity/.test(m)?'perplexity':'chatgpt';}
+function rname(dm){var b=String(dm).replace(/^www\./,'').split('.')[0];return b.charAt(0).toUpperCase()+b.slice(1);}
+// real scan questions, strongest first, as topic rows
+function fromScan(ops){return ops.map(function(o){var rk=o.rival?String(o.rival):'';if(rk&&!META.RIV[rk])META.RIV[rk]=rname(rk);
+  return [o.q,o.q,o.q,mkey(o.model),rk||'semrush'];});}
+function make(brand,slug,now,real){now=now||new Date();slug=slug||slugify(brand);
+  var y=now.getFullYear(),m=now.getMonth(),n=new Date(y,m+1,0).getDate(),R=rng(hash(brand+'|'+y+'-'+m)),RS=real&&real.length?fromScan(real):null,T=RS||topics(brand),ord=[],i;
   for(i=0;i<T.length;i++)ord.push(i);
-  for(i=ord.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t;}
+  // real plans keep the evidence order (strongest first); the demo order is shuffled
+  if(!RS)for(i=ord.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t;}
+  var initN=Math.round(n*0.4);
   var items=[],byDay={},k=0;
   // test month: one article every single day
   for(var dn=1;dn<=n;dn++){var wd=(new Date(y,m,dn).getDay()+6)%7;
@@ -58,7 +65,7 @@ function make(brand,slug,now){now=now||new Date();slug=slug||slugify(brand);
     var nets=['x','linkedin','mastodon'].filter(function(){return R()<.72;});if(nets.length<2)nets=['x','linkedin'];
     var hh=7+Math.floor(R()*3),mm=[0,15,30,45][Math.floor(R()*4)],at=new Date(y,m,dn,hh,mm),as=slugify(tp[0]);
     var it={i:items.length,key:y+'-'+(m+1)+'-'+dn,day:dn,wd:wd,at:at,time:(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm,pub:at<=now,
-      title:tp[0],draft:tp[1],q:tp[2],model:tp[3],rival:tp[4],dest:dest,nets:nets,
+      ad:dn>initN,real:!!RS,title:tp[0],draft:tp[1],q:tp[2],model:tp[3],rival:tp[4],dest:dest,nets:nets,
       lost:3+Math.floor(R()*3),vol:(6+Math.floor(R()*30))*100,words:1200+Math.floor(R()*90)*10,
       url:dest==='medium'?'https://medium.com/@'+slug+'/'+as:dest==='substack'?'https://'+slug+'.substack.com/p/'+as:'https://blog.usewok.com/'+slug+'/'+as};
     it.echo={x:'“'+it.q+'” '+META.RIV[it.rival]+' gets named first. Here is how to change that.',

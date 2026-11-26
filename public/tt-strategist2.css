@@ -44,3 +44,11 @@ html.dark .tt-st-rv2{background:var(--secondary)}
 [data-st=cal] .tt-cal-day[data-off]{cursor:default}
 [data-st=cal] .tt-cal-day[data-off]:hover,[data-st=cal] .tt-cal-day[data-off]:active{background-color:transparent!important}
 @media (prefers-reduced-motion:reduce){[data-st=cal] .tt-st-it>span>span{transition:opacity .15s}}
+
+/* adaptive 60%: provisional, slightly lighter, never blurred */
+[data-st=cal] .tt-st-it[data-ad]{opacity:.62}
+[data-st=cal] .tt-st-it[data-ad]:hover{opacity:.85}
+/* month change: entries rise in, day by day */
+@keyframes tt-st-in{from{opacity:0;transform:translateY(4px)}}
+[data-st=cal][data-reveal] .tt-st-it{animation:tt-st-in .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*12ms)}
+@media (prefers-reduced-motion:reduce){[data-st=cal][data-reveal] .tt-st-it{animation:none}}

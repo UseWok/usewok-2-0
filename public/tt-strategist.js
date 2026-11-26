@@ -50,7 +50,9 @@ function applyFilter(){var box=root.querySelector('[data-st=cal]');if(!box)retur
 function strip(){var it=D.items,pub=0,rev=0,ech=0;it.forEach(function(x){var s=st(x);if(s==='pub')pub++;else if(s==='rev')rev++;ech+=x.nets.length;});
   return [['Articles',it.length,'this month','var(--foreground)'],['Published',pub,'live now','var(--success)'],review?['Awaiting you',rev,'to approve','#e5a23a']:['Scheduled',it.length-pub,'to come','var(--muted-foreground)'],['Social posts',ech,'on 3 networks','#7d68f2']].map(function(c){
     return '<div class=tt-st-kp__c><span class=tt-st-kp__l><i style="--c:'+c[3]+'"></i>'+c[0]+'</span><span class=tt-st-kp__v><b>'+c[1]+'</b><small>'+c[2]+'</small></span></div>';}).join('');}
-function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow());D.logo=w.logo||'/logo.png';
+// the plan's source: questions from this workspace's own scans (no AI call, no cost)
+var REAL=null;tok().then(function(t){if(!t)return;return fetch('/api/strategist/plan',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){if(v&&v.opportunities&&v.opportunities.length){REAL=v.opportunities;if(D&&!root.hasAttribute('data-busy'))build();}});}).catch(function(){});
+function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow(),REAL);D.logo=w.logo||'/logo.png';
   var pub=D.items.filter(function(x){return x.pub;}).length,nx=D.items.filter(function(x){return !x.pub;})[0];
   root.innerHTML='<header class=tt-st-hd2><h1 class=sr-only data-tt-notr>AI Strategist</h1><div class=tt-st-bar><div class=tt-st-review hidden>'+
     '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>'+PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'')+'</b></div>'+
@@ -65,7 +67,7 @@ function paint(load){var box=root.querySelector('[data-st=cal]'),o=opts(),g=++lg
   box.innerHTML=ttStCal.skeleton(o);root.setAttribute('data-busy','');
   var html=ttStCal.section(D,o),srcs=(html.match(/src="[^"]+"/g)||[]).map(function(s){return s.slice(5,-1).replace(/&amp;/g,'&');}).filter(function(s,i,a){return a.indexOf(s)===i;});
   var wait=Promise.all(srcs.map(function(s){return new Promise(function(r){var im=new Image();im.onload=im.onerror=r;im.src=s;});}));
-  Promise.race([wait,new Promise(function(r){setTimeout(r,4000);})]).then(function(){if(g!==lg)return;box.innerHTML=html;applyFilter();root.removeAttribute('data-busy');});}
+  Promise.race([wait,new Promise(function(r){setTimeout(r,4000);})]).then(function(){if(g!==lg)return;box.innerHTML=html;applyFilter();root.removeAttribute('data-busy');box.setAttribute('data-reveal','');setTimeout(function(){if(g===lg)box.removeAttribute('data-reveal');},900);});}
 function go(n){ttStAnim.stop();closeList();mo=n;build();}
 
 // the top menu: Explorer's own header, as on Defense. One tab per platform the agents publish on,
@@ -158,6 +160,6 @@ function check(){if(!ready)return;
   var b=brand();if(b===last)return;last=b;build();}
 new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['style']});
 // the page's security policy allows inline styles only, so the stylesheet is injected as a <style>
-Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=1'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
+Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=2'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
   var s=d.createElement('style');s.id='tt-st-css';s.textContent=t.join('\n');d.head.appendChild(s);ready=true;check();});
 })();

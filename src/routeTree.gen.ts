@@ -64,6 +64,7 @@ import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/del
 import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
+import { Route as ApiStrategistPlanRouteImport } from './routes/api/strategist/plan'
 import { Route as ApiStrategistPolicyRouteImport } from './routes/api/strategist/policy'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
@@ -348,6 +349,11 @@ const ApiAdminSupportRoute = ApiAdminSupportRouteImport.update({
   path: '/api/admin/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStrategistPlanRoute = ApiStrategistPlanRouteImport.update({
+  id: '/api/strategist/plan',
+  path: '/api/strategist/plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStrategistPolicyRoute = ApiStrategistPolicyRouteImport.update({
   id: '/api/strategist/policy',
   path: '/api/strategist/policy',
@@ -448,6 +454,7 @@ export interface FileRoutesByFullPath {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -513,6 +520,7 @@ export interface FileRoutesByTo {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -579,6 +587,7 @@ export interface FileRoutesById {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
@@ -646,6 +655,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/plan'
     | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
@@ -711,6 +721,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/plan'
     | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
@@ -776,6 +787,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/plan'
     | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
@@ -840,6 +852,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
+  ApiStrategistPlanRoute: typeof ApiStrategistPlanRoute
   ApiStrategistPolicyRoute: typeof ApiStrategistPolicyRoute
   ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -1237,6 +1250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/strategist/plan': {
+      id: '/api/strategist/plan'
+      path: '/api/strategist/plan'
+      fullPath: '/api/strategist/plan'
+      preLoaderRoute: typeof ApiStrategistPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/strategist/policy': {
       id: '/api/strategist/policy'
       path: '/api/strategist/policy'
@@ -1364,6 +1384,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
+  ApiStrategistPlanRoute: ApiStrategistPlanRoute,
   ApiStrategistPolicyRoute: ApiStrategistPolicyRoute,
   ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
