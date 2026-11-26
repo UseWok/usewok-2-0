@@ -26,7 +26,7 @@ describe('home metrics', () => {
   });
   it('gives competitors a 30-day series with nulls before the first scan', () => {
     const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com', 'rival.com'])]);
-    const rival = m.competitors.find((c) => c.domain === 'rival.com')!;
+    const rival = m.competitors.find((c) => c?.domain === 'rival.com')!;
     expect(rival.series.at(-1)).toBe(1);
     expect(rival.series[0]).toBeNull();
   });

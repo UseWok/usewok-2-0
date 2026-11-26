@@ -27,7 +27,7 @@ const SupportReply = ({ agentName = 'UseWok Team', agentAvatar = 'https://usewok
             <td style={{ padding: 0 }}>
               <table role="presentation" cellPadding={0} cellSpacing={0} border={0} style={{ borderCollapse: 'separate' }}>
                 <tbody>
-                  {(stickerUrl ? [{ sticker: true } as { text?: string; images?: string[]; sticker?: boolean }] : (replies && replies.length ? replies : [{ text: replyText, images: imageUrls }])).map((r, j) => (
+                  {(stickerUrl ? [{ sticker: true }] : (replies && replies.length ? replies : [{ text: replyText, images: imageUrls }])).map((r: { text?: string; images?: string[]; sticker?: boolean }, j) => (
                     <React.Fragment key={j}>
                       {j ? <tr><td colSpan={2} style={{ height: 8, fontSize: 0, lineHeight: 0 }}>&nbsp;</td></tr> : null}
                       <tr>
