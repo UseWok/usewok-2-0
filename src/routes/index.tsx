@@ -6,7 +6,7 @@ export const Route = createFileRoute("/")({
   server: {
     handlers: {
       GET: ({ request }) =>
-        serveStaticPage(request, "/landing.html", { snippet: DIRECTORY_BADGES, version: `${SNIPPET_VERSION}-badges1` }),
+        serveStaticPage(request, "/landing.html", { snippet: DIRECTORY_BADGES, version: `${SNIPPET_VERSION}-badges2` }),
     },
   },
 });
