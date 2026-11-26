@@ -6,7 +6,6 @@ export const CHECKOUT_PAYMENT_METHODS = [
   'paypal',
   'revolut_pay',
   'pay_by_bank',
-  'wero',
 ] as const;
 
 // Stripe's "pill" branding option is its most rounded border style.

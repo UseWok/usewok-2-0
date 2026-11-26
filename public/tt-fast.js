@@ -13,3 +13,5 @@ function idle(){var main=['/landing.html','/pricing.html','/blog.html','/workspa
 function later(){(window.requestIdleCallback||function(f){setTimeout(f,1500);})(idle,{timeout:4000});}
 if(d.readyState==='complete')setTimeout(later,800);else addEventListener('load',function(){setTimeout(later,800);});
 })();
+;(function(){function on(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)&&(localStorage.getItem(k)||'').indexOf('access_token')>-1)return true}}catch(e){}return false}
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-ph-action="start"][href="/signup"]');if(a&&on()){e.preventDefault();location.href='/workspace'}},true)})();
