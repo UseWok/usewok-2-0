@@ -13,10 +13,16 @@ function SW_SNIPPET(): string {
     "navigator.serviceWorker.register('/tt-sw.js?v=3',{scope:'/'}).catch(function(){});}catch(e){}})();</script>";
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
-const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=2\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s11";
+const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
+export const SNIPPET_VERSION = "s13";
+
+export function browserAuthConfig(): string {
+  const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };
+  return `<script>window.__USEWOK_AUTH__=${JSON.stringify(config).replace(/</g, '\\u003c')};</script>`;
+}
 
 type StaticPageOptions = {
+  html?: string;
   snippet?: string;
   /** Injected right after the opening <html> tag so it runs before the page body starts painting. */
   headSnippet?: string;
@@ -30,8 +36,8 @@ export async function serveStaticPage(request: Request, file: string, options: S
   const currency = currencyFromRequest(request);
   const snippet = SNIPPET + (options.snippet ?? "");
   const dyn = options.dynamic ? await options.dynamic(url.pathname).catch(() => null) : null;
-  const snippetVersion = `${options.version ?? SNIPPET_VERSION}-${currency}${dyn ? "-" + dyn.version : ""}`;
-  const res = await fetch(new URL(file, url.origin));
+  const snippetVersion = `${SNIPPET_VERSION}-${options.version ?? ''}-${currency}${dyn ? "-" + dyn.version : ""}`;
+  const res = options.html ? new Response(options.html) : await fetch(new URL(file, url.origin));
   if (!res.ok) return new Response("Not found", { status: 404 });
 
   const headers = new Headers({
@@ -54,10 +60,11 @@ export async function serveStaticPage(request: Request, file: string, options: S
 
   // Replace the symbol before first paint: identical numerical prices, never an exchange-rate conversion.
   let html = await res.text();
+  html = html.replace(/(\bsrc=["']?\/(?:tt-[\w-]+|usewok-session)\.js)(\?[^"' >]*)?/g, `$1?v=${SNIPPET_VERSION}`);
   if (currency === 'usd') html = html.replace(/€/g, '$');
   if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
-  const headSnippet = currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
+  const headSnippet = browserAuthConfig() + currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
   const opening = /<html[^>]*>/i.exec(html);
   if (opening) {
     const at = opening.index + opening[0].length;

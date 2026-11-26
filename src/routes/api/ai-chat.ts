@@ -13,6 +13,8 @@ export const Route = createFileRoute("/api/ai-chat")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const { requireWorkspaceOperation } = await import('@/lib/account-access.server');
+        const denied = await requireWorkspaceOperation(request); if (denied) return denied;
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400 });
         const { askText, aiErrorResponse } = await import("@/lib/server/ai.server");

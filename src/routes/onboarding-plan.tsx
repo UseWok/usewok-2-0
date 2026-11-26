@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { serveStaticPage } from "@/lib/static-page";
+import { accountPage } from "@/lib/account-page.server";
+import html from '@/static/onboarding-plan.html?raw';
 
 export const Route = createFileRoute("/onboarding-plan")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/onboarding-plan.html"),
+      GET: ({ request }) => accountPage(request, "/onboarding-plan.html", 'onboarding', { html }),
     },
   },
 });

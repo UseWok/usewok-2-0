@@ -11,3 +11,8 @@ export const CHECKOUT_PAYMENT_METHODS = [
 
 // Stripe's "pill" branding option is its most rounded border style.
 export const CHECKOUT_BORDER_STYLE = 'pill' as const;
+
+// Checkout does not accept an entered promotion code alongside a preset discount.
+export function checkoutDiscountOptions(couponId?: string) {
+  return couponId ? { discounts: [{ coupon: couponId }] } : { allow_promotion_codes: true as const };
+}

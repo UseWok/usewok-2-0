@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { nextUsername, prettyName, usernameBase, workspaceTitle } from "@/lib/account-defaults";
+import { accountCaller, accessCookie } from '@/lib/account-access.server';
+import { LANGUAGES } from '@/lib/access-policy';
 
 // The signed-in account's own profile for the saved workspace page (name and photo).
 // The caller is identified only by its bearer token, validated here; nothing is read from the request body
@@ -9,12 +11,7 @@ const AVATAR_HOSTS = /(^|\.)(googleusercontent\.com|gravatar\.com|githubusercont
 const MAX_AVATAR_BYTES = 512 * 1024;
 
 async function caller(request: Request) {
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data.user) return null;
-  return { user: data.user, admin: supabaseAdmin };
+  return accountCaller(request);
 }
 
 // The page only allows data: images, so the provider photo is fetched here and returned inline.
@@ -38,7 +35,7 @@ async function inlineAvatar(raw: unknown): Promise<string> {
   }
 }
 
-const Body = z.object({ name: z.string().trim().min(1).max(64).optional(), username: z.string().trim().regex(/^[a-zA-Z0-9_.-]{3,32}$/).optional() });
+const Body = z.object({ name: z.string().trim().min(1).max(64).optional(), username: z.string().trim().regex(/^[a-zA-Z0-9_.-]{3,32}$/).optional(), language: z.enum(LANGUAGES).optional() });
 const noStore = { "cache-control": "private, no-store" };
 
 export const Route = createFileRoute("/api/account")({
@@ -76,7 +73,8 @@ export const Route = createFileRoute("/api/account")({
         if (!c) return Response.json({ error: "unauthorized" }, { status: 401, headers: noStore });
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
-        const patch: { display_name?: string; username?: string } = {};
+        const patch: { display_name?: string; username?: string; preferences?: never } = {};
+        if (parsed.data.language) patch.preferences = { ...(c.profile.preferences as Record<string, unknown> ?? {}), language: parsed.data.language } as never;
         if (parsed.data.name) patch.display_name = parsed.data.name;
         if (parsed.data.username) {
           const { data: other } = await c.admin.from("profiles").select("id").ilike("username", parsed.data.username).neq("id", c.user.id).limit(1);
@@ -90,11 +88,14 @@ export const Route = createFileRoute("/api/account")({
       },
       // Sign out: revoke this session's refresh tokens on the server too.
       DELETE: async ({ request }) => {
-        const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-        if (!token) return new Response(null, { status: 204 });
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        await supabaseAdmin.auth.admin.signOut(token, "local").catch(() => {});
-        return new Response(null, { status: 204 });
+        const c = await caller(request);
+        const headers = { ...noStore, 'set-cookie': accessCookie(request) };
+        if (!c) return new Response(null, { status: 204, headers });
+        const { error: revokeError } = await c.admin.from('revoked_sessions').upsert({ session_id: c.sessionId, user_id: c.user.id, expires_at: c.expiresAt });
+        if (revokeError) return Response.json({ error: 'Unable to revoke session' }, { status: 500, headers });
+        const { error } = await c.admin.auth.admin.signOut(c.token, 'local');
+        if (error) return Response.json({ error: 'Unable to revoke session' }, { status: 500, headers });
+        return new Response(null, { status: 204, headers });
       },
     },
   },

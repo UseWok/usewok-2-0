@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import { type StripeEnv, verifyWebhook } from '@/lib/stripe.server';
+import { checkoutAmountMatches } from '@/utils/checkout-amount';
 
 let _supabase: SupabaseClient<Database> | null = null;
 function getSupabase() {
@@ -36,8 +37,11 @@ async function fulfillCheckout(session: any, env: StripeEnv) {
   const priceId = text(session.metadata?.priceId);
   if (!userId || userId !== pending.claimed_by_user_id) throw new Error('Checkout account mismatch');
   if (!priceId || priceId !== pending.plan_id) throw new Error('Checkout price mismatch');
-  const netBeforeTax = (session.amount_subtotal ?? 0) - (session.total_details?.amount_discount ?? 0);
-  if (netBeforeTax !== pending.amount_total || session.currency !== pending.currency) throw new Error('Checkout amount mismatch');
+  // A native promotion code can lower the amount after the pending session was created.
+  // Trust only Stripe's signed event and the server-created session's explicit permission.
+  const promotionAllowed = session.metadata?.promotionCodesAllowed === 'true';
+  const amountMatches = checkoutAmountMatches({ expected: pending.amount_total, subtotal: session.amount_subtotal ?? null, discount: session.total_details?.amount_discount ?? 0, promotionsAllowed: promotionAllowed });
+  if (!amountMatches || session.currency !== pending.currency) throw new Error('Checkout amount mismatch');
 
   const { data: product, error: productError } = await getSupabase()
     .from('products')

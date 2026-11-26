@@ -6,9 +6,8 @@ document.addEventListener('click',function(e){
   var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(_){return;}
   var pend=false;try{pend=!!localStorage.getItem('tt-onb-pending');}catch(_){}
   if(u.origin!==location.origin||!(u.pathname==='/login'||(pend&&u.pathname==='/signup')))return;
-  var token='';try{token=window.ttToken?window.ttToken():'';}catch(_){return;}
-  if(!token)return;
+  if(!window.ttAuthReady)return;
   e.preventDefault();e.stopImmediatePropagation();
-  location.replace(pend?'/onboarding':'/workspace');
+  window.ttAuthReady.then(function(a){location.replace(a?(a.redirect||'/workspace'):u.pathname);});
 },true);
 })();

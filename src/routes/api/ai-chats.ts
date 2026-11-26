@@ -1,28 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { accountCaller, requireWorkspaceOperation } from '@/lib/account-access.server';
 
 // Each account's own UseWok AI discussions, kept in the cloud. The caller is identified by its bearer token only.
 const MAX_BYTES = 1_500_000;
 const noStore = { "cache-control": "private, no-store" };
 
 async function caller(request: Request) {
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data.user) return null;
-  return { id: data.user.id, admin: supabaseAdmin };
+  const c = await accountCaller(request);
+  return c ? { id: c.user.id, admin: c.admin } : null;
 }
 
 export const Route = createFileRoute("/api/ai-chats")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        const denied = await requireWorkspaceOperation(request); if (denied) return denied;
         const c = await caller(request);
         if (!c) return Response.json({ error: "unauthorized" }, { status: 401, headers: noStore });
         const { data } = await c.admin.from("ai_chats").select("chats").eq("user_id", c.id).maybeSingle();
         return Response.json({ chats: Array.isArray(data?.chats) ? data.chats : [] }, { headers: noStore });
       },
       PUT: async ({ request }) => {
+        const denied = await requireWorkspaceOperation(request); if (denied) return denied;
         const c = await caller(request);
         if (!c) return Response.json({ error: "unauthorized" }, { status: 401, headers: noStore });
         const raw = await request.text();

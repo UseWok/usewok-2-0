@@ -1,4 +1,12 @@
 # Roadmap
+## Targeted correctness request (26 Nov, no publication)
+- [x] Stripe hosted limitations confirmed; text upsell removed; native promo applies EUR 169 → 152.10; artificial VAT 0 row removed; no payment submitted
+- [x] Actual logout button, revoked-token rejection and private-cache cleanup verified
+- [x] Disposable account/workspace deletion: ownership and confirmation rejected, active packs stopped, financial records retained, support job removed, deleted token 401 and workspace URL 404
+- [x] Cloud onboarding resumes after refresh, completion persists; customer routes and operations remain closed independently of Coming Soon
+- [x] English default and explicit language persistence; workspace menu and purchase-button changes only, frozen snapshots byte-identical
+- [x] Browser/session/deletion/onboarding and Stripe sandbox promotion verified; final card-payment fulfillment remains unverified
+- [ ] OTP length 6 — hosted setting unavailable to agent; identify exact required owner action
 - [x] Public pages, blog and assets
 - [x] Lovable Cloud; roles + admin drafts tables
 - [x] Login / forgot / reset screens on Cloud auth

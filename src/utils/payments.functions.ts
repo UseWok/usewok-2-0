@@ -33,6 +33,11 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
       const request = getRequest();
+      const { accountCaller, accountAccess } = await import('@/lib/account-access.server');
+      const caller = await accountCaller(request);
+      if (!caller) throw new Error('Your session has expired. Please sign in again.');
+      const access = await accountAccess(caller, false);
+      if (access.redirect) throw new Error('Complete onboarding before checkout.');
       const requestOrigin = new URL(request.url).origin;
       const returnUrl = new URL(data.returnUrl);
       if (returnUrl.origin !== requestOrigin || returnUrl.pathname !== '/checkout/return') {

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 // Rule: the 6-digit code from the email signs the person in, whether the address is new or already has an account.
 const verifyOtp = vi.fn();
+vi.mock('@/lib/account-access.server', () => ({ accountCaller: async () => ({ user: { id: 'verified-user' } }), accountAccess: async () => ({ redirect: '/coming-soon' }) }));
 const challenge = { id: "c1", expires_at: new Date(Date.now() + 60_000).toISOString(), attempts: 0, consumed_at: null };
 function chain(result: unknown): Record<string, unknown> {
   const c: Record<string, unknown> = {};
@@ -29,7 +30,7 @@ describe("verifyEmailCode", () => {
     const { verifyEmailCode } = await import("@/lib/server/auth-otp.server");
     const result = await verifyEmailCode("someone@example.com", "123456");
     expect(result.session.access_token).toBe("a");
-    expect(result.next).toBe("/workspace");
+    expect(result.next).toBe("/coming-soon");
   });
 
   it("rejects a wrong code", async () => {

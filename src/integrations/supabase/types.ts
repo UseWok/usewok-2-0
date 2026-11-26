@@ -188,6 +188,38 @@ export type Database = {
         }
         Relationships: []
       }
+      onboarding_state: {
+        Row: {
+          answers: Json
+          completed_at: string | null
+          step: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          completed_at?: string | null
+          step?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          completed_at?: string | null
+          step?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onboarding_state_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           amount_paid_cents: number
@@ -696,6 +728,27 @@ export type Database = {
         }
         Relationships: []
       }
+      revoked_sessions: {
+        Row: {
+          expires_at: string
+          revoked_at: string
+          session_id: string
+          user_id: string
+        }
+        Insert: {
+          expires_at: string
+          revoked_at?: string
+          session_id: string
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          revoked_at?: string
+          session_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       site_contact_messages: {
         Row: {
           created_at: string
@@ -955,6 +1008,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      account_session_active: { Args: never; Returns: boolean }
+      close_owned_account: { Args: { owner_id: string }; Returns: undefined }
+      close_owned_workspace: {
+        Args: { owner_id: string; workspace: string }
+        Returns: undefined
+      }
       has_active_subscription: {
         Args: { check_env?: string; user_uuid: string }
         Returns: boolean
@@ -969,6 +1028,7 @@ export type Database = {
       is_operator: { Args: { _uid: string }; Returns: boolean }
       is_owner: { Args: { _uid: string }; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
+      workspace_access_allowed: { Args: never; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user" | "owner" | "operator"

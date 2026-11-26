@@ -99,6 +99,27 @@
       "when": 1795689187754,
       "tag": "0013_support_email_batching",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795691304018,
+      "tag": "0014_account_access_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795691667473,
+      "tag": "0015_revoked_session_data_boundaries",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795692099672,
+      "tag": "0016_atomic_account_workspace_closure",
+      "breakpoints": true
     }
   ]
 }

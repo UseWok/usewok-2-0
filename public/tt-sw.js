@@ -2,7 +2,7 @@
 // the saved workspace and its static files are answered from the device instantly,
 // then refreshed in the background so the next visit gets any new version.
 // Never cached: API calls, sign-in, payments, server functions and dev-server files.
-var V = 'uw-sw-10';
+var V = 'uw-sw-11';
 var STATIC_EXT = /\.(?:js|css|png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i;
 var NEVER = /^\/(?:api\/|_serverFn|@|src\/|node_modules\/|auth|login|signup|checkout)/;
 
@@ -46,11 +46,11 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin || NEVER.test(url.pathname)) return;
   if (url.pathname === '/workspace' || /^\/(en|fr|es|de|it|pt|nl|zh)\/[\w-]{1,64}$/.test(url.pathname)) {
-    // Same saved page for every account (identity is swapped in by tt-account.js), so one copy serves all.
-    // Opening it, the onboarding warm-up fetch and the login page prefetch all fill the same copy.
-    e.respondWith(staleWhileRevalidate(e, '/workspace'));
+    // Protected documents must always pass server access checks, including warm caches.
+    e.respondWith(fetch(req));
     return;
   }
   if (url.pathname === '/uw-site-config.js') { e.respondWith(networkFirst(e, req, 1500)); return; }
+  if (url.pathname.indexOf('/_snapshots/') === 0 || /^\/onboarding(?:-|\.|$)/.test(url.pathname)) return;
   if (url.pathname.indexOf('/ic/') === 0 || STATIC_EXT.test(url.pathname)) e.respondWith(staleWhileRevalidate(e, req));
 });

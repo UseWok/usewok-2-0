@@ -54,7 +54,7 @@ COL+'>div:first-child{display:none!important}'+COL+' [data-slot=settings-pane] i
 var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 
 // sign out: straight to the public site, no workspace transition, and a refresh stays there
-function signOut(){try{sessionStorage.removeItem('tt-wsl-once');sessionStorage.setItem('tt-frame','/landing.html');}catch(e){}location.replace('/landing.html');}
+function signOut(){return window.ttSignOutClean&&window.ttSignOutClean();}
 window.ttSignOut=signOut;
 function q(s,r){return (r||d).querySelector(s);}
 function en(el){return window.ttEn?ttEn(el).trim():el.textContent.trim();}

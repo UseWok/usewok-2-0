@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { serveStaticPage } from "@/lib/static-page";
+import { accountPage } from "@/lib/account-page.server";
+import workspaceHtml from '@/static/workspace.html?raw';
 
 // Requested refinements: round idea button, rounder "Invite a friend" corners,
 // and an idea panel that always stays inside the screen edges (safe areas included).
@@ -24,8 +25,8 @@ const WORKSPACE_SNIPPET =
   // a slightly taller profile popover, a darker/2px shorter Monthly selector, purple promo badges.
   '[data-testid="account menu upgrade plan"]:hover,[data-testid="account menu upgrade plan"][data-highlighted]{background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 7%,transparent)!important}' +
   '[data-testid="logout-button"]:hover,[data-testid="logout-button"][data-highlighted]{background-color:color-mix(in oklch,#ef4444 7%,transparent)!important}' +
-  '.tt-choose-pack{border-radius:12px!important}' +
-  '#tt-portal-account [data-testid="account menu"]{padding-top:9px!important;padding-bottom:10px!important}' +
+  '.tt-choose-pack{border-radius:14px!important}' +
+  '#tt-portal-account [data-testid="account menu"]{padding-top:10px!important;padding-bottom:11px!important}' +
   '[data-testid="billing-period-tabs"]{box-shadow:inset 0 0 0 999px rgba(120,120,120,.06)!important;padding-top:3px!important;padding-bottom:3px!important}' +
   '[data-testid="billing-period-tabs"] [role="tab"] span.rounded-md:not([data-testid]){background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 12%,transparent)!important;color:var(--color-brand,#6d5dfc)!important}' +
   "</style>";
@@ -38,8 +39,7 @@ const DARK_BG = "oklch(14.5% 0 0)";
 const WORKSPACE_HEAD =
   `<style>html[data-tt-loading]{background:${DARK_BG}!important}` +
   `#tt-wsl{--background:${DARK_BG};--foreground:oklch(98.5% 0 0)}</style>` +
-  "<script>(function(){try{var f=window.parent!==window,ok=f;if(!ok){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)&&localStorage.getItem(k)){ok=true;break;}}}" +
-  "if(!ok){location.replace('/login');return;}if(document.prerendering){document.addEventListener('prerenderingchange',function(){try{if(localStorage.getItem('tt-onb-pending'))location.replace('/onboarding');}catch(e){}},{once:true});}else if(!f&&localStorage.getItem('tt-onb-pending')){location.replace('/onboarding');return;}sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
+  "<script>(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
   `var H=document.documentElement;H.style.background='${DARK_BG}';addEventListener('load',function(){H.style.background='';});})();</script>` +
   // Tooltips (idea lightbulb included) are kept inside the screen, whatever their length or language.
     // The address always shows the language and the workspace's own cloud identifier (/en/<uuid>, /fr/<uuid>…).
@@ -47,14 +47,15 @@ const WORKSPACE_HEAD =
   "var id=U.test(w.slug||'')?w.slug:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
   "var p=/^(en|fr|es|de|it|pt|nl|zh)$/.test(l)&&id?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
   "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';t.style.setProperty('--tt-tip-arrow',Math.max(5,Math.min(w-5,cx-(x-half)))+'px');}catch(e){}};</script>" +
-  '<script src="/tt-session.js?v=1"></script><script src="/tt-gate.js?v=2"></script><script src="/tt-account.js?v=5"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+  '<script src="/tt-gate.js?v=3"></script><script src="/tt-account.js?v=6"></script><script src="/tt-workspaces.js?v=1" defer></script><script>window.ttLangUrl&&ttLangUrl();</script>';
 
 export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
+export { workspaceHtml };
 
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w15" }),
+      GET: ({ request }) => accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w16" }),
     },
   },
 });

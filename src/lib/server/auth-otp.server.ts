@@ -135,13 +135,19 @@ export async function verifyEmailCode(email: string, token: string) {
   const { error: consumedError } = await admin().from('email_auth_challenges')
     .update({ consumed_at: new Date().toISOString() }).eq('id', challenge.id).is('consumed_at', null);
   if (consumedError) throw new AuthHttpError('Unable to finish sign-in right now.', 500);
+  const verifiedSession = data.session;
 
   return {
     session: {
-      access_token: data.session.access_token,
-      refresh_token: data.session.refresh_token,
+      access_token: verifiedSession.access_token,
+      refresh_token: verifiedSession.refresh_token,
     },
-    next: destinationAfterEmailCode(data.user?.created_at),
+    next: await (async () => {
+      const { accountCaller, accountAccess } = await import('@/lib/account-access.server');
+      const c = await accountCaller(new Request('https://usewok.com/api/access', { headers: { authorization: `Bearer ${verifiedSession.access_token}` } }));
+      if (!c) throw new AuthHttpError('Unable to finish sign-in right now.', 500);
+      return (await accountAccess(c)).redirect ?? '/workspace';
+    })(),
   };
 }
 

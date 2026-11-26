@@ -37,6 +37,7 @@ import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
 import { Route as AdminSupportRouteImport } from './routes/admin.support'
+import { Route as ApiAccessRouteImport } from './routes/api/access'
 import { Route as ApiAccountRouteImport } from './routes/api/account'
 import { Route as ApiAiChatRouteImport } from './routes/api/ai-chat'
 import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
@@ -44,16 +45,19 @@ import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiGifsRouteImport } from './routes/api/gifs'
+import { Route as ApiOnboardingRouteImport } from './routes/api/onboarding'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiSupportRouteImport } from './routes/api/support'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
+import { Route as ApiWorkspacesRouteImport } from './routes/api/workspaces'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
+import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/deletion'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
@@ -204,6 +208,11 @@ const AdminSupportRoute = AdminSupportRouteImport.update({
   path: '/admin/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAccessRoute = ApiAccessRouteImport.update({
+  id: '/api/access',
+  path: '/api/access',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAccountRoute = ApiAccountRouteImport.update({
   id: '/api/account',
   path: '/api/account',
@@ -239,6 +248,11 @@ const ApiGifsRoute = ApiGifsRouteImport.update({
   path: '/api/gifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
+  id: '/api/onboarding',
+  path: '/api/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReferralRoute = ApiReferralRouteImport.update({
   id: '/api/referral',
   path: '/api/referral',
@@ -257,6 +271,11 @@ const ApiToolsFetchRoute = ApiToolsFetchRouteImport.update({
 const ApiTranslateRoute = ApiTranslateRouteImport.update({
   id: '/api/translate',
   path: '/api/translate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWorkspacesRoute = ApiWorkspacesRouteImport.update({
+  id: '/api/workspaces',
+  path: '/api/workspaces',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
@@ -288,6 +307,11 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
   id: '/invite_/$code',
   path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountDeletionRoute = ApiAccountDeletionRouteImport.update({
+  id: '/deletion',
+  path: '/deletion',
+  getParentRoute: () => ApiAccountRoute,
 } as any)
 const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
   id: '/api/admin/articles',
@@ -366,17 +390,20 @@ export interface FileRoutesByFullPath {
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
-  '/api/account': typeof ApiAccountRoute
+  '/api/access': typeof ApiAccessRoute
+  '/api/account': typeof ApiAccountRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/api/workspaces': typeof ApiWorkspacesRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
@@ -384,6 +411,7 @@ export interface FileRoutesByFullPath {
   '/invite/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -422,17 +450,20 @@ export interface FileRoutesByTo {
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
-  '/api/account': typeof ApiAccountRoute
+  '/api/access': typeof ApiAccessRoute
+  '/api/account': typeof ApiAccountRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/api/workspaces': typeof ApiWorkspacesRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
@@ -440,6 +471,7 @@ export interface FileRoutesByTo {
   '/invite/$code': typeof InviteCodeRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -479,17 +511,20 @@ export interface FileRoutesById {
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
-  '/api/account': typeof ApiAccountRoute
+  '/api/access': typeof ApiAccessRoute
+  '/api/account': typeof ApiAccountRouteWithChildren
   '/api/ai-chat': typeof ApiAiChatRoute
   '/api/ai-chats': typeof ApiAiChatsRoute
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
+  '/api/workspaces': typeof ApiWorkspacesRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/pro': typeof CheckoutProRoute
@@ -497,6 +532,7 @@ export interface FileRoutesById {
   '/invite_/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
@@ -537,6 +573,7 @@ export interface FileRouteTypes {
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
+    | '/api/access'
     | '/api/account'
     | '/api/ai-chat'
     | '/api/ai-chats'
@@ -544,10 +581,12 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/onboarding'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/api/workspaces'
     | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
@@ -555,6 +594,7 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/admin/'
     | '/blog/'
+    | '/api/account/deletion'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -593,6 +633,7 @@ export interface FileRouteTypes {
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
+    | '/api/access'
     | '/api/account'
     | '/api/ai-chat'
     | '/api/ai-chats'
@@ -600,10 +641,12 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/onboarding'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/api/workspaces'
     | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
@@ -611,6 +654,7 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/admin'
     | '/blog'
+    | '/api/account/deletion'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -649,6 +693,7 @@ export interface FileRouteTypes {
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
+    | '/api/access'
     | '/api/account'
     | '/api/ai-chat'
     | '/api/ai-chats'
@@ -656,10 +701,12 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/onboarding'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
+    | '/api/workspaces'
     | '/auth/callback'
     | '/blog/$slug'
     | '/checkout/pro'
@@ -667,6 +714,7 @@ export interface FileRouteTypes {
     | '/invite_/$code'
     | '/admin/'
     | '/blog/'
+    | '/api/account/deletion'
     | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/jobs/support-emails'
@@ -706,17 +754,20 @@ export interface RootRouteChildren {
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
   AdminSupportRoute: typeof AdminSupportRoute
-  ApiAccountRoute: typeof ApiAccountRoute
+  ApiAccessRoute: typeof ApiAccessRoute
+  ApiAccountRoute: typeof ApiAccountRouteWithChildren
   ApiAiChatRoute: typeof ApiAiChatRoute
   ApiAiChatsRoute: typeof ApiAiChatsRoute
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiGateRoute: typeof ApiGateRoute
   ApiGifsRoute: typeof ApiGifsRoute
+  ApiOnboardingRoute: typeof ApiOnboardingRoute
   ApiReferralRoute: typeof ApiReferralRoute
   ApiSupportRoute: typeof ApiSupportRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
+  ApiWorkspacesRoute: typeof ApiWorkspacesRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CheckoutProRoute: typeof CheckoutProRoute
@@ -933,6 +984,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/access': {
+      id: '/api/access'
+      path: '/api/access'
+      fullPath: '/api/access'
+      preLoaderRoute: typeof ApiAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/account': {
       id: '/api/account'
       path: '/api/account'
@@ -982,6 +1040,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/onboarding': {
+      id: '/api/onboarding'
+      path: '/api/onboarding'
+      fullPath: '/api/onboarding'
+      preLoaderRoute: typeof ApiOnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/referral': {
       id: '/api/referral'
       path: '/api/referral'
@@ -1008,6 +1073,13 @@ declare module '@tanstack/react-router' {
       path: '/api/translate'
       fullPath: '/api/translate'
       preLoaderRoute: typeof ApiTranslateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workspaces': {
+      id: '/api/workspaces'
+      path: '/api/workspaces'
+      fullPath: '/api/workspaces'
+      preLoaderRoute: typeof ApiWorkspacesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -1051,6 +1123,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/invite/$code'
       preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/account/deletion': {
+      id: '/api/account/deletion'
+      path: '/deletion'
+      fullPath: '/api/account/deletion'
+      preLoaderRoute: typeof ApiAccountDeletionRouteImport
+      parentRoute: typeof ApiAccountRoute
     }
     '/api/admin/articles': {
       id: '/api/admin/articles'
@@ -1118,6 +1197,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ApiAccountRouteChildren {
+  ApiAccountDeletionRoute: typeof ApiAccountDeletionRoute
+}
+
+const ApiAccountRouteChildren: ApiAccountRouteChildren = {
+  ApiAccountDeletionRoute: ApiAccountDeletionRoute,
+}
+
+const ApiAccountRouteWithChildren = ApiAccountRoute._addFileChildren(
+  ApiAccountRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AffiliateRoute: AffiliateRoute,
@@ -1146,17 +1237,20 @@ const rootRouteChildren: RootRouteChildren = {
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
   AdminSupportRoute: AdminSupportRoute,
-  ApiAccountRoute: ApiAccountRoute,
+  ApiAccessRoute: ApiAccessRoute,
+  ApiAccountRoute: ApiAccountRouteWithChildren,
   ApiAiChatRoute: ApiAiChatRoute,
   ApiAiChatsRoute: ApiAiChatsRoute,
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
   ApiGateRoute: ApiGateRoute,
   ApiGifsRoute: ApiGifsRoute,
+  ApiOnboardingRoute: ApiOnboardingRoute,
   ApiReferralRoute: ApiReferralRoute,
   ApiSupportRoute: ApiSupportRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,
   ApiTranslateRoute: ApiTranslateRoute,
+  ApiWorkspacesRoute: ApiWorkspacesRoute,
   AuthCallbackRoute: AuthCallbackRoute,
   BlogSlugRoute: BlogSlugRoute,
   CheckoutProRoute: CheckoutProRoute,

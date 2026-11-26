@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build:auth": "bun build src/public-auth/signup.ts --outfile public/usewok-signup.js --target=browser --minify",
+    "build:auth": "bun build src/public-auth/signup.ts --outfile public/usewok-signup.js --target=browser --minify && bun build src/public-auth/session.ts --outfile public/usewok-session.js --target=browser --minify",
     "prebuild": "bun run build:auth",
     "build": "vite build",
     "prebuild:dev": "bun run build:auth",

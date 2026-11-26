@@ -7,12 +7,8 @@ var KEEP={'tt-lang':1,'tt-appearance':1,'tt-visitor':1,'tt-invite':1,'tt-acct':1
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
 function session(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var v=localStorage.getItem(k)||'';
   if(v.indexOf('base64-')===0)v=atob(v.slice(7));var s=JSON.parse(v);if(s&&s.user&&s.user.id)return s;}}}catch(e){}return null;}
+function init(){
 var S=window.ttSession?window.ttSession():session();
-window.ttSignOutClean=function(){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token/.test(k))rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});}catch(e){}
-  if(S&&S.access_token)try{fetch('/api/account',{method:'DELETE',headers:{authorization:'Bearer '+S.access_token},keepalive:true});}catch(e){}};
-// "Sign out" (desktop menu and phone settings) really ends the session before the page's own navigation
-d.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('[role=menuitem],button,[data-tt-ms-logout]');
-  if(t&&(t.hasAttribute('data-tt-ms-logout')||(t.textContent||'').trim()==='Sign out'))window.ttSignOutClean();},true);
 if(!S)return;
 var U=S.user,M=U.user_metadata||{},uid=U.id,email=U.email||'';
 // another account (or the old demo, which had no owner) used this browser: its workspace data and photo never leak into this one
@@ -31,7 +27,8 @@ if(cache.avatar!==undefined&&ls('tt-avatar')===null)ls('tt-avatar',cache.avatar)
 // the workspace (and so the referral code) is this account's own
 // the default workspace's slug and address use its cloud identifier (a UUID, unique per account)
 var UU=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-var wsId='u-'+uid.replace(/-/g,'').slice(0,20),WS=null;try{WS=JSON.parse(ls('tt-ws')||'null');}catch(e){}
+var cloudId=window.ttInitialAccess&&window.ttInitialAccess.workspaceId||ls('tt-wsid')||'';
+var wsId=UU.test(cloudId)?cloudId:'u-'+uid.replace(/-/g,'').slice(0,20),WS=null;try{WS=JSON.parse(ls('tt-ws')||'null');}catch(e){}
 if(!WS||!WS.list||!WS.list.length||WS.list.some(function(w){return w.id===DEMO_WS;})){
   var wn=(pretty(email)||name)+' workspace',own=ls('tt-wsid')||'';WS={list:[{id:wsId,name:wn,slug:UU.test(own)?own:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
   ls('tt-ws',JSON.stringify(WS));}
@@ -76,4 +73,6 @@ function sync(){syncUser();var n=clean(ls('tt-display-name'));if(!n||n===name)re
   try{var c=JSON.parse(ls('tt-profile-cache')||'{}');c.name=n;ls('tt-profile-cache',JSON.stringify(c));}catch(e){}
   fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({name:n}),keepalive:true}).catch(function(){});}
 addEventListener('pagehide',sync);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')sync();});
+}
+if(window.ttAuthReady)window.ttAuthReady.then(init);else init();
 })();

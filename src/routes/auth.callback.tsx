@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { destinationAfterAuth } from "@/lib/auth-destination";
 
 // Google returns here; nothing is shown, the visitor is sent directly to onboarding (new account) or the workspace.
 export const Route = createFileRoute("/auth/callback")({
@@ -13,10 +12,17 @@ export const Route = createFileRoute("/auth/callback")({
 function AuthCallback() {
   useEffect(() => {
     let done = false;
-    const go = (user: Parameters<typeof destinationAfterAuth>[0] | null | undefined) => {
+    const go = (user: { id: string } | null | undefined) => {
       if (done || !user) return;
       done = true;
-      window.location.replace(destinationAfterAuth(user));
+      void supabase.auth.getSession().then(async ({ data }) => {
+        const token = data.session?.access_token;
+        if (!token) { done = false; return; }
+        const response = await fetch('/api/access', { method: 'POST', headers: { authorization: `Bearer ${token}` } });
+        if (!response.ok) { window.location.replace('/login'); return; }
+        const access = await response.json() as { redirect?: string | null };
+        window.location.replace(access.redirect ?? '/workspace');
+      });
     };
     const { data } = supabase.auth.onAuthStateChange((_e, session) => go(session?.user));
     void supabase.auth.getUser().then(({ data: u }) => go(u.user));

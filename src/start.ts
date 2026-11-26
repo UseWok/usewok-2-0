@@ -2,6 +2,7 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+import { getRequest } from '@tanstack/react-start/server';
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -25,6 +26,18 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
+const accountBoundary = createMiddleware().server(async ({ next }) => {
+  const request = getRequest();
+  const path = new URL(request.url).pathname;
+  const aliases: Record<string, string> = { '/onboarding.html': '/onboarding', '/onboarding-plan.html': '/onboarding-plan', '/onboarding-ready.html': '/onboarding-ready', '/_snapshots/workspace.html': '/workspace' };
+  if (aliases[path]) return new Response(null, { status: 303, headers: { location: aliases[path], 'cache-control': 'no-store' } });
+  if (request.headers.has('authorization') && (!path.startsWith('/api/public/') && path.startsWith('/api/') || path.includes('_serverFn'))) {
+    const { accountCaller, PRIVATE_HEADERS } = await import('@/lib/account-access.server');
+    if (!await accountCaller(request)) return Response.json({ error: 'unauthorized' }, { status: 401, headers: PRIVATE_HEADERS });
+  }
+  return next();
+});
+
 // requestMiddleware runs on every request; functionMiddleware only on server functions, where
 // client sendContext is unvalidated input. Append to these arrays, never replace them.
 // Enabling Lovable Cloud adds functionMiddleware: [attachSupabaseAuth], the bearer token that
@@ -33,5 +46,5 @@ const csrfMiddleware = createCsrfMiddleware({
 // project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   functionMiddleware: [attachSupabaseAuth],
-  requestMiddleware: [errorMiddleware, csrfMiddleware],
+  requestMiddleware: [errorMiddleware, csrfMiddleware, accountBoundary],
 }));

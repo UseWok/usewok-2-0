@@ -20,9 +20,11 @@ export const Route = createFileRoute("/api/checkout")({
         if (!token) return Response.json({ error: "signin" }, { status: 401 });
         const parsed = Body.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400 });
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data: auth, error } = await supabaseAdmin.auth.getUser(token);
-        if (error || !auth.user?.email) return Response.json({ error: "signin" }, { status: 401 });
+        const { accountCaller, accountAccess } = await import('@/lib/account-access.server');
+        const c = await accountCaller(request);
+        if (!c?.user.email) return Response.json({ error: 'signin' }, { status: 401 });
+        const access = await accountAccess(c, false);
+        if (access.redirect) return Response.json({ error: 'Complete onboarding before checkout', redirect: access.redirect }, { status: 403 });
         const origin = new URL(request.url).origin;
         const client = String(import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] || "");
         const environment = client.startsWith("pk_live_") ? "live" : "sandbox";
@@ -35,8 +37,8 @@ export const Route = createFileRoute("/api/checkout")({
             environment,
             returnUrl: `${origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
             cancelUrl: safeBackUrl(origin, parsed.data.back),
-            userId: auth.user.id,
-            email: auth.user.email,
+            userId: c.user.id,
+            email: c.user.email,
             referralCode: parsed.data.ref,
           });
           return Response.json({ url }, { headers: { "cache-control": "no-store" } });

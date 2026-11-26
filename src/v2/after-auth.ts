@@ -9,13 +9,17 @@ export function useAfterAuthRedirect() {
     // Already signed in (e.g. "Log in" from the landing page): go straight to the workspace.
     const dest = target && target.startsWith("/") ? target : window.location.pathname === "/login" ? "/workspace" : null;
     if (!dest) return;
-    const go = (signedIn: boolean) => {
+    let moving = false;
+    const go = async (signedIn: boolean) => {
       if (!signedIn) return;
+      if (moving) return; moving = true;
       try { sessionStorage.removeItem("uw.after-auth"); } catch { /* ignore */ }
-      let pending = false;
-      try { pending = !!localStorage.getItem("tt-onb-pending"); } catch { /* ignore */ }
-      // Onboarding not finished: back to it, never the workspace.
-      window.location.replace(pending && dest === "/workspace" ? "/onboarding" : dest);
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) { moving = false; return; }
+      const response = await fetch('/api/access', { method: 'POST', headers: { authorization: `Bearer ${data.session.access_token}` } });
+      if (!response.ok) { moving = false; return; }
+      const access = await response.json() as { redirect?: string | null };
+      window.location.replace(access.redirect ?? dest);
     };
     void supabase.auth.getUser().then(({ data }) => go(!!data.user));
     const { data } = supabase.auth.onAuthStateChange((_e, session) => go(!!session));

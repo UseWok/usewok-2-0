@@ -86,7 +86,7 @@ async function verifyCode(email: string, token: string): Promise<string> {
   if (!response.ok || !result.session) throw new Error(result.error ?? 'Invalid or expired code.');
   const { error } = await auth().auth.setSession(result.session);
   if (error) throw error;
-  return result.next === '/workspace' ? '/workspace' : '/onboarding';
+  return result.next && /^\/(onboarding(?:-plan|-ready)?|coming-soon|workspace)(?:#\d)?$/.test(result.next) ? result.next : '/onboarding';
 }
 
 function addVerificationStyles() {

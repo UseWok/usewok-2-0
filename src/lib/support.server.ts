@@ -5,11 +5,11 @@ import { SUPPORT_IDENTITIES, type SupportIdentity } from "@/lib/support-identiti
 export type SupportCaller = { id: string; email: string; name: string; admin: boolean };
 
 export async function supportCaller(request: Request): Promise<SupportCaller | null> {
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) return null;
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data.user) return null;
+  const { accountCaller } = await import('@/lib/account-access.server');
+  const c = await accountCaller(request);
+  if (!c) return null;
+  const supabaseAdmin = c.admin;
+  const data = { user: c.user };
   const [{ data: role }, { data: profile }] = await Promise.all([
     supabaseAdmin.from("user_roles").select("role").eq("user_id", data.user.id).eq("role", "admin").maybeSingle(),
     supabaseAdmin.from("profiles").select("display_name").eq("id", data.user.id).maybeSingle(),

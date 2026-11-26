@@ -49,8 +49,8 @@ function customize(){var w=ws();if(!w)return;var b=w.brand||{},prev=d.activeElem
 
 function delWs(){var w=ws();if(!w)return;
   if(ttWS.list&&ttWS.list().length<2){ttConfirm({title:'This is your only workspace',text:'Create another workspace before deleting this one.',cta:'Got it',cancel:'Close'});return;}
-  ttConfirm({title:'Delete '+w.name+'?',text:'The workspace, its folders, prompts, articles and settings are deleted for good.',note:'This cannot be undone.',match:w.name,label:'Type '+w.name+' to confirm',cta:'Delete workspace',
-    onConfirm:function(){if(ttWS.remove&&ttWS.remove(w.id)){window.ttGo&&ttGo({modal:null});window.ttWsLoad&&ttWsLoad();}}});}
+  ttConfirm({title:'Delete '+w.name+'?',text:'The workspace, its folders, prompts, articles and settings are deleted for good. Active packs for this workspace end immediately.',note:'This cannot be undone.',match:w.name,label:'Type '+w.name+' to confirm',cta:'Delete workspace',
+    onConfirm:function(){if(window.ttDeleteWorkspace)ttDeleteWorkspace(w).catch(function(e){alert(e.message);});}});}
 
 // the two rows are built from the page's own row and buttons, so they match pixel for pixel
 function rows(){if(!G||q('[data-tt-br-row]',G))return;var slug=q('#settings-general-workspace-slug',G),outl=q('[data-testid="workspace logo upload"]',G);if(!slug||!outl)return;
@@ -68,6 +68,6 @@ var zs=d.createElement('style');zs.textContent='#tt-portal-settings-password .z-
 // closing the account: confirmed with the account's email, then the browser forgets the workspace
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#settings-profile-close-account button');if(!b)return;e.preventDefault();e.stopPropagation();
   var em=(q('#settings-profile-close-account .text-caption')||{}).textContent||'';em=em.trim();
-  ttConfirm({title:'Close your account?',text:'Your account, your workspaces and all their data are deleted for good. Active packs stop at once.',note:'This cannot be undone.',match:em||undefined,label:em?'Type '+em+' to confirm':undefined,cta:'Close my account',
-    onConfirm:function(){try{Object.keys(localStorage).forEach(function(k){if(/^tt-/.test(k))localStorage.removeItem(k);});}catch(x){}location.href='/landing.html';}});},true);
+  ttConfirm({title:'Close your account?',text:'Your account and workspaces will be removed. All active packs end immediately; required payment records are retained.',note:'This cannot be undone.',match:em||undefined,label:em?'Type '+em+' to confirm':undefined,cta:'Close my account',
+    onConfirm:function(){if(window.ttDeleteAccount)ttDeleteAccount(em).catch(function(e){alert(e.message);});}});},true);
 })();

@@ -2,15 +2,17 @@
 // Onboarding: profile → looking for → business → team (one page, animated steps), then the plan
 // page, then the "preparing your workspace" page. Answers are kept locally and reused by the workspace.
 var d=document,KEY='tt-onb';
+function init(access){if(!access){location.replace('/login');return;}
 // onboarding not finished yet: login, get started and the workspace send back here until "Enter the app"
 try{localStorage.setItem('tt-onb-pending','1');}catch(e){}
 function q(s,r){return (r||d).querySelector(s);}
 function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function txt(b){return b.textContent.replace(/\s+/g,' ').trim();}
 function btn(label,r){return qa('button',r).filter(function(b){return txt(b)===label;})[0];}
-var S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));if(S.name)localStorage.setItem('tt-display-name',S.name);}catch(e){}}
-function go(p){save();location.href=p;}
+var S=access.answers||{},cloudStep=access.step||0,queue=Promise.resolve(),timer=0;
+function persist(action){clearTimeout(timer);var body=JSON.stringify({answers:S,step:cloudStep,action:action||'save'});queue=queue.catch(function(){}).then(function(){return fetch('/api/onboarding',{method:'POST',headers:{authorization:'Bearer '+ttToken(),'content-type':'application/json'},body:body}).then(function(r){return r.json().then(function(v){if(!r.ok)throw new Error(v.error||'Unable to save onboarding');return v;});});});return queue;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));if(S.name)localStorage.setItem('tt-display-name',S.name);}catch(e){}clearTimeout(timer);timer=setTimeout(function(){persist().catch(function(){});},300);}
+function go(p){if(p.indexOf('onboarding-plan')>=0)cloudStep=4;save();persist(p.indexOf('onboarding-ready')>=0?'plan':'save').then(function(){location.href=p.replace('.html','');}).catch(function(e){alert(e.message);location.reload();});}
 // moving between the questionnaire, the packs and the last page: a soft cross-fade instead of a blank flash,
 // the next page fetched in advance, and a small spinner on the button while it opens
 var vt=d.createElement('style');vt.textContent='@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.28s}::view-transition-old(root),::view-transition-new(root){animation-timing-function:cubic-bezier(.22,1,.36,1)}'+
@@ -28,9 +30,8 @@ function gpic(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.ke
 // no picture yet: the same letter tile as a workspace without a logo (H, AV…), in the same violet
 function initials(n){var w=String(n||'').trim().split(/\s+/),t=((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';
   return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="'+(t.length>1?40:41)+'" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" letter-spacing="-.3" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
-// a questionnaire opened fresh starts empty: answers only live while it is being filled in
-if(d.querySelector('[data-testid="signup form"]')&&!location.hash&&+d.querySelector('[data-testid="signup form"]').getAttribute('data-step-index')!==4){
-  try{localStorage.removeItem(KEY);localStorage.removeItem('tt-display-name');localStorage.removeItem('tt-period');}catch(e){}S={};}
+// Cloud progress is authoritative; never clear an incomplete questionnaire on refresh.
+try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
 
 var form=q('[data-testid="signup form"]'),idx=form&&+form.getAttribute('data-step-index');
 if(q('[data-testid="signup prepare"]'))ready();else if(idx===4)plans();else if(form)steps();
@@ -91,7 +92,7 @@ function steps(){
     // every answer shows on the card on the right, in the order of the questions
     if(aBox){aBox.innerHTML='';S.look.concat([S.biz],S.biz==='Marketing agency'?S.sub:[],[S.role]).filter(Boolean).forEach(function(a){var x=aTpl.cloneNode(false);x.setAttribute('data-answer',a);x.textContent=a;aBox.appendChild(x);});}
     save();}
-  function show(i,first){cur=i;panels.forEach(function(p,k){var on=k===i;p.setAttribute('data-step-state',on?'active':'inactive');p.setAttribute('data-step-direction',k<i?'leading':'trailing');
+  function show(i,first){cur=i;cloudStep=i;panels.forEach(function(p,k){var on=k===i;p.setAttribute('data-step-state',on?'active':'inactive');p.setAttribute('data-step-direction',k<i?'leading':'trailing');
       if(on){p.removeAttribute('inert');p.removeAttribute('aria-hidden');}else{p.setAttribute('inert','');p.setAttribute('aria-hidden','true');}});
     h1.textContent=TITLES[i];form.setAttribute('data-step-index',i);var pc=(i+1)/5*100;
     if(fill)fill.style.transform='translateX(calc(-100% + max('+pc+'%,2px)))';if(track){track.setAttribute('aria-valuenow',i+1);track.setAttribute('aria-valuetext',pc+'%');}
@@ -108,7 +109,7 @@ function steps(){
   next.addEventListener('click',function(e){e.preventDefault();if(next.disabled)return;sync();if(cur<3)show(cur+1);else goBusy(next,'/onboarding-plan.html');});
   pre('/onboarding-plan.html');
   back.addEventListener('click',function(e){e.preventDefault();if(cur>0)show(cur-1);});
-  var h=+(location.hash||'').slice(1);show(h>0&&h<4?h:0,true);avatar();
+  show(Math.min(cloudStep,3),true);avatar();
 }
 
 // ---------- plan ----------
@@ -164,9 +165,10 @@ function ready(){
   // a click while it is still getting ready is kept: the workspace opens by itself as soon as it is ready
   if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(enter.hasAttribute('data-busy'))return;if(!ok){want=true;return;}open();});
   function open(){if(!enter||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
-    S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();try{localStorage.removeItem('tt-onb-pending');}catch(x){}
-    var H=d.documentElement;H.style.setProperty('--background','oklch(14.5% 0 0)');H.style.setProperty('--foreground','oklch(98.5% 0 0)');H.style.background='oklch(14.5% 0 0)';
-    if(window.ttWsLoad)ttWsLoad(new Promise(function(r){setTimeout(r,1000);}));
-    setTimeout(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(x){}location.href=target;},1000);}
+    S.heard=qa('button[aria-pressed=true]',main).map(txt);S.done=1;save();
+    persist('complete').then(function(a){try{localStorage.removeItem('tt-onb-pending');}catch(x){}location.replace(a.redirect||target);}).catch(function(e){enter.removeAttribute('data-busy');alert(e.message);});
+  }
 }
+}
+if(window.ttAuthReady)window.ttAuthReady.then(init);else location.replace('/login');
 })();
