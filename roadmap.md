@@ -96,4 +96,4 @@
 - [ ] Home/Explorer extraction audit; competitor detection; genuine competitor logos & mini charts
 - [ ] AI Strategist: header, Human Review policies (Cloud + server), personalized Calendar, 40/60 strategy, one-time agent animation, month animations
 - [ ] Settings → Customize competitor selection with pack limits
-- [ ] Workspace route recovery, session restore, Stripe cancel return <500 ms with measured timings
+- [~] Workspace: access checks parallelised, page prep cached, invalid workspace address → own workspace; client-side loading and measured timings still open

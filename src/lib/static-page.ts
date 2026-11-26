@@ -32,6 +32,8 @@ type StaticPageOptions = {
   dynamic?: (path: string) => Promise<{ version: string; apply: (html: string) => string }>;
 };
 
+const TRANSFORMED = new Map<string, string>();
+
 export async function serveStaticPage(request: Request, file: string, options: StaticPageOptions = {}): Promise<Response> {
   const url = new URL(request.url);
   const currency = currencyFromRequest(request);
@@ -59,13 +61,18 @@ export async function serveStaticPage(request: Request, file: string, options: S
     }
   }
 
-  // Replace the symbol before first paint: identical numerical prices, never an exchange-rate conversion.
-  let html = await res.text();
+  // The saved document is rewritten once per version and currency, then reused for every request.
+  const memoKey = options.html && !dyn ? `${file}|${snippetVersion}` : '';
+  const memo = memoKey ? TRANSFORMED.get(memoKey) : undefined;
+  let html = memo ?? await res.text();
+  if (!memo) {
   // Browser icon only: keep every on-page logo and saved design unchanged.
   html = html.replace(/(<link\b[^>]*\brel=["']?(?:icon|shortcut\s+icon|apple-touch-icon)["']?[^>]*\bhref=)["']?[^\s>"']+["']?/gi, '$1"/favicon-usewok.png?v=1"');
   html = allowAuthConnection(html, import.meta.env['VITE_SUPABASE_URL']);
   html = html.replace(/(\bsrc=["']?\/(?:tt-[\w-]+|usewok-session)\.js)(\?[^"' >]*)?/g, `$1?v=${SNIPPET_VERSION}`);
   if (currency === 'usd') html = html.replace(/€/g, '$');
+  if (memoKey) { if (TRANSFORMED.size > 32) TRANSFORMED.clear(); TRANSFORMED.set(memoKey, html); }
+  }
   if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
   const headSnippet = browserAuthConfig() + currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
