@@ -1,6 +1,3 @@
-// Deliberately independent from the owner's Coming Soon switch.
-// Opening the customer workspace requires a separate, explicit authorization.
-export const CUSTOMER_WORKSPACE_RELEASED = false;
 export const LANGUAGES = ['en', 'fr', 'es', 'de', 'it', 'pt', 'nl', 'zh'] as const;
 export function explicitLanguage(value: unknown): string {
   return typeof value === 'string' && LANGUAGES.some((l) => l === value) ? value : 'en';
@@ -8,7 +5,6 @@ export function explicitLanguage(value: unknown): string {
 export function accessDestination(input: { admin: boolean; comingSoon: boolean; completed: boolean; step: number; workspace?: boolean }): string | null {
   if (!input.admin && input.comingSoon) return '/coming-soon';
   if (!input.completed) return input.step >= 5 ? '/onboarding-ready' : input.step >= 4 ? '/onboarding-plan' : `/onboarding#${Math.max(0, input.step)}`;
-  if (!input.admin && !CUSTOMER_WORKSPACE_RELEASED && input.workspace !== false) return '/coming-soon';
   return null;
 }
 export function firstIncompleteStep(a: Record<string, unknown>): number {
