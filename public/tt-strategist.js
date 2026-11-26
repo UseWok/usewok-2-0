@@ -58,7 +58,7 @@ function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow(),REAL);D.logo=w.
     '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>'+PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'')+'</b></div>'+
       '<p>'+(POL.mode==='manual'?'Every article and social echo is still generated, but nothing goes live on your blog, Medium or Substack until you approve it.':POL.mode==='window'?'Content goes live '+POL.review_hours+' hours after it is ready for review, unless you request changes, reject it or pause publishing. Failed quality checks always block publication.':'Scheduled content goes live automatically once it passes the mandatory quality checks.')+'</p>'+
       '<div class=tt-st-pop__s><span><strong>'+(D.items.length-pub)+'</strong> waiting for you</span>'+(nx?'<span>Next · '+WD[nx.wd]+' '+nx.day+', '+nx.time+'</span>':'')+'</div>'+
-      '<div class=tt-st-pop__a><button type=button data-st=popx>Got it</button></div></div></div><button type=button data-slot=button data-variant=outline data-size=sm class="'+BTN+'" data-st=play>'+PLAY+'<span>Play</span></button></div></header>'+
+      '<div class=tt-st-pop__a><button type=button data-st=popx>Got it</button></div></div></div></div></header>'+
     '<div class=tt-st-wrap><div data-st=cal></div><div class=tt-st-layer aria-hidden=true></div></div>';
   chrome();paint(true);}
 // on a new month the skeleton holds the place until every logo of the real calendar is loaded
@@ -157,7 +157,10 @@ addEventListener('pointerdown',function(e){var p=root.querySelector('.tt-st-pop[
 
 function check(){if(!ready)return;
   if(V.style.display==='none'){ttStAnim.stop();return;}
-  var b=brand();if(b===last)return;last=b;build();}
+  var b=brand();if(b!==last){last=b;build();}
+  // the agents' animation plays once only: the first time AI Strategist is opened
+  var k='uw-st-intro';try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(_){return;}
+  requestAnimationFrame(function(){if(V.style.display!=='none')play(shown());});}
 new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['style']});
 // the page's security policy allows inline styles only, so the stylesheet is injected as a <style>
 Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=2'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
