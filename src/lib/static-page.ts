@@ -15,7 +15,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s14";
+export const SNIPPET_VERSION = "s15";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };
@@ -61,6 +61,8 @@ export async function serveStaticPage(request: Request, file: string, options: S
 
   // Replace the symbol before first paint: identical numerical prices, never an exchange-rate conversion.
   let html = await res.text();
+  // Browser icon only: keep every on-page logo and saved design unchanged.
+  html = html.replace(/(<link\b[^>]*\brel=["']?(?:icon|shortcut\s+icon|apple-touch-icon)["']?[^>]*\bhref=)["']?[^\s>"']+["']?/gi, '$1"/favicon-usewok.png?v=1"');
   html = allowAuthConnection(html, import.meta.env['VITE_SUPABASE_URL']);
   html = html.replace(/(\bsrc=["']?\/(?:tt-[\w-]+|usewok-session)\.js)(\?[^"' >]*)?/g, `$1?v=${SNIPPET_VERSION}`);
   if (currency === 'usd') html = html.replace(/€/g, '$');

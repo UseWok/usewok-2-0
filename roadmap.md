@@ -1,4 +1,14 @@
 # Roadmap
+## Home functional layer (26 Nov, no publication / customer access closed)
+- [x] Uploaded circular browser icon served publicly; Workspace pack button radius 14 → 16 px (authenticated rendering unverified)
+- [ ] Landing descriptions only — blocked: no pack cards on Landing; actual Pricing names Starter/Pro/Business conflict with requested Starter/Growth/Pro mapping
+- [x] Shared real-response aggregation and exact-decimal credit formula with focused tests; helpers only, not wired to storage or UI
+- [ ] External provider catalog, supported search, pricing and credentials — blocked: no external AI connection or secret in this project; provider identification required
+- [ ] Persistent bounded scan, one free scan, competitor entitlements, monitoring and five-second onboarding trigger — blocked: provider configuration and scan cost ceiling
+- [ ] Home data/chart adapters, assistant ledger/credit concurrency and scan-readiness gating
+- [ ] Workspace cold/warm performance, real scan/chat and end-to-end acceptance verification
+- [x] Existing Workspace AI endpoint no longer spends Lovable inference credits; fails closed while external provider and atomic billing are missing
+
 ## Targeted correctness request (26 Nov, no publication)
 - [x] Stripe hosted limitations confirmed; text upsell removed; native promo applies EUR 169 → 152.10; artificial VAT 0 row removed; no payment submitted
 - [x] Actual logout button, revoked-token rejection and private-cache cleanup verified
