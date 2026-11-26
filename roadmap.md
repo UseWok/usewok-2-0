@@ -44,3 +44,8 @@
 - [x] Stripe summary with Subtotal / discount / VAT 0% / Total on every pack
 - [x] "Enter the app": click kept while getting ready, workspace prerendered in Chrome/Edge (prerender not verifiable in automated browser)
 - [ ] Branded emails with the 6-digit code from notify.usewok.com — the domain exists in the workspace but is not linked to this project yet (owner must pick it in the email setup dialog)
+
+## Request (26 Nov)
+- [ ] Apply uploaded recovery and verification emails; dynamic clickable recipient, real provider code, screenshots
+- [ ] Verify temporary code configuration and account creation; report service quotas honestly
+- [ ] Reduce workspace opening wait without removing content or changing design

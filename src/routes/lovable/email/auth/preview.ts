@@ -3,7 +3,6 @@ import { render } from '@react-email/render'
 import { createFileRoute } from '@tanstack/react-router'
 import { SignupEmail } from '@/lib/email-templates/signup'
 import { InviteEmail } from '@/lib/email-templates/invite'
-import { MagicLinkEmail } from '@/lib/email-templates/magic-link'
 import { RecoveryEmail } from '@/lib/email-templates/recovery'
 import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
@@ -11,14 +10,14 @@ import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
   signup: SignupEmail,
   invite: InviteEmail,
-  magiclink: MagicLinkEmail,
+  magiclink: SignupEmail,
   recovery: RecoveryEmail,
   email_change: EmailChangeEmail,
   reauthentication: ReauthenticationEmail,
 }
 
 // Configuration
-const SITE_NAME = "Usewok 2"
+const SITE_NAME = "UseWok"
 const ROOT_DOMAIN = "usewok.com"
 
 // Sample data for preview mode ONLY (not used in actual email sending).
@@ -33,13 +32,18 @@ const SAMPLE_DATA: Record<string, object> = {
     siteName: SITE_NAME,
     siteUrl: SAMPLE_PROJECT_URL,
     recipient: SAMPLE_EMAIL,
+    token: '123456',
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   magiclink: {
+    recipient: SAMPLE_EMAIL,
+    token: '123456',
+    siteUrl: SAMPLE_PROJECT_URL,
     siteName: SITE_NAME,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },
   recovery: {
+    recipient: SAMPLE_EMAIL,
     siteName: SITE_NAME,
     confirmationUrl: SAMPLE_PROJECT_URL,
   },

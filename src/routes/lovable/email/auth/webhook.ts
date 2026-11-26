@@ -3,7 +3,6 @@ import { createAuthEmailHandler } from '@lovable.dev/email-js'
 import { createFileRoute } from '@tanstack/react-router'
 import { SignupEmail } from '@/lib/email-templates/signup'
 import { InviteEmail } from '@/lib/email-templates/invite'
-import { MagicLinkEmail } from '@/lib/email-templates/magic-link'
 import { RecoveryEmail } from '@/lib/email-templates/recovery'
 import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
@@ -48,9 +47,11 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                 }),
             },
             magiclink: {
-              subject: 'Your login link',
+              subject: 'Your UseWok code',
               render: (data) =>
-                React.createElement(MagicLinkEmail, {
+                React.createElement(SignupEmail, {
+                  siteUrl: SITE_URL,
+                  recipient: data.email,
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
                   token: data.token ?? '',
@@ -60,6 +61,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
               subject: 'Reset your password',
               render: (data) =>
                 React.createElement(RecoveryEmail, {
+                  recipient: data.email,
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
                 }),

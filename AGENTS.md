@@ -57,3 +57,5 @@ use the editor.
 - Admin "coming soon" switch = public.site_gate (one row); public/tt-gate.js on workspace and onboarding pages asks /api/gate and sends non-admins to /coming-soon; why: owner can close the app after sign-in without touching pages.
 - The original hidden directory badges (src/lib/directory-badges.ts) are appended to the landing page; why: directories verify their backlink on usewok.com.
 - Every static page is served with X-Robots-Tag: noimageindex; why: owner rule, no page image in image search while pages stay indexed.
+
+- Signup and magic-link auth actions render the same uploaded code template with provider token and recipient; recovery renders the uploaded link template with recipient; why: new and returning email-code users receive the same verification design.
