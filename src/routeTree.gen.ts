@@ -45,8 +45,10 @@ import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiGifsRouteImport } from './routes/api/gifs'
+import { Route as ApiHomeMetricsRouteImport } from './routes/api/home-metrics'
 import { Route as ApiOnboardingRouteImport } from './routes/api/onboarding'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
+import { Route as ApiScanRouteImport } from './routes/api/scan'
 import { Route as ApiSupportRouteImport } from './routes/api/support'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
@@ -248,6 +250,11 @@ const ApiGifsRoute = ApiGifsRouteImport.update({
   path: '/api/gifs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiHomeMetricsRoute = ApiHomeMetricsRouteImport.update({
+  id: '/api/home-metrics',
+  path: '/api/home-metrics',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
   id: '/api/onboarding',
   path: '/api/onboarding',
@@ -256,6 +263,11 @@ const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
 const ApiReferralRoute = ApiReferralRouteImport.update({
   id: '/api/referral',
   path: '/api/referral',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiScanRoute = ApiScanRouteImport.update({
+  id: '/api/scan',
+  path: '/api/scan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSupportRoute = ApiSupportRouteImport.update({
@@ -398,8 +410,10 @@ export interface FileRoutesByFullPath {
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/home-metrics': typeof ApiHomeMetricsRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
+  '/api/scan': typeof ApiScanRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -458,8 +472,10 @@ export interface FileRoutesByTo {
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/home-metrics': typeof ApiHomeMetricsRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
+  '/api/scan': typeof ApiScanRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -519,8 +535,10 @@ export interface FileRoutesById {
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
+  '/api/home-metrics': typeof ApiHomeMetricsRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
+  '/api/scan': typeof ApiScanRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -581,8 +599,10 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/home-metrics'
     | '/api/onboarding'
     | '/api/referral'
+    | '/api/scan'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -641,8 +661,10 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/home-metrics'
     | '/api/onboarding'
     | '/api/referral'
+    | '/api/scan'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -701,8 +723,10 @@ export interface FileRouteTypes {
     | '/api/contact'
     | '/api/gate'
     | '/api/gifs'
+    | '/api/home-metrics'
     | '/api/onboarding'
     | '/api/referral'
+    | '/api/scan'
     | '/api/support'
     | '/api/tools-fetch'
     | '/api/translate'
@@ -762,8 +786,10 @@ export interface RootRouteChildren {
   ApiContactRoute: typeof ApiContactRoute
   ApiGateRoute: typeof ApiGateRoute
   ApiGifsRoute: typeof ApiGifsRoute
+  ApiHomeMetricsRoute: typeof ApiHomeMetricsRoute
   ApiOnboardingRoute: typeof ApiOnboardingRoute
   ApiReferralRoute: typeof ApiReferralRoute
+  ApiScanRoute: typeof ApiScanRoute
   ApiSupportRoute: typeof ApiSupportRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
@@ -1040,6 +1066,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGifsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/home-metrics': {
+      id: '/api/home-metrics'
+      path: '/api/home-metrics'
+      fullPath: '/api/home-metrics'
+      preLoaderRoute: typeof ApiHomeMetricsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/onboarding': {
       id: '/api/onboarding'
       path: '/api/onboarding'
@@ -1052,6 +1085,13 @@ declare module '@tanstack/react-router' {
       path: '/api/referral'
       fullPath: '/api/referral'
       preLoaderRoute: typeof ApiReferralRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/scan': {
+      id: '/api/scan'
+      path: '/api/scan'
+      fullPath: '/api/scan'
+      preLoaderRoute: typeof ApiScanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/support': {
@@ -1245,8 +1285,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiContactRoute: ApiContactRoute,
   ApiGateRoute: ApiGateRoute,
   ApiGifsRoute: ApiGifsRoute,
+  ApiHomeMetricsRoute: ApiHomeMetricsRoute,
   ApiOnboardingRoute: ApiOnboardingRoute,
   ApiReferralRoute: ApiReferralRoute,
+  ApiScanRoute: ApiScanRoute,
   ApiSupportRoute: ApiSupportRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,
   ApiTranslateRoute: ApiTranslateRoute,

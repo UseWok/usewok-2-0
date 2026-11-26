@@ -247,7 +247,7 @@ function run(chat){var am={r:'a',t:'',steps:[],secs:0},el=aiEl(am,true),t0=Date.
   if(last==='..'){var plan=fakePlan();j.timers.push(setTimeout(function(){playSteps(j,plan.steps,function(){finish(j,plan.answer,t0);});},900));return;}
   while(hist.length&&hist[0].role!=='user')hist.shift();
   j.ctl=window.AbortController?new AbortController():null;
-  fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist}),signal:j.ctl&&j.ctl.signal})
+   fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json',...(window.ttToken?{Authorization:'Bearer '+(window.ttToken()||'')}:{})},body:JSON.stringify({messages:hist}),signal:j.ctl&&j.ctl.signal})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(x){return {ok:r.ok,j:x};});})
     .then(function(res){if(j.stopped)return;
       if(res.ok&&res.j.answer){var st=(res.j.reasoning||[]).map(function(x){return {k:x.kind==='step'?'step':'note',t:String(x.text||'').slice(0,400),i:pick(['globe','doc','chart','spark','list'])};}).filter(function(x){return x.t;});

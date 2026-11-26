@@ -120,6 +120,27 @@
       "when": 1795692099672,
       "tag": "0016_atomic_account_workspace_closure",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1795694334194,
+      "tag": "0017_scan_pipeline_and_credit_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795694361586,
+      "tag": "0018_ai_credit_charge_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795694412649,
+      "tag": "0019_scan_observation_sentiment_evidence",
+      "breakpoints": true
     }
   ]
 }

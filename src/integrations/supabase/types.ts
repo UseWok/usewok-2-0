@@ -32,6 +32,48 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_credit_ledger: {
+        Row: {
+          completion_tokens: number
+          cost_usd: number
+          created_at: string
+          credits: number
+          id: string
+          kind: string
+          model: string
+          prompt_tokens: number
+          request_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Insert: {
+          completion_tokens?: number
+          cost_usd?: number
+          created_at?: string
+          credits?: number
+          id?: string
+          kind: string
+          model: string
+          prompt_tokens?: number
+          request_id: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          completion_tokens?: number
+          cost_usd?: number
+          created_at?: string
+          credits?: number
+          id?: string
+          kind?: string
+          model?: string
+          prompt_tokens?: number
+          request_id?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
       delivery_resources: {
         Row: {
           active: boolean
@@ -749,6 +791,134 @@ export type Database = {
         }
         Relationships: []
       }
+      scan_observations: {
+        Row: {
+          citations: Json
+          competitor_domain: string | null
+          completion_tokens: number
+          cost_usd: number
+          created_at: string
+          id: string
+          mentions_brand: boolean | null
+          model: string
+          position: number | null
+          prompt: string
+          prompt_tokens: number
+          response_text: string | null
+          run_id: string
+          sentiment: number | null
+          sentiment_evidence: string | null
+          status: string
+          user_id: string
+          workspace_id: string
+        }
+        Insert: {
+          citations?: Json
+          competitor_domain?: string | null
+          completion_tokens?: number
+          cost_usd?: number
+          created_at?: string
+          id?: string
+          mentions_brand?: boolean | null
+          model: string
+          position?: number | null
+          prompt: string
+          prompt_tokens?: number
+          response_text?: string | null
+          run_id: string
+          sentiment?: number | null
+          sentiment_evidence?: string | null
+          status?: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          citations?: Json
+          competitor_domain?: string | null
+          completion_tokens?: number
+          cost_usd?: number
+          created_at?: string
+          id?: string
+          mentions_brand?: boolean | null
+          model?: string
+          position?: number | null
+          prompt?: string
+          prompt_tokens?: number
+          response_text?: string | null
+          run_id?: string
+          sentiment?: number | null
+          sentiment_evidence?: string | null
+          status?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scan_observations_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "scan_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      scan_runs: {
+        Row: {
+          attempts: number
+          cost_ceiling_usd: number
+          cost_usd: number
+          created_at: string
+          error: string | null
+          finished_at: string | null
+          id: string
+          model: string | null
+          prompts_done: number
+          prompts_target: number
+          started_at: string | null
+          status: string
+          updated_at: string
+          url: string
+          user_id: string
+          workspace_id: string
+        }
+        Insert: {
+          attempts?: number
+          cost_ceiling_usd?: number
+          cost_usd?: number
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          model?: string | null
+          prompts_done?: number
+          prompts_target?: number
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          url: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          attempts?: number
+          cost_ceiling_usd?: number
+          cost_usd?: number
+          created_at?: string
+          error?: string | null
+          finished_at?: string | null
+          id?: string
+          model?: string | null
+          prompts_done?: number
+          prompts_target?: number
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          url?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
       site_contact_messages: {
         Row: {
           created_at: string
@@ -1009,6 +1179,28 @@ export type Database = {
     }
     Functions: {
       account_session_active: { Args: never; Returns: boolean }
+      ai_credit_balance: {
+        Args: { _allowance: number; _workspace: string }
+        Returns: number
+      }
+      charge_ai_credits: {
+        Args: {
+          _allowance: number
+          _completion_tokens: number
+          _cost_usd: number
+          _credits: number
+          _kind: string
+          _model: string
+          _prompt_tokens: number
+          _request: string
+          _user: string
+          _workspace: string
+        }
+        Returns: {
+          available: number
+          debited: number
+        }[]
+      }
       close_owned_account: { Args: { owner_id: string }; Returns: undefined }
       close_owned_workspace: {
         Args: { owner_id: string; workspace: string }

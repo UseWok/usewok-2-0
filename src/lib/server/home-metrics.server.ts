@@ -1,0 +1,92 @@
+import { aggregateWorkspaceMetrics, hourlyMentions, type SampledAnswer } from '@/lib/workspace-metrics';
+import { PACK_COMPETITORS, type Pack } from '@/lib/entitlements';
+
+const DAY = 86_400_000;
+
+function dayKey(at: string): string { return at.slice(0, 10); }
+
+/** Observations are the only source: nothing here is invented when evidence is missing. */
+export function buildHomeMetrics(
+  rows: SampledAnswer[],
+  input: { workspaceId: string; brandId: string; brandName: string; brandDomain: string; competitorIds: string[]; pack: Pack; status: string; now?: Date },
+) {
+  const now = input.now ?? new Date();
+  const to = now.toISOString();
+  const from = new Date(now.getTime() - 29 * DAY).toISOString();
+  const filter = {
+    workspaceId: input.workspaceId, brandId: input.brandId, trackedBrandIds: input.competitorIds,
+    brandDomain: input.brandDomain, from, to,
+  };
+  const current = aggregateWorkspaceMetrics(rows, filter);
+  const previous = aggregateWorkspaceMetrics(rows, {
+    ...filter,
+    from: new Date(now.getTime() - 59 * DAY).toISOString(),
+    to: new Date(now.getTime() - 30 * DAY).toISOString(),
+  });
+
+  const daily: { date: string; mentions: number | null; available: boolean }[] = [];
+  for (let i = 29; i >= 0; i--) {
+    const day = new Date(now.getTime() - i * DAY).toISOString().slice(0, 10);
+    const dayRows = rows.filter((r) => r.workspaceId === input.workspaceId && dayKey(r.observedAt) === day);
+    const observed = dayRows.some((r) => r.status === 'completed');
+    daily.push({
+      date: day,
+      available: observed,
+      mentions: observed ? dayRows.filter((r) => r.status === 'completed' && r.mentions.includes(input.brandId)).length : null,
+    });
+  }
+
+  const today = dayKey(to), yesterday = new Date(now.getTime() - DAY).toISOString().slice(0, 10);
+  const hour = (day: string) => hourlyMentions(rows, filter, day).map((h) => ({
+    hour: new Date(h.observedAt).getUTCHours(), available: h.mentions !== null, mentions: h.mentions,
+  }));
+
+  const share = current.shareOfVoice;
+  const competitors = [
+    { name: input.brandName || input.brandDomain, domain: input.brandDomain, you: true,
+      shareOfVoice: share === null ? null : Number(share.toFixed(1)),
+      mentions: current.mentions, avgPosition: current.averagePosition === null ? null : Number(current.averagePosition.toFixed(1)),
+      sentiment: current.sentiment === null ? null : Math.round(current.sentiment), trend: null as 'up' | 'down' | null },
+    ...current.competitors.map((c) => ({
+      name: c.brandId, domain: c.brandId, you: false,
+      shareOfVoice: c.shareOfVoice === null ? null : Number(c.shareOfVoice.toFixed(1)),
+      mentions: c.mentions, avgPosition: null as number | null, sentiment: null as number | null, trend: null as 'up' | 'down' | null,
+    })),
+  ];
+
+  const limit = PACK_COMPETITORS[input.pack];
+  const visible = [competitors[0], ...competitors.slice(1).filter((c) => !c.you).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0)).slice(0, limit)];
+
+  const kpi = (value: number | null, previousValue: number | null, hint: string) => ({
+    value, available: value !== null, previous: previousValue, hint: previousValue === null ? 'No earlier data yet' : hint,
+  });
+  const pct = (v: number | null) => (v === null ? null : Number(v.toFixed(1)));
+
+  return {
+    status: input.status,
+    generatedAt: now.toISOString(),
+    filter: { model: 'all', period: '30d' },
+    kpis: {
+      mentions: kpi(current.mentions, previous.mentions, `${previous.mentions} in the previous 30 days`),
+      shareOfVoice: kpi(pct(share), pct(previous.shareOfVoice), `${pct(previous.shareOfVoice)}% in the previous 30 days`),
+      citations: kpi(current.citations.length, previous.citations.length, `${previous.citations.length} in the previous 30 days`),
+      avgPosition: kpi(current.averagePosition === null ? null : Number(current.averagePosition.toFixed(1)),
+        previous.averagePosition === null ? null : Number(previous.averagePosition.toFixed(1)),
+        `${previous.averagePosition?.toFixed(1)} in the previous 30 days`),
+      sentiment: kpi(current.sentiment === null ? null : Math.round(current.sentiment),
+        previous.sentiment === null ? null : Math.round(previous.sentiment),
+        `${previous.sentiment === null ? 'No' : Math.round(previous.sentiment)} in the previous 30 days`),
+      lostPrompts: kpi(current.successfulResponses - current.mentions,
+        previous.successfulResponses - previous.mentions,
+        `${previous.successfulResponses - previous.mentions} in the previous 30 days`),
+      visibility: kpi(pct(current.visibility), pct(previous.visibility),
+        `${current.mentions} of ${current.successfulResponses} analyzed answers`),
+      lastPrompt: { value: current.lastPrompt ? current.lastPrompt.prompt.split('\n')[0] : null, available: !!current.lastPrompt },
+    },
+    daily,
+    hourly: { today: hour(today), yesterday: hour(yesterday) },
+    competitors: visible,
+    models: [...new Set(rows.map((r) => r.modelId))],
+    limit,
+  };
+}

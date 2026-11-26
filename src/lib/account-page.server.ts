@@ -11,8 +11,19 @@ export async function accountPage(request: Request, file: string, kind: 'workspa
   }
   const access = await accountAccess(c, kind === 'workspace');
   const path = new URL(request.url).pathname;
+  // Server-side scan readiness: while the initial analysis is still running the workspace document
+  // is not served, and the waiting screen is kept instead of bouncing to the closed workspace.
+  let scanPending = false;
+  if (c.profile.workspace_id) {
+    const { latestRun } = await import('@/lib/server/scan.server');
+    const run = await latestRun(c.admin, c.profile.workspace_id);
+    scanPending = !!run && (run.status === 'queued' || run.status === 'running');
+  }
+  if (scanPending && !c.isAdmin && kind === 'workspace') {
+    return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, location: '/onboarding-ready' } });
+  }
   if (access.redirect && (kind === 'workspace' || !access.redirect.startsWith(path + '#') && access.redirect !== path)) return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, location: access.redirect } });
-  if (kind === 'onboarding' && access.completed) return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, location: '/workspace' } });
+  if (kind === 'onboarding' && access.completed && !scanPending) return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, location: '/workspace' } });
   if (kind === 'workspace' && path !== '/workspace') {
     const id = path.split('/')[2];
     const { data: own, error } = await c.admin.from('organizations').select('id').eq('id', id ?? '').eq('customer_owner_id', c.user.id).eq('active', true).maybeSingle();

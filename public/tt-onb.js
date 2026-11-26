@@ -156,12 +156,80 @@ function ready(){
   // so "Enter the app" swaps to a page that is already displayed. Other browsers open it from cache as before.
   function prerender(){try{if(!(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')))return;
     var sr=d.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{source:'list',urls:[target],eagerness:'immediate'}]});d.head.appendChild(sr);}catch(e){}}
-  function unlock(){if(ok)return;ok=true;prerender();if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}if(want)open();}
+  var cacheReady=false,scanReady=false,fallback=false,deadline=false,pollTimer=0,started=false;
+  var note=null,retry=null,spin=null,label=null,oldWidth='',oldHeight='',oldPosition='';
+  if(enter){
+    oldWidth=enter.style.width;oldHeight=enter.style.height;
+    enter.style.width=enter.getBoundingClientRect().width+'px';
+    enter.style.height=enter.getBoundingClientRect().height+'px';
+    label=d.createDocumentFragment();while(enter.firstChild)label.appendChild(enter.firstChild);
+    enter.appendChild(d.createTextNode('Loading workspace...'));
+    spin=d.createElement('span');spin.className='tt-onb-spin';spin.setAttribute('aria-hidden','true');enter.appendChild(spin);
+    enter.setAttribute('aria-busy','true');
+    var host=enter.parentNode;oldPosition=host.style.position;
+    if(getComputedStyle(host).position==='static')host.style.position='relative';
+    note=d.createElement('div');note.className='text-xs text-muted-foreground font-light';
+    note.style.cssText='position:absolute;top:100%;left:0;width:100%;text-align:center;padding-top:4px';
+    note.setAttribute('role','status');host.appendChild(note);
+  }
+  function message(text,canRetry){
+    if(!note)return;note.textContent=text;
+    if(canRetry){retry=d.createElement('button');retry.type='button';retry.className='text-xs text-muted-foreground font-light';
+      retry.style.cssText='margin-left:8px;text-decoration:underline';retry.textContent='Retry';
+      retry.addEventListener('click',retryScan);note.appendChild(retry);}
+  }
+  function unlock(){if(ok||!cacheReady||(!scanReady&&!(fallback&&deadline)))return;ok=true;clearTimeout(pollTimer);
+    if(note){note.remove();enter.parentNode.style.position=oldPosition;}
+    if(enter){enter.textContent='';enter.appendChild(label);enter.style.width=oldWidth;enter.style.height=oldHeight;enter.removeAttribute('aria-busy');}
+    prerender();if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}if(want)open();}
+  function unavailable(){fallback=true;clearTimeout(pollTimer);unlock();}
+  function scanRequest(method){
+    return Promise.resolve().then(function(){
+      var token=window.ttToken&&window.ttToken();if(!token)throw new Error('Unavailable');
+      var options={method:method,cache:'no-store',headers:{authorization:'Bearer '+token}};
+      if(method==='POST'){
+        var url=String(S.site||'').trim();if(!url)throw new Error('Missing website');
+        if(!/^https?:\/\//i.test(url))url='https://'+url;
+        options.headers['content-type']='application/json';options.body=JSON.stringify({url:url});
+      }
+      var controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},10000);
+      options.signal=controller.signal;
+      return fetch('/api/scan',options).then(function(r){if(!r.ok)throw new Error('Unavailable');return r.json();})
+        .finally(function(){clearTimeout(timeout);});
+    });
+  }
+  function poll(){
+    if(ok)return;
+    scanRequest('GET').then(function(v){
+      if(ok)return;
+      if(v.status==='completed'){scanReady=true;message('',false);unlock();return;}
+      if(v.status==='failed'){clearTimeout(pollTimer);if(spin)spin.hidden=true;
+        message('The initial scan failed. Please retry.',true);return;}
+      if(v.status!=='queued'&&v.status!=='running'){
+        if(v.status==='missing'&&!started){started=true;setTimeout(function(){scanRequest('POST').catch(function(){});},5000);}
+        else{unavailable();return;}
+      }
+      var p=v.progress,progress=p&&typeof p.done==='number'&&typeof p.total==='number'&&isFinite(p.done)&&isFinite(p.total);
+      message(progress?p.done+'/'+p.total:'',false);
+      pollTimer=setTimeout(poll,2000);
+    }).catch(unavailable);
+  }
+  function retryScan(e){
+    e.preventDefault();if(retry&&retry.disabled)return;want=false;
+    if(!String(S.site||'').trim()){message('The confirmed website is missing. Please return to onboarding.',true);return;}
+    if(retry)retry.disabled=true;if(spin)spin.hidden=false;
+    message('Retrying scan...',false);
+    scanRequest('POST').then(function(){fallback=false;poll();}).catch(function(){
+      if(spin)spin.hidden=true;message('Unable to retry the scan. Please try again.',true);
+    });
+  }
+  setTimeout(function(){deadline=true;unlock();},20000);
+  poll();
   function warm(){return fetch(WS,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
       var src=[],re=/<(?:script|link)\b[^>]*?(?:src|href)=["']?(\/tt-[^"'\s>]+)/g,m;while((m=re.exec(h)))if(src.indexOf(m[1])<0)src.push(m[1]);
       return Promise.all(src.slice(0,200).map(function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.blob();}).catch(function(){});}));});}
   var lw=new Promise(function(r){if(window.ttWsLoad)return r();var sc=d.createElement('script');sc.src='/tt-wsload.js?v=9';sc.onload=sc.onerror=function(){r();};d.head.appendChild(sc);});
-  Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(unlock,unlock);
+  Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(function(){cacheReady=true;unlock();},function(){cacheReady=true;unlock();});
   // a click while it is still getting ready is kept: the workspace opens by itself as soon as it is ready
   if(enter)enter.addEventListener('click',function(e){e.preventDefault();if(enter.hasAttribute('data-busy'))return;if(!ok){want=true;return;}open();});
   function open(){if(!enter||enter.hasAttribute('data-busy'))return;enter.setAttribute('data-busy','');
