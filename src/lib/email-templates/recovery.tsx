@@ -1,4 +1,5 @@
 import * as React from 'react'
+import emailLogo from '@/assets/usewok-email-logo.png.asset.json'
 
 interface RecoveryEmailProps {
   siteName: string
@@ -19,7 +20,7 @@ const tableProps = { role: 'presentation' as const, cellPadding: 0, cellSpacing:
 
 // Pass a fresh provider-generated HTTPS recovery URL and the actual recipient.
 // Token expiry and single-use enforcement belong to the authentication service.
-export function RecoveryEmail({ confirmationUrl, recipient, logoUrl = 'https://usewok.com/brand/usewok-mark.png' }: RecoveryEmailProps) {
+export function RecoveryEmail({ confirmationUrl, recipient, logoUrl = `https://usewok.com${emailLogo.url}` }: RecoveryEmailProps) {
   return (
     <html lang="en" dir="ltr">
       <head>

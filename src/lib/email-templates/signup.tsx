@@ -1,4 +1,5 @@
 import * as React from 'react'
+import emailLogo from '@/assets/usewok-email-logo.png.asset.json'
 
 interface SignupEmailProps {
   siteName: string
@@ -21,7 +22,7 @@ const tableProps = { role: 'presentation' as const, cellPadding: 0, cellSpacing:
 // The authentication service supplies the actual six-digit code as a string.
 // This component never generates, stores or validates credentials server-side.
 // Configure the signup challenge to expire in 600 seconds in the auth service.
-export function SignupEmail({ token, recipient, logoUrl = 'https://usewok.com/brand/usewok-mark.png' }: SignupEmailProps) {
+export function SignupEmail({ token, recipient, logoUrl = `https://usewok.com${emailLogo.url}` }: SignupEmailProps) {
   if (typeof token !== 'string' || !/^[0-9]{6}$/.test(token)) {
     throw new Error('Signup email requires a six-digit verification code')
   }
