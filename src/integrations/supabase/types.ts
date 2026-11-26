@@ -770,6 +770,30 @@ export type Database = {
         }
         Relationships: []
       }
+      publication_policies: {
+        Row: {
+          consent_at: string | null
+          mode: string
+          review_hours: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          consent_at?: string | null
+          mode?: string
+          review_hours?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          consent_at?: string | null
+          mode?: string
+          review_hours?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       revoked_sessions: {
         Row: {
           expires_at: string

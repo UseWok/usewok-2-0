@@ -5,8 +5,12 @@ var V=ex.cloneNode(false),mc=ex.querySelector('.app-main-content').cloneNode(fal
 V.id='tt-view-strategist';V.style.display=ttState.view==='strategist'?'':'none';mc.removeAttribute('data-scroll-restoration-id');
 root.className='tt-st page-gutter';mc.appendChild(root);V.appendChild(mc);ex.parentNode.insertBefore(V,ex.nextSibling);
 
-var M=ttStData.meta,WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],D,last=null,ready=false,review=false,RK='tt-st-review',popT;
-try{review=localStorage.getItem(RK)==='1';}catch(e){}
+var M=ttStData.meta,WD=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],D,last=null,ready=false,review=true,popT;
+// Human Review policy: saved in the cloud per account; manual approval until the customer consents to automatic publishing
+var POL={mode:'manual',review_hours:48},PL={manual:'Manual approval',window:'Review window',autopilot:'Full autopilot'};
+function tok(){return Promise.resolve(typeof window.ttToken==='function'?window.ttToken():null);}
+function polLabel(){return 'Human Review';}
+tok().then(function(t){if(!t)return;return fetch('/api/strategist/policy',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){if(v&&v.mode){POL=v;if(D)setReview(v.mode!=='autopilot',true);}});}).catch(function(){});
 var PLAY='<svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true" data-icon=inline-start><path d="M5.5 3.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L6.7 2.9a.8.8 0 0 0-1.2.7z"/></svg>';
 var BTN='group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--press-dur)] ease-[var(--press-ease)] outline-none select-none focus-visible:!shadow-none motion-safe:active:scale-[var(--press-scale)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 bg-background hover:bg-secondary hover:text-secondary-foreground dark:bg-secondary shadow-control hover:shadow-affordance-raised-hover active:shadow-affordance-press h-control-sm gap-1 rounded-md px-2.5 text-caption has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*=\'size-\'])]:size-3.5';
 var SHIELD='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.8l5 2v4c0 3.2-2.2 5.4-5 6.4-2.8-1-5-3.2-5-6.4v-4z"/><path d="M5.8 8.2l1.6 1.6 2.9-3.2"/></svg>';
@@ -34,7 +38,7 @@ function monthNow(){var t=new Date(),y=t.getFullYear(),m=t.getMonth()+mo;return 
 function shown(){return D.items.filter(function(it){return filter==='all'||it.dest===filter;});}
 function count(){var L=shown(),a=L.length,p=L.reduce(function(s,x){return s+x.nets.length;},0);
   return kind==='articles'?a+' article'+(a===1?'':'s'):kind==='posts'?p+' post'+(p===1?'':'s'):a+' articles, '+p+' posts';}
-function opts(){return {M:M,st:st,STL:STL,dlogo:dlogo,filter:filter,filterLabel:KL[kind],today:mo===0?D.today:0,
+function opts(){return {M:M,st:st,STL:STL,dlogo:dlogo,filter:filter,filterLabel:KL[kind],reviewLabel:polLabel(),today:mo===0?D.today:0,
   month:new Date(D.y,D.m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),min:mo<=-3,max:mo>=2,off:mo!==0,count:count()};}
 // platform tab and content filter: the calendar stays drawn, the rows fold away or come back
 function applyFilter(){var box=root.querySelector('[data-st=cal]');if(!box)return;box.setAttribute('data-kind',kind);
@@ -48,9 +52,9 @@ function strip(){var it=D.items,pub=0,rev=0,ech=0;it.forEach(function(x){var s=s
     return '<div class=tt-st-kp__c><span class=tt-st-kp__l><i style="--c:'+c[3]+'"></i>'+c[0]+'</span><span class=tt-st-kp__v><b>'+c[1]+'</b><small>'+c[2]+'</small></span></div>';}).join('');}
 function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow());D.logo=w.logo||'/logo.png';
   var pub=D.items.filter(function(x){return x.pub;}).length,nx=D.items.filter(function(x){return !x.pub;})[0];
-  root.innerHTML='<header class=tt-st-hd2><h1 class=sr-only data-tt-notr>AI Strategist</h1><div class=tt-st-kp role=group aria-label="This month">'+strip()+'</div><div class=tt-st-bar><div class=tt-st-review>'+sw(review)+
-    '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>Human review is on</b></div>'+
-      '<p>Every article and social echo is still generated, but nothing goes live on your blog, Medium or Substack until you approve it.</p>'+
+  root.innerHTML='<header class=tt-st-hd2><h1 class=sr-only data-tt-notr>AI Strategist</h1><div class=tt-st-bar><div class=tt-st-review hidden>'+
+    '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>'+PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'')+'</b></div>'+
+      '<p>'+(POL.mode==='manual'?'Every article and social echo is still generated, but nothing goes live on your blog, Medium or Substack until you approve it.':POL.mode==='window'?'Content goes live '+POL.review_hours+' hours after it is ready for review, unless you request changes, reject it or pause publishing. Failed quality checks always block publication.':'Scheduled content goes live automatically once it passes the mandatory quality checks.')+'</p>'+
       '<div class=tt-st-pop__s><span><strong>'+(D.items.length-pub)+'</strong> waiting for you</span>'+(nx?'<span>Next · '+WD[nx.wd]+' '+nx.day+', '+nx.time+'</span>':'')+'</div>'+
       '<div class=tt-st-pop__a><button type=button data-st=popx>Got it</button></div></div></div><button type=button data-slot=button data-variant=outline data-size=sm class="'+BTN+'" data-st=play>'+PLAY+'<span>Play</span></button></div></header>'+
     '<div class=tt-st-wrap><div data-st=cal></div><div class=tt-st-layer aria-hidden=true></div></div>';
@@ -87,7 +91,28 @@ function setTab(){if(!hd)return;[].forEach.call(hd.querySelectorAll('[data-st-ta
 
 // the platform filter: the component's dark glass list, under its trigger
 var list=null;
-function closeList(){if(!list)return;var l=list;list=null;l.removeAttribute('data-open');var t=root.querySelector('[data-cal=filter]');if(t)t.setAttribute('aria-expanded','false');setTimeout(function(){l.remove();},160);}
+var sub=null;function closeSub(){if(!sub)return;var l=sub;sub=null;l.removeAttribute('data-open');setTimeout(function(){l.remove();},160);}
+function closeList(){closeSub();if(!list)return;var l=list;list=null;l.removeAttribute('data-open');[].forEach.call(root.querySelectorAll('[data-cal=filter],[data-cal=review]'),function(t){t.setAttribute('aria-expanded','false');});setTimeout(function(){l.remove();},160);}
+function mkPop(opt,cur){var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,cur);var l=w.firstChild;d.body.appendChild(l);
+  l.addEventListener('pointermove',function(e){var o=e.target.closest('[data-cal-opt]');[].forEach.call(l.querySelectorAll('[data-cal-opt]'),function(x){x.toggleAttribute('data-highlighted',x===o);});});
+  l.addEventListener('pointerleave',function(){[].forEach.call(l.querySelectorAll('[data-highlighted]'),function(x){x.removeAttribute('data-highlighted');});});
+  requestAnimationFrame(function(){l.setAttribute('data-open','');});return l;}
+function openReview(t){closeList();list=mkPop([{k:'manual',n:PL.manual},{k:'window',n:PL.window+(POL.mode==='window'?' · '+POL.review_hours+'h':''),sub:1},{k:'autopilot',n:PL.autopilot}],POL.mode);
+  var r=t.getBoundingClientRect(),pw=Math.max(r.width,list.offsetWidth);list.style.minWidth=r.width+'px';
+  list.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+'px';list.style.top=(r.bottom+4)+'px';t.setAttribute('aria-expanded','true');
+  list.addEventListener('click',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;var k=o.getAttribute('data-cal-opt');
+    if(k==='window'){openHours(o);return;}savePolicy(k,POL.review_hours);});}
+// the review window's durations open beside it, like the profile menu's submenus
+function openHours(o){closeSub();var l=list;sub=mkPop([{k:'24',n:'24 hours'},{k:'48',n:'48 hours (recommended)'},{k:'72',n:'72 hours'}],POL.mode==='window'?String(POL.review_hours):'');
+  var r=o.getBoundingClientRect(),w=sub.offsetWidth,x=r.right+6;if(x+w>innerWidth-8)x=Math.max(8,r.left-w-6);sub.style.left=x+'px';sub.style.top=Math.min(innerHeight-sub.offsetHeight-8,r.top-4)+'px';
+  sub.addEventListener('click',function(e){var p=e.target.closest('[data-cal-opt]');if(p)savePolicy('window',+p.getAttribute('data-cal-opt'));});}
+function savePolicy(mode,hours){closeList();if(mode===POL.mode&&(mode!=='window'||hours===POL.review_hours))return;
+  // automatic publishing only with the customer's explicit consent
+  if(mode!=='manual'&&!confirm(mode==='window'?'Allow UseWok to publish content automatically '+hours+' hours after it is ready for review, unless you request changes, reject it or pause publishing?':'Allow UseWok to publish scheduled content automatically after the mandatory quality checks, without your approval?'))return;
+  tok().then(function(t){if(!t)throw new Error('Please sign in again.');return fetch('/api/strategist/policy',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({mode:mode,review_hours:hours,consent:mode!=='manual'})});})
+    .then(function(r){return r.json().then(function(v){if(!r.ok)throw new Error(v.error||'Unable to save');return v;});})
+    .then(function(v){POL=v;setReview(v.mode!=='autopilot');var b=root.querySelector('[data-cal=review]>span');if(b)b.textContent=polLabel();window.ttSP&&ttSP.toast(PL[v.mode]+(v.mode==='window'?' · '+v.review_hours+'h':'')+' saved');})
+    .catch(function(e){alert(e.message);});}
 function openList(t){var opt=[{k:'all',n:KL.all},{k:'articles',n:KL.articles},{k:'posts',n:KL.posts}];
   var w=d.createElement('div');w.innerHTML=ttStCal.popup(opt,kind);list=w.firstChild;d.body.appendChild(list);
   var r=t.getBoundingClientRect(),pw=Math.max(r.width,list.offsetWidth);list.style.minWidth=r.width+'px';
@@ -96,19 +121,18 @@ function openList(t){var opt=[{k:'all',n:KL.all},{k:'articles',n:KL.articles},{k
   list.addEventListener('pointermove',function(e){var o=e.target.closest('[data-cal-opt]');[].forEach.call(list.querySelectorAll('[data-cal-opt]'),function(x){x.toggleAttribute('data-highlighted',x===o);});});
   list.addEventListener('pointerleave',function(){[].forEach.call(list.querySelectorAll('[data-highlighted]'),function(x){x.removeAttribute('data-highlighted');});});
   list.addEventListener('click',function(e){var o=e.target.closest('[data-cal-opt]');if(!o)return;kind=o.getAttribute('data-cal-opt');closeList();ttStAnim.stop();applyFilter();});}
-addEventListener('keydown',function(e){if(!list)return;var o=[].slice.call(list.querySelectorAll('[data-cal-opt]')),h=list.querySelector('[data-highlighted]'),i=o.indexOf(h);
+addEventListener('keydown',function(e){if(!list)return;var L=sub||list,o=[].slice.call(L.querySelectorAll('[data-cal-opt]')),h=L.querySelector('[data-highlighted]'),i=o.indexOf(h);
   if(e.key==='Escape'){closeList();return;}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:o.length-1)+(i<0&&e.key==='ArrowUp'?1:0))%o.length;o.forEach(function(x,k){x.toggleAttribute('data-highlighted',k===i);});}
   if(e.key==='Enter'&&h){e.preventDefault();h.click();}});
-addEventListener('pointerdown',function(e){if(list&&!list.contains(e.target)&&!e.target.closest('[data-cal=filter]'))closeList();});
+addEventListener('pointerdown',function(e){if(list&&!list.contains(e.target)&&!(sub&&sub.contains(e.target))&&!e.target.closest('[data-cal=filter],[data-cal=review]'))closeList();});
 addEventListener('scroll',closeList,true);addEventListener('resize',closeList);
 
-function setReview(on){review=on;try{localStorage.setItem(RK,on?'1':'');}catch(e){}
-  root.querySelector('[data-st=review]').setAttribute('aria-checked',on);
+function setReview(on,quiet){review=on;var hd2=root.querySelector('.tt-st-pop__h b');if(hd2)hd2.textContent=PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'');
   // the status dots change one after the other, like a wave across the month
   var k=0;D.items.forEach(function(it){var b=root.querySelector('[data-i="'+it.i+'"]');if(!b)return;var v=st(it);if(!it.pub)b.style.setProperty('--d',(k++)*14+'ms');b.setAttribute('data-s',v);b.querySelector('.tt-st-dot').title=STL[v];});
   var sm=root.querySelector('.tt-st-kp');if(sm)sm.innerHTML=strip();
-  pop(on);}
+  if(!quiet)pop(true);}
 // the window opens under the switch, its arrow pointing at it
 function pop(on){var p=root.querySelector('.tt-st-pop');clearTimeout(popT);
   if(on){var s=root.querySelector('[data-st=review]').getBoundingClientRect(),r=p.getBoundingClientRect();
@@ -120,7 +144,7 @@ function play(list){var W=root.querySelector('.tt-st-wrap'),top=W.getBoundingCli
 
 // cursors only run from Play: the articles themselves stay still
 root.addEventListener('click',function(e){if(!D)return;var c=e.target.closest('[data-cal]');
-  if(c){var k=c.getAttribute('data-cal');if(k==='filter'){if(list)closeList();else if(!root.hasAttribute('data-busy'))openList(c);}else if(k==='prev')go(mo-1);else if(k==='next')go(mo+1);else if(k==='today')go(0);return;}
+  if(c){var k=c.getAttribute('data-cal');if(k==='filter'||k==='review'){var was=list&&c.getAttribute('aria-expanded')==='true';closeList();if(!was&&!root.hasAttribute('data-busy')){if(k==='review')openReview(c);else openList(c);}}else if(k==='prev')go(mo-1);else if(k==='next')go(mo+1);else if(k==='today')go(0);return;}
   var dy=e.target.closest('[data-day]');if(dy){openDay(+dy.getAttribute('data-day'));return;}
   var b=e.target.closest('[data-st=play],[data-st=popx]');if(!b)return;
   if(b.getAttribute('data-st')==='popx'){pop(false);return;}play(shown());});

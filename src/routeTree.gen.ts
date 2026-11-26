@@ -64,6 +64,7 @@ import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/del
 import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
+import { Route as ApiStrategistPolicyRouteImport } from './routes/api/strategist/policy'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -347,6 +348,11 @@ const ApiAdminSupportRoute = ApiAdminSupportRouteImport.update({
   path: '/api/admin/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStrategistPolicyRoute = ApiStrategistPolicyRouteImport.update({
+  id: '/api/strategist/policy',
+  path: '/api/strategist/policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsSupportEmailsRoute =
   ApiPublicJobsSupportEmailsRouteImport.update({
     id: '/api/public/jobs/support-emails',
@@ -442,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -506,6 +513,7 @@ export interface FileRoutesByTo {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -571,6 +579,7 @@ export interface FileRoutesById {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/strategist/policy': typeof ApiStrategistPolicyRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -637,6 +646,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -701,6 +711,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -765,6 +776,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/strategist/policy'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
@@ -828,6 +840,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
+  ApiStrategistPolicyRoute: typeof ApiStrategistPolicyRoute
   ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -1224,6 +1237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/strategist/policy': {
+      id: '/api/strategist/policy'
+      path: '/api/strategist/policy'
+      fullPath: '/api/strategist/policy'
+      preLoaderRoute: typeof ApiStrategistPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/support-emails': {
       id: '/api/public/jobs/support-emails'
       path: '/api/public/jobs/support-emails'
@@ -1344,6 +1364,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
+  ApiStrategistPolicyRoute: ApiStrategistPolicyRoute,
   ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

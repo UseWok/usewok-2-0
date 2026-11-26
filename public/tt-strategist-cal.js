@@ -27,7 +27,7 @@ function header(o,count){return '<header class="flex min-h-12 flex-wrap items-ce
   '<span class="w-44 shrink-0 text-center text-caption font-medium text-foreground-strong">'+esc(o.month)+'</span>'+
   '<button data-slot=button data-variant=ghost data-size=icon-sm class="'+ICO+'" aria-label="Next month" data-cal=next'+(o.max?' disabled':'')+'>'+I.next+'</button>'+
   '<button data-slot=button data-variant=ghost data-size=sm class="'+TODAY+(o.off?'':' invisible')+'" data-cal=today>Back to today</button></div>'+
-  '<div class="ml-auto flex items-center gap-2"><button type=button role=combobox aria-expanded=false aria-haspopup=listbox data-slot=select-trigger data-size=default aria-label="Filter by content" data-cal=filter class="'+TRIG+'"><span>'+esc(o.filterLabel)+'</span>'+I.chev+'</button></div></header>';}
+  '<div class="ml-auto flex items-center gap-2">'+(o.reviewLabel?'<button type=button role=combobox aria-expanded=false aria-haspopup=listbox data-slot=select-trigger data-size=default aria-label="Human review" data-cal=review class="'+TRIG+'"><span>'+esc(o.reviewLabel)+'</span>'+I.chev+'</button>':'')+'<button type=button role=combobox aria-expanded=false aria-haspopup=listbox data-slot=select-trigger data-size=default aria-label="Filter by content" data-cal=filter class="'+TRIG+'"><span>'+esc(o.filterLabel)+'</span>'+I.chev+'</button></div></header>';}
 function weekdays(){return '<div class="grid grid-cols-7 border-b border-border bg-muted/40 text-center text-micro font-medium uppercase tracking-[0.08em] text-muted-foreground max-lg:hidden">'+WD.map(function(w){return '<span class=py-2>'+w+'</span>';}).join('')+'</div>';}
 function dateRow(n,today){return '<span class="flex items-center gap-1.5"><time class="text-caption tabular-nums '+(today?'font-semibold text-foreground-strong':'text-muted-foreground')+'">'+n+'</time>'+(today?'<span aria-hidden=true class="size-1.5 shrink-0 rounded-full bg-brand-ink"></span>':'')+'</span>';}
 // a day: the article (destination, title, time and status), then one row per social echo
@@ -51,6 +51,6 @@ function skeleton(o){var c='';for(var i=0;i<35;i++)c+='<div class="h-44 space-y-
 // the platform list, in the dark glass of the component's select
 function popup(opts,cur){return '<div class="tt-cal-pop" role=presentation><div class="'+POP+'" data-slot=select-content><div role=listbox class="scroll-my-1 p-1 base-ui-disable-scrollbar">'+opts.map(function(p){var on=p.k===cur;
   return '<div role=option aria-selected='+on+(on?' data-selected':'')+' tabindex=-1 data-slot=select-item data-cal-opt="'+p.k+'" class="'+ITEM+'"><div class="flex flex-1 shrink-0 items-center gap-1.5 whitespace-nowrap">'+(p.src?tile(p.src,p.n.slice(0,2).toUpperCase()):'')+esc(p.n)+'</div>'+
-    '<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center" data-tick aria-hidden=true>'+I.tick+'</span></div>';}).join('')+'</div></div></div>';}
+    (p.sub?'<span class="ml-3 flex size-4 items-center justify-center opacity-60" aria-hidden=true style="rotate:-90deg">'+I.chev+'</span>':'')+'<span class="pointer-events-none absolute right-2 flex size-4 items-center justify-center" data-tick aria-hidden=true>'+I.tick+'</span></div>';}).join('')+'</div></div></div>';}
 window.ttStCal={section:section,skeleton:skeleton,popup:popup};
 })();
