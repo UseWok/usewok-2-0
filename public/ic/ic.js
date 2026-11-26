@@ -79,7 +79,7 @@ if(isConv){
   var log=q('[role=log]'),parts=q('[data-testid=conversation-parts-inner-wrapper]>div'),box2=d.createElement('div');box2.style.display='contents';
   // no sample conversation: only this account's real messages are shown
   while(parts.firstChild)parts.removeChild(parts.firstChild);parts.appendChild(box2);
-  qa('h1.intercom-1l0ysft').forEach(function(h){h.textContent='UseWok';});qa('p.intercom-ulcvhr').forEach(function(p){p.textContent='The team typically replies in a few hours';});
+  qa('h1.intercom-1l0ysft').forEach(function(h){h.textContent='UseWok';});qa('p.intercom-ulcvhr').forEach(function(p){p.textContent='Active';});
   var ed=q('[data-testid=rich-text-editor-content]'),ph=q('[data-testid=rich-text-editor-placeholder]'),sb=q('.intercom-composer-send-button');
   var compRoot=q('[aria-live=off].e1y8qs782'),compInner=compRoot.firstElementChild,preHost=q('.intercom-wbnp2s>div',compRoot);
   var pending=[],sel=null,blobs=P.blobs();
@@ -121,7 +121,7 @@ if(isConv){
   function head(m){var who=null;for(var i=m.length-1;i>=0;i--)if(m[i].f!=='me'){who=m[i];break;}
     var av=who?(who.av||'/logo.png'):'/logo.png',team=!who||/\/logo\.png/.test(av);
     if(hav)hav.innerHTML='<img class="ic-hd-av'+(team?' ic-hd-logo':'')+'" src="'+esc(av)+'" alt="'+esc(who?who.n:'UseWok')+'">';
-    if(hsub)hsub.textContent=who?who.n:'The team typically replies in a few hours';}
+    if(hsub)hsub.textContent=who?who.n:'Active';}
   window.icRender=function(){var m=P.msgs(),h='';head(m);m.forEach(function(x,i){if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
     box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
   window.icFocus=function(){ed.focus();};

@@ -39,7 +39,7 @@
   function ago(d){var m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
   function first(){var n='';var i=document.querySelector('#settings-profile-display-name input');if(i)n=i.value||'';try{n=localStorage.getItem('tt-display-name')||n;}catch(e){}return (n.trim().split(/\s+/)[0])||'there';}
   var W=document.createElement('div');W.id='tt-ic';W.className='notranslate';W.setAttribute('translate','no');W.setAttribute('role','dialog');W.setAttribute('aria-label','UseWok Messenger');
-  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.setAttribute('data-src','/ic/'+k+'.html?v=9');f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
+  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.setAttribute('data-src','/ic/'+k+'.html?v=10');f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
   F.home.setAttribute('data-cur','');document.body.appendChild(W);
   function call(k,fn,arg){var f=F[k];if(!f)return;var run=function(){var x=f.contentWindow;if(x&&x[fn])x[fn](arg);};
     if(!f.getAttribute('src')){if(k!==curV)return;f.addEventListener('load',run,{once:true});f.src=f.getAttribute('data-src');return;}
