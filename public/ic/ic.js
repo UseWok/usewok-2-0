@@ -116,7 +116,13 @@ if(isConv){
     var teamAv=lastG?(x.av||'/logo.png'):'';
     return wrap([pad,'<div class="ic-them'+(teamAv?' ic-them-av':'')+'">'+themBody+(teamAv?'<img class=ic-av src="'+esc(teamAv)+'" alt="'+esc(x.n||'UseWok Team')+'">':'')+'</div>'],(x.n||'UseWok Team')+' says\u2026');}
   var shown=0;
-  window.icRender=function(){var m=P.msgs(),h='';m.forEach(function(x,i){var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
+  // header: rounded UseWok logo, brand name, and the identity currently answering
+  var hav=q('[data-testid=avatar-cutout-wrapper]'),hsub=q('p.intercom-ulcvhr');
+  function head(m){var who=null;for(var i=m.length-1;i>=0;i--)if(m[i].f!=='me'){who=m[i];break;}
+    var av=who?(who.av||'/logo.png'):'/logo.png',team=!who||/\/logo\.png/.test(av);
+    if(hav)hav.innerHTML='<img class="ic-hd-av'+(team?' ic-hd-logo':'')+'" src="'+esc(av)+'" alt="'+esc(who?who.n:'UseWok')+'">';
+    if(hsub)hsub.textContent=who?who.n:'The team typically replies in a few hours';}
+  window.icRender=function(){var m=P.msgs(),h='';head(m);m.forEach(function(x,i){if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
     box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
   window.icFocus=function(){ed.focus();};
 

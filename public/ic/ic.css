@@ -78,3 +78,15 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 .ic-article p{margin:0 0 12px;font-size:14px;line-height:1.6;color:rgb(56,59,64)}
 .ic-empty{padding:40px 16px;text-align:center;font-size:14px;color:rgb(108,111,116)}
 .ic-empty b{display:block;margin-bottom:6px;font-size:16px;color:rgb(20,22,26)}
+
+/* conversation header: brand logo slightly rounded, identity photo round */
+.ic-hd-av{width:32px;height:32px;border-radius:999px;object-fit:cover;display:block}
+.ic-hd-av.ic-hd-logo{border-radius:8px}
+[data-testid=avatar-status]{display:none!important}
+/* joined-the-conversation events */
+.ic-ev{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto;font-size:13px;line-height:18px;color:rgb(108,111,116);text-align:center}
+.ic-ev img{width:20px;height:20px;border-radius:999px;object-fit:cover;flex:0 0 20px}
+.ic-ev b{font-weight:500;color:rgb(20,22,26)}
+/* a little more air between the latest message, its time and the composer */
+[data-testid=conversation-parts-inner-wrapper]{padding-bottom:14px!important}
+.ekd1qb46{margin-top:6px!important}

@@ -61,3 +61,10 @@
 - [ ] Six-digit OTP: fresh real email on 26 Nov still contains 8 digits; owner must set More → Users → Auth settings → Email → Email OTP length to 6; no custom OTP or auth migration built
 - [x] Uploaded account-menu brief: main 280px/8px/16px and submenu 296px/8px/16px browser-verified; actions/colors/icons preserved
 - [x] 20 focused unit tests, public/workspace browser checks, syntax and build checks; sandbox only, no payment submitted, temporary checkouts/auth test user removed; no publish
+
+## Batch 26 Nov (support, articles, workspace)
+- [x] Support chat header identity, joined events, funny GIF defaults, reply e-mail
+- [x] Blog & Advertise editor in admin (/admin/articles) backed by Cloud
+- [x] Workspace micro-refinements (point 6)
+- [ ] Workspace load/session performance pass (point 4) — still to do
+- [ ] Six-digit OTP — waits on owner setting Email OTP length = 6

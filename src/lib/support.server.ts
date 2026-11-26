@@ -52,7 +52,7 @@ export async function listThreads(filter: { userId?: string }, limit = 50) {
   if (error) throw error;
   const ids = (threads ?? []).map((t) => t.id);
   const { data: msgs, error: mErr } = ids.length
-    ? await supabaseAdmin.from("support_messages").select("id, thread_id, sender, author, body, files, created_at, sender_identity, avatar_url").in("thread_id", ids).order("created_at", { ascending: true })
+    ? await supabaseAdmin.from("support_messages").select("id, thread_id, sender, author, body, files, created_at, sender_identity, avatar_url, kind").in("thread_id", ids).order("created_at", { ascending: true })
     : { data: [], error: null };
   if (mErr) throw mErr;
   return (threads ?? []).map((t) => ({ ...t, messages: (msgs ?? []).filter((m) => m.thread_id === t.id) }));
@@ -77,6 +77,18 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
   }
   const identity = opts.sender === "admin" ? (opts.identity ?? "team") : null;
   const presentation = identity ? SUPPORT_IDENTITIES[identity] : null;
+  const avatar = presentation ? absolute(presentation.avatar) : null;
+  // First reply from a new identity: a persisted "Joined the conversation" event precedes it.
+  if (identity) {
+    const { data: lastAdmin } = await supabaseAdmin.from("support_messages").select("sender_identity").eq("thread_id", threadId!).eq("sender", "admin").order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (!lastAdmin || lastAdmin.sender_identity !== identity) {
+      const { error: evErr } = await supabaseAdmin.from("support_messages").insert({
+        thread_id: threadId, sender: "admin", kind: "joined", author: presentation!.author, body: "", files: [],
+        sender_identity: identity, avatar_url: avatar, created_at: new Date(Date.now() - 1).toISOString(),
+      });
+      if (evErr) throw evErr;
+    }
+  }
   const { error } = await supabaseAdmin.from("support_messages").insert({
     thread_id: threadId,
     sender: opts.sender,
@@ -84,9 +96,35 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
     body: opts.body,
     files: opts.files,
     sender_identity: identity,
-    avatar_url: presentation?.avatar ?? null,
+    avatar_url: avatar,
   });
   if (error) throw error;
+  if (identity) await emailReply(threadId!, identity, opts.body, opts.files).catch((e) => console.error("support reply email failed", e));
   await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
   return threadId;
+}
+
+const SITE = "https://usewok.com";
+function absolute(u: string): string { return /^https?:\/\//.test(u) ? u : SITE + u; }
+
+// One email per agent reply: only that reply, subject "Re: <customer's first message>".
+async function emailReply(threadId: string, identity: SupportIdentity, body: string, files: SupportFile[]) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const [{ data: thread }, { data: first }] = await Promise.all([
+    supabaseAdmin.from("support_threads").select("email").eq("id", threadId).maybeSingle(),
+    supabaseAdmin.from("support_messages").select("body, files").eq("thread_id", threadId).eq("sender", "user").order("created_at", { ascending: true }).limit(1).maybeSingle(),
+  ]);
+  if (!thread?.email) return;
+  const firstFiles = (first?.files as SupportFile[] | null) ?? [];
+  const firstMessage = (first?.body || firstFiles.map((f) => f.n).join(", ") || "Your conversation with UseWok").trim();
+  const p = SUPPORT_IDENTITIES[identity];
+  const images = files.map((f) => f.img).filter((u): u is string => !!u && /^https:\/\//.test(u));
+  const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+  await sendTemplateEmail("support-reply", thread.email, {
+    templateData: { firstMessage, agentName: p.author, agentAvatar: absolute(p.avatar), replyText: body, imageUrls: images, workspaceUrl: SITE + "/workspace", logoUrl: SITE + "/logo.png" },
+    idempotencyKey: `support-reply-${threadId}-${Date.now()}`,
+    fromName: identity === "founder" ? "Antoine de UseWok" : "UseWok Team",
+    fromLocal: "contact",
+    replyTo: "contact@usewok.com",
+  });
 }

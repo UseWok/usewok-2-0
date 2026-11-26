@@ -86,6 +86,78 @@ export type Database = {
         }
         Relationships: []
       }
+      editorial_articles: {
+        Row: {
+          author: string
+          body: string
+          canonical_url: string
+          category: string
+          cover: string
+          created_at: string
+          edition: string
+          excerpt: string
+          id: string
+          meta_description: string
+          og_image: string
+          published_at: string | null
+          scope: string
+          seo_title: string
+          slug: string
+          sort_order: number
+          sponsored: boolean
+          status: string
+          thumb: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          canonical_url?: string
+          category?: string
+          cover?: string
+          created_at?: string
+          edition?: string
+          excerpt?: string
+          id?: string
+          meta_description?: string
+          og_image?: string
+          published_at?: string | null
+          scope?: string
+          seo_title?: string
+          slug: string
+          sort_order?: number
+          sponsored?: boolean
+          status?: string
+          thumb?: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          canonical_url?: string
+          category?: string
+          cover?: string
+          created_at?: string
+          edition?: string
+          excerpt?: string
+          id?: string
+          meta_description?: string
+          og_image?: string
+          published_at?: string | null
+          scope?: string
+          seo_title?: string
+          slug?: string
+          sort_order?: number
+          sponsored?: boolean
+          status?: string
+          thumb?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       email_auth_challenges: {
         Row: {
           attempts: number
@@ -761,6 +833,7 @@ export type Database = {
           created_at: string
           files: Json
           id: string
+          kind: string
           sender: string
           sender_identity: string | null
           thread_id: string
@@ -772,6 +845,7 @@ export type Database = {
           created_at?: string
           files?: Json
           id?: string
+          kind?: string
           sender: string
           sender_identity?: string | null
           thread_id: string
@@ -783,6 +857,7 @@ export type Database = {
           created_at?: string
           files?: Json
           id?: string
+          kind?: string
           sender?: string
           sender_identity?: string | null
           thread_id?: string

@@ -5,6 +5,7 @@ import Announcements from "./admin-preview/Announcements";
 import AuthVisualPreview from "./AuthVisualPreview";
 import GateSwitch from "./admin-preview/GateSwitch";
 import SupportInbox from "./admin-preview/SupportInbox";
+import Articles from "./admin-preview/Articles";
 
 import React from "react";
 import { useLocation, Navigate } from "@/v2/router-shim";
@@ -21,7 +22,8 @@ export default function ReactPreview() {
     promotions: "Promotions",
     announcements: "Annonces",
     pricing: "Tarifs des plans",
-    support: "Discussions"
+    support: "Discussions",
+    articles: "Articles"
   };
 
   const section = pathname.split("/").filter(Boolean).pop();
@@ -33,7 +35,7 @@ export default function ReactPreview() {
 
   return (
     <AdminShell>
-      {section === "support" ? <SupportInbox /> : <DraftSection section={section} />}
+      {section === "support" ? <SupportInbox /> : section === "articles" ? <Articles /> : <DraftSection section={section} />}
     </AdminShell>
   );
 }

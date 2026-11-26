@@ -100,7 +100,7 @@ export default function SupportInbox() {
         <div className="grid gap-3 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
           <ul className="flex max-h-[70dvh] flex-col gap-1 overflow-y-auto">
             {threads.map((t) => {
-              const last = t.messages[t.messages.length - 1];
+              const real = t.messages.filter((m) => m.kind !== "joined"), last = real[real.length - 1];
               return (
                 <li key={t.id}>
                   <button type="button" onClick={() => open(t)}
@@ -121,7 +121,12 @@ export default function SupportInbox() {
             <div className="flex min-w-0 flex-col rounded-lg border border-border">
               <div className="border-b border-border px-4 py-2 text-sm"><span className="font-medium">{current.name || current.email}</span> <a className="text-xs text-primary underline" href={`mailto:${current.email}`}>{current.email}</a></div>
               <div className="flex max-h-[55dvh] flex-col gap-2 overflow-y-auto p-4">
-                {current.messages.map((m) => (
+                {current.messages.map((m) => m.kind === "joined" ? (
+                  <div key={m.id} className="flex items-center justify-center gap-2 self-center py-1 text-xs text-muted-foreground">
+                    <img src={m.avatar_url || SUPPORT_IDENTITIES.team.avatar} alt="" className="h-5 w-5 rounded-full object-cover" />
+                    <span><b className="font-medium text-foreground">{m.author}</b> Joined the conversation</span>
+                  </div>
+                ) : (
                   <div key={m.id} className={"flex max-w-[85%] items-end gap-2 " + (m.sender === "admin" ? "self-end" : "self-start")}>
                     {m.sender === "admin" && <img src={m.avatar_url || SUPPORT_IDENTITIES.team.avatar} alt="" className="h-7 w-7 shrink-0 rounded-full object-cover" />}
                     <div className={"min-w-0 rounded-lg px-3 py-2 text-sm " + (m.sender === "admin" ? "bg-primary text-primary-foreground" : "bg-muted")}>

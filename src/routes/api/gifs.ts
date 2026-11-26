@@ -76,9 +76,11 @@ export const Route = createFileRoute("/api/gifs")({
         const klipyKey = process.env["KLIPY_API_KEY"];
         if (!lovableKey || !klipyKey) return Response.json({ error: "GIF provider is not configured" }, { status: 503 });
 
-        const params = new URLSearchParams({ customer_id: caller.id, per_page: "12" });
-        if (query) params.set("q", query);
-        const endpoint = query ? "search" : "trending";
+        // Default picker: expressive, funny reactions (rotates every hour) instead of generic trending.
+        const REACTIONS = ["funny reaction", "lol", "mind blown", "happy dance", "facepalm", "excited", "thumbs up funny", "omg"];
+        const term = query || REACTIONS[Math.floor(Date.now() / 3_600_000) % REACTIONS.length];
+        const params = new URLSearchParams({ customer_id: caller.id, per_page: "12", q: term as string });
+        const endpoint = "search";
         const response = await fetch(`https://connector-gateway.lovable.dev/klipy/gifs/${endpoint}?${params}`, {
           headers: { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": klipyKey },
           signal: AbortSignal.timeout(10_000),

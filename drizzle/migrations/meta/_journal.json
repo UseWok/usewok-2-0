@@ -85,6 +85,13 @@
       "when": 1795685056257,
       "tag": "0011_support_sender_identities",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795688215933,
+      "tag": "0012_support_events_and_editorial_articles",
+      "breakpoints": true
     }
   ]
 }

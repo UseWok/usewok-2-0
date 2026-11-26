@@ -21,13 +21,16 @@ type StaticPageOptions = {
   /** Injected right after the opening <html> tag so it runs before the page body starts painting. */
   headSnippet?: string;
   version?: string;
+  /** Live data merged into the page (e.g. articles); its version joins the ETag. */
+  dynamic?: (path: string) => Promise<{ version: string; apply: (html: string) => string }>;
 };
 
 export async function serveStaticPage(request: Request, file: string, options: StaticPageOptions = {}): Promise<Response> {
   const url = new URL(request.url);
   const currency = currencyFromRequest(request);
   const snippet = SNIPPET + (options.snippet ?? "");
-  const snippetVersion = `${options.version ?? SNIPPET_VERSION}-${currency}`;
+  const dyn = options.dynamic ? await options.dynamic(url.pathname).catch(() => null) : null;
+  const snippetVersion = `${options.version ?? SNIPPET_VERSION}-${currency}${dyn ? "-" + dyn.version : ""}`;
   const res = await fetch(new URL(file, url.origin));
   if (!res.ok) return new Response("Not found", { status: 404 });
 
@@ -52,6 +55,7 @@ export async function serveStaticPage(request: Request, file: string, options: S
   // Replace the symbol before first paint: identical numerical prices, never an exchange-rate conversion.
   let html = await res.text();
   if (currency === 'usd') html = html.replace(/€/g, '$');
+  if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
   const headSnippet = currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
   const opening = /<html[^>]*>/i.exec(html);

@@ -1,0 +1,94 @@
+// Blog & Advertise articles stored in Lovable Cloud. Only server code touches the table.
+import sanitizeHtml from "sanitize-html";
+
+export type Article = {
+  id: string; slug: string; edition: "blog" | "advertise"; scope: string; title: string; excerpt: string; body: string;
+  category: string; author: string; cover: string; thumb: string; status: "draft" | "published" | "scheduled";
+  published_at: string | null; seo_title: string; meta_description: string; canonical_url: string; og_image: string;
+  sponsored: boolean; sort_order: number; created_at: string; updated_at: string;
+};
+
+const LINK_REL = new Set(["nofollow", "sponsored", "ugc", "noopener", "noreferrer"]);
+
+// Allow-list of the formatting the editor produces; scripts, styles and event handlers never survive.
+export function cleanBody(html: string, sponsored: boolean): string {
+  return sanitizeHtml(html, {
+    allowedTags: ["h2", "h3", "h4", "h5", "h6", "p", "br", "strong", "b", "em", "i", "u", "s", "a", "ul", "ol", "li", "blockquote", "code", "pre", "hr",
+      "table", "thead", "tbody", "tr", "th", "td", "img", "figure", "figcaption"],
+    allowedAttributes: { a: ["href", "target", "rel", "title"], img: ["src", "alt", "width", "height", "loading"], th: ["colspan", "rowspan"], td: ["colspan", "rowspan"], "*": ["id"] },
+    allowedSchemes: ["https", "http", "mailto"],
+    transformTags: {
+      a: (tag, attribs) => {
+        const rel = new Set((attribs["rel"] || "").split(/\s+/).filter((r) => LINK_REL.has(r)));
+        const external = /^https?:\/\//i.test(attribs["href"] || "") && !/^https?:\/\/(www\.)?usewok\.com/i.test(attribs["href"] || "");
+        if (sponsored && external && !rel.has("nofollow") && !rel.has("ugc")) rel.add("sponsored");
+        if (attribs["target"] === "_blank") { rel.add("noopener"); rel.add("noreferrer"); }
+        const out: Record<string, string> = { href: attribs["href"] || "" };
+        if (attribs["target"] === "_blank") out["target"] = "_blank";
+        if (rel.size) out["rel"] = [...rel].join(" ");
+        if (attribs["title"]) out["title"] = attribs["title"];
+        return { tagName: "a", attribs: out };
+      },
+    },
+  });
+}
+
+export function slugify(s: string): string {
+  return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 200) || "article";
+}
+
+export function isLive(a: Pick<Article, "status" | "published_at">, now = Date.now()): boolean {
+  if (a.status === "published") return true;
+  return a.status === "scheduled" && !!a.published_at && Date.parse(a.published_at) <= now;
+}
+
+async function admin() {
+  return (await import("@/integrations/supabase/client.server")).supabaseAdmin;
+}
+
+export async function listArticles(): Promise<Article[]> {
+  const { data, error } = await (await admin()).from("editorial_articles").select("*").order("sort_order").order("published_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as Article[];
+}
+
+let cache: { at: number; rows: Article[] } | null = null;
+export async function liveArticles(): Promise<Article[]> {
+  if (cache && Date.now() - cache.at < 30_000) return cache.rows.filter((a) => isLive(a));
+  const rows = await listArticles();
+  cache = { at: Date.now(), rows };
+  return rows.filter((a) => isLive(a));
+}
+export function clearArticleCache() { cache = null; }
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+// Puts the live articles into the saved page's own data block (same shape the page script already reads).
+export async function editorialTransform(path: string): Promise<{ version: string; apply: (html: string) => string }> {
+  const rows = await liveArticles();
+  const version = rows.reduce((m, a) => (a.updated_at > m ? a.updated_at : m), "") + rows.length;
+  const data = rows.map((a) => ({
+    slug: a.slug, title: a.title, scope: a.scope, category: a.category, excerpt: a.excerpt, author: a.author,
+    published_at: a.published_at, edition: a.edition, cover: a.cover, thumb: a.thumb, sponsored: a.sponsored,
+    body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + a.body,
+  }));
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  const slug = (path.match(/^\/blog\/([a-z0-9][a-z0-9-]{0,220})$/) || [])[1];
+  const one = slug ? rows.find((a) => a.slug === slug) : undefined;
+  return {
+    version: String(Math.abs([...version].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))),
+    apply(html) {
+      html = html.replace(/(<script type="application\/json" id="uw-editorial-data">)[\s\S]*?(<\/script>)/, (_m, a, b) => a + json + b);
+      if (one) {
+        const title = one.seo_title || one.title;
+        const desc = one.meta_description || one.excerpt;
+        html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
+        const tags = `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article">` +
+          (one.og_image || one.cover ? `<meta property="og:image" content="${esc(one.og_image || one.cover)}"><meta name="twitter:card" content="summary_large_image">` : "") +
+          `<link rel="canonical" href="${esc(one.canonical_url || "https://usewok.com/blog/" + one.slug)}">`;
+        html = html.replace(/<\/title>/i, "</title>" + tags);
+      }
+      return html;
+    },
+  };
+}

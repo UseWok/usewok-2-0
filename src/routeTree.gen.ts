@@ -33,6 +33,7 @@ import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as LangWsRouteImport } from './routes/$lang.$ws'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
+import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
 import { Route as AdminSupportRouteImport } from './routes/admin.support'
@@ -53,10 +54,12 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
+import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicAuthOtpRequestRouteImport } from './routes/api/public/auth/otp/request'
 import { Route as ApiPublicAuthOtpVerifyRouteImport } from './routes/api/public/auth/otp/verify'
 
@@ -180,6 +183,11 @@ const AdminAnnouncementsRoute = AdminAnnouncementsRouteImport.update({
   path: '/admin/announcements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminArticlesRoute = AdminArticlesRouteImport.update({
+  id: '/admin/articles',
+  path: '/admin/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPricingRoute = AdminPricingRouteImport.update({
   id: '/admin/pricing',
   path: '/admin/pricing',
@@ -280,6 +288,11 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
   path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
+  id: '/api/admin/articles',
+  path: '/api/admin/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminSupportRoute = ApiAdminSupportRouteImport.update({
   id: '/api/admin/support',
   path: '/api/admin/support',
@@ -301,6 +314,12 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
   path: '/lovable/email/auth/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicAuthOtpRequestRoute = ApiPublicAuthOtpRequestRouteImport.update({
   id: '/api/public/auth/otp/request',
   path: '/api/public/auth/otp/request',
@@ -336,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/workspace': typeof WorkspaceRoute
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/articles': typeof AdminArticlesRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -357,10 +377,12 @@ export interface FileRoutesByFullPath {
   '/invite/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -388,6 +410,7 @@ export interface FileRoutesByTo {
   '/workspace': typeof WorkspaceRoute
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/articles': typeof AdminArticlesRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -409,10 +432,12 @@ export interface FileRoutesByTo {
   '/invite/$code': typeof InviteCodeRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
+  '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -441,6 +466,7 @@ export interface FileRoutesById {
   '/workspace': typeof WorkspaceRoute
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
+  '/admin/articles': typeof AdminArticlesRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -462,10 +488,12 @@ export interface FileRoutesById {
   '/invite_/$code': typeof InviteCodeRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
+  '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -495,6 +523,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/$lang/$ws'
     | '/admin/announcements'
+    | '/admin/articles'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -516,10 +545,12 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/admin/'
     | '/blog/'
+    | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   fileRoutesByTo: FileRoutesByTo
@@ -547,6 +578,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/$lang/$ws'
     | '/admin/announcements'
+    | '/admin/articles'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -568,10 +600,12 @@ export interface FileRouteTypes {
     | '/invite/$code'
     | '/admin'
     | '/blog'
+    | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   id:
@@ -599,6 +633,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/$lang/$ws'
     | '/admin/announcements'
+    | '/admin/articles'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -620,10 +655,12 @@ export interface FileRouteTypes {
     | '/invite_/$code'
     | '/admin/'
     | '/blog/'
+    | '/api/admin/articles'
     | '/api/admin/support'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
+    | '/lovable/email/transactional/preview'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
   fileRoutesById: FileRoutesById
@@ -652,6 +689,7 @@ export interface RootRouteChildren {
   WorkspaceRoute: typeof WorkspaceRoute
   LangWsRoute: typeof LangWsRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
+  AdminArticlesRoute: typeof AdminArticlesRoute
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
   AdminSupportRoute: typeof AdminSupportRoute
@@ -673,10 +711,12 @@ export interface RootRouteChildren {
   InviteCodeRoute: typeof InviteCodeRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
   ApiPublicAuthOtpRequestRoute: typeof ApiPublicAuthOtpRequestRoute
   ApiPublicAuthOtpVerifyRoute: typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -851,6 +891,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAnnouncementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/articles': {
+      id: '/admin/articles'
+      path: '/admin/articles'
+      fullPath: '/admin/articles'
+      preLoaderRoute: typeof AdminArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/pricing': {
       id: '/admin/pricing'
       path: '/admin/pricing'
@@ -991,6 +1038,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/articles': {
+      id: '/api/admin/articles'
+      path: '/api/admin/articles'
+      fullPath: '/api/admin/articles'
+      preLoaderRoute: typeof ApiAdminArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/support': {
       id: '/api/admin/support'
       path: '/api/admin/support'
@@ -1017,6 +1071,13 @@ declare module '@tanstack/react-router' {
       path: '/lovable/email/auth/webhook'
       fullPath: '/lovable/email/auth/webhook'
       preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/auth/otp/request': {
@@ -1060,6 +1121,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkspaceRoute: WorkspaceRoute,
   LangWsRoute: LangWsRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
+  AdminArticlesRoute: AdminArticlesRoute,
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
   AdminSupportRoute: AdminSupportRoute,
@@ -1081,10 +1143,12 @@ const rootRouteChildren: RootRouteChildren = {
   InviteCodeRoute: InviteCodeRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiAdminArticlesRoute: ApiAdminArticlesRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
   ApiPublicAuthOtpRequestRoute: ApiPublicAuthOtpRequestRoute,
   ApiPublicAuthOtpVerifyRoute: ApiPublicAuthOtpVerifyRoute,
 }

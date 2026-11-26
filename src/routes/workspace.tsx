@@ -20,6 +20,14 @@ const WORKSPACE_SNIPPET =
   '#tt-portal-account [data-tt-lang] span[aria-hidden="true"]{width:16px!important;height:16px!important;display:block!important;overflow:hidden!important;border-radius:999px!important;margin:0!important}' +
   '#tt-portal-account [data-tt-lang] span[aria-hidden="true"] svg{width:16px!important;height:16px!important;display:block!important}' +
   '#tt-portal-account [role="separator"]{height:1px!important;margin:6px 8px!important}' +
+  // Workspace-only refinements: lavender Upgrade pack hover, soft red Sign out hover, rounder purchase buttons,
+  // a slightly taller profile popover, a darker/2px shorter Monthly selector, purple promo badges.
+  '[data-testid="account menu upgrade plan"]:hover,[data-testid="account menu upgrade plan"][data-highlighted]{background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 7%,transparent)!important}' +
+  '[data-testid="logout-button"]:hover,[data-testid="logout-button"][data-highlighted]{background-color:color-mix(in oklch,#ef4444 7%,transparent)!important}' +
+  '.tt-choose-pack{border-radius:12px!important}' +
+  '#tt-portal-account [data-testid="account menu"]{padding-top:9px!important;padding-bottom:10px!important}' +
+  '[data-testid="billing-period-tabs"]{box-shadow:inset 0 0 0 999px rgba(120,120,120,.06)!important;padding-top:3px!important;padding-bottom:3px!important}' +
+  '[data-testid="billing-period-tabs"] [role="tab"] span.rounded-md:not([data-testid]){background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 12%,transparent)!important;color:var(--color-brand,#6d5dfc)!important}' +
   "</style>";
 
 // Runs before the saved page paints: real accounts only (no demo access), the account's own identity
@@ -46,7 +54,7 @@ export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w14" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w15" }),
     },
   },
 });
