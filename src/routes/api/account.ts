@@ -97,8 +97,7 @@ export const Route = createFileRoute("/api/account")({
         if (!c) return new Response(null, { status: 204, headers });
         const { error: revokeError } = await c.admin.from('revoked_sessions').upsert({ session_id: c.sessionId, user_id: c.user.id, expires_at: c.expiresAt });
         if (revokeError) return Response.json({ error: 'Unable to revoke session' }, { status: 500, headers });
-        const { error } = await c.admin.auth.admin.signOut(c.token, 'local');
-        if (error) return Response.json({ error: 'Unable to revoke session' }, { status: 500, headers });
+        await c.admin.auth.admin.signOut(c.token, 'local'); // revoked_sessions already blocks this session
         return new Response(null, { status: 204, headers });
       },
     },

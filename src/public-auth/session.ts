@@ -35,15 +35,17 @@ async function signOut() {
   signingOut = (async () => {
     const { data } = await supabase.auth.getSession();
     const token = data.session?.access_token ?? current?.access_token;
-    const response = await fetch('/api/account', { method: 'DELETE', headers: token ? { authorization: `Bearer ${token}` } : {}, cache: 'no-store' });
-    if (!response.ok) throw new Error('Unable to sign out. Please try again.');
     current = null;
-    await supabase.removeAllChannels();
-    await supabase.auth.signOut({ scope: 'local' });
+    supabase.auth.stopAutoRefresh();
+    // Server revocation is best effort: local termination must never be blocked by it.
+    await fetch('/api/account', { method: 'DELETE', headers: token ? { authorization: `Bearer ${token}` } : {}, cache: 'no-store', credentials: 'same-origin' }).catch(() => null);
+    await supabase.removeAllChannels().catch(() => null);
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => null);
     clearPrivateData();
+    try { new BroadcastChannel('uw-auth').postMessage('signed-out'); } catch { /* unsupported */ }
     if ('caches' in window) await Promise.all((await caches.keys()).filter((k) => k.startsWith('uw-sw-')).map((k) => caches.delete(k)));
     location.replace('/login');
-  })().catch((error) => { signingOut = null; alert(error instanceof Error ? error.message : 'Unable to sign out'); });
+  })().catch(() => { clearPrivateData(); location.replace('/login'); });
   return signingOut;
 }
 window.ttSignOutClean = signOut;
@@ -63,6 +65,9 @@ document.addEventListener('click', (event) => {
   event.stopImmediatePropagation();
   void signOut();
 }, true);
+// Other tabs and back/forward cache restores must not keep a signed-out page alive.
+try { new BroadcastChannel('uw-auth').onmessage = () => { current = null; if (window.ttBootstrapTarget || window.ttAccess) location.replace('/login'); }; } catch { /* unsupported */ }
+window.addEventListener('pageshow', (e) => { if (e.persisted && window.ttAccess) void supabase.auth.getSession().then(({ data }) => { if (!data.session) location.replace('/login'); }); });
 supabase.auth.onAuthStateChange((event, session) => {
   current = session;
   if (event === 'SIGNED_OUT') { current = null; clearPrivateData(); }
