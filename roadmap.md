@@ -92,7 +92,7 @@
 - [x] Support welcome header: rounded logo + "UseWok"
 - [x] Onboarding button: spinner only, centered, no text
 - [x] Coming Soon admin switch: save now confirmed against Cloud (silent RLS no-op detected)
-- [ ] Legacy interface flash on chat/onboarding (root cause)
+- [~] Legacy flash: chat pages now ship the current interface (no sample agent, conversation or other customer name); onboarding still open
 - [ ] Home/Explorer extraction audit; competitor detection; genuine competitor logos & mini charts
 - [ ] AI Strategist: header, Human Review policies (Cloud + server), personalized Calendar, 40/60 strategy, one-time agent animation, month animations
 - [ ] Settings → Customize competitor selection with pack limits
