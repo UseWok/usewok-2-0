@@ -756,29 +756,35 @@ export type Database = {
       support_messages: {
         Row: {
           author: string
+          avatar_url: string | null
           body: string
           created_at: string
           files: Json
           id: string
           sender: string
+          sender_identity: string | null
           thread_id: string
         }
         Insert: {
           author?: string
+          avatar_url?: string | null
           body?: string
           created_at?: string
           files?: Json
           id?: string
           sender: string
+          sender_identity?: string | null
           thread_id: string
         }
         Update: {
           author?: string
+          avatar_url?: string | null
           body?: string
           created_at?: string
           files?: Json
           id?: string
           sender?: string
+          sender_identity?: string | null
           thread_id?: string
         }
         Relationships: [

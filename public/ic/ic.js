@@ -15,11 +15,11 @@ d.addEventListener('keydown',function(e){
 function on(sel,fn){d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest(sel);if(t){e.preventDefault();fn(t,e);}});}
 function fillItem(root,t){var l=P.last(t);if(!l){root.style.display='none';return;}root.style.display='';var sp=qa('.intercom-1pkpkc6',root);if(sp[0])sp[0].textContent=l.f==='me'?P.name():(l.n||'UseWok');
   if(sp[1])sp[1].textContent=(l.f==='me'?'You: ':'')+P.preview(l);var ag=q('.intercom-12ve7f8',root);if(ag)ag.textContent=P.ago(l.d);
-  var ab=q('.intercom-fup3w2',root),av=l.f==='me'&&P.avatar?P.avatar():'';if(ab){if(ab.__o==null)ab.__o=ab.innerHTML.replace(/>S</,'>U<').replace(/Steven/g,'UseWok');ab.innerHTML=av?'<img class=ic-av-l src="'+esc(av)+'" alt="">':ab.__o;}}
+  var ab=q('.intercom-fup3w2',root),av=l.f==='me'&&P.avatar?P.avatar():(l.av||'/logo.png');if(ab){if(ab.__o==null)ab.__o=ab.innerHTML.replace(/>S</,'>U<').replace(/Steven/g,'UseWok');ab.innerHTML=av?'<img class=ic-av-l src="'+esc(av)+'" alt="">':ab.__o;}}
 
 // ---------- HOME ----------
 if(isHome){
-  qa('img[alt="Profile image for Romain"]').forEach(function(i){i.src='/ic/antoine.jpg';i.alt='Profile image for Antoine';});
+  qa('img[alt="Profile image for Romain"]').forEach(function(i){i.src=P.founderAvatar();i.alt='Profile image for Antoine Valton';});
   window.icRefresh=function(){var h=q('[data-testid=title]');if(h)h.textContent='Hi '+P.name()+' \uD83D\uDC4B';
     var rc=q('[data-testid=recent-conversations]'),th=P.threads();if(rc)rc.style.display=th.length?'':'none';qa('[data-testid=conversation-list-item]').forEach(function(r){fillItem(r,th[0]);});};
   on('[data-testid=recent-conversations]',function(){var th=P.threads();if(th[0])P.select(th[0].id);P.go('conv');});
@@ -110,7 +110,11 @@ if(isConv){
       else body=(files?'<div style=float:right;clear:both;margin-bottom:4px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div style="clear:both;position:relative;float:right;height:4px">'+meta+'</div>':''));
       var av=lastG&&P.avatar?P.avatar():'';
       return wrap([pad,'<div class="ic-me'+(av?' ic-me-av':'')+'">'+body+(av?'<img class=ic-av src="'+esc(av)+'" alt="'+esc(P.name())+'">':'')+'</div>'],P.name()+' says\u2026');}
-    return wrap([pad,'<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+para(x.t)+'</div>'+meta+'</div>'],(x.n||'UseWok')+' says\u2026');}
+    var themBody='';
+    if(x.t&&emojiOnly(x.t)&&!files)themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="intercom-3ld1lz ekd1qb49"><div role=img class="intercom-1g2xuyx e61srep1">'+esc(x.t)+'</div>'+meta+'</div>';
+    else themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+files+(x.t?para(x.t):'')+'</div>'+meta+'</div>';
+    var teamAv=lastG?(x.av||'/logo.png'):'';
+    return wrap([pad,'<div class="ic-them'+(teamAv?' ic-them-av':'')+'">'+themBody+(teamAv?'<img class=ic-av src="'+esc(teamAv)+'" alt="'+esc(x.n||'UseWok Team')+'">':'')+'</div>'],(x.n||'UseWok Team')+' says\u2026');}
   var shown=0;
   window.icRender=function(){var m=P.msgs(),h='';m.forEach(function(x,i){var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
     box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
@@ -158,14 +162,13 @@ if(isConv){
   if(gifBtn)gifBtn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();popKind==='gif'?closePop():openPop('gif');});
   d.addEventListener('mousedown',function(e){if(pop&&!pop.contains(e.target)&&!emoBtn.contains(e.target)&&!(gifBtn&&gifBtn.contains(e.target)))closePop();});
 
-  // GIF picker: real GIFs from GIPHY, searched through the app's own server
+  // GIF picker: real GIFs from KLIPY, searched through the app's authenticated server route
   function gifSetup(p,si){var area=q('.intercom-3943t4',p);si.placeholder='Search GIFs…';si.setAttribute('aria-label','Search GIFs');si.name='gif';
-    area.innerHTML='<div class=ic-gif-grid></div><div class=ic-gif-by>Powered by GIPHY</div>';var grid=q('.ic-gif-grid',area),seq=0,tm;
+    area.innerHTML='<div class=ic-gif-grid></div><div class=ic-gif-by>Powered by KLIPY</div>';var grid=q('.ic-gif-grid',area),seq=0,tm;
     function sk(){var h='';[0,1].forEach(function(c){h+='<div class=ic-gif-col>';[96,132,80,118].forEach(function(x,i){h+='<div class=ic-gif-sk style="height:'+(c?[120,84,140,96][i]:x)+'px"></div>';});h+='</div>';});grid.innerHTML=h;}
     function load(v){var my=++seq;sk();
-      fetch('/api/gifs?q='+encodeURIComponent(v)).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});}).then(function(res){if(my!==seq||!pop)return;
-        var list=res.ok&&res.j.gifs||[];
-        if(!list.length){grid.innerHTML='<div class=ic-gif-msg style="grid-column:1/-1">'+(res.ok?'No GIFs found':'GIFs are not available right now')+'</div>';return;}
+      P.gifs(v).then(function(list){if(my!==seq||!pop)return;
+        if(!list.length){grid.innerHTML='<div class=ic-gif-msg style="grid-column:1/-1">No GIFs found</div>';return;}
         var cols=['',''],hs=[0,0];list.forEach(function(g){var c=hs[0]<=hs[1]?0:1;hs[c]+=g.h/g.w;
           cols[c]+='<button type=button class=ic-gif data-gif="'+esc(g.url)+'" title="'+esc(g.title)+'" style="aspect-ratio:'+g.w+'/'+g.h+'"><img loading=lazy src="'+esc(g.prev)+'" alt="'+esc(g.title)+'"></button>';});
         grid.innerHTML='<div class=ic-gif-col>'+cols[0]+'</div><div class=ic-gif-col>'+cols[1]+'</div>';})

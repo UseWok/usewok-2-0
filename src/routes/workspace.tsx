@@ -12,7 +12,7 @@ const WORKSPACE_SNIPPET =
   "right:max(0.5rem,env(safe-area-inset-right))!important;bottom:max(0.5rem,env(safe-area-inset-bottom),var(--mobile-content-bottom,0px))!important}" +
   "</style>";
 
-// Runs before the 3.4 MB page paints: real accounts only (no demo access), the account's own identity
+// Runs before the saved page paints: real accounts only (no demo access), the account's own identity
 // (tt-account.js), and the page's original loading screen (tt-wsload.js) shown in the dark theme.
 // Inside the Lovable editor frame the session lives in the editor, so the gate is skipped there.
 // Prerendered from the onboarding's last step (Chrome), the onboarding check waits until the page is really opened.
@@ -29,14 +29,14 @@ const WORKSPACE_HEAD =
   "var id=U.test(w.slug||'')?w.slug:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
   "var p=/^(en|fr|es|de|it|pt|nl|zh)$/.test(l)&&id?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
   "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';}catch(e){}};</script>" +
-  '<script src="/tt-session.js?v=1"></script><script src="/tt-gate.js?v=1"></script><script src="/tt-account.js?v=5"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+  '<script src="/tt-session.js?v=1"></script><script src="/tt-gate.js?v=2"></script><script src="/tt-account.js?v=5"></script><script>window.ttLangUrl&&ttLangUrl();</script>';
 
 export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w11" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w12" }),
     },
   },
 });

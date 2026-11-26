@@ -42,6 +42,7 @@ import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
+import { Route as ApiGifsRouteImport } from './routes/api/gifs'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiSupportRouteImport } from './routes/api/support'
 import { Route as ApiToolsFetchRouteImport } from './routes/api/tools-fetch'
@@ -224,6 +225,11 @@ const ApiGateRoute = ApiGateRouteImport.update({
   path: '/api/gate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGifsRoute = ApiGifsRouteImport.update({
+  id: '/api/gifs',
+  path: '/api/gifs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiReferralRoute = ApiReferralRouteImport.update({
   id: '/api/referral',
   path: '/api/referral',
@@ -339,6 +345,7 @@ export interface FileRoutesByFullPath {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
+  '/api/gifs': typeof ApiGifsRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -390,6 +397,7 @@ export interface FileRoutesByTo {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
+  '/api/gifs': typeof ApiGifsRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -442,6 +450,7 @@ export interface FileRoutesById {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/gate': typeof ApiGateRoute
+  '/api/gifs': typeof ApiGifsRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/support': typeof ApiSupportRoute
   '/api/tools-fetch': typeof ApiToolsFetchRoute
@@ -495,6 +504,7 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/gate'
+    | '/api/gifs'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
@@ -546,6 +556,7 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/gate'
+    | '/api/gifs'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
@@ -597,6 +608,7 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/gate'
+    | '/api/gifs'
     | '/api/referral'
     | '/api/support'
     | '/api/tools-fetch'
@@ -649,6 +661,7 @@ export interface RootRouteChildren {
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiGateRoute: typeof ApiGateRoute
+  ApiGifsRoute: typeof ApiGifsRoute
   ApiReferralRoute: typeof ApiReferralRoute
   ApiSupportRoute: typeof ApiSupportRoute
   ApiToolsFetchRoute: typeof ApiToolsFetchRoute
@@ -901,6 +914,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/gifs': {
+      id: '/api/gifs'
+      path: '/api/gifs'
+      fullPath: '/api/gifs'
+      preLoaderRoute: typeof ApiGifsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/referral': {
       id: '/api/referral'
       path: '/api/referral'
@@ -1049,6 +1069,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
   ApiGateRoute: ApiGateRoute,
+  ApiGifsRoute: ApiGifsRoute,
   ApiReferralRoute: ApiReferralRoute,
   ApiSupportRoute: ApiSupportRoute,
   ApiToolsFetchRoute: ApiToolsFetchRoute,

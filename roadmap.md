@@ -47,8 +47,8 @@
 - [x] Workspace waits for DOM and visible assets instead of hidden support frames; prefetch starts at pack selection; signed-in local reveal checked at 3.53 s, real Stripe return not exercised
 
 ## Four improvements (26 Nov, uploaded brief)
-- [ ] Measure and optimize website/workspace loading without changing the design
-- [ ] Verify and fix six-digit email OTP end to end, including invalid codes and resend
-- [ ] Admin reply identities: Antoine Valton — Founder using "antoine le vrai founder.png", and UseWok Team with the official logo; persist per message
-- [ ] Working GIF search/send/receive/persistence and large standalone emojis in admin and customer chat
-- [ ] Run build, browser and backend checks; do not publish
+- [x] Workspace: initial display 2.76 s → 1.98 s (~28%); HTML 3.42 MB → 2.29 MB (-33%); lossless images; support iframes 4 → 0 before opening; design unchanged
+- [ ] Six-digit OTP blocker isolated: real auth emails contain 8 digits while UI/server require 6; Cloud auth configuration tool has no OTP-length setting; real send/resend confirmed, valid six-code activation cannot pass until provider length changes; test account/data cleaned
+- [x] Admin identities: Antoine Valton — Founder with uploaded portrait and UseWok Team with official logo, persisted per message and verified in admin/customer after refresh
+- [x] KLIPY GIF search (12 results), send/receive/persistence and large standalone emojis verified in admin and customer chat
+- [x] Build OK, 7 focused tests passed, real browser delivery/persistence checked; no publish; temporary support thread removed

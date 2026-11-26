@@ -24,8 +24,9 @@
   ];
   // Conversations live in the cloud, private to each account; nothing is invented or stored only on this device.
   var threads=[],cur=null,draft=[],blobs={},expanded=false,sending=0,poll=0;
+  var FOUNDER_AVATAR='/__l5e/assets-v1/e3ea4e15-65e6-4242-b87d-e025d24bc66d/antoine-valton-founder.png';
   function tok(){try{if(window.ttToken)return ttToken();for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var r=localStorage.getItem(k)||'';if(r.indexOf('base64-')===0)r=atob(r.slice(7));var o=JSON.parse(r);if(o&&o.access_token)return o.access_token;}}}catch(e){}return '';}
-  function map(m){var x={f:m.sender==='admin'?'them':'me',t:m.body||'',d:Date.parse(m.created_at)||Date.now()};if(m.sender==='admin')x.n=m.author||'UseWok';
+  function map(m){var x={f:m.sender==='admin'?'them':'me',t:m.body||'',d:Date.parse(m.created_at)||Date.now()};if(m.sender==='admin'){x.n=m.author||'UseWok Team';x.av=m.avatar_url||'/logo.png';}
     if(m.files&&m.files.length)x.files=m.files.map(function(f){var o={n:f.n,u:''};if(f.img)o.img=f.img;return o;});return x;}
   function thr(id){return threads.filter(function(t){return t.id===id;})[0]||null;}
   function curMsgs(){var t=thr(cur);return t?t.msgs:draft;}
@@ -38,9 +39,11 @@
   function ago(d){var m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
   function first(){var n='';var i=document.querySelector('#settings-profile-display-name input');if(i)n=i.value||'';try{n=localStorage.getItem('tt-display-name')||n;}catch(e){}return (n.trim().split(/\s+/)[0])||'there';}
   var W=document.createElement('div');W.id='tt-ic';W.className='notranslate';W.setAttribute('translate','no');W.setAttribute('role','dialog');W.setAttribute('aria-label','UseWok Messenger');
-  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.src='/ic/'+k+'.html?v=6';f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
+  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.setAttribute('data-src','/ic/'+k+'.html?v=7');f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
   F.home.setAttribute('data-cur','');document.body.appendChild(W);
-  function call(k,fn,arg){var w=F[k].contentWindow;if(w&&w[fn]){w[fn](arg);return;}F[k].addEventListener('load',function(){var x=F[k].contentWindow;if(x&&x[fn])x[fn](arg);},{once:true});}
+  function call(k,fn,arg){var f=F[k];if(!f)return;var run=function(){var x=f.contentWindow;if(x&&x[fn])x[fn](arg);};
+    if(!f.getAttribute('src')){if(k!==curV)return;f.addEventListener('load',run,{once:true});f.src=f.getAttribute('data-src');return;}
+    var w=f.contentWindow;if(w&&w[fn]){w[fn](arg);return;}f.addEventListener('load',run,{once:true});}
   var curV='home',open=false,ot,rt;
   function go(v,o){var k=v==='messages'?'msgs':v;if(!F[k])k='home';Object.keys(F).forEach(function(x){F[x].toggleAttribute('data-cur',x===k);});curV=k;call(k,'icShow',o);}
   function rerender(){call('conv','icRender');call('home','icRefresh');call('msgs','icRefresh');}
@@ -52,7 +55,9 @@
     threads:function(){return threads;},select:function(id){cur=id;draft=[];},newConv:function(){cur=null;draft=[];},
     last:function(t){var m=(t||threads[0]||{}).msgs||[];return m.length?m[m.length-1]:null;},ago:ago,name:first,
     preview:function(m){if(m.voice)return 'Voice message';if(!m.t&&m.files&&m.files.length)return m.files.map(function(f){return f.n;}).join(', ');return m.t;},
-    avatar:function(){var i=document.querySelector('[data-testid="sidebar account trigger"] [data-slot=avatar] img');return i?i.src:'';},expanded:function(){return expanded;},expand:function(){expanded=!expanded;W.toggleAttribute('data-expanded',expanded);return expanded;},
+    avatar:function(){var i=document.querySelector('[data-testid="sidebar account trigger"] [data-slot=avatar] img');return i?i.src:'';},founderAvatar:function(){return FOUNDER_AVATAR;},
+    gifs:function(q){var t=tok();if(!t)return Promise.reject(new Error('signin'));return fetch('/api/gifs?q='+encodeURIComponent(q||''),{headers:{authorization:'Bearer '+t}}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'failed');return j.gifs||[];});});},
+    expanded:function(){return expanded;},expand:function(){expanded=!expanded;W.toggleAttribute('data-expanded',expanded);return expanded;},
     add:function(f,t,x){var m={f:f,t:t||'',d:Date.now()};if(x){if(x.files&&x.files.length)m.files=x.files;if(x.voice){m.voice=x.voice;m.audio=x.audio;}}
       var list=curMsgs();list.push(m);rerender();if(f!=='me')return;
       if(!tok()){note('Sign in to your UseWok account to start a conversation with our team: usewok.com/login');return;}
