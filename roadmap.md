@@ -109,3 +109,4 @@
 
 ## Navigation Workspace → article (26 Nov, 21:04 UTC)
 - [x] Barre finale d’une adresse d’article : redirection 308 vers l’URL canonique en conservant la requête ; capture reproduite puis article complet vérifié dans le navigateur, build OK
+- [x] `/blog/` : variante reproduite avec le message « Article unavailable in this preview » sur l’aperçu et le site public ; redirection 308 vers `/blog` en conservant la requête
