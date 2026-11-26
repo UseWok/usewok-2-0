@@ -106,3 +106,6 @@
 - [x] Home: eight existing card structures retained; Extension fixed first; seven evidence-only insights, session-stable order, no inference
 - [~] Verification: 101 tests, typecheck, build, desktop visuals, Cloud title/slug persistence and unique-slug rejection passed; real authenticated policy saves, session revocation and slug API/browser flow remain blocked because the disposable auth token has no session_id
 - [x] Responsive mobile visual check: both dropdowns stay within 390 px; free day sheet fits 374 × 828; pricing CTA opens the existing upgrade portal
+
+## Navigation Workspace → article (26 Nov, 21:04 UTC)
+- [x] Barre finale d’une adresse d’article : redirection 308 vers l’URL canonique en conservant la requête ; capture reproduite puis article complet vérifié dans le navigateur, build OK
