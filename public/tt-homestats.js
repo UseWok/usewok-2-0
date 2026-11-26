@@ -78,18 +78,20 @@ var KPI=defs.map(function(def,i){var metric=data.kpis&&data.kpis[def[1]],ok=metr
  up=(i===3||i===5)?delta<=0:delta>=0;}
  return [def[0],value,change,up,esc(metric&&metric.hint||'No data yet')];});
 var today=observations(data.hourly&&data.hourly.today,24),yday=observations(data.hourly&&data.hourly.yesterday,24);
-var ROWS=(data.competitors||[]).map(function(r){return [esc(r.name),r.domain,r.shareOfVoice,r.mentions,r.avgPosition,r.sentiment,r.trend,r.you===true];});
+var ROWS=(data.competitors||[]).map(function(r){return [esc(r.name),r.domain,r.shareOfVoice,r.mentions,r.avgPosition,r.sentiment,r.trend,r.you===true,r.series];});
 // competitor logos are served by the site itself, so they show on every phone and browser
-function fav(dm){return /^\/|^data:/.test(dm)?dm:'/brands/'+dm.split('.')[0]+'.png';}
+var LOCAL=' ahrefs capterra forbes g2 hubspot medium moz notion producthunt reddit ryze semrush shopify similarweb stripe substack trustpilot wikipedia youtube ';
+function fav(dm){if(/^\/|^data:/.test(dm))return dm;var b=dm.split('.')[0];return LOCAL.indexOf(' '+b+' ')>=0?'/brands/'+b+'.png':'https://www.google.com/s2/favicons?sz=64&domain='+encodeURIComponent(dm);}
 
 // ---------- 30 days: KPIs + mentions curve ----------
-var lo=0,hi=Math.max.apply(null,[1].concat(cur.filter(real))),W=600,H=200;function Y(v){return H-(v-lo)/(hi-lo)*H;}function X(i,len){return i/(len-1)*W;}
-var cp=cur.map(function(v,i){return real(v)?[X(i,DAYS),Y(v)]:null;}),pp=[];
-var segments=[],segment=[];cp.forEach(function(p){if(p)segment.push(p);else if(segment.length){segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
-var observed=cur.some(real),curvePath=segments.map(line).join(''),areaPath=segments.map(function(points){return line(points)+'L'+points[points.length-1][0]+','+H+'L'+points[0][0]+','+H+'Z';}).join('');
+function nice(v){var p=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),t=Math.ceil(v/p)*p;return Math.max(4,t%2?t+p:t);}
+var lo=0,hi=nice(Math.max.apply(null,[1].concat(cur.filter(real)))),W=600,H=200;function Y(v){return H-(v-lo)/(hi-lo)*H;}function X(i,len){return i/(len-1)*W;}
+// unobserved days sit flat on the baseline (drawn only, never counted); the first real result rises at its own day
+var cp=cur.map(function(v,i){return [X(i,DAYS),Y(real(v)?v:lo)];}),pp=[];
+var observed=cur.some(real),curvePath=line(cp),areaPath=line(cp)+'L600,200L0,200Z';
 var gid='ttHsG'+Math.random().toString(36).slice(2,7);
 var curve=svg(W,H,'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+
-  '<path d="'+(observed?'':'M0,200L600,200')+'" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7" vector-effect="non-scaling-stroke"/>'+
+  '<path d="M0,200L600,200" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7" vector-effect="non-scaling-stroke"/>'+
   '<g style="color:var(--foreground)"><path d="'+areaPath+'" fill="url(#'+gid+')"/>'+
   '<path d="'+curvePath+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g>','tt-hs-rv');
 function yAxis(a){return '<div class="tt-hs-y" aria-hidden="true"><span class="tt-hs-inv">'+a[a.length-1]+'</span>'+a.map(function(v,i){return '<span style="top:'+(100-i/(a.length-1)*100)+'%">'+v+'</span>';}).join('')+'</div>';}
@@ -98,32 +100,40 @@ var xl='';[1,8,15,22,29].forEach(function(i,j){var p=X(i,DAYS)/W*100;xl+='<span'
 var gain=null,pgain=null;
 function signed(v){return real(v)?(v>0?'+':v<0?'−':'')+n(Math.abs(v)):'—';}
 var total=data.kpis&&data.kpis.mentions,totalValue=total&&total.available===true&&real(total.value)?total.value:null;
+if(observed&&real(totalValue)){gain=totalValue;pgain=real(total.previous)&&total.previous>0?total.previous:null;}
 var kp=KPI.map(function(r){return '<div class="tt-hs-kpi"><dt>'+r[0]+'</dt><dd class="tt-hs-v">'+r[1]+'</dd><dd class="tt-hs-dl '+(r[3]===null?'':r[3]?'tt-hs-up':'tt-hs-dn')+'" title="'+r[4]+'">'+r[2]+'</dd></div>';}).join('');
 var s1='<section class="tt-hs-sec" style="--i:0"><h2 class="tt-hs-h">Last 30 days</h2><div class="tt-hs-card"><dl class="tt-hs-kpis">'+kp+'</dl>'+
  '<div class="tt-hs-box"><div class="tt-hs-top"><div><h3 class="tt-hs-t">Brand mentions in AI answers</h3><p class="tt-hs-big"><b>'+show(totalValue)+'</b><span class="tt-hs-up">'+(real(gain)?signed(gain)+' in 30 days':'—')+'</span></p></div>'+
  '<ul class="tt-hs-lg"><li><i style="width:12px;height:2px;border-radius:2px;background:var(--foreground)"></i>Last 30 days<em>'+signed(gain)+'</em></li><li><i style="width:15px;height:2px;opacity:.7;background:repeating-linear-gradient(90deg,var(--muted-foreground) 0 3px,transparent 3px 6px)"></i>Previous 30 days<em>'+signed(pgain)+'</em></li></ul></div>'+
- '<div class="tt-hs-grid">'+yAxis(observed?[n(lo),n(hi/2),n(hi)]:['—','—','—'])+'<div class="tt-hs-plot" data-hs="line" role="img" aria-label="Brand mentions from '+days[0]+' to '+days[DAYS-1]+'">'+gl(3)+curve+
+ '<div class="tt-hs-grid">'+yAxis([n(lo),n(hi/2),n(hi)])+'<div class="tt-hs-plot" data-hs="line" role="img" aria-label="Brand mentions from '+days[0]+' to '+days[DAYS-1]+'">'+gl(3)+curve+
  '<span class="tt-hs-cur"></span><span class="tt-hs-dot"></span><div class="tt-hs-tip"></div></div><div class="tt-hs-x" aria-hidden="true">'+xl+'</div></div></div></div></section>';
 
 // ---------- today: hourly bars ----------
-var mx=Math.max.apply(0,yday.concat(today.filter(function(v){return v!=null;}))),top=Math.max(20,Math.ceil(mx/20)*20),sc=H/top,bw=21,bars='';
-for(i=0;i<24;i++){var x=2+i*25,hy=yday[i]==null?H*.2:yday[i]*sc,ht=today[i]==null?0:today[i]*sc;
-  bars+='<g class="tt-hs-col" data-i="'+i+'"><rect class="tt-hs-bar" style="--b:'+i+'" x="'+x+'" y="'+(H-hy)+'" width="'+bw+'" height="'+hy+'" rx="1.5" fill="var(--muted-foreground)" fill-opacity="'+(yday[i]==null?'.14':'.22')+'"/>'+
-  (today[i]==null?'<rect class="tt-hs-bar" style="--b:'+i+'" x="'+(x+5)+'" y="'+(H-H*.2)+'" width="'+(bw-10)+'" height="'+(H*.2)+'" rx="1.5" fill="var(--muted-foreground)" fill-opacity=".14"/>':ht?'<rect class="tt-hs-bar" style="--b:'+i+'" x="'+(x+5)+'" y="'+(H-ht)+'" width="'+(bw-10)+'" height="'+ht+'" rx="1.5" fill="var(--foreground)"/>':'')+'</g>';}
-var tSum=today.reduce(function(a,v){return a+(v||0);},0),ySum=yday.reduce(function(a,v){return a+v;},0);
-var hx='';['12 AM','6 AM','12 PM','6 PM'].forEach(function(l,j){var p=(2+j*6*25+bw/2)/W*100;hx+='<span style="left:'+p+'%;transform:translateX(-'+p+'%)">'+l+'</span>';});
+var HR=36e5,hmap={};((data.hourly&&data.hourly.rolling)||[]).forEach(function(e){var t=Date.parse(e.at);if(isFinite(t))hmap[t]=real(e.mentions)?e.mentions:null;});
+var h0=Math.floor(Date.now()/HR)*HR,slots=[];for(i=0;i<24;i++){var at=h0-(23-i)*HR;slots.push({at:at,v:hmap[at]==null?null:hmap[at],p:hmap[at-24*HR]==null?null:hmap[at-24*HR]});}
+today=slots.map(function(o){return o.v;});yday=slots.map(function(o){return o.p;});
+// decorative height for an hour with no observation: the demo's day rhythm, never counted
+function decor(at){var hr=new Date(at).getHours();return Math.max(4,Math.round(70+Math.sin((hr-9)/24*Math.PI*2)*-55+Math.cos(hr*2.3)*28))/160*H;}
+var mx=Math.max.apply(0,[0].concat(today.filter(real))),top=Math.max(20,Math.ceil(mx/20)*20),sc=H/top,bw=21,bars='';
+for(i=0;i<24;i++){var x=2+i*25;
+  if(today[i]==null){var hd=decor(slots[i].at);bars+='<g class="tt-hs-col" data-i="'+i+'"><rect class="tt-hs-bar" style="--b:'+i+'" x="'+x+'" y="'+(H-hd)+'" width="'+bw+'" height="'+hd+'" rx="1.5" fill="var(--muted-foreground)" fill-opacity=".22"/></g>';}
+  else{var ht=today[i]*sc;bars+='<g class="tt-hs-col" data-i="'+i+'">'+(ht?'<rect class="tt-hs-bar" style="--b:'+i+'" x="'+(x+5)+'" y="'+(H-ht)+'" width="'+(bw-10)+'" height="'+ht+'" rx="1.5" fill="var(--foreground)"/>':'')+'</g>';}}
+var tSum=today.reduce(function(a,v){return a+(v||0);},0),ySum=yday.reduce(function(a,v){return a+(v||0);},0);
+function hl(at){var h=new Date(at).getHours();return (h%12||12)+(h<12?' AM':' PM');}
+var hx='';[0,6,12,18].forEach(function(j){var p=(2+j*25+bw/2)/W*100;hx+='<span style="left:'+p+'%;transform:translateX(-'+p+'%)">'+hl(slots[j].at)+'</span>';});
 var s2='<section class="tt-hs-sec" style="--i:1"><h2 class="tt-hs-h">Today</h2><div class="tt-hs-card"><div class="tt-hs-box"><div class="tt-hs-top"><div><h3 class="tt-hs-t">AI answers mentioning you per hour</h3>'+
  '<p class="tt-hs-big"><b>'+(today.some(real)?n(tSum):'—')+'</b><span style="color:var(--muted-foreground)">'+(yday.some(real)?n(ySum):'—')+' yesterday</span></p></div>'+
  '<ul class="tt-hs-lg"><li><i style="width:8px;height:8px;border-radius:2px;background:var(--foreground)"></i>Today</li><li><i style="width:8px;height:8px;border-radius:2px;background:color-mix(in oklch,var(--muted-foreground) 25%,transparent)"></i>Yesterday</li><li>Local time</li></ul></div>'+
  '<div class="tt-hs-grid">'+yAxis(['0',String(top/2),String(top)])+'<div class="tt-hs-plot" data-hs="bars" role="img" aria-label="AI answers mentioning you per hour, today and yesterday">'+gl(3)+svg(W,H,bars)+'<div class="tt-hs-tip"></div></div><div class="tt-hs-x" aria-hidden="true">'+hx+'</div></div></div></div></section>';
 
 // ---------- competitors ----------
-function spark(seed,up){var a=series(10,up?1:-.6,seed,14),mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),p=a.map(function(v,i){return [i/13*96,26-(v-mn)/(mx-mn||1)*24];}),c=up?'var(--success)':'var(--destructive)',g='ttHsS'+seed;
+function spark(seed,up,a){a=a||series(10,up?1:-.6,seed,14);var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),p=a.map(function(v,i){return [i/(a.length-1)*96,26-(v-mn)/(mx-mn||1)*24];}),c=up?'var(--success)':'var(--destructive)',g='ttHsS'+seed;
   return '<svg class="tt-hs-sp" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true" style="color:'+c+'"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+line(p)+'L96,28L0,28Z" fill="url(#'+g+')"/><path d="'+line(p)+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';}
-var rows=ROWS.map(function(r,j){var you=r[7],sc=r[5]>=75?'var(--success)':r[5]>=68?'var(--muted-foreground)':'var(--destructive)';
-  return '<tr'+(you?' class="tt-hs-me"':'')+'><td><span class="tt-hs-br"><span class="tt-hs-lo"><img alt="" width="24" height="24" decoding="async" src="'+esc(fav(r[1]||''))+'"></span><span>'+r[0]+'</span>'+(you?'<span class="tt-hs-you">You</span>':'')+'</span></td>'+
+var me=(window.ttWS&&ttWS.cur&&ttWS.cur())||{};
+var rows=ROWS.map(function(r,j){var sr=(r[8]||[]),sv=sr.some(real)?sr.map(function(v){return real(v)?v:0;}):null;var you=r[7],sc=r[5]>=75?'var(--success)':r[5]>=68?'var(--muted-foreground)':'var(--destructive)';
+  return '<tr'+(you?' class="tt-hs-me"':'')+'><td><span class="tt-hs-br"><span class="tt-hs-lo"><img alt="" width="24" height="24" decoding="async" src="'+esc(you&&me.logo?me.logo:fav(r[1]||''))+'" onerror="this.onerror=null;this.src=\'/logo.png\'"></span><span>'+r[0]+'</span>'+(you?'<span class="tt-hs-you">You</span>':'')+'</span></td>'+
   '<td><span class="tt-hs-sov"><span class="tt-hs-trk"><i style="width:'+(real(r[2])?r[2]:0)+'%"></i></span><span style="min-width:44px;text-align:right">'+(real(r[2])?r[2].toFixed(1)+'%':'—')+'</span></span></td><td>'+show(r[3])+'</td><td>'+(real(r[4])?r[4].toFixed(1):'—')+'</td>'+
-  '<td><span class="tt-hs-sn" style="color:'+sc+'"><i></i><span style="color:var(--foreground)">'+(real(r[5])?n(r[5])+'%':'—')+'</span></span></td><td>'+('<svg class="tt-hs-sp" viewBox="0 0 96 28" aria-label="'+(r[6]==='up'?'Upward trend':r[6]==='down'?'Downward trend':'No data yet')+'"><text x="48" y="18" text-anchor="middle" fill="var(--muted-foreground)">—</text></svg>')+'</td></tr>';}).join('');
+  '<td><span class="tt-hs-sn" style="color:'+sc+'"><i></i><span style="color:var(--foreground)">'+(real(r[5])?n(r[5])+'%':'—')+'</span></span></td><td>'+(sv?spark(j+2,sv[sv.length-1]>=sv[0],sv):'<svg class="tt-hs-sp" viewBox="0 0 96 28" aria-label="No data yet"><text x="48" y="18" text-anchor="middle" fill="var(--muted-foreground)">—</text></svg>')+'</td></tr>';}).join('');
 var s3='<section class="tt-hs-sec" style="--i:2"><h2 class="tt-hs-h">Competitors in AI answers</h2><div class="tt-hs-card"><div class="tt-hs-tw"><table class="tt-hs-tb"><thead><tr><th>Brand</th><th>Share of voice</th><th>Mentions</th><th>Avg. position</th><th>Sentiment</th><th>Last 30 days</th></tr></thead><tbody>'+rows+'</tbody></table></div></div></section>';
 
 wrap.innerHTML=s1+s2+s3;
@@ -137,16 +147,18 @@ function tipAt(plot,tip,px,html){tip.innerHTML=html;var w=plot.clientWidth,tw=ti
       cu.style.left=px+'px';dt.style.left=px+'px';dt.style.top=(real(cur[i])?Y(cur[i])/H*100:100)+'%';dt.style.display=real(cur[i])?'':'none';
       tipAt(plot,tip,px,'<b>'+days[i]+'</b><div><span>Mentions</span><em>'+(real(cur[i])?n(cur[i]):'No data yet')+'</em></div><div style="color:var(--muted-foreground)"><span>Previous</span><span>'+(real(prev[i])?n(prev[i]):'No data yet')+'</span></div>');}
     else{var h=Math.min(23,Math.floor(f*24));[].forEach.call(plot.querySelectorAll('.tt-hs-col'),function(c){c.toggleAttribute('data-hl',+c.getAttribute('data-i')===h);});
-      var lab=(h%12||12)+(h<12?' AM':' PM');tipAt(plot,tip,(h+.5)/24*r.width,'<b>'+lab+'</b><div><span>Today</span><em>'+(today[h]==null?'No data yet':n(today[h]))+'</em></div><div style="color:var(--muted-foreground)"><span>Yesterday</span><span>'+(yday[h]==null?'No data yet':n(yday[h]))+'</span></div>');}}
+      var lab=hl(slots[h].at);tipAt(plot,tip,(h+.5)/24*r.width,'<b>'+lab+'</b><div><span>Today</span><em>'+(today[h]==null?'No data yet':n(today[h]))+'</em></div><div style="color:var(--muted-foreground)"><span>Yesterday</span><span>'+(yday[h]==null?'No data yet':n(yday[h]))+'</span></div>');}}
   plot.addEventListener('pointermove',move);plot.addEventListener('pointerdown',move);
   plot.addEventListener('pointerleave',function(){plot.removeAttribute('data-on');});});
 }
-render(null);
-(function load(){
+var last=null,tick=null;function schedule(){clearTimeout(tick);tick=setTimeout(function(){render(last);load();schedule();},Math.floor(Date.now()/36e5+1)*36e5-Date.now()+1500);}
+render(null);schedule();
+function load(){
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},15000);
  Promise.resolve().then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
   if(!token||!String(token).trim()||controller.signal.aborted)throw new Error('Unavailable');
   return fetch('/api/home-metrics',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:controller.signal});
- }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted)render(payload);}).catch(function(){render(null);}).finally(function(){clearTimeout(timer);});
-})();
+ }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);});
+}
+load();
 })();

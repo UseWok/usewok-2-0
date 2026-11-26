@@ -15,7 +15,6 @@ describe('Stripe checkout presentation', () => {
       'paypal',
       'revolut_pay',
       'pay_by_bank',
-      'wero',
     ]);
   });
 

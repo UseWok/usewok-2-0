@@ -34,7 +34,7 @@ export const Route = createFileRoute('/api/home-metrics')({
           prompt: String(r.prompt ?? ''),
           observedAt: String(r.created_at),
           status: r.status === 'ok' ? 'completed' : 'failed',
-          mentions: r.mentions_brand === true && brandId ? [brandId] : [],
+          mentions: [...(r.mentions_brand === true && brandId ? [brandId] : []), ...(r.competitor_domain && r.competitor_domain !== brandId ? [String(r.competitor_domain)] : [])],
           positions: { [brandId]: typeof r.position === 'number' ? r.position : null },
           sentiment: {
             [brandId]: typeof r.sentiment === 'number' && r.sentiment_evidence

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/$lang/$ws")({
         if (!/^(en|fr|es|de|it|pt|nl|zh)$/.test(params.lang) || !/^[\w-]{1,64}$/.test(params.ws)) {
           return new Response("Not found", { status: 404 });
         }
-        return accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w16" });
+        return accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w17" });
       },
     },
   },

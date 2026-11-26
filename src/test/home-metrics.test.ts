@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import { buildHomeMetrics } from '@/lib/server/home-metrics.server';
+import type { SampledAnswer } from '@/lib/workspace-metrics';
+
+const now = new Date('2026-11-26T14:20:00Z');
+const row = (id: string, at: string, mentions: string[]): SampledAnswer => ({
+  id, workspaceId: 'w', modelId: 'm', prompt: 'p', observedAt: at, status: 'completed', mentions,
+  positions: {}, sentiment: {}, citations: [],
+});
+const build = (rows: SampledAnswer[]) => buildHomeMetrics(rows, {
+  workspaceId: 'w', brandId: 'me.com', brandName: 'Me', brandDomain: 'me.com', competitorIds: ['rival.com'], pack: 'free' as never, status: 'ready', now,
+});
+
+describe('home metrics', () => {
+  it('counts each distinct response mentioning the brand once', () => {
+    const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com']), row('2', '2026-11-26T12:10:00Z', ['me.com', 'rival.com']), row('3', '2026-11-26T12:15:00Z', [])]);
+    expect(m.kpis.mentions.value).toBe(2);
+  });
+  it('puts an observation in its real hour of the rolling window and leaves other hours unavailable', () => {
+    const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com'])]);
+    const r = m.hourly.rolling;
+    expect(r).toHaveLength(48);
+    expect(r[r.length - 1]!.at).toBe('2026-11-26T14:00:00.000Z');
+    expect(r.find((s) => s.at === '2026-11-26T12:00:00.000Z')!.mentions).toBe(1);
+    expect(r.find((s) => s.at === '2026-11-26T13:00:00.000Z')!.mentions).toBeNull();
+  });
+  it('gives competitors a 30-day series with nulls before the first scan', () => {
+    const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com', 'rival.com'])]);
+    const rival = m.competitors.find((c) => c.domain === 'rival.com')!;
+    expect(rival.series.at(-1)).toBe(1);
+    expect(rival.series[0]).toBeNull();
+  });
+});

@@ -41,16 +41,28 @@ export function buildHomeMetrics(
     hour: new Date(h.observedAt).getUTCHours(), available: h.mentions !== null, mentions: h.mentions,
   }));
 
+  // Rolling hourly window: the browser picks the last 24 slots ending at its current hour, so 48 lets it shift without a refetch.
+  const hourStart = Math.floor(now.getTime() / 3600000) * 3600000;
+  const rolling = Array.from({ length: 48 }, (_, i) => {
+    const at = hourStart - (47 - i) * 3600000;
+    const slot = rows.filter((r) => r.workspaceId === input.workspaceId && r.status === 'completed'
+      && Date.parse(r.observedAt) >= at && Date.parse(r.observedAt) < at + 3600000);
+    return { at: new Date(at).toISOString(), mentions: slot.length ? slot.filter((r) => r.mentions.includes(input.brandId)).length : null };
+  });
+  const dailyFor = (id: string) => daily.map((d) => (d.available
+    ? rows.filter((r) => r.workspaceId === input.workspaceId && r.status === 'completed' && dayKey(r.observedAt) === d.date && r.mentions.includes(id)).length
+    : null));
+
   const share = current.shareOfVoice;
   const competitors = [
     { name: input.brandName || input.brandDomain, domain: input.brandDomain, you: true,
       shareOfVoice: share === null ? null : Number(share.toFixed(1)),
       mentions: current.mentions, avgPosition: current.averagePosition === null ? null : Number(current.averagePosition.toFixed(1)),
-      sentiment: current.sentiment === null ? null : Math.round(current.sentiment), trend: null as 'up' | 'down' | null },
+      sentiment: current.sentiment === null ? null : Math.round(current.sentiment), trend: null as 'up' | 'down' | null, series: dailyFor(input.brandId) },
     ...current.competitors.map((c) => ({
       name: c.brandId, domain: c.brandId, you: false,
       shareOfVoice: c.shareOfVoice === null ? null : Number(c.shareOfVoice.toFixed(1)),
-      mentions: c.mentions, avgPosition: null as number | null, sentiment: null as number | null, trend: null as 'up' | 'down' | null,
+      mentions: c.mentions, avgPosition: null as number | null, sentiment: null as number | null, trend: null as 'up' | 'down' | null, series: dailyFor(c.brandId),
     })),
   ];
 
@@ -84,7 +96,7 @@ export function buildHomeMetrics(
       lastPrompt: { value: current.lastPrompt ? current.lastPrompt.prompt.split('\n')[0] : null, available: !!current.lastPrompt },
     },
     daily,
-    hourly: { today: hour(today), yesterday: hour(yesterday) },
+    hourly: { today: hour(today), yesterday: hour(yesterday), rolling },
     competitors: visible,
     models: [...new Set(rows.map((r) => r.modelId))],
     limit,

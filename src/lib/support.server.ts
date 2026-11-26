@@ -101,14 +101,14 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
   if (error) throw error;
   await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
   // Agent replies are grouped: the first one starts a 60-second window, later ones join the same email.
-  if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId!).is("email_due_at", null);
+  if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId!);
   return threadId;
 }
 
 const SITE = "https://usewok.com";
 function absolute(u: string): string { return /^https?:\/\//.test(u) ? u : SITE + u; }
 
-// Sends one grouped email per conversation whose 60-second window has closed (called every minute).
+// Every admin reply pushes the window back 60 s; sends one grouped email per conversation once 60 s pass without a new reply (called every minute).
 export async function flushReplyEmails() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const nowIso = new Date().toISOString();
