@@ -134,6 +134,8 @@ function plans(){
   var sv=0;try{sv=+localStorage.getItem('tt-period')||0;}catch(e){}period(sv>=0&&sv<3?sv:0);
   qa('[data-testid^="billing plan "]',form).forEach(function(sec){var b=btn('Choose plan',sec);if(b)b.addEventListener('click',function(e){e.preventDefault();S.plan=sec.getAttribute('data-testid').replace('billing plan ','');goBusy(b,'/onboarding-ready.html');});});
   pre('/onboarding-ready.html');
+  // Download the workspace while the visitor chooses a pack, rather than starting only on the final page.
+  pre('/workspace');
   var bk=btn('Back',main),dl=btn('Decide later',main);
   if(bk)bk.addEventListener('click',function(e){e.preventDefault();go('/onboarding.html#3');});
   if(dl)dl.addEventListener('click',function(e){e.preventDefault();S.plan='';goBusy(dl,'/onboarding-ready.html');});
@@ -155,7 +157,7 @@ function ready(){
     var sr=d.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{source:'list',urls:[target],eagerness:'immediate'}]});d.head.appendChild(sr);}catch(e){}}
   function unlock(){if(ok)return;ok=true;prerender();if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}if(want)open();}
   function warm(){return fetch(WS,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(h){
-      var src=[],re=/<(?:script|link)\b[^>]*?(?:src|href)=["']?(\/tt-[^"'\s>]+)/g,m;while((m=re.exec(h)))src.push(m[1]);
+      var src=[],re=/<(?:script|link)\b[^>]*?(?:src|href)=["']?(\/tt-[^"'\s>]+)/g,m;while((m=re.exec(h)))if(src.indexOf(m[1])<0)src.push(m[1]);
       return Promise.all(src.slice(0,200).map(function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.blob();}).catch(function(){});}));});}
   var lw=new Promise(function(r){if(window.ttWsLoad)return r();var sc=d.createElement('script');sc.src='/tt-wsload.js?v=9';sc.onload=sc.onerror=function(){r();};d.head.appendChild(sc);});
   Promise.race([Promise.all([warm(),lw]),new Promise(function(r){setTimeout(r,20000);})]).then(unlock,unlock);

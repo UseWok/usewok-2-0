@@ -10,9 +10,7 @@
 - [ ] Live Stripe app webhook is missing: edit_webhook and rotate_webhook_secret both report no live registration; live payment confirmation cannot be claimed working until provisioning is restored
 - [ ] Publish the live-enabled checkout with user approval; no publish performed
 - [ ] Complete one manual preview card payment: Stripe ignores automated submit clicks, so end-to-end card confirmation remains unverified
-- [ ] Custom UseWok signup/recovery email templates — blocked until the user completes the sender-domain setup
 - [ ] Workspace analytics content (Explorer, Defense, Strategist) still the saved snapshot — owner said later
-- [ ] Branded sign-up / recovery emails from notify.usewok.com — waiting for the owner to finish the email domain setup
 - [ ] Remaining original schema and server functions — consolidate and port in batches; core auth/profile/product/order/payment tables and Stripe checkout/webhook are applied
 - [ ] /api/gifs — needs a GIF provider key
 
@@ -24,7 +22,6 @@
 - [x] Admin announcements, including Black Friday: creation/publication/workspace display/deletion verified end to end
 
 ## Next batch (requested 25 Nov, not done yet)
-- [ ] Emails with the 6-digit code and UseWok logo (notify.usewok.com) — waits on the owner finishing the email domain setup
 - [x] Google profile photo: served inline by /api/account (provider URLs verified reachable); real sign-in not re-tested
 - [x] Display name / unique username (support, support1…) / "Support workspace" from the email
 - [x] Workspace id: per-account cloud UUID as slug and in the address /<lang>/<uuid> (en included)
@@ -43,9 +40,8 @@
 - [x] Referral 10% applied in Stripe (monthly, first payment) — test session checked visually
 - [x] Stripe summary with Subtotal / discount / VAT 0% / Total on every pack
 - [x] "Enter the app": click kept while getting ready, workspace prerendered in Chrome/Edge (prerender not verifiable in automated browser)
-- [ ] Branded emails with the 6-digit code from notify.usewok.com — the domain exists in the workspace but is not linked to this project yet (owner must pick it in the email setup dialog)
 
 ## Request (26 Nov)
-- [ ] Apply uploaded recovery and verification emails; dynamic clickable recipient, real provider code, screenshots
-- [ ] Verify temporary code configuration and account creation; report service quotas honestly
-- [ ] Reduce workspace opening wait without removing content or changing design
+- [x] Apply uploaded recovery and verification emails; dynamic clickable recipient, provider-token mapping tested; both previews captured
+- [ ] Complete real inbox signup/code and recovery check — no inbox access; provider-token mapping tests pass, server enforces 10-minute signup codes; unlimited free usage not guaranteed
+- [x] Workspace waits for DOM and visible assets instead of hidden support frames; prefetch starts at pack selection; signed-in local reveal checked at 3.53 s, real Stripe return not exercised

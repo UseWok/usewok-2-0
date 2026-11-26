@@ -46,7 +46,7 @@
     "source": "Supabase auth",
     "outcome": "migrate",
     "status": "partial",
-    "next_action": "login/forgot/reset and real signup OTP are wired; sending, resend limit, invalid and expired codes tested; valid-code completion needs a real inbox; custom templates wait for sender-domain setup; user import pending exports"
+    "next_action": "login/forgot/reset and real signup OTP are wired; sending, resend limit, invalid and expired codes tested; valid-code completion needs a real inbox; uploaded templates wired with provider token/recipient; notify.usewok.com active; inbox delivery and valid-code completion unverified; user import pending exports"
   },
   {
     "capability": "admin pages (promotions, announcements, pricing)",

@@ -52,7 +52,7 @@ export function RecoveryEmail({ confirmationUrl, recipient, logoUrl = 'https://u
                 </td></tr></tbody></table>
                 <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.5, color: muted }}>You can also paste this address into your browser:</p>
                 <p style={{ margin: '0 0 18px', padding: '12px 14px', border: '1px solid #E5E5E5', borderRadius: 8, backgroundColor: '#F5F5F5', fontFamily: '"SF Mono", Menlo, Consolas, Monaco, "Courier New", monospace', fontSize: 12, lineHeight: 1.5, wordBreak: 'break-all' }}><a href={confirmationUrl} style={{ color: linkColor, textDecoration: 'none' }}>{confirmationUrl}</a></p>
-                <p style={paragraphStyle}>This link expires in 10 minutes.</p>
+                <p style={paragraphStyle}>This link expires in 60 minutes.</p>
                 <table {...tableProps} className="uw-security-shell" style={{ marginTop: 24 }}><tbody><tr><td style={{ padding: '14px 16px' }}>
                   <p style={labelStyle}>Security</p>
                   <p style={{ margin: 0, fontSize: 13, lineHeight: 1.6, color: '#525252' }}>If this wasn't you, ignore this message. Your current password will not change.</p>

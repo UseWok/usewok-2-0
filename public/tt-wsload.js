@@ -32,7 +32,9 @@ window.ttWsLoad=function(hold){clearTimeout(t1);clearTimeout(t2);if(el)el.remove
   var out=function(){if(el!==me)return;t1=setTimeout(function(){me.setAttribute('data-out','');t2=setTimeout(function(){me.remove();if(el===me)el=null;},200);},Math.max(0,320-(Date.now()-t0)));};
   Promise.race([settle(hold),new Promise(function(r){setTimeout(r,10000);})]).then(out,out);};
 // arriving from onboarding plays the same transition, and waits until the page, its fonts and its images are ready
-function loaded(){return new Promise(function(r){if(d.readyState==='complete')r();else addEventListener('load',function(){r();},{once:true});});}
+// DOM readiness means every workspace script has run. Hidden support frames must not delay the workspace;
+// settle() still waits for visible pictures, fonts, translation and the workspace's own readiness curtain.
+function loaded(){return new Promise(function(r){if(d.readyState!=='loading')r();else d.addEventListener('DOMContentLoaded',function(){r();},{once:true});});}
 // a refresh plays exactly the same screen until the workspace is revealed
 var H=d.documentElement;if(H.hasAttribute('data-tt-loading')){ttWsLoad(new Promise(function(r){new MutationObserver(function(m,o){if(!H.hasAttribute('data-tt-loading')){o.disconnect();r();}}).observe(H,{attributes:true,attributeFilter:['data-tt-loading']});}).then(loaded));}
 else try{if(sessionStorage.getItem('tt-wsl-once')){sessionStorage.removeItem('tt-wsl-once');ttWsLoad(loaded());}}catch(e){}

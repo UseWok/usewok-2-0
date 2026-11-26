@@ -59,3 +59,4 @@ use the editor.
 - Every static page is served with X-Robots-Tag: noimageindex; why: owner rule, no page image in image search while pages stay indexed.
 
 - Signup and magic-link auth actions render the same uploaded code template with provider token and recipient; recovery renders the uploaded link template with recipient; why: new and returning email-code users receive the same verification design.
+- Workspace loader waits for DOM readiness plus visible images, fonts, translation and its readiness curtain, not the whole window load; why: hidden support frames must not hold up refreshes or checkout returns.
