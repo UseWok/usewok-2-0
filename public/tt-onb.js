@@ -238,5 +238,6 @@ function ready(){
   }
 }
 }
-if(window.ttAuthReady)window.ttAuthReady.then(init);else location.replace('/login');
+function show(){d.documentElement.classList.add('tt-onb-ready');}
+if(window.ttAuthReady)window.ttAuthReady.then(function(a){try{init(a);}finally{if(a)requestAnimationFrame(show);}},show);else location.replace('/login');
 })();
