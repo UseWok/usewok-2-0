@@ -5,22 +5,25 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var isHome=!!q('#spaces-home'),isHelp=!!q('#spaces-help'),isConv=!!q('[role=log]'),isMsgs=!isConv&&!!q('[data-testid=messages-body]');
 
 // ---------- shared: tabs, close, keyboard ----------
+// the team avatar shows UseWok, never a sample agent
+qa('[aria-label="Profile image for Steven"]').forEach(function(a){a.setAttribute('aria-label','UseWok');});qa('.e2rn66r0').forEach(function(a){if(a.textContent.trim()==='S'&&!a.children.length)a.textContent='U';});
 d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-testid=close-button]');if(t){e.preventDefault();P.close();return;}
   t=e.target.closest&&e.target.closest('[role=tab]');if(t){e.preventDefault();P.go(t.getAttribute('data-testid'));}});
 d.addEventListener('keydown',function(e){
   if(e.key==='Escape'){if(window.icEsc&&window.icEsc())return;P.close();return;}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]')&&!e.target.isContentEditable){e.preventDefault();e.target.click();}});
 function on(sel,fn){d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest(sel);if(t){e.preventDefault();fn(t,e);}});}
-function fillItem(root){var l=P.last();var sp=qa('.intercom-1pkpkc6',root);if(sp[0])sp[0].textContent=l.f==='me'?P.name():(l.n||'Steven');
+function fillItem(root,t){var l=P.last(t);if(!l){root.style.display='none';return;}root.style.display='';var sp=qa('.intercom-1pkpkc6',root);if(sp[0])sp[0].textContent=l.f==='me'?P.name():(l.n||'UseWok');
   if(sp[1])sp[1].textContent=(l.f==='me'?'You: ':'')+P.preview(l);var ag=q('.intercom-12ve7f8',root);if(ag)ag.textContent=P.ago(l.d);
-  var ab=q('.intercom-fup3w2',root),av=l.f==='me'&&P.avatar?P.avatar():'';if(ab){if(ab.__o==null)ab.__o=ab.innerHTML;ab.innerHTML=av?'<img class=ic-av-l src="'+esc(av)+'" alt="">':ab.__o;}}
+  var ab=q('.intercom-fup3w2',root),av=l.f==='me'&&P.avatar?P.avatar():'';if(ab){if(ab.__o==null)ab.__o=ab.innerHTML.replace(/>S</,'>U<').replace(/Steven/g,'UseWok');ab.innerHTML=av?'<img class=ic-av-l src="'+esc(av)+'" alt="">':ab.__o;}}
 
 // ---------- HOME ----------
 if(isHome){
   qa('img[alt="Profile image for Romain"]').forEach(function(i){i.src='/ic/antoine.jpg';i.alt='Profile image for Antoine';});
-  window.icRefresh=function(){var h=q('[data-testid=title]');if(h)h.textContent='Hi '+P.name()+' \uD83D\uDC4B';qa('[data-testid=conversation-list-item]').forEach(fillItem);};
-  on('[data-testid=recent-conversations]',function(){P.go('conv');});
-  on('.intercom-1k5d801',function(){P.go('conv');});
+  window.icRefresh=function(){var h=q('[data-testid=title]');if(h)h.textContent='Hi '+P.name()+' \uD83D\uDC4B';
+    var rc=q('[data-testid=recent-conversations]'),th=P.threads();if(rc)rc.style.display=th.length?'':'none';qa('[data-testid=conversation-list-item]').forEach(function(r){fillItem(r,th[0]);});};
+  on('[data-testid=recent-conversations]',function(){var th=P.threads();if(th[0])P.select(th[0].id);P.go('conv');});
+  on('.intercom-1k5d801',function(){P.newConv();P.go('conv');});
   on('[data-testid=search-browse-item]',function(t){var title=t.textContent.trim(),i=P.arts().map(function(a){return a.t;}).indexOf(title);P.go('help',{art:i});});
   on('.intercom-lvp9yb',function(){P.go('help',{focus:true});});
   window.icShow=function(){var s=q('.intercom-home-screen');if(s)s.scrollTop=0;icRefresh();};
@@ -29,9 +32,13 @@ if(isHome){
 
 // ---------- MESSAGES ----------
 if(isMsgs){
-  window.icRefresh=function(){qa('[data-testid=conversation-list-item]').forEach(fillItem);};
-  on('[data-testid=conversation-list-item]',function(){P.go('conv');});
-  on('[data-testid=send-a-message-button]',function(){P.go('conv');});
+  // one row per cloud conversation of this account; "Send us a message" always opens a new one
+  var ul=q('[data-testid=messages-body] ul'),tpl=ul&&ul.querySelector('li')?ul.querySelector('li').cloneNode(true):null;
+  window.icRefresh=function(){if(!ul||!tpl)return;var th=P.threads();ul.innerHTML='';
+    if(!th.length){ul.innerHTML='<li class=ic-empty style="padding:40px 24px;text-align:center;color:rgb(108,111,116)"><b style="display:block;color:rgb(20,22,26);margin-bottom:4px">No messages</b>Messages from the team will be shown here</li>';return;}
+    th.forEach(function(t){var li=tpl.cloneNode(true),it=q('[data-testid=conversation-list-item]',li);if(it)it.setAttribute('data-ic-thread',t.id);fillItem(li,t);ul.appendChild(li);});};
+  on('[data-testid=conversation-list-item]',function(t){var id=t.getAttribute('data-ic-thread');if(id)P.select(id);P.go('conv');});
+  on('[data-testid=send-a-message-button]',function(){P.newConv();P.go('conv');});
   window.icShow=icRefresh;icRefresh();
 }
 
@@ -69,7 +76,10 @@ if(isHelp){
 
 // ---------- CONVERSATION ----------
 if(isConv){
-  var log=q('[role=log]'),parts=q('[data-testid=conversation-parts-inner-wrapper]>div'),box2=d.createElement('div');box2.style.display='contents';parts.appendChild(box2);
+  var log=q('[role=log]'),parts=q('[data-testid=conversation-parts-inner-wrapper]>div'),box2=d.createElement('div');box2.style.display='contents';
+  // no sample conversation: only this account's real messages are shown
+  while(parts.firstChild)parts.removeChild(parts.firstChild);parts.appendChild(box2);
+  qa('h1.intercom-1l0ysft').forEach(function(h){h.textContent='UseWok';});qa('p.intercom-ulcvhr').forEach(function(p){p.textContent='The team typically replies in a few hours';});
   var ed=q('[data-testid=rich-text-editor-content]'),ph=q('[data-testid=rich-text-editor-placeholder]'),sb=q('.intercom-composer-send-button');
   var compRoot=q('[aria-live=off].e1y8qs782'),compInner=compRoot.firstElementChild,preHost=q('.intercom-wbnp2s>div',compRoot);
   var pending=[],sel=null,blobs=P.blobs();
@@ -90,7 +100,7 @@ if(isConv){
   function wrap(inner,label){return '<div class=ic-in style=opacity:1><div tabindex=-1 role=none><div tabindex=-1 role=article aria-roledescription=message aria-label="'+esc(label)+'" data-testid=conversation-part class="'+inner[0]+' eqhze2h0">'+inner[1]+'</div></div></div>';}
   function para(t){return '<div class="intercom-1ip5b4f er4a1r20">'+t.split('\n').map(function(l){return '<div data-testid=paragraph-block dir=auto class="intercom-block-paragraph e16pl8n50 intercom-5et881">'+(esc(l)||'<br>')+'</div>';}).join('')+'</div>';}
   function partHtml(x,lastG,first){
-    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">Seen \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'Steven')+' \u2022 '+P.ago(x.d)+'</div>'):'';
+    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">Seen \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
     var pad=lastG?'intercom-1jsccv1':'intercom-y7iksr',body='',files='';
     if(x.files&&x.files.length)files='<div class=ic-files>'+x.files.map(function(f){if(f.img)return '<a class=ic-imgm href="'+f.img+'" target=_blank download="'+esc(f.n)+'"><img src="'+f.img+'" alt="'+esc(f.n)+'"></a>';
       var u=blobs[f.u]?f.u:'';return '<a class=ic-file'+(u?' href="'+u+'" target=_blank download="'+esc(f.n)+'"':'')+'>\uD83D\uDCCE <span>'+esc(f.n)+'</span></a>';}).join('')+'</div>';
@@ -100,7 +110,7 @@ if(isConv){
       else body=(files?'<div style=float:right;clear:both;margin-bottom:4px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div style="clear:both;position:relative;float:right;height:4px">'+meta+'</div>':''));
       var av=lastG&&P.avatar?P.avatar():'';
       return wrap([pad,'<div class="ic-me'+(av?' ic-me-av':'')+'">'+body+(av?'<img class=ic-av src="'+esc(av)+'" alt="'+esc(P.name())+'">':'')+'</div>'],P.name()+' says\u2026');}
-    return wrap([pad,'<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+para(x.t)+'</div>'+meta+'</div>'],(x.n||'Steven')+' says\u2026');}
+    return wrap([pad,'<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+para(x.t)+'</div>'+meta+'</div>'],(x.n||'UseWok')+' says\u2026');}
   var shown=0;
   window.icRender=function(){var m=P.msgs(),h='';m.forEach(function(x,i){var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
     box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
@@ -208,7 +218,7 @@ if(isConv){
   on('#download-transcript',function(){setMenu(false);
     var lines=qa('[data-testid=conversation-part]').map(function(p){var who=(p.getAttribute('aria-label')||'').replace(' says\u2026','');
       var t=qa('[data-testid=paragraph-block],[role=img].e61srep1,.ic-file,.ic-ubub>div:first-child',p).map(function(x){return x.textContent.trim();}).filter(Boolean).join('\n');return who+': '+t;});
-    var a=d.createElement('a');a.href=URL.createObjectURL(new Blob(['UseWok conversation with Steven\n\n'+lines.join('\n\n')],{type:'text/plain'}));a.download='UseWok-conversation.txt';d.body.appendChild(a);a.click();a.remove();});
+    var a=d.createElement('a');a.href=URL.createObjectURL(new Blob(['UseWok conversation\n\n'+lines.join('\n\n')],{type:'text/plain'}));a.download='UseWok-conversation.txt';d.body.appendChild(a);a.click();a.remove();});
   var cs=null;
   function closeSearch(){if(!cs)return false;cs.remove();cs=null;qa('.ic-hit').forEach(function(x){x.classList.remove('ic-hit');});return true;}
   on('#conversation-search',function(){setMenu(false);if(cs){q('input',cs).focus();return;}

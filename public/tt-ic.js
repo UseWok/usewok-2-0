@@ -22,31 +22,44 @@
     {c:'Affiliate program',t:'Join the UseWok affiliate program',b:'Open Referrals & deals from the account menu to get your link. You earn a share of every paid plan you refer.'},
     {c:'Affiliate program',t:'When are affiliate payouts sent?',b:'Payouts are sent at the start of each month for the previous month, once your balance reaches the minimum amount.'}
   ];
-  var KEY='tt-help-msgs2',msgs=[],blobs={},expanded=false;
-  try{msgs=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){}
-  var T0;try{T0=+localStorage.getItem('tt-help-t0');}catch(e){}if(!T0){T0=Date.now()-7200000;try{localStorage.setItem('tt-help-t0',String(T0));}catch(e){}}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(msgs.map(function(m){var c={};for(var k in m)c[k]=m[k];if(c.audio)c.audio='';if(c.files)c.files=c.files.map(function(f){var o={n:f.n,u:''};if(f.img)o.img=f.img;return o;});return c;})));}catch(e){}}
+  // Conversations live in the cloud, private to each account; nothing is invented or stored only on this device.
+  var threads=[],cur=null,draft=[],blobs={},expanded=false,sending=0,poll=0;
+  function tok(){try{if(window.ttToken)return ttToken();for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var r=localStorage.getItem(k)||'';if(r.indexOf('base64-')===0)r=atob(r.slice(7));var o=JSON.parse(r);if(o&&o.access_token)return o.access_token;}}}catch(e){}return '';}
+  function map(m){var x={f:m.sender==='admin'?'them':'me',t:m.body||'',d:Date.parse(m.created_at)||Date.now()};if(m.sender==='admin')x.n=m.author||'UseWok';
+    if(m.files&&m.files.length)x.files=m.files.map(function(f){var o={n:f.n,u:''};if(f.img)o.img=f.img;return o;});return x;}
+  function thr(id){return threads.filter(function(t){return t.id===id;})[0]||null;}
+  function curMsgs(){var t=thr(cur);return t?t.msgs:draft;}
+  function setThreads(list){threads=(list||[]).map(function(t){return {id:t.id,msgs:(t.messages||[]).map(map),d:Date.parse(t.updated_at)||0};});}
+  function api(method,body){var t=tok();if(!t)return Promise.reject(new Error('signin'));
+    return fetch('/api/support',{method:method,headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){if(!r.ok)throw new Error(r.status===401?'signin':'failed');return r.json();});}
+  function load(){if(!tok())return;api('GET').then(function(j){if(sending)return;setThreads(j.threads);if(cur&&!thr(cur))cur=null;rerender();}).catch(function(){});}
+  function note(t){curMsgs().push({f:'them',n:'UseWok',t:t,d:Date.now()});rerender();}
   function ago(d){var m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
-  function first(){var n='';var i=document.querySelector('#settings-profile-display-name input');if(i)n=i.value||'';try{n=localStorage.getItem('tt-display-name')||n;}catch(e){}return (n.trim().split(/\s+/)[0])||'Antoine';}
+  function first(){var n='';var i=document.querySelector('#settings-profile-display-name input');if(i)n=i.value||'';try{n=localStorage.getItem('tt-display-name')||n;}catch(e){}return (n.trim().split(/\s+/)[0])||'there';}
   var W=document.createElement('div');W.id='tt-ic';W.className='notranslate';W.setAttribute('translate','no');W.setAttribute('role','dialog');W.setAttribute('aria-label','UseWok Messenger');
-  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.src='/ic/'+k+'.html?v=4';f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
+  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.src='/ic/'+k+'.html?v=6';f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
   F.home.setAttribute('data-cur','');document.body.appendChild(W);
   function call(k,fn,arg){var w=F[k].contentWindow;if(w&&w[fn]){w[fn](arg);return;}F[k].addEventListener('load',function(){var x=F[k].contentWindow;if(x&&x[fn])x[fn](arg);},{once:true});}
-  var cur='home',open=false,ot,rt;
-  function go(v,o){var k=v==='messages'?'msgs':v;if(!F[k])k='home';Object.keys(F).forEach(function(x){F[x].toggleAttribute('data-cur',x===k);});cur=k;call(k,'icShow',o);}
+  var curV='home',open=false,ot,rt;
+  function go(v,o){var k=v==='messages'?'msgs':v;if(!F[k])k='home';Object.keys(F).forEach(function(x){F[x].toggleAttribute('data-cur',x===k);});curV=k;call(k,'icShow',o);}
   function rerender(){call('conv','icRender');call('home','icRefresh');call('msgs','icRefresh');}
   function toggle(v){var nv=v===undefined?!open:!!v;if(nv===open)return;open=nv;clearTimeout(ot);
     L.setAttribute('aria-expanded',open?'true':'false');L.setAttribute('aria-label',open?'Close Intercom Messenger':'Open Intercom Messenger');
-    if(open){W.removeAttribute('data-out');W.setAttribute('data-on','');rerender();go(cur);}
-    else{W.removeAttribute('data-on');W.setAttribute('data-out','');ot=setTimeout(function(){W.removeAttribute('data-out');},200);}}
-  var BASE={f:'them',n:'Steven',t:'Hi, just checking in... is everything good on your end?',d:T0};
-  window.ttIC={close:function(){toggle(false);},open:function(v,o){toggle(true);go(v||'home',o);},go:go,arts:function(){return ART;},msgs:function(){return msgs;},blobs:function(){return blobs;},
-    last:function(){return msgs.length?msgs[msgs.length-1]:BASE;},ago:ago,name:first,
+    if(open){W.removeAttribute('data-out');W.setAttribute('data-on','');rerender();go(curV);load();clearInterval(poll);poll=setInterval(load,15000);}
+    else{clearInterval(poll);W.removeAttribute('data-on');W.setAttribute('data-out','');ot=setTimeout(function(){W.removeAttribute('data-out');},200);}}
+  window.ttIC={close:function(){toggle(false);},open:function(v,o){toggle(true);go(v||'home',o);},go:go,arts:function(){return ART;},msgs:curMsgs,blobs:function(){return blobs;},
+    threads:function(){return threads;},select:function(id){cur=id;draft=[];},newConv:function(){cur=null;draft=[];},
+    last:function(t){var m=(t||threads[0]||{}).msgs||[];return m.length?m[m.length-1]:null;},ago:ago,name:first,
     preview:function(m){if(m.voice)return 'Voice message';if(!m.t&&m.files&&m.files.length)return m.files.map(function(f){return f.n;}).join(', ');return m.t;},
     avatar:function(){var i=document.querySelector('[data-testid="sidebar account trigger"] [data-slot=avatar] img');return i?i.src:'';},expanded:function(){return expanded;},expand:function(){expanded=!expanded;W.toggleAttribute('data-expanded',expanded);return expanded;},
-    add:function(f,t,x){var m={f:f,t:t||'',d:Date.now()};if(x){if(x.files&&x.files.length)m.files=x.files;if(x.voice){m.voice=x.voice;m.audio=x.audio;}}if(f==='them')m.n='Steven';
-      msgs.push(m);save();rerender();
-      if(f==='me'){clearTimeout(rt);rt=setTimeout(function(){msgs.push({f:'them',n:'Steven',t:'Thanks for your message! Someone from the team will get back to you here in a few hours.',d:Date.now()});save();rerender();},1400);}}};
+    add:function(f,t,x){var m={f:f,t:t||'',d:Date.now()};if(x){if(x.files&&x.files.length)m.files=x.files;if(x.voice){m.voice=x.voice;m.audio=x.audio;}}
+      var list=curMsgs();list.push(m);rerender();if(f!=='me')return;
+      if(!tok()){note('Sign in to your UseWok account to start a conversation with our team: usewok.com/login');return;}
+      var body=(t||'').trim()||(m.voice?'Voice message':'');
+      var files=(m.files||[]).map(function(fl){var o={n:fl.n};if(fl.img)o.img=fl.img;return o;});
+      sending++;api('POST',{thread:cur,body:body,files:files}).then(function(j){sending--;cur=j.thread;draft=[];setThreads(j.threads);rerender();},
+        function(e){sending--;var i=list.indexOf(m);if(i>=0)list.splice(i,1);note(e&&e.message==='signin'?'Sign in to your UseWok account to start a conversation with our team: usewok.com/login':'Your message was not sent. Please try again.');});}};
   L.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle();},true);
   L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!document.documentElement.hasAttribute('data-modal-open'))toggle(false);});

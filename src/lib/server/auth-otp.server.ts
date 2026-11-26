@@ -99,6 +99,8 @@ export async function requestEmailCode(email: string) {
   return { ok: true as const, expiresIn: 600, resendAfter: 60 };
 }
 
+export const OTP_TYPES = ['email', 'magiclink', 'signup'] as const;
+
 export async function verifyEmailCode(email: string, token: string) {
   const { data: challenge, error: challengeError } = await admin()
     .from('email_auth_challenges')
@@ -115,7 +117,16 @@ export async function verifyEmailCode(email: string, token: string) {
   }
   if (challenge.attempts >= 5) throw new AuthHttpError('Too many attempts. Request a new code.', 429);
 
-  const { data, error } = await publicAuth().auth.verifyOtp({ email, token, type: 'email' });
+  // The same 6-digit code is issued as a sign-up code for a new address and as a sign-in code for an existing
+  // account; check it against each kind so the code from the email is always accepted.
+  let data: Awaited<ReturnType<SupabaseClient<Database>['auth']['verifyOtp']>>['data'] = { user: null, session: null };
+  let error: unknown = null;
+  for (const type of OTP_TYPES) {
+    const result = await publicAuth().auth.verifyOtp({ email, token, type });
+    data = result.data;
+    error = result.error;
+    if (!error && data.session) break;
+  }
   if (error || !data.session) {
     await admin().from('email_auth_challenges').update({ attempts: challenge.attempts + 1 }).eq('id', challenge.id);
     throw new AuthHttpError('Invalid or expired code. Check the digits and try again.');

@@ -753,6 +753,77 @@ export type Database = {
         }
         Relationships: []
       }
+      support_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          files: Json
+          id: string
+          sender: string
+          thread_id: string
+        }
+        Insert: {
+          author?: string
+          body?: string
+          created_at?: string
+          files?: Json
+          id?: string
+          sender: string
+          thread_id: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          files?: Json
+          id?: string
+          sender?: string
+          thread_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "support_messages_thread_id_fkey"
+            columns: ["thread_id"]
+            isOneToOne: false
+            referencedRelation: "support_threads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      support_threads: {
+        Row: {
+          admin_unread: boolean
+          created_at: string
+          email: string
+          id: string
+          last_sender: string
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          admin_unread?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          last_sender?: string
+          name?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          admin_unread?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          last_sender?: string
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

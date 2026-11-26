@@ -71,6 +71,13 @@
       "when": 1795616929087,
       "tag": "0009_site_gate",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795681348163,
+      "tag": "0010_support_conversations",
+      "breakpoints": true
     }
   ]
 }
