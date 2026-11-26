@@ -39,3 +39,9 @@ describe('auth email credentials supplied by the authentication service', () => 
     expect(props['recipient']).toBe('customer@example.test')
   })
 })
+describe('signup email never crashes', async () => {
+  const { SignupEmail } = await import('@/lib/email-templates/signup')
+  it('renders without a code instead of throwing', () => {
+    expect(() => SignupEmail({ siteName: 'UseWok', siteUrl: 'https://usewok.com', recipient: '', token: '', confirmationUrl: 'https://usewok.com/auth/callback' })).not.toThrow()
+  })
+})

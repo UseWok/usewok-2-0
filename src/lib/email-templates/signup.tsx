@@ -22,11 +22,11 @@ const tableProps = { role: 'presentation' as const, cellPadding: 0, cellSpacing:
 // The authentication service supplies the actual six-digit code as a string.
 // This component never generates, stores or validates credentials server-side.
 // Configure the signup challenge to expire in 600 seconds in the auth service.
-export function SignupEmail({ token, recipient, logoUrl = `https://usewok.com${emailLogo.url}` }: SignupEmailProps) {
-  if (typeof token !== 'string' || !/^[0-9]{6}$/.test(token)) {
-    throw new Error('Signup email requires a six-digit verification code')
-  }
-  if (!recipient || !recipient.trim()) throw new Error('Signup email requires a recipient')
+export function SignupEmail({ token, recipient, confirmationUrl, logoUrl = `https://usewok.com${emailLogo.url}` }: SignupEmailProps) {
+  // Never throw: an auth email must always send. Without a code, fall back to the link.
+  const code = typeof token === 'string' ? token.replace(/\s+/g, '') : ''
+  const hasCode = /^[0-9]{6,8}$/.test(code)
+  recipient = (recipient || '').trim()
   return (
     <html lang="en" dir="ltr">
       <head>
@@ -54,7 +54,11 @@ export function SignupEmail({ token, recipient, logoUrl = `https://usewok.com${e
                 <p style={labelStyle}>Account verification</p>
                 <h1 style={{ margin: '0 0 14px', fontFamily: headingFont, fontSize: 28, lineHeight: 1.2, fontWeight: 600, letterSpacing: '-0.6px', color: ink }}>Your verification code</h1>
                 <p style={paragraphStyle}>To confirm your email address or sign in to UseWok, enter the verification code below.</p>
-                <p style={{ margin: '24px 0 18px', padding: '20px 12px', border: '1px solid #E5E5E5', borderRadius: 10, backgroundColor: '#F5F5F5', color: ink, fontFamily: '"SF Mono", Menlo, Consolas, Monaco, "Courier New", monospace', fontSize: 32, lineHeight: 1.5, fontWeight: 600, letterSpacing: '6px', textAlign: 'center' }}>{token}</p>
+                {hasCode || !confirmationUrl ? (
+                <p style={{ margin: '24px 0 18px', padding: '20px 12px', border: '1px solid #E5E5E5', borderRadius: 10, backgroundColor: '#F5F5F5', color: ink, fontFamily: '"SF Mono", Menlo, Consolas, Monaco, "Courier New", monospace', fontSize: 32, lineHeight: 1.5, fontWeight: 600, letterSpacing: '6px', textAlign: 'center' }}>{code}</p>
+                ) : (
+                  <p style={{ margin: '24px 0 18px', textAlign: 'center' }}><a href={confirmationUrl} style={{ display: 'inline-block', padding: '14px 28px', borderRadius: 10, backgroundColor: '#1502cf', color: '#ffffff', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>Verify my email</a></p>
+                )}
                 <p style={paragraphStyle}>This code expires in 10 minutes.</p>
                 <table {...tableProps} style={{ marginTop: 24, backgroundColor: '#FAFAFA', border: '1px solid #E5E5E5', borderRadius: 10, borderCollapse: 'separate', borderSpacing: 0 }}><tbody><tr><td style={{ padding: '14px 16px' }}>
                   <p style={labelStyle}>Security</p>
@@ -63,7 +67,7 @@ export function SignupEmail({ token, recipient, logoUrl = `https://usewok.com${e
               </td></tr>
             </tbody></table>
             <table {...tableProps}><tbody><tr><td align="center" style={{ padding: '20px 28px', fontSize: 11, lineHeight: 1.6 }}>
-              <p style={{ margin: '0 0 6px', color: muted, overflowWrap: 'anywhere' }}>This email was sent to <a href={`mailto:${recipient}`} style={{ color: '#5B9DFF', textDecoration: 'none' }}>{recipient}</a> about your UseWok account.</p>
+              <p style={{ margin: '0 0 6px', color: muted, overflowWrap: 'anywhere' }}>This email was sent to {recipient ? <a href={`mailto:${recipient}`} style={{ color: '#5B9DFF', textDecoration: 'none' }}>{recipient}</a> : 'you'} about your UseWok account.</p>
               <p style={{ margin: 0, color: '#B0B0B0' }}>© {new Date().getUTCFullYear()} UseWok</p>
             </td></tr></tbody></table>
           </td></tr></tbody></table>

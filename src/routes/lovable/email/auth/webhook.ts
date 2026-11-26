@@ -14,6 +14,19 @@ const ROOT_DOMAIN = "usewok.com"
 const FROM_DOMAIN = "notify.usewok.com"
 const SITE_URL = `https://${ROOT_DOMAIN}`
 
+// Read the one-time code from whichever field the auth service sends it in.
+function pickCode(data: unknown): string {
+  const d = (data ?? {}) as Record<string, unknown>
+  for (const key of ['token', 'code', 'otp', 'email_otp']) {
+    const v = d[key]
+    if (typeof v === 'string' || typeof v === 'number') {
+      const c = String(v).replace(/\s+/g, '')
+      if (/^[0-9]{6,8}$/.test(c)) return c
+    }
+  }
+  return ''
+}
+
 // The SDK handler owns verification, dispatch, and retry semantics; this file
 // owns only the email decisions: subjects, templates, and per-type props.
 export const Route = createFileRoute("/lovable/email/auth/webhook")({
@@ -34,7 +47,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   siteUrl: SITE_URL,
                   recipient: data.email,
                   confirmationUrl: data.url,
-                  token: data.token ?? '',
+                  token: pickCode(data),
                 }),
             },
             invite: {
@@ -54,7 +67,7 @@ export const Route = createFileRoute("/lovable/email/auth/webhook")({
                   recipient: data.email,
                   siteName: SITE_NAME,
                   confirmationUrl: data.url,
-                  token: data.token ?? '',
+                  token: pickCode(data),
                 }),
             },
             recovery: {
