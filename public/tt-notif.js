@@ -9,13 +9,17 @@ function go(p){if(window.ttGo)ttGo(p);}
 // ---------- data ----------
 var KEY='tt-notifs',DAY=864e5;
 var TYPES=[['all','All types'],['account','Account'],['ai','AI visibility'],['product','Product updates']];
-var list;
-try{list=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}
-if(!Array.isArray(list)){var now=Date.now();list=[
-  {id:'tools',t:'4 free AI visibility tools are live',c:'Product updates',k:'product',ts:now-2*36e5,read:false,go:'freetools'},
-  {id:'audit',t:'Run your first AI visibility audit',c:'AI visibility',k:'ai',ts:now-DAY,read:false,go:'ai'},
-  {id:'welcome',t:'You are on UseWok',c:'Account',k:'account',ts:now-12*DAY,read:true,go:null}];}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(list));}catch(e){}}
+// Notifications are sent from the admin (ttConfig.notifications); only the read state stays on this device.
+var RKEY='tt-notifs-read',CAT={account:'Account',ai:'AI visibility',product:'Product updates'},seen={};
+try{(JSON.parse(localStorage.getItem(RKEY)||'[]')||[]).forEach(function(i){seen[i]=1;});}catch(e){}
+var list=((window.ttConfig&&ttConfig.notifications)||[]).map(function(n){return {id:n.id,t:n.title,b:n.body||'',c:CAT[n.category]||'Product updates',k:n.category||'product',ts:Date.parse(n.date)||Date.now(),read:!!seen[n.id],go:n.target||null};});
+function save(){try{localStorage.setItem(RKEY,JSON.stringify(list.filter(function(n){return n.read;}).map(function(n){return n.id;}).slice(0,500)));}catch(e){}}
+function follow(n){var g=n.go;if(!g)return;
+  if(/^https?:\/\//.test(g)){go({modal:null});window.open(g,'_blank','noopener');return;}
+  if(/^\//.test(g)){location.href=g;return;}
+  if(g==='changelog'){go({modal:null});if(window.ttChangelog)ttChangelog.open(null);return;}
+  if(g==='ai'){go({modal:null});if(window.ttAI)ttAI.open();return;}
+  go({view:g,modal:null});}
 function ago(ts){var m=Math.max(1,Math.round((Date.now()-ts)/6e4));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
 
 var CSS=
@@ -127,8 +131,7 @@ function init(html){
     if(t.closest('footer button')){e.stopPropagation();go({modal:'notifhist'});return;}
     var row=t.closest('[data-nid]');if(row){e.stopPropagation();var n=list.filter(function(x){return x.id===row.getAttribute('data-nid');})[0];if(!n)return;
       n.read=true;save();render();
-      if(n.go==='freetools')go({view:'freetools',modal:null});
-      else if(n.go==='ai'){go({modal:null});if(window.ttAI)ttAI.open();}}
+      follow(n);}
   },true);
   addEventListener('mousedown',function(e){var t=e.target;
     if(sel&&!sel.contains(t)&&!selS.trig.contains(t))closeSel();

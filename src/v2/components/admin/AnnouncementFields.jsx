@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import FormatPicker from "@/v2/components/admin/FormatPicker";
+import { MediaPicker } from "@/v2/lib/admin-media";
 
 const TARGETS = [["changelog", "Page Nouveautés"], ["home", "Accueil"], ["explorer", "Explorer"], ["strategist", "AI Strategist"], ["defense", "Défense"], ["folders", "Dossiers"], ["url", "Adresse web"]];
 const TAGS = [["new", "Nouveau"], ["improved", "Amélioré"], ["none", "Aucune"]];
@@ -53,13 +54,13 @@ export default function AnnouncementFields({ f, set, errors }) {
         </Select>
       </Field>
       {f.media_type !== "none" && (
-        <Field label={f.media_type === "video" ? "Adresse de la vidéo" : "Adresse de l’image"} error={errors.media_url}>
-          <Input value={f.media_url} placeholder="https://… ou /fichier.mp4" onChange={(e) => set("media_url", e.target.value)} />
+        <Field label={f.media_type === "video" ? "Vidéo" : "Image"} error={errors.media_url} wide>
+          <MediaPicker kind={f.media_type} value={f.media_url} onChange={(v) => set("media_url", v)} />
         </Field>
       )}
       {f.media_type === "video" && (
         <Field label="Image avant lecture (facultatif)" error={errors.poster_url} wide>
-          <Input value={f.poster_url} placeholder="https://…" onChange={(e) => set("poster_url", e.target.value)} />
+          <MediaPicker kind="image" value={f.poster_url} onChange={(v) => set("poster_url", v)} />
         </Field>
       )}
       <Field label="Texte du bouton">

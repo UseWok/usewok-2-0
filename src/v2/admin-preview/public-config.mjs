@@ -15,7 +15,8 @@ export function publicConfig(draft,now=Date.now()){
  const pub=x=>pick(x,noteFields);
  return {plans,promo:p?pick(p,['id','event','name','kind','value','applies_to','ends_at','show_banner']):null,
  announcement:a?{id:a.id+':'+hash(JSON.stringify([pub(a),a.tag,a.format,date(a.updated_date)])),format:a.format,tag:a.tag,...pub(a)}:null,
- news:d.announcements.filter(a=>a.show_in_news).slice().reverse().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,40).map(a=>({id:a.id,date:date(a.created_date),tag:a.tag,body:a.body,...pub(a)}))};
+ news:d.announcements.filter(a=>a.show_in_news).slice().reverse().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,40).map(a=>({id:a.id,date:date(a.created_date),tag:a.tag,body:a.body,...pub(a)})),
+ notifications:d.notifications.filter(n=>n.active).slice().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,50).map(n=>({id:n.id,date:date(n.created_date),title:n.title,body:n.body||'',category:n.category,target:n.target||''}))};
 }
 export function readPublicConfig(storage,now=Date.now()){
  const raw=storage.getItem(DRAFT_KEY);

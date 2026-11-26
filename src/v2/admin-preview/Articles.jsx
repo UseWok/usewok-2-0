@@ -7,6 +7,7 @@ import Image from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
 import { Bold, Italic, Underline, List, ListOrdered, Quote, Table2, ImagePlus, Link2, Unlink, Undo2, Redo2, Minus, Eye, Trash2, Plus, Search } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { MediaPicker, uploadMediaFile } from "@/v2/lib/admin-media";
 
 // Blog & Advertise editor: every article lives in Lovable Cloud and appears on /blog once published.
 async function api(method, body) {
@@ -80,9 +81,25 @@ function Editor({ initial, onClose, onSaved }) {
   const [savedAt, setSavedAt] = useState(null);
   const [tab, setTab] = useState("edit");
   const [linkOpen, setLinkOpen] = useState(false);
+  const [imgOpen, setImgOpen] = useState(false);
   const aRef = useRef(a); aRef.current = a;
   const slugTouched = useRef(!!initial.id);
   const set = (patch) => { setA((x) => ({ ...x, ...patch })); setDirty(true); };
+
+  const dropFiles = (view, files, pos) => {
+    const imgs = [...(files || [])].filter((f) => /^image\//.test(f.type));
+    if (!imgs.length) return false;
+    imgs.forEach(async (f) => {
+      const t = toast.loading("Envoi de l’image…");
+      try {
+        const src = await uploadMediaFile(f);
+        const node = view.state.schema.nodes.image.create({ src, alt: f.name.replace(/\.[^.]+$/, "") });
+        view.dispatch(view.state.tr.insert(pos ?? view.state.selection.from, node));
+        toast.success("Image ajoutée", { id: t });
+      } catch (e) { toast.error(e.message, { id: t }); }
+    });
+    return true;
+  };
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -93,7 +110,12 @@ function Editor({ initial, onClose, onSaved }) {
       TableKit.configure({ table: { resizable: false } }),
     ],
     content: initial.body || "<p></p>",
-    editorProps: { attributes: { class: "uw-article-prose min-h-[420px] px-5 py-4 outline-none" } },
+    editorProps: {
+      attributes: { class: "uw-article-prose min-h-[420px] px-5 py-4 outline-none" },
+      // Pasted or dropped images are stored in the Cloud, never kept as inline data.
+      handlePaste: (view, ev) => dropFiles(view, ev.clipboardData?.files),
+      handleDrop: (view, ev) => dropFiles(view, ev.dataTransfer?.files, view.posAtCoords({ left: ev.clientX, top: ev.clientY })?.pos),
+    },
     onUpdate: ({ editor }) => set({ body: editor.getHTML() }),
   });
 
@@ -165,7 +187,7 @@ function Editor({ initial, onClose, onSaved }) {
                 <B title="Séparateur" on={() => e.chain().focus().setHorizontalRule().run()}><Minus className="h-4 w-4" /></B>
                 <B title="Lien" active={e.isActive("link")} on={() => setLinkOpen(true)}><Link2 className="h-4 w-4" /></B>
                 {e.isActive("link") && <B title="Retirer le lien" on={() => e.chain().focus().extendMarkRange("link").unsetLink().run()}><Unlink className="h-4 w-4" /></B>}
-                <B title="Image" on={() => { const src = prompt("Adresse https de l’image"); if (src && /^https:\/\//.test(src)) e.chain().focus().setImage({ src, alt: prompt("Texte alternatif") || "" }).run(); }}><ImagePlus className="h-4 w-4" /></B>
+                <B title="Image" on={() => setImgOpen(true)}><ImagePlus className="h-4 w-4" /></B>
                 <B title="Tableau" on={() => e.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><Table2 className="h-4 w-4" /></B>
                 {e.isActive("table") && <>
                   <B title="Ajouter une ligne" on={() => e.chain().focus().addRowAfter().run()}>+L</B>
@@ -202,15 +224,14 @@ function Editor({ initial, onClose, onSaved }) {
             <Field label="Catégorie"><input className={inp} value={a.category} onChange={(ev) => set({ category: ev.target.value })} /></Field>
             <Field label="Auteur"><input className={inp} value={a.author} onChange={(ev) => set({ author: ev.target.value })} /></Field>
             <Field label="Espace (main ou marque partenaire)"><input className={inp} value={a.scope} onChange={(ev) => set({ scope: ev.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") })} /></Field>
-            <Field label="Image de couverture (https)"><input className={inp} value={a.cover} onChange={(ev) => set({ cover: ev.target.value })} /></Field>
-            {a.cover && <img src={a.cover} alt="" className="aspect-[2000/1052] w-full rounded-lg object-cover" />}
-            <Field label="Miniature de la liste (https, optionnel)"><input className={inp} value={a.thumb} onChange={(ev) => set({ thumb: ev.target.value })} /></Field>
+            <Field label="Image de couverture"><MediaPicker value={a.cover} onChange={(v) => set({ cover: v })} /></Field>
+            <Field label="Miniature de la liste (optionnel)"><MediaPicker value={a.thumb} onChange={(v) => set({ thumb: v })} /></Field>
           </Panel>
           <Panel title="SEO & partage">
             <Field label="Titre SEO" hint={(a.seo_title || a.title).length + " / 60"}><input className={inp} value={a.seo_title} onChange={(ev) => set({ seo_title: ev.target.value })} placeholder={a.title} /></Field>
             <Field label="Meta description" hint={(a.meta_description || a.excerpt).length + " / 160"}><textarea rows={3} className={inp} value={a.meta_description} onChange={(ev) => set({ meta_description: ev.target.value })} placeholder={a.excerpt} /></Field>
             <Field label="URL canonique"><input className={inp} value={a.canonical_url} onChange={(ev) => set({ canonical_url: ev.target.value })} placeholder={"https://usewok.com/blog/" + a.slug} /></Field>
-            <Field label="Image de partage (https)"><input className={inp} value={a.og_image} onChange={(ev) => set({ og_image: ev.target.value })} placeholder={a.cover} /></Field>
+            <Field label="Image de partage (par défaut : la couverture)"><MediaPicker value={a.og_image} onChange={(v) => set({ og_image: v })} /></Field>
           </Panel>
           <Panel title="Sommaire (généré depuis les titres)">
             {toc.length ? <ol className="flex flex-col gap-1 text-sm">{toc.map((t, i) => <li key={i} style={{ paddingLeft: (t.level - 2) * 12 }} className="truncate">{t.text}</li>)}</ol> : <p className="text-xs text-muted-foreground">Ajoutez des titres H2–H6 pour remplir le sommaire de gauche.</p>}
@@ -218,7 +239,8 @@ function Editor({ initial, onClose, onSaved }) {
         </aside>
       </div>
       {linkOpen && e && <LinkDialog editor={e} onClose={() => setLinkOpen(false)} />}
-      <style>{`.uw-article-prose h2{font-size:1.5rem;font-weight:600;margin:1.2em 0 .5em}.uw-article-prose h3{font-size:1.25rem;font-weight:600;margin:1em 0 .4em}.uw-article-prose h4,.uw-article-prose h5,.uw-article-prose h6{font-weight:600;margin:.9em 0 .4em}.uw-article-prose p{margin:.6em 0;line-height:1.65}.uw-article-prose ul{list-style:disc;padding-left:1.4em}.uw-article-prose ol{list-style:decimal;padding-left:1.4em}.uw-article-prose blockquote{border-left:3px solid hsl(var(--border));padding-left:1em;opacity:.85}.uw-article-prose a{color:hsl(var(--primary));text-decoration:underline}.uw-article-prose table{border-collapse:collapse;width:100%;margin:1em 0}.uw-article-prose td,.uw-article-prose th{border:1px solid hsl(var(--border));padding:6px 8px;vertical-align:top}.uw-article-prose th{background:hsl(var(--muted));font-weight:600}.uw-article-prose img{max-width:100%;border-radius:10px}.uw-article-prose .selectedCell{background:hsl(var(--muted))}`}</style>
+      {imgOpen && e && <ImageDialog editor={e} onClose={() => setImgOpen(false)} />}
+      <style>{`.uw-article-prose h2{font-size:1.5rem;font-weight:600;margin:1.2em 0 .5em}.uw-article-prose h3{font-size:1.25rem;font-weight:600;margin:1em 0 .4em}.uw-article-prose h4,.uw-article-prose h5,.uw-article-prose h6{font-weight:600;margin:.9em 0 .4em}.uw-article-prose p{margin:.6em 0;line-height:1.65}.uw-article-prose ul{list-style:disc;padding-left:1.4em}.uw-article-prose ol{list-style:decimal;padding-left:1.4em}.uw-article-prose blockquote{border-left:3px solid hsl(var(--border));padding-left:1em;opacity:.85}.uw-article-prose a{color:hsl(var(--primary));text-decoration:underline}.uw-article-prose .tableWrapper{margin:1.25em 0 1.5em;border:.5px solid hsl(var(--border));border-radius:.75em;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px -6px rgba(0,0,0,.08);overflow-x:auto}.uw-article-prose table{border-collapse:separate;border-spacing:0;width:100%;margin:0;font-size:.875em;line-height:1.4}.uw-article-prose td,.uw-article-prose th{border-right:.5px solid hsl(var(--border));border-bottom:.5px solid hsl(var(--border));padding:.75em 1em;vertical-align:top;min-width:8em;text-align:left}.uw-article-prose tr>*:last-child{border-right:0}.uw-article-prose tr:last-child>*{border-bottom:0}.uw-article-prose td p,.uw-article-prose th p{margin:0}.uw-article-prose thead th,.uw-article-prose tr:first-child th{background:hsl(var(--muted)/.6);font-weight:500;color:hsl(var(--muted-foreground))}.uw-article-prose tbody tr:not(:first-child)>*:first-child{font-weight:600}.uw-article-prose tbody tr:hover>*{background-color:hsl(var(--foreground)/.025)}.uw-article-prose figure img,.uw-article-prose img{display:block;margin:1em auto}.uw-article-prose img.ProseMirror-selectednode{outline:2px solid hsl(var(--primary));outline-offset:2px}.uw-article-prose img{max-width:100%;border-radius:10px}.uw-article-prose .selectedCell{background:hsl(var(--muted))}`}</style>
     </section>
   );
 }
@@ -258,6 +280,22 @@ function LinkDialog({ editor, onClose }) {
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={sponsored} onChange={(ev) => setSponsored(ev.target.checked)} />Lien sponsorisé (rel="sponsored")</label>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={ugc} onChange={(ev) => setUgc(ev.target.checked)} />Contenu utilisateur (rel="ugc")</label>
         <div className="flex justify-end gap-2"><button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={onClose}>Annuler</button><button className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground" onClick={apply}>Appliquer</button></div>
+      </div>
+    </div>
+  );
+}
+
+function ImageDialog({ editor, onClose }) {
+  const [src, setSrc] = useState("");
+  const [alt, setAlt] = useState("");
+  const apply = () => { if (!src) return toast.error("Ajoutez une image."); editor.chain().focus().setImage({ src, alt }).run(); onClose(); };
+  return (
+    <div role="dialog" aria-modal="true" aria-label="Image" className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onMouseDown={(ev) => ev.target === ev.currentTarget && onClose()}>
+      <div className="flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border bg-background p-4 shadow-xl">
+        <h2 className="text-base font-semibold">Image</h2>
+        <MediaPicker value={src} onChange={setSrc} placeholder="https://exemple.com/image.jpg" />
+        <Field label="Texte alternatif (SEO, accessibilité)"><input className={inp} value={alt} onChange={(ev) => setAlt(ev.target.value)} /></Field>
+        <div className="flex justify-end gap-2"><button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={onClose}>Annuler</button><button disabled={!src} className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50" onClick={apply}>Insérer</button></div>
       </div>
     </div>
   );

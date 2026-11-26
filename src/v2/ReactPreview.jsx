@@ -6,6 +6,7 @@ import AuthVisualPreview from "./AuthVisualPreview";
 import GateSwitch from "./admin-preview/GateSwitch";
 import SupportInbox from "./admin-preview/SupportInbox";
 import Articles from "./admin-preview/Articles";
+import Notifications from "./admin-preview/Notifications";
 
 import React from "react";
 import { useLocation, Navigate } from "@/v2/router-shim";
@@ -21,6 +22,7 @@ export default function ReactPreview() {
   const sections = {
     promotions: "Promotions",
     announcements: "Annonces",
+    notifications: "Notifications",
     pricing: "Tarifs des plans",
     support: "Discussions",
     articles: "Articles"
@@ -50,5 +52,6 @@ function DraftSection({ section }) {
     {section === "pricing" && <Pricing />}
     {section === "promotions" && <Promotions />}
     {section === "announcements" && <Announcements />}
+    {section === "notifications" && <Notifications />}
   </>;
 }

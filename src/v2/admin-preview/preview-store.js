@@ -54,3 +54,5 @@ export const savePromotion=({data})=>transact('save','promotions',data);
 export const deletePromotion=({data})=>transact('delete','promotions',data);
 export const saveAnnouncement=({data})=>transact('save','announcements',data);
 export const deleteAnnouncement=({data})=>transact('delete','announcements',data);
+export const saveNotification=({data})=>transact('save','notifications',data);
+export const deleteNotification=({data})=>transact('delete','notifications',data);

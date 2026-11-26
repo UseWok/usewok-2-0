@@ -34,6 +34,7 @@ import { Route as LangWsRouteImport } from './routes/$lang.$ws'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
+import { Route as AdminNotificationsRouteImport } from './routes/admin.notifications'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
 import { Route as AdminSupportRouteImport } from './routes/admin.support'
@@ -60,9 +61,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CheckoutProRouteImport } from './routes/checkout/pro'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
+import { Route as MediaNameRouteImport } from './routes/media.$name'
 import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/deletion'
 import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
+import { Route as ApiAdminMediaRouteImport } from './routes/api/admin/media'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiStrategistPlanRouteImport } from './routes/api/strategist/plan'
 import { Route as ApiStrategistPolicyRouteImport } from './routes/api/strategist/policy'
@@ -199,6 +202,11 @@ const AdminArticlesRoute = AdminArticlesRouteImport.update({
   path: '/admin/articles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/admin/notifications',
+  path: '/admin/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPricingRoute = AdminPricingRouteImport.update({
   id: '/admin/pricing',
   path: '/admin/pricing',
@@ -329,6 +337,11 @@ const InviteCodeRoute = InviteCodeRouteImport.update({
   path: '/invite/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MediaNameRoute = MediaNameRouteImport.update({
+  id: '/media/$name',
+  path: '/media/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAccountDeletionRoute = ApiAccountDeletionRouteImport.update({
   id: '/deletion',
   path: '/deletion',
@@ -342,6 +355,11 @@ const ApiAccountSessionsRoute = ApiAccountSessionsRouteImport.update({
 const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
   id: '/api/admin/articles',
   path: '/api/admin/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminMediaRoute = ApiAdminMediaRouteImport.update({
+  id: '/api/admin/media',
+  path: '/api/admin/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminSupportRoute = ApiAdminSupportRouteImport.update({
@@ -423,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -448,11 +467,13 @@ export interface FileRoutesByFullPath {
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/invite/$code': typeof InviteCodeRoute
+  '/media/$name': typeof MediaNameRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
@@ -489,6 +510,7 @@ export interface FileRoutesByTo {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -514,11 +536,13 @@ export interface FileRoutesByTo {
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/invite/$code': typeof InviteCodeRoute
+  '/media/$name': typeof MediaNameRoute
   '/admin': typeof AdminIndexRoute
   '/blog': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
@@ -556,6 +580,7 @@ export interface FileRoutesById {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
   '/admin/support': typeof AdminSupportRoute
@@ -581,11 +606,13 @@ export interface FileRoutesById {
   '/checkout/pro': typeof CheckoutProRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/invite_/$code': typeof InviteCodeRoute
+  '/media/$name': typeof MediaNameRoute
   '/admin/': typeof AdminIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
@@ -624,6 +651,7 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -649,11 +677,13 @@ export interface FileRouteTypes {
     | '/checkout/pro'
     | '/checkout/return'
     | '/invite/$code'
+    | '/media/$name'
     | '/admin/'
     | '/blog/'
     | '/api/account/deletion'
     | '/api/account/sessions'
     | '/api/admin/articles'
+    | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
@@ -690,6 +720,7 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -715,11 +746,13 @@ export interface FileRouteTypes {
     | '/checkout/pro'
     | '/checkout/return'
     | '/invite/$code'
+    | '/media/$name'
     | '/admin'
     | '/blog'
     | '/api/account/deletion'
     | '/api/account/sessions'
     | '/api/admin/articles'
+    | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
@@ -756,6 +789,7 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
     | '/admin/support'
@@ -781,11 +815,13 @@ export interface FileRouteTypes {
     | '/checkout/pro'
     | '/checkout/return'
     | '/invite_/$code'
+    | '/media/$name'
     | '/admin/'
     | '/blog/'
     | '/api/account/deletion'
     | '/api/account/sessions'
     | '/api/admin/articles'
+    | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
@@ -823,6 +859,7 @@ export interface RootRouteChildren {
   LangWsRoute: typeof LangWsRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
   AdminSupportRoute: typeof AdminSupportRoute
@@ -848,9 +885,11 @@ export interface RootRouteChildren {
   CheckoutProRoute: typeof CheckoutProRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   InviteCodeRoute: typeof InviteCodeRoute
+  MediaNameRoute: typeof MediaNameRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
+  ApiAdminMediaRoute: typeof ApiAdminMediaRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
   ApiStrategistPlanRoute: typeof ApiStrategistPlanRoute
   ApiStrategistPolicyRoute: typeof ApiStrategistPolicyRoute
@@ -1040,6 +1079,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/notifications': {
+      id: '/admin/notifications'
+      path: '/admin/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/pricing': {
       id: '/admin/pricing'
       path: '/admin/pricing'
@@ -1222,6 +1268,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InviteCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/media/$name': {
+      id: '/media/$name'
+      path: '/media/$name'
+      fullPath: '/media/$name'
+      preLoaderRoute: typeof MediaNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/account/deletion': {
       id: '/api/account/deletion'
       path: '/deletion'
@@ -1241,6 +1294,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/articles'
       fullPath: '/api/admin/articles'
       preLoaderRoute: typeof ApiAdminArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/media': {
+      id: '/api/admin/media'
+      path: '/api/admin/media'
+      fullPath: '/api/admin/media'
+      preLoaderRoute: typeof ApiAdminMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/support': {
@@ -1355,6 +1415,7 @@ const rootRouteChildren: RootRouteChildren = {
   LangWsRoute: LangWsRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminArticlesRoute: AdminArticlesRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
   AdminSupportRoute: AdminSupportRoute,
@@ -1380,9 +1441,11 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutProRoute: CheckoutProRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   InviteCodeRoute: InviteCodeRoute,
+  MediaNameRoute: MediaNameRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
+  ApiAdminMediaRoute: ApiAdminMediaRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
   ApiStrategistPlanRoute: ApiStrategistPlanRoute,
   ApiStrategistPolicyRoute: ApiStrategistPolicyRoute,

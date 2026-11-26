@@ -39,7 +39,7 @@ function useAdminV2TabBranding() {
 
 import "@/v2/admin-theme.css";
 import { NavLink as Link, useLocation } from "@/v2/router-shim";
-import { BadgePercent, CreditCard, Megaphone, MessagesSquare, Newspaper } from "lucide-react";
+import { BadgePercent, Bell, CreditCard, Megaphone, MessagesSquare, Newspaper } from "lucide-react";
 
 // laid out like the workspace's settings window: a side menu, then one panel per section
 export default function AdminShell({ children }) {
@@ -47,7 +47,7 @@ export default function AdminShell({ children }) {
   const { pathname } = useLocation();
   const root = pathname.startsWith("/__dev/admin-v2") ? "/__dev/admin-v2" : "/admin";
   const NAV = [
-    ["Marketing", [[root + "/promotions", "Promotions", BadgePercent], [root + "/announcements", "Annonces", Megaphone], [root + "/articles", "Articles", Newspaper]]],
+    ["Marketing", [[root + "/promotions", "Promotions", BadgePercent], [root + "/announcements", "Annonces", Megaphone], [root + "/notifications", "Notifications", Bell], [root + "/articles", "Articles", Newspaper]]],
     ["Offre", [[root + "/pricing", "Tarifs des plans", CreditCard]]],
     ["Clients", [[root + "/support", "Discussions", MessagesSquare]]],
   ];
