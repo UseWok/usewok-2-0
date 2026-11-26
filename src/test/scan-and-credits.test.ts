@@ -11,10 +11,12 @@ describe('AI credit accounting', () => {
     expect(euroCost(0)).toBe('0.0000000000');
   });
 
-  it('charges actual euro cost x 10 x 4.65 in exact decimals', () => {
-    expect(creditsForEuroCost('0.0092000000')).toBe('0.4278');
-    expect(creditsForEuroCost('1')).toBe('46.5');
-    expect(creditsForEuroCost('0.0000000001')).toBe('0.00000000465');
+  it('charges max(0.4, euro cost x 10 x 4.6)', () => {
+    expect(creditsForEuroCost('0.001')).toBe('0.4');
+    expect(creditsForEuroCost('0.005')).toBe('0.4');
+    expect(creditsForEuroCost('0.01')).toBe('0.46');
+    expect(creditsForEuroCost('0.02')).toBe('0.92');
+    expect(creditsForEuroCost('0.10')).toBe('4.6');
   });
 });
 

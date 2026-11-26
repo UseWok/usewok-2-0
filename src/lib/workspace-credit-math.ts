@@ -9,9 +9,11 @@ function format(value: bigint): string {
   const fraction = (value % SCALE).toString().padStart(18, '0').replace(/0+$/, '');
   return `${value / SCALE}${fraction ? `.${fraction}` : ''}`;
 }
-/** EUR cost × 10 × 4.65, with conservative rounding only at 18 decimal places. */
+const MIN_CHARGE = 4n * SCALE / 10n;
+/** max(0.4, EUR cost × 10 × 4.6) once per completed request, conservative rounding at 18 places. */
 export function creditsForEuroCost(actualEuroCost: string): string {
-  return format((decimal(actualEuroCost) * 465n + 9n) / 10n);
+  const c = decimal(actualEuroCost) * 46n;
+  return format(c > MIN_CHARGE ? c : MIN_CHARGE);
 }
 /** Final request can complete; full debit remains auditable even when balance reaches zero. */
 export function completedCreditDebit(available: string, actualEuroCost: string) {
