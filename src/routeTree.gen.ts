@@ -46,6 +46,7 @@ import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiGifsRouteImport } from './routes/api/gifs'
 import { Route as ApiHomeMetricsRouteImport } from './routes/api/home-metrics'
+import { Route as ApiLogoRouteImport } from './routes/api/logo'
 import { Route as ApiOnboardingRouteImport } from './routes/api/onboarding'
 import { Route as ApiReferralRouteImport } from './routes/api/referral'
 import { Route as ApiScanRouteImport } from './routes/api/scan'
@@ -256,6 +257,11 @@ const ApiHomeMetricsRoute = ApiHomeMetricsRouteImport.update({
   path: '/api/home-metrics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLogoRoute = ApiLogoRouteImport.update({
+  id: '/api/logo',
+  path: '/api/logo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
   id: '/api/onboarding',
   path: '/api/onboarding',
@@ -417,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
+  '/api/logo': typeof ApiLogoRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/scan': typeof ApiScanRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
+  '/api/logo': typeof ApiLogoRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/scan': typeof ApiScanRoute
@@ -544,6 +552,7 @@ export interface FileRoutesById {
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
+  '/api/logo': typeof ApiLogoRoute
   '/api/onboarding': typeof ApiOnboardingRoute
   '/api/referral': typeof ApiReferralRoute
   '/api/scan': typeof ApiScanRoute
@@ -609,6 +618,7 @@ export interface FileRouteTypes {
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
+    | '/api/logo'
     | '/api/onboarding'
     | '/api/referral'
     | '/api/scan'
@@ -672,6 +682,7 @@ export interface FileRouteTypes {
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
+    | '/api/logo'
     | '/api/onboarding'
     | '/api/referral'
     | '/api/scan'
@@ -735,6 +746,7 @@ export interface FileRouteTypes {
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
+    | '/api/logo'
     | '/api/onboarding'
     | '/api/referral'
     | '/api/scan'
@@ -799,6 +811,7 @@ export interface RootRouteChildren {
   ApiGateRoute: typeof ApiGateRoute
   ApiGifsRoute: typeof ApiGifsRoute
   ApiHomeMetricsRoute: typeof ApiHomeMetricsRoute
+  ApiLogoRoute: typeof ApiLogoRoute
   ApiOnboardingRoute: typeof ApiOnboardingRoute
   ApiReferralRoute: typeof ApiReferralRoute
   ApiScanRoute: typeof ApiScanRoute
@@ -1085,6 +1098,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHomeMetricsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/logo': {
+      id: '/api/logo'
+      path: '/api/logo'
+      fullPath: '/api/logo'
+      preLoaderRoute: typeof ApiLogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/onboarding': {
       id: '/api/onboarding'
       path: '/api/onboarding'
@@ -1307,6 +1327,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiGateRoute: ApiGateRoute,
   ApiGifsRoute: ApiGifsRoute,
   ApiHomeMetricsRoute: ApiHomeMetricsRoute,
+  ApiLogoRoute: ApiLogoRoute,
   ApiOnboardingRoute: ApiOnboardingRoute,
   ApiReferralRoute: ApiReferralRoute,
   ApiScanRoute: ApiScanRoute,
