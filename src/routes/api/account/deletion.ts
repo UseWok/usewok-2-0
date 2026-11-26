@@ -8,7 +8,6 @@ export const Route = createFileRoute('/api/account/deletion')({ server: { handle
     if (!c) return Response.json({ error: 'unauthorized' }, { status: 401, headers: PRIVATE_HEADERS });
     const b = await request.json().catch(() => null) as { confirm?: unknown } | null;
     if (!c.user.email || b?.confirm !== c.user.email) return Response.json({ error: 'Type your email address to confirm' }, { status: 400, headers: PRIVATE_HEADERS });
-    if (c.isAdmin) return Response.json({ error: 'An administrator account cannot be deleted here. Transfer its responsibilities first.' }, { status: 409, headers: PRIVATE_HEADERS });
     const blocker = await deletionBlocker(c);
     if (blocker) return Response.json({ error: blocker }, { status: 409, headers: PRIVATE_HEADERS });
     // Stop app-owned account work before deleting credentials; retain invoices/orders/payments.
