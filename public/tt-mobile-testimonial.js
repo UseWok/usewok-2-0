@@ -1,17 +1,14 @@
 (function(){
-  // Mobile only: move Antoine Valton's existing card, with its authentic photo and content, to position 2.
-  var media=window.matchMedia('(max-width:767px)'),card=null,parent=null,originalNext=null;
-  function locate(){
-    if(card)return true;
-    var nodes=document.querySelectorAll('.review_card__wrap');
-    for(var i=0;i<nodes.length;i++)if(nodes[i].textContent.indexOf('Antoine Valton')>=0){card=nodes[i];parent=card.parentNode;originalNext=card.nextSibling;return true;}
-    return false;
-  }
+  // Phone: Antoine Valton's card moves to position 2. iPad: it swaps places with Christophe Navarro's card. Desktop: original order.
+  var phone=window.matchMedia('(max-width:767px)'),tablet=window.matchMedia('(min-width:768px) and (max-width:1199px)');
+  var a=null,c=null,parent=null,order=null;
+  function find(name){var n=document.querySelectorAll('.review_card__wrap');for(var i=0;i<n.length;i++)if(n[i].textContent.indexOf(name)>=0)return n[i];return null;}
   function place(){
-    if(!locate())return;
-    if(media.matches){var second=parent.children[1];if(second!==card)parent.insertBefore(card,second||null);}
-    else if(originalNext)parent.insertBefore(card,originalNext);
+    if(!a){a=find('Antoine Valton');c=find('Christophe Navarro');if(!a)return;parent=a.parentNode;order=[].slice.call(parent.children);}
+    order.forEach(function(el){parent.appendChild(el);});
+    if(phone.matches){var s=parent.children[1];if(s!==a)parent.insertBefore(a,s||null);}
+    else if(tablet.matches&&c&&c.parentNode===parent){var mark=document.createComment('');parent.insertBefore(mark,a);parent.insertBefore(a,c);parent.insertBefore(c,mark);mark.remove();}
   }
   place();
-  if(media.addEventListener)media.addEventListener('change',place);
+  [phone,tablet].forEach(function(m){if(m.addEventListener)m.addEventListener('change',place);});
 })();

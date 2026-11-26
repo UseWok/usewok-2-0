@@ -15,8 +15,10 @@ const WORKSPACE_SNIPPET =
   '#tt-portal-account [data-testid="account menu"]{width:280px!important;box-sizing:border-box!important;padding:8px!important;border-radius:16px!important;max-height:min(var(--available-height,70vh),640px)!important;overflow-y:auto!important}' +
   '#tt-portal-account [data-slot="dropdown-menu-content"]:not([data-testid="account menu"]){width:296px!important;box-sizing:border-box!important;padding:8px!important;border-radius:16px!important;overflow-y:auto!important}' +
   '#tt-portal-account [role="menuitem"]{width:100%!important;box-sizing:border-box!important;min-height:32px!important;gap:12px!important;padding:6px 8px!important;border-radius:8px!important;font-size:13px!important;line-height:20px!important;font-weight:400!important}' +
-  '#tt-portal-account [role="menuitem"] svg{width:14px!important;height:14px!important;flex:0 0 14px!important}' +
-  '#tt-portal-account [data-tt-lang] img{width:16px!important;height:16px!important;border-radius:999px!important;flex:0 0 16px!important}' +
+  '#tt-portal-account [role="menuitem"]:not([data-tt-lang]) svg{width:14px!important;height:14px!important;flex:0 0 14px!important}' +
+  '#tt-portal-account [data-tt-lang]>span:first-child{width:16px!important;height:16px!important;flex:0 0 16px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important}' +
+  '#tt-portal-account [data-tt-lang] span[aria-hidden="true"]{width:16px!important;height:16px!important;display:block!important;overflow:hidden!important;border-radius:999px!important;margin:0!important}' +
+  '#tt-portal-account [data-tt-lang] span[aria-hidden="true"] svg{width:16px!important;height:16px!important;display:block!important}' +
   '#tt-portal-account [role="separator"]{height:1px!important;margin:6px 8px!important}' +
   "</style>";
 
@@ -44,7 +46,7 @@ export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w13" }),
+      GET: ({ request }) => serveStaticPage(request, "/_snapshots/workspace.html", { snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w14" }),
     },
   },
 });

@@ -2,7 +2,7 @@
 // the saved workspace and its static files are answered from the device instantly,
 // then refreshed in the background so the next visit gets any new version.
 // Never cached: API calls, sign-in, payments, server functions and dev-server files.
-var V = 'uw-sw-7';
+var V = 'uw-sw-8';
 var STATIC_EXT = /\.(?:js|css|png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i;
 var NEVER = /^\/(?:api\/|_serverFn|@|src\/|node_modules\/|auth|login|signup|checkout)/;
 
