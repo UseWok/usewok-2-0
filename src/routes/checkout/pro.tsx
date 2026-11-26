@@ -34,7 +34,7 @@ function ProCheckoutPage() {
     <main className="min-h-screen bg-background text-foreground">
       <PaymentTestModeBanner />
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-8">
-        <Link to="/pricing" className="text-sm text-muted-foreground underline underline-offset-4">Back to pricing</Link>
+        <a href="/pricing" className="text-sm text-muted-foreground underline underline-offset-4">Back to pricing</a>
         <ClientOnly fallback={<p className="py-12 text-center text-sm text-muted-foreground">Loading secure checkout…</p>}>
           <AuthenticatedCheckout priceId={priceId} returnUrl={returnUrl} />
         </ClientOnly>

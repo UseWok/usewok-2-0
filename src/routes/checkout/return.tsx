@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from '@tanstack/react-router';
 import { getCheckoutReturn } from '@/utils/payments.functions';
 import { getStripeEnvironment } from '@/lib/stripe';
 import { PaymentTestModeBanner } from '@/components/PaymentTestModeBanner';
@@ -63,8 +63,8 @@ function CheckoutReturnPage() {
         </>}
         {error && <p role="alert" className="text-destructive">{error}</p>}
         <div className="flex justify-center gap-4">
-          <Link to="/workspace" className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Open workspace</Link>
-          <Link to="/pricing" className="rounded-md border border-border px-5 py-3 text-sm font-medium">Back to pricing</Link>
+          <a href="/workspace" className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground">Open workspace</a>
+          <a href="/pricing" className="rounded-md border border-border px-5 py-3 text-sm font-medium">Back to pricing</a>
         </div>
       </div>
     </main>
