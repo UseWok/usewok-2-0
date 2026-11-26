@@ -110,3 +110,7 @@
 ## Navigation Workspace → article (26 Nov, 21:04 UTC)
 - [x] Barre finale d’une adresse d’article : redirection 308 vers l’URL canonique en conservant la requête ; capture reproduite puis article complet vérifié dans le navigateur, build OK
 - [x] `/blog/` : variante reproduite avec le message « Article unavailable in this preview » sur l’aperçu et le site public ; redirection 308 vers `/blog` en conservant la requête
+
+## Batch 26 Nov (blog images)
+- [x] Article images: server keeps only the permanent /media/ copy (expiring external covers fall back to the stored copy); websitepublisher cover verified rendering 1672x941
+- [ ] 45 Advertise articles still store /uw-blog-media/<slug> covers that answer 404 — no image exists in this project's storage; owner must re-import each cover (admin → articles → Finder) or accept the page's own fallback block

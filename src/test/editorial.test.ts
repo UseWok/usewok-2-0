@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanBody, isLive, slugify } from "@/lib/editorial.server";
+import { cleanBody, isLive, permanentImage, slugify } from "@/lib/editorial.server";
 
 describe("editorial rules", () => {
   it("keeps nofollow and new-tab links exactly as chosen", () => {
@@ -21,4 +21,24 @@ describe("editorial rules", () => {
     expect(isLive({ status: "draft", published_at: null })).toBe(false);
   });
   it("builds clean slugs", () => expect(slugify("Été : Guide SEO 2026!")).toBe("ete-guide-seo-2026"));
+});
+
+describe("article images stay reachable", () => {
+  const PERMANENT = "/media/89508ed0-6a4c-46ae-9752-2fb9dcd7d29b.png";
+  const EXPIRED = "https://lovable.dev/cdn-cgi/image/width=1200,X-Goog-Expires=3599/cover.png";
+
+  it("drops an expiring external cover for the stored permanent copy", () => {
+    expect(permanentImage({ cover: EXPIRED, thumb: PERMANENT })).toBe(PERMANENT);
+  });
+  it("keeps a permanent cover even when the thumb is older", () => {
+    expect(permanentImage({ cover: PERMANENT, thumb: "/uw-blog-media/old-path" })).toBe(PERMANENT);
+  });
+  it("uses the permanent thumb when no cover was chosen", () => {
+    expect(permanentImage({ cover: "", thumb: PERMANENT })).toBe(PERMANENT);
+  });
+  it("keeps the stored value when no permanent copy exists, so the page shows its own fallback", () => {
+    expect(permanentImage({ cover: "/uw-blog-media/monodesk-invoicing", thumb: "/uw-blog-media/monodesk-invoicing" }))
+      .toBe("/uw-blog-media/monodesk-invoicing");
+    expect(permanentImage({ cover: "", thumb: "" })).toBe("");
+  });
 });

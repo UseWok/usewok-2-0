@@ -59,6 +59,19 @@ export function isLive(a: Pick<Article, "status" | "published_at">, now = Date.n
   return a.status === "scheduled" && !!a.published_at && Date.parse(a.published_at) <= now;
 }
 
+// Only a same-origin /media/ copy is permanent: links from another site (signed CDN URLs, old paths) expire
+// or disappear, and the saved page then paints its dark fallback block instead of the article image.
+const PERMANENT = /^\/media\/[A-Za-z0-9._-]+$/;
+
+/** Prefers the permanent copy of an article image; keeps the stored value when nothing permanent exists. */
+export function permanentImage(a: Pick<Article, "cover" | "thumb">): string {
+  const cover = (a.cover ?? "").trim();
+  const thumb = (a.thumb ?? "").trim();
+  if (PERMANENT.test(cover)) return cover;
+  if (PERMANENT.test(thumb)) return thumb;
+  return cover || thumb;
+}
+
 async function admin() {
   return (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 }
@@ -86,7 +99,7 @@ export async function editorialTransform(path: string): Promise<{ version: strin
   const version = rows.reduce((m, a) => (a.updated_at > m ? a.updated_at : m), "") + rows.length;
   const data = rows.map((a) => ({
     slug: a.slug, title: a.title, scope: a.scope, category: a.category, excerpt: a.excerpt, author: a.author,
-    published_at: a.published_at, edition: a.edition, cover: a.cover, thumb: a.thumb, sponsored: a.sponsored,
+    published_at: a.published_at, edition: a.edition, cover: permanentImage(a), thumb: permanentImage(a), sponsored: a.sponsored,
     body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + a.body,
   }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
@@ -101,7 +114,7 @@ export async function editorialTransform(path: string): Promise<{ version: strin
         const desc = one.meta_description || one.excerpt;
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
         const tags = `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article">` +
-          (one.og_image || one.cover ? `<meta property="og:image" content="${esc(one.og_image || one.cover)}"><meta name="twitter:card" content="summary_large_image">` : "") +
+          (one.og_image || permanentImage(one) ? `<meta property="og:image" content="${esc(one.og_image || permanentImage(one))}"><meta name="twitter:card" content="summary_large_image">` : "") +
           `<link rel="canonical" href="${esc(one.canonical_url || "https://usewok.com/blog/" + one.slug)}">`;
         html = html.replace(/<\/title>/i, "</title>" + tags);
       }
