@@ -62,6 +62,7 @@ async function fulfillCheckout(session: any, env: StripeEnv) {
     entitlements: snapshot.entitlements ?? {},
     features: snapshot.features ?? [],
     managed_payments: session.metadata?.managed_payments === 'true',
+    ...(text(session.metadata?.referralCode) && { referralCode: text(session.metadata?.referralCode) }),
   };
 
   const { error: orderError } = await getSupabase().from('orders').upsert({

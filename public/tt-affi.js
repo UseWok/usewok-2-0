@@ -3,10 +3,10 @@
 // (referral link, sharing channels, payout). Drawn in container units so they scale as one picture.
 var d=document,V='#a594ff';
 
-// ---------- revenue simulator: 30% of a 83€ plan = 25€ per active referral each month ----------
+// ---------- revenue simulator: 299 × 20% = 59.80, displayed as 60 per referred one-time pack sale ----------
 var g=d.querySelector('[data-affi=group]');
 if(g){var w=g.querySelector('[data-range=wrapper]'),i=g.querySelector('[data-range=input]'),tt=g.querySelector('[data-range=tooltip-text]'),
-  n=g.querySelector('[data-affi=affiliate-number]'),rv=g.querySelector('[data-affi=affiliate-revenue-monthly]'),PER=25;
+  n=g.querySelector('[data-affi=affiliate-number]'),rv=g.querySelector('[data-affi=affiliate-revenue-monthly]'),PER=60;
   function up(){var v=+i.value,mx=+i.max||500;w.style.setProperty('--value',v);w.style.setProperty('--percent',v/mx*100);
     if(tt)tt.textContent=v;if(n)n.textContent=v;if(rv)rv.textContent=String(v*PER);}
   i.addEventListener('input',up);up();}
@@ -20,7 +20,7 @@ var V2='<div class=tt-av><div class=tt-av2>'+
   '<span class=tt-av2-l style="left:24%;top:26%">Youtube</span><span class=tt-av2-l style="left:50%;top:9%">Short</span><span class=tt-av2-l style="left:76%;top:26%">X</span>'+
   '<i class=tt-av2-n style="left:24%;top:48%">'+YT+'</i><i class=tt-av2-n style="left:50%;top:31%">'+IG+'</i><i class=tt-av2-n style="left:76%;top:48%"><img src="/models/x.svg" alt=""></i>'+
   '<i class=tt-av2-b><img src="/logo.png" alt="UseWok"></i></div></div>';
-var V3='<div class=tt-av><div class=tt-av3><div class=tt-av3-c><span class=tt-av-lb>Pending</span><b>$56</b></div><div class=tt-av3-c><span class=tt-av-lb>Available</span><b>$1,674</b></div><div class=tt-av3-btn>Payout</div></div></div>';
+var V3='<div class=tt-av><div class=tt-av3><div class=tt-av3-c><span class=tt-av-lb>Pending</span><b>€56</b></div><div class=tt-av3-c><span class=tt-av-lb>Available</span><b>€1,674</b></div><div class=tt-av3-btn>Payout</div></div></div>';
 var vis=[].slice.call(d.querySelectorAll('.affi_process__visual'));
 [V1,V2,V3].forEach(function(h,k){if(vis[k])vis[k].innerHTML=h;});
 

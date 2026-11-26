@@ -1,7 +1,7 @@
 // Serves the saved UseWok HTML pages (in public/) under their clean URLs.
-// The page bytes stay untouched; a tiny invisible snippet is appended:
-// - hides the platform-injected "Edit with Lovable" badge (not part of the design)
-// - registers a passive touchstart listener so :active press animations fire on iOS/mobile
+// The page design stays untouched; only invisible wiring and the requested currency are adapted.
+import { currencyFromRequest } from '@/lib/currency';
+
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
@@ -14,7 +14,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/tt-session.js?v=1\"></script><script src=\"/tt-auth-links.js?v=2\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s10";
+export const SNIPPET_VERSION = "s11";
 
 type StaticPageOptions = {
   snippet?: string;
@@ -25,58 +25,41 @@ type StaticPageOptions = {
 
 export async function serveStaticPage(request: Request, file: string, options: StaticPageOptions = {}): Promise<Response> {
   const url = new URL(request.url);
+  const currency = currencyFromRequest(request);
   const snippet = SNIPPET + (options.snippet ?? "");
-  const snippetVersion = options.version ?? SNIPPET_VERSION;
+  const snippetVersion = `${options.version ?? SNIPPET_VERSION}-${currency}`;
   const res = await fetch(new URL(file, url.origin));
-  if (!res.ok || !res.body) return new Response("Not found", { status: 404 });
+  if (!res.ok) return new Response("Not found", { status: 404 });
 
   const headers = new Headers({
     "content-type": "text/html; charset=utf-8",
     "cache-control": "public, max-age=300, stale-while-revalidate=86400",
     // Pages stay indexed, but none of their images may appear in image search (owner rule).
     "x-robots-tag": "noimageindex",
+    // Shared caches must keep the two fixed-currency variants separate.
+    "vary": "cf-ipcountry",
   });
   const upstreamTag = res.headers.get("etag");
   if (upstreamTag) {
     const etag = `W/"${upstreamTag.replace(/^W\//, "").replace(/"/g, "")}-${snippetVersion}"`;
     headers.set("etag", etag);
     if (request.headers.get("if-none-match") === etag) {
-      res.body.cancel().catch(() => {});
+      res.body?.cancel().catch(() => {});
       return new Response(null, { status: 304, headers });
     }
   }
 
-  const encoder = new TextEncoder();
-  const headSnippet = AUTH_SNIPPET + (options.headSnippet ?? "");
-  let pending: Uint8Array | null = headSnippet ? new Uint8Array(0) : null;
-  const body = res.body.pipeThrough(
-    new TransformStream<Uint8Array, Uint8Array>({
-      transform(chunk, controller) {
-        if (!pending || !headSnippet) return controller.enqueue(chunk);
-        const merged = new Uint8Array(pending.length + chunk.length);
-        merged.set(pending);
-        merged.set(chunk, pending.length);
-        // ASCII-only scan of the first bytes: find the end of the <html ...> tag.
-        const text = new TextDecoder("latin1").decode(merged.subarray(0, Math.min(merged.length, 8192)));
-        const start = text.search(/<html[\s>]/i);
-        const end = start >= 0 ? text.indexOf(">", start) : -1;
-        if (end >= 0) {
-          controller.enqueue(merged.subarray(0, end + 1));
-          controller.enqueue(encoder.encode(headSnippet));
-          controller.enqueue(merged.subarray(end + 1));
-          pending = null;
-        } else if (merged.length > 8192) {
-          controller.enqueue(merged);
-          pending = null;
-        } else {
-          pending = merged;
-        }
-      },
-      flush(controller) {
-        if (pending && pending.length) controller.enqueue(pending);
-        controller.enqueue(encoder.encode(snippet));
-      },
-    }),
-  );
-  return new Response(body, { status: 200, headers });
+  // Replace the symbol before first paint: identical numerical prices, never an exchange-rate conversion.
+  let html = await res.text();
+  if (currency === 'usd') html = html.replace(/€/g, '$');
+  const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
+  const headSnippet = currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
+  const opening = /<html[^>]*>/i.exec(html);
+  if (opening) {
+    const at = opening.index + opening[0].length;
+    html = html.slice(0, at) + headSnippet + html.slice(at);
+  } else {
+    html = headSnippet + html;
+  }
+  return new Response(html + snippet, { status: 200, headers });
 }

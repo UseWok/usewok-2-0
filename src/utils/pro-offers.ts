@@ -1,4 +1,7 @@
+import { currencySymbol, type Currency } from '@/lib/currency';
+
 // listAmount is the reference price (monthly × months) shown struck through in Stripe; amount is what is charged.
+// Base IDs remain attached to the existing products and entitlements. USD uses fixed, separate Stripe prices.
 export const PRO_OFFERS = {
   pass_growth_30d: { amount: 16900, listAmount: 16900, currency: 'eur', days: 30, mode: 'payment' },
   pass_growth_90d: { amount: 34900, listAmount: 50700, currency: 'eur', days: 90, mode: 'payment' },
@@ -12,6 +15,7 @@ export const PRO_OFFERS = {
 } as const;
 
 export type PassPlan = 'starter' | 'pro' | 'business';
+export type ProPriceId = keyof typeof PRO_OFFERS;
 
 export function passPriceId(plan: PassPlan, period: number): ProPriceId {
   if (plan === 'pro') return proPriceIdForPeriod(period);
@@ -19,24 +23,30 @@ export function passPriceId(plan: PassPlan, period: number): ProPriceId {
   return `pass_${plan}_${d}` as ProPriceId;
 }
 
-export type ProPriceId = keyof typeof PRO_OFFERS;
-
 export function proPriceIdForPeriod(period: number): ProPriceId {
   return period === 365 ? 'pass_growth_365d' : period === 90 ? 'pass_growth_90d' : 'pass_growth_30d';
 }
 
-const eur = (cents: number) => `€${(cents / 100).toFixed(2)}`;
-
-// Shown only on the Pro 1-month checkout: what 1 month costs when taking the 3-month pack, and the saving.
-export function proMonthlyUpsell(): { perMonth: string; save: string; message: string } {
-  const m = PRO_OFFERS.pass_growth_30d.amount;
-  const q = PRO_OFFERS.pass_growth_90d.amount;
-  const perMonth = eur(Math.round(q / 3));
-  const save = eur(m * 3 - q);
-  return { perMonth, save, message: `Save ${save} with the 3-month pack: ${perMonth}/month instead of ${eur(m)}.` };
+export function stripePriceIdFor(priceId: ProPriceId, currency: Currency): string {
+  return `${priceId}_${currency}`;
 }
 
-// Friend referral: 10% off the first payment of a 1-month pack only, rounded to the euro like the pages show it.
+export function offerFor(priceId: ProPriceId, currency: Currency) {
+  return { ...PRO_OFFERS[priceId], currency, stripePriceId: stripePriceIdFor(priceId, currency) };
+}
+
+const money = (cents: number, currency: Currency) => `${currencySymbol(currency)}${(cents / 100).toFixed(2)}`;
+
+// Shown only on the Pro 1-month checkout: what 1 month costs when taking the 3-month pack, and the saving.
+export function proMonthlyUpsell(currency: Currency = 'eur'): { perMonth: string; save: string; message: string } {
+  const m = PRO_OFFERS.pass_growth_30d.amount;
+  const q = PRO_OFFERS.pass_growth_90d.amount;
+  const perMonth = money(Math.round(q / 3), currency);
+  const save = money(m * 3 - q, currency);
+  return { perMonth, save, message: `Save ${save} with the 3-month pack: ${perMonth}/month instead of ${money(m, currency)}.` };
+}
+
+// Friend referral: 10% off the first payment of a 1-month pack only, rounded to the euro/dollar like the pages show it.
 export const REFERRAL_RATE = 0.1;
 export function referralDiscount(priceId: ProPriceId): number {
   const offer = PRO_OFFERS[priceId];

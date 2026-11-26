@@ -42,7 +42,7 @@ var NOTE={en:'{o} off this payment only, then {p} per billing period',fr:'{o} de
   de:'{o} Rabatt nur auf diese Zahlung, danach {p} pro Zeitraum',it:'{o} di sconto solo su questo pagamento, poi {p} per periodo',pt:'{o} de desconto apenas neste pagamento, depois {p} por período',
   nl:'{o} korting alleen op deze betaling, daarna {p} per periode',zh:'仅本次付款享 {o} 折扣，之后每期 {p}'};
 var LOC={en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',pt:'pt-PT',nl:'nl-NL',zh:'zh-CN'};
-function eur(v){return new Intl.NumberFormat(LOC[lang()],{style:'currency',currency:'EUR',maximumFractionDigits:0,minimumFractionDigits:0}).format(v);}
+function eur(v){return new Intl.NumberFormat(LOC[lang()],{style:'currency',currency:(window.ttCurrency||'usd').toUpperCase(),maximumFractionDigits:0,minimumFractionDigits:0}).format(v);}
 function pct(){return new Intl.NumberFormat(LOC[lang()],{style:'percent'}).format(OFF);}
 function note(p){return NOTE[lang()].replace('{o}',pct()).replace('{p}',eur(p));}
 var CSS='[data-tt-rf]>[data-tt-rfo]{display:none!important}'+
@@ -122,8 +122,12 @@ new MutationObserver(later).observe(d.documentElement,{attributes:true,attribute
 var SL={en:['Visits','Sign-ups','Packs viewed','Checkouts'],fr:['Visites','Inscriptions','Packs consultés','Paiements lancés'],es:['Visitas','Registros','Packs vistos','Pagos iniciados'],de:['Besuche','Anmeldungen','Pakete angesehen','Zahlungen gestartet'],
   it:['Visite','Iscrizioni','Pack visti','Pagamenti avviati'],pt:['Visitas','Registos','Packs vistos','Pagamentos iniciados'],nl:['Bezoeken','Aanmeldingen','Pakketten bekeken','Betalingen gestart'],zh:['访问','注册','查看套餐','发起付款']};
 var portal=d.getElementById('tt-portal-referral');
+var CL={en:['Confirmed sales','Commission'],fr:['Ventes confirmées','Commission'],es:['Ventas confirmadas','Comisión'],de:['Bestätigte Verkäufe','Provision'],it:['Vendite confermate','Commissione'],pt:['Vendas confirmadas','Comissão'],nl:['Bevestigde verkopen','Commissie'],zh:['已确认销售','佣金']};
 function stats(){if(!portal||portal.style.display==='none'||!window.ttRefCode)return;var w=window.ttWS&&ttWS.cur&&ttWS.cur(),code=ttRefCode(w&&w.id),pn=portal.querySelectorAll('[role=tabpanel]')[1];if(!pn)return;
-  fetch('/api/referral?code='+code,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(n){if(!n)return;var o=pn.querySelector('.tt-rf-st');if(o)o.remove();
-    var L=SL[lang()];pn.insertAdjacentHTML('afterbegin','<div class=tt-rf-st>'+[n.visit,n.signup,n.plan_view,n.checkout].map(function(v,i){return '<div><span data-tt-notr>'+L[i]+'</span><b>'+v+'</b></div>';}).join('')+'</div>');}).catch(function(){});}
+  fetch('/api/referral?code='+code,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(n){if(!n)return;[].forEach.call(pn.querySelectorAll('.tt-rf-st'),function(o){o.remove();});
+    var L=SL[lang()],html='<div class=tt-rf-st>'+[n.visit,n.signup,n.plan_view,n.checkout].map(function(v,i){return '<div><span data-tt-notr>'+L[i]+'</span><b>'+v+'</b></div>';}).join('')+'</div>';
+    var cur=window.ttCurrency==='eur'?'eur':'usd',cm=n.commissions&&n.commissions[cur];if(cm){var C=CL[lang()],amount=new Intl.NumberFormat(LOC[lang()],{style:'currency',currency:cur.toUpperCase(),minimumFractionDigits:2,maximumFractionDigits:2}).format(cm.commissionCents/100);
+      html+='<div class=tt-rf-st style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span data-tt-notr>'+C[0]+'</span><b>'+cm.sales+'</b></div><div><span data-tt-notr>'+C[1]+'</span><b>'+amount+'</b></div></div>';}
+    pn.insertAdjacentHTML('afterbegin',html);}).catch(function(){});}
 if(portal)new MutationObserver(stats).observe(portal,{attributes:true,attributeFilter:['style']});
 })();

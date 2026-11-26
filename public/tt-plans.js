@@ -13,7 +13,7 @@ function ttCheckout(btn,plan,period){if(btn&&btn.hasAttribute('data-tt-busy'))re
       .then(function(x){if(x.ok&&x.j.url){location.assign(x.j.url);return;}
         if(x.status===401){location.assign('/login');return;}reset();alert(x.j&&x.j.error||'Unable to open the secure checkout.');});
   }).catch(function(){reset();});}
-var d=document;
+var d=document,CS=window.ttCurrencySymbol||'$';
 function q(s,r){return (r||d).querySelector(s);}
 function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -53,11 +53,11 @@ if(cards.length){
   });
   // "instead of" reference price follows the selected period
   function setWas(idx){cards.forEach(function(card){var p=PLANS[(card.getAttribute('data-pricing-name')||'').toLowerCase()],s=q('.deal_was__price',card);if(!p||!s)return;
-    var t=[].slice.call(s.childNodes).filter(function(n){return n.nodeType===3;})[0];if(t&&p.was[idx])t.nodeValue=p.was[idx]+'€';});}
+    var t=[].slice.call(s.childNodes).filter(function(n){return n.nodeType===3;})[0];if(t&&p.was[idx])t.nodeValue=p.was[idx]+CS;});}
   // comparison table: rebuilt from the plan data so it always matches the cards
   var K3=['starter','pro','business'],PERIOD=['30 days','90 days','1 year'];
   var heads=qa('.plan_header .text-s.text-fade').filter(function(x){return /per month|one.time/.test(x.textContent);}).slice(0,3);
-  function setHead(idx){heads.forEach(function(x,k){var p=PLANS[K3[k]];if(p)x.textContent=p.price[idx]+'€ / one time';});}
+  function setHead(idx){heads.forEach(function(x,k){var p=PLANS[K3[k]];if(p)x.textContent=p.price[idx]+CS+' / one time';});}
   function Q(i){return K3.map(function(k){return PLANS[k].q[i].replace('/mo',' / mo').replace('1000','1,000');});}
   function F(i){return K3.map(function(k){return PLANS[k].feat[i];});}
   var lists=qa('.plan_list');
@@ -137,7 +137,7 @@ if(secs.length){
   function sc(){var k=window.ttPromoKit;return k&&k.promo?k.theme()[0]:'#7d68f2';}
   function save(){var idx=pidx;
     qa('[data-tt-save]').forEach(function(x){var p=x._p,box=x.parentNode;qa('[data-tt-sv]',box).forEach(function(n){n.remove();});if(!p||!p.save[idx])return;
-      q(':scope > p',box).insertAdjacentHTML('afterbegin','<s data-tt-sv class="text-muted-foreground" style="font-size:18px;font-weight:600;line-height:1.5">€'+p.was[idx]+'</s>');
+      q(':scope > p',box).insertAdjacentHTML('afterbegin','<s data-tt-sv class="text-muted-foreground" style="font-size:18px;font-weight:600;line-height:1.5">'+CS+p.was[idx]+'</s>');
       x.insertAdjacentHTML('beforeend','<span data-tt-sv class="rounded-md px-1.5 py-0.5 text-caption leading-4" style="background:color-mix(in srgb,'+sc()+' 10%,transparent);color:'+sc()+'">Save '+p.save[idx]+'%</span>');});}
   new MutationObserver(function(){per(pidx);}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role="tab"]');if(b)per(qa('[role="tab"]',b.parentNode).indexOf(b));},true);

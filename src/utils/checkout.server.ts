@@ -1,10 +1,12 @@
 import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
-import { PRO_OFFERS, proMonthlyUpsell, referralDiscount, type ProPriceId } from '@/utils/pro-offers';
+import { offerFor, proMonthlyUpsell, referralDiscount, type ProPriceId } from '@/utils/pro-offers';
+import type { Currency } from '@/lib/currency';
 import { isValidReferralCode } from '@/lib/referral-code';
 import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS } from '@/utils/checkout-settings';
 
 export type ProCheckoutInput = {
   priceId: ProPriceId;
+  currency: Currency;
   environment: StripeEnv;
   returnUrl: string;
   cancelUrl: string;
@@ -69,9 +71,9 @@ async function getZeroTaxRate(stripe: ReturnType<typeof createStripeClient>, env
   return created.id;
 }
 
-export async function startProCheckout({ priceId, environment, returnUrl, cancelUrl, userId, email, referralCode }: ProCheckoutInput): Promise<{ url: string }> {
-  const data = { priceId, environment };
-      const offer = PRO_OFFERS[data.priceId];
+export async function startProCheckout({ priceId, currency, environment, returnUrl, cancelUrl, userId, email, referralCode }: ProCheckoutInput): Promise<{ url: string }> {
+  const data = { priceId, currency, environment };
+      const offer = offerFor(data.priceId, data.currency);
       const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
       const { data: product, error: productError } = await supabaseAdmin
         .from('products')
@@ -84,11 +86,11 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
       if (!product || product.default_duration_days !== offer.days) throw new Error('This offer is not available');
 
       const stripe = createStripeClient(data.environment);
-      const prices = await stripe.prices.list({ lookup_keys: [data.priceId], active: true });
+      const prices = await stripe.prices.list({ lookup_keys: [offer.stripePriceId], active: true });
       const stripePrice = prices.data[0];
       if (!stripePrice) throw new Error('Price not found');
       if (stripePrice.type !== 'one_time') throw new Error('Automatic renewal is not enabled for this offer');
-      if (stripePrice.unit_amount !== offer.amount || stripePrice.currency !== offer.currency) {
+      if (stripePrice.unit_amount !== offer.listAmount || stripePrice.currency !== offer.currency) {
         throw new Error('The configured price does not match the current offer');
       }
 
@@ -100,7 +102,7 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
       const discount = offer.listAmount - offer.amount;
       let couponId: string | undefined;
       if (discount > 0) {
-        couponId = `usewok_${data.priceId}_save_${discount}`;
+        couponId = `usewok_${offer.stripePriceId}_save_${discount}`;
         try {
           await stripe.coupons.retrieve(couponId);
         } catch {
@@ -116,12 +118,13 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
 
       // Friend referral: 10% off the first payment of a 1-month pack, applied by Stripe and shown in its summary.
       let refOff = 0;
-      if (discount <= 0 && isValidReferralCode(referralCode) && referralDiscount(data.priceId) > 0) {
+      const validReferralCode = isValidReferralCode(referralCode) ? referralCode! : null;
+      if (discount <= 0 && validReferralCode && referralDiscount(data.priceId) > 0) {
         const { count } = await supabaseAdmin.from('orders').select('id', { count: 'exact', head: true })
           .eq('customer_id', userId).eq('environment', data.environment).in('status', ['paid', 'refunded']);
         if (!count) {
           refOff = referralDiscount(data.priceId);
-          couponId = `usewok_referral10_${data.priceId}_${refOff}`;
+          couponId = `usewok_referral10_${offer.stripePriceId}_${refOff}`;
           try {
             await stripe.coupons.retrieve(couponId);
           } catch {
@@ -134,9 +137,9 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
 
       const session = await stripe.checkout.sessions.create({
         // Name only, no description; the struck-through reference price only on discounted packs.
-        line_items: [{ price_data: { currency: offer.currency, product_data: { name: stripeProduct.name }, unit_amount: discount > 0 ? offer.listAmount : offer.amount }, quantity: 1, tax_rates: [taxRate] }],
+        line_items: [{ price: stripePrice.id, quantity: 1, tax_rates: [taxRate] }],
         ...(data.priceId === 'pass_growth_30d' && {
-          custom_text: { submit: { message: `${proMonthlyUpsell().message} [Switch to 3 months](${new URL('/checkout/pro?plan=pro&period=90', returnUrl).toString()})` } },
+          custom_text: { submit: { message: `${proMonthlyUpsell(data.currency).message} [Switch to 3 months](${new URL('/checkout/pro?plan=pro&period=90', returnUrl).toString()})` } },
         }),
         ...(couponId && { discounts: [{ coupon: couponId }] }),
         mode: 'payment',
@@ -163,7 +166,7 @@ export async function startProCheckout({ priceId, environment, returnUrl, cancel
           accessDays: String(offer.days),
           purchaseRef,
           managed_payments: 'false',
-          ...(refOff > 0 && { referralCode: referralCode! }),
+          ...(validReferralCode && { referralCode: validReferralCode }),
         },
         payment_intent_data: {
           description: stripeProduct.name,

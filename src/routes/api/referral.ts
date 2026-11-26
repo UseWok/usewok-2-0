@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
+import { summarizeAffiliateCommissions } from "@/lib/affiliate";
 
 const Code = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
 const Body = z.object({
@@ -23,7 +24,11 @@ export const Route = createFileRoute("/api/referral")({
           const { count } = await supabaseAdmin.from("site_referral_events").select("id", { count: "exact", head: true }).eq("code", code.data).eq("event", ev);
           counts[ev] = count ?? 0;
         }
-        return Response.json(counts, { headers: { "cache-control": "no-store" } });
+        const { data: orders, error: ordersError } = await supabaseAdmin.from("orders")
+          .select("id, status, amount_paid_cents, currency, stripe_checkout_session_id")
+          .eq("status", "paid").filter("metadata->>referralCode", "eq", code.data);
+        if (ordersError) { console.error(ordersError); return Response.json({ error: "failed" }, { status: 500 }); }
+        return Response.json({ ...counts, commissions: summarizeAffiliateCommissions(orders ?? []) }, { headers: { "cache-control": "no-store" } });
       },
       POST: async ({ request }) => {
         const parsed = Body.safeParse(await request.json().catch(() => null));

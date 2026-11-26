@@ -52,3 +52,12 @@
 - [x] Admin identities: Antoine Valton — Founder with uploaded portrait and UseWok Team with official logo, persisted per message and verified in admin/customer after refresh
 - [x] KLIPY GIF search (12 results), send/receive/persistence and large standalone emojis verified in admin and customer chat
 - [x] Build OK, 7 focused tests passed, real browser delivery/persistence checked; no publish; temporary support thread removed
+
+## Targeted improvements (26 Nov, current request)
+- [x] Affiliate: 20% everywhere including workspace, one-time packs, both simulators 299 × 20% rounded to 60; server-side paid-order commissions deduplicated by checkout session
+- [x] Central EUR/USD by Cloudflare country, identical numbers, pre-paint symbols; 18 fixed Stripe test prices verified; €299 / $299 / discounted €629 sandbox sessions checked; public live selection unchanged, live prices sync only on a future publish
+- [x] Mobile-only Antoine Valton testimonial in position 2 (index 1); desktop stays at original index 9 with authentic existing card/photo
+- [x] Lightbulb popover responsive clamp, 7px radius, 9px vertical padding, pointer aligned within 0.01 px; Invite hover 3% foreground and 12px radius
+- [ ] Six-digit OTP: fresh real email on 26 Nov still contains 8 digits; owner must set More → Users → Auth settings → Email → Email OTP length to 6; no custom OTP or auth migration built
+- [x] Uploaded account-menu brief: main 280px/8px/16px and submenu 296px/8px/16px browser-verified; actions/colors/icons preserved
+- [x] 20 focused unit tests, public/workspace browser checks, syntax and build checks; sandbox only, no payment submitted, temporary checkouts/auth test user removed; no publish

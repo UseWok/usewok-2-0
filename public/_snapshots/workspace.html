@@ -473,7 +473,7 @@ html[data-tt-loading]::after{display:none}
         net:L24('<circle cx="12" cy="4.75" r="2.5"/><path d="M12 7.25v9"/><path d="M5 16.25V14a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2.25"/><circle cx="5" cy="18.75" r="2.5"/><circle cx="12" cy="18.75" r="2.5"/><circle cx="19" cy="18.75" r="2.5"/>'),
         tag:L24('<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>')};
       var wsName=function(){var c=window.ttWS&&ttWS.cur&&ttWS.cur();return '<span>Workspace</span> <span data-tt-notr>'+String(c&&c.name||'').replace(/[&<>"]/g,function(x){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x];})+'</span>';};
-      mkSub(refT,'tt-ref-sub',260,[['Invite a friend and win 1 month',R2.gift,0,function(){ttGo({modal:'referral'});},wsName],['Become an affiliate',R2.net,0,function(){ttGo({view:'affiliate',modal:null});},function(){return 'Personal program';}],['Free Tools',R2.tag,0,function(){ttGo({view:'freetools',modal:null});}]]);
+      mkSub(refT,'tt-ref-sub',260,[['Invite a friend and win 1 month',R2.gift,0,function(){ttGo({modal:'referral'});},wsName],['Become an affiliate',R2.net,0,function(){ttGo({view:'affiliate',modal:null});},function(){return '20% per confirmed pack';}],['Free Tools',R2.tag,0,function(){ttGo({view:'freetools',modal:null});}]]);
     }
   }
 })();
@@ -689,10 +689,10 @@ zh:`首页|探索|品牌追踪|趋势|即将推出|文件夹|学院|更多|扩�
 .tt-pop{position:fixed;z-index:2147482500}
 @media (min-width:640px){#tt-portal-newws [data-slot=dialog-footer]{flex-direction:row;justify-content:flex-end}}
 #tt-portal-idea textarea,#tt-portal-idea input,#tt-portal-newws input{font-family:inherit}
-#tt-tip2{position:fixed;z-index:2147483000;pointer-events:none;background:#2b2a2f;color:#fafafa;font:500 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;padding:8px 12px;border-radius:9px;box-shadow:0 8px 24px -6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);opacity:0;white-space:nowrap;transition:opacity .14s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+#tt-tip2{position:fixed;z-index:2147483000;pointer-events:none;background:#2b2a2f;color:#fafafa;font:500 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;padding:9px 12px;border-radius:7px;box-shadow:0 8px 24px -6px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);opacity:0;white-space:nowrap;transition:opacity .14s ease,transform .18s cubic-bezier(.22,1,.36,1)}
 #tt-tip2[data-side=top]{transform:translate(-50%,-100%) translateY(4px)}#tt-tip2[data-side=bottom]{transform:translate(-50%,0) translateY(-4px)}
 #tt-tip2[data-on]{opacity:1}#tt-tip2[data-on][data-side=top]{transform:translate(-50%,-100%)}#tt-tip2[data-on][data-side=bottom]{transform:translate(-50%,0)}
-#tt-tip2:after{content:"";position:absolute;left:50%;width:10px;height:10px;background:#2b2a2f;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#tt-tip2:after{content:"";position:absolute;left:var(--tt-tip-arrow,50%);width:10px;height:10px;background:#2b2a2f;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 #tt-tip2[data-side=top]:after{bottom:-5px}#tt-tip2[data-side=bottom]:after{top:-5px}
 #tt-toasts{position:fixed;right:16px;bottom:88px;z-index:2147483100;width:380px;max-width:calc(100vw - 32px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 #tt-toasts>[data-slot=toast]{transition:opacity .22s ease,transform .26s cubic-bezier(.22,1,.36,1)}
@@ -721,6 +721,7 @@ zh:`首页|探索|品牌追踪|趋势|即将推出|文件夹|学院|更多|扩�
     if(t.hasAttribute('data-tt-tipwrap'))showTip(t,'Reviewed within 48 hours','top');else showTip(t,'Submit an idea','bottom');});
   document.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest(TIPS);if(t&&!t.contains(e.relatedTarget))hideTip();});
   document.addEventListener('mousedown',hideTip,true);
+  window.addEventListener('resize',hideTip);
 
   // ---------- popups (menus / listbox) ----------
   var pops=[];var popOwner=null;

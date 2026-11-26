@@ -88,19 +88,19 @@ function initReferral(){var P=d.getElementById('tt-portal-referral');if(!P||P._t
   P._render();}
 
 // ---------- affiliate page ----------
-var RATE=.3,PRICE=(window.ttPlans&&ttPlans.starter&&ttPlans.starter.price[0])||89;
-function money(v){return '€'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+var RATE=.2,PRICE=299,PER=Math.round(PRICE*RATE);
+function money(v){return (window.ttCurrencySymbol||'$')+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function initAffiliate(){var A=d.getElementById('tt-view-affiliate');if(!A||A._tt)return;A._tt=1;
   var sl=q('[data-testid="affiliate creator simulator"] [data-slot=slider]',A);
   if(sl){var ctl=q('[data-slot=slider-control]',sl),tr=q('[data-slot=slider-track]',sl),ind=q('[data-slot=slider-indicator]',sl),th=q('[data-slot=slider-thumb]',sl),inp=q('input[type=range]',sl),out=q('output',sl);
     var sec=sl.closest('section'),rows=qa(':scope>div',sec),res=rows[rows.length-1],sp=qa('span',res),cnt=sp[0],val=q('.text-display',res);
     var MAX=+inp.max||500,STEP=+inp.step||10;
-    if(cnt){cnt.innerHTML='<b data-tt-notr style="font-weight:inherit">0</b> <span>referrals</span>';}
+    if(cnt){cnt.innerHTML='<b data-tt-notr style="font-weight:inherit">0</b> <span>referred sales</span>';}
     var set=function(v){v=Math.max(0,Math.min(MAX,Math.round(v/STEP)*STEP));var p=v/MAX;
       th.style.insetInlineStart=(p*100)+'%';th.style.marginInlineStart=((.5-p)*12)+'px';ind.style.width='calc('+(p*100)+'% + '+((.5-p)*12+6)+'px)';
-      inp.value=v;inp.setAttribute('aria-valuenow',v);inp.setAttribute('aria-valuetext',v+' referrals');if(out)out.textContent=v;
-      if(cnt){q('b',cnt).textContent=v;var w=q('span',cnt),t=v===1?'referral':'referrals';if(w.__v!==t){w.__v=t;w.textContent=t;}}
-      if(val)val.textContent=money(v*PRICE*RATE);};
+      inp.value=v;inp.setAttribute('aria-valuenow',v);inp.setAttribute('aria-valuetext',v+' referred sales');if(out)out.textContent=v;
+      if(cnt){q('b',cnt).textContent=v;var w=q('span',cnt),t=v===1?'referred sale':'referred sales';if(w.__v!==t){w.__v=t;w.textContent=t;}}
+      if(val)val.textContent=money(v*PER);};
     var at=function(x){var r=tr.getBoundingClientRect();return (x-r.left-6)/Math.max(1,r.width-12)*MAX;};
     ctl.addEventListener('pointerdown',function(e){if(e.button)return;e.preventDefault();ctl.setPointerCapture(e.pointerId);sl.setAttribute('data-dragging','');th.setAttribute('data-dragging','');set(at(e.clientX));inp.focus({preventScroll:true});});
     ctl.addEventListener('pointermove',function(e){if(sl.hasAttribute('data-dragging'))set(at(e.clientX));});

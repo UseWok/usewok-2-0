@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { passPriceId } from "@/utils/pro-offers";
+import { currencyFromRequest } from "@/lib/currency";
 
 const Body = z.object({
   plan: z.enum(["starter", "pro", "business"]),
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/api/checkout")({
         try {
           const { url } = await startProCheckout({
             priceId: passPriceId(parsed.data.plan, parsed.data.period),
+            currency: currencyFromRequest(request),
             environment,
             returnUrl: `${origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`,
             cancelUrl: safeBackUrl(origin, parsed.data.back),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRO_OFFERS, passPriceId, proMonthlyUpsell, proPriceIdForPeriod } from './pro-offers';
+import { PRO_OFFERS, offerFor, passPriceId, proMonthlyUpsell, proPriceIdForPeriod, stripePriceIdFor } from './pro-offers';
 import { isPaymentsEnvironment } from './payment-environment';
 
 describe('UseWok Pro test offers', () => {
@@ -14,6 +14,11 @@ describe('UseWok Pro test offers', () => {
   });
   it('never offers automatic renewal', () => {
     expect(Object.values(PRO_OFFERS).every((o) => o.mode === 'payment' && o.currency === 'eur')).toBe(true);
+  });
+  it('uses fixed USD price IDs with identical numerical amounts', () => {
+    expect(stripePriceIdFor('pass_business_30d', 'usd')).toBe('pass_business_30d_usd');
+    expect(offerFor('pass_business_30d', 'usd')).toMatchObject({ amount: 29900, currency: 'usd', days: 30 });
+    expect(offerFor('pass_business_30d', 'eur')).toMatchObject({ amount: 29900, currency: 'eur', days: 30, stripePriceId: 'pass_business_30d_eur' });
   });
   it('maps each pricing period to its pass', () => {
     expect([30, 90, 365].map(proPriceIdForPeriod)).toEqual(['pass_growth_30d', 'pass_growth_90d', 'pass_growth_365d']);

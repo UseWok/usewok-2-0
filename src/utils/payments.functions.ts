@@ -4,6 +4,7 @@ import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from '@/lib/stripe.server';
 import { PRO_OFFERS, type ProPriceId } from '@/utils/pro-offers';
 import { isPaymentsEnvironment } from '@/utils/payment-environment';
+import { currencyFromRequest } from '@/lib/currency';
 
 type CheckoutInput = {
   priceId: ProPriceId;
@@ -44,6 +45,7 @@ export const createCheckoutSession = createServerFn({ method: 'POST' })
       const { startProCheckout, safeBackUrl } = await import('./checkout.server');
       return await startProCheckout({
         priceId: data.priceId,
+        currency: currencyFromRequest(request),
         environment: data.environment,
         returnUrl: data.returnUrl,
         cancelUrl: safeBackUrl(requestOrigin, data.cancelUrl),
