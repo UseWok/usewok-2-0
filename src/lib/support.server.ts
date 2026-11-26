@@ -99,32 +99,50 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
     avatar_url: avatar,
   });
   if (error) throw error;
-  if (identity) await emailReply(threadId!, identity, opts.body, opts.files).catch((e) => console.error("support reply email failed", e));
   await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
+  // Agent replies are grouped: the first one starts a 60-second window, later ones join the same email.
+  if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId!).is("email_due_at", null);
   return threadId;
 }
 
 const SITE = "https://usewok.com";
 function absolute(u: string): string { return /^https?:\/\//.test(u) ? u : SITE + u; }
 
-// One email per agent reply: only that reply, subject "Re: <customer's first message>".
-async function emailReply(threadId: string, identity: SupportIdentity, body: string, files: SupportFile[]) {
+// Sends one grouped email per conversation whose 60-second window has closed (called every minute).
+export async function flushReplyEmails() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const [{ data: thread }, { data: first }] = await Promise.all([
-    supabaseAdmin.from("support_threads").select("email").eq("id", threadId).maybeSingle(),
-    supabaseAdmin.from("support_messages").select("body, files").eq("thread_id", threadId).eq("sender", "user").order("created_at", { ascending: true }).limit(1).maybeSingle(),
-  ]);
-  if (!thread?.email) return;
-  const firstFiles = (first?.files as SupportFile[] | null) ?? [];
-  const firstMessage = (first?.body || firstFiles.map((f) => f.n).join(", ") || "Your conversation with UseWok").trim();
-  const p = SUPPORT_IDENTITIES[identity];
-  const images = files.map((f) => f.img).filter((u): u is string => !!u && /^https:\/\//.test(u));
-  const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-  await sendTemplateEmail("support-reply", thread.email, {
-    templateData: { firstMessage, agentName: p.author, agentAvatar: absolute(p.avatar), replyText: body, imageUrls: images, workspaceUrl: SITE + "/workspace", logoUrl: SITE + "/logo.png" },
-    idempotencyKey: `support-reply-${threadId}-${Date.now()}`,
-    fromName: identity === "founder" ? "Antoine de UseWok" : "UseWok Team",
-    fromLocal: "contact",
-    replyTo: "contact@usewok.com",
-  });
+  const nowIso = new Date().toISOString();
+  const { data: due } = await supabaseAdmin.from("support_threads").select("id, email, email_due_at, email_sent_through, created_at").lte("email_due_at", nowIso).limit(50);
+  let sent = 0;
+  for (const t of due ?? []) {
+    // Claim atomically so overlapping runs never send twice.
+    const { data: claimed } = await supabaseAdmin.from("support_threads").update({ email_due_at: null }).eq("id", t.id).eq("email_due_at", t.email_due_at!).select("id");
+    if (!claimed?.length || !t.email) continue;
+    try {
+      const since = t.email_sent_through ?? t.created_at;
+      const { data: replies } = await supabaseAdmin.from("support_messages").select("body, files, sender_identity, created_at, kind").eq("thread_id", t.id).eq("sender", "admin").gt("created_at", since).order("created_at", { ascending: true });
+      const msgs = (replies ?? []).filter((m) => m.kind !== "joined" && m.sender_identity);
+      if (!msgs.length) continue;
+      const last = msgs[msgs.length - 1]!;
+      const { data: first } = await supabaseAdmin.from("support_messages").select("body, files").eq("thread_id", t.id).eq("sender", "user").order("created_at", { ascending: true }).limit(1).maybeSingle();
+      const firstFiles = (first?.files as SupportFile[] | null) ?? [];
+      const firstMessage = (first?.body || firstFiles.map((f) => f.n).join(", ") || "Your conversation with UseWok").trim();
+      const identity = last.sender_identity as SupportIdentity;
+      const p = SUPPORT_IDENTITIES[identity] ?? SUPPORT_IDENTITIES.team;
+      const items = msgs.map((m) => ({ text: m.body || "", images: ((m.files as SupportFile[] | null) ?? []).map((f) => f.img).filter((u): u is string => !!u && /^https:\/\//.test(u)) }));
+      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+      await sendTemplateEmail("support-reply", t.email, {
+        templateData: { firstMessage, agentName: p.author, agentAvatar: absolute(p.avatar), replies: items, workspaceUrl: SITE + "/workspace", logoUrl: SITE + "/logo.png" },
+        idempotencyKey: `support-reply-${t.id}-${last.created_at}`,
+        fromName: identity === "founder" ? "Antoine de UseWok" : "UseWok Team",
+        fromLocal: "contact",
+        replyTo: "contact@usewok.com",
+      });
+      await supabaseAdmin.from("support_threads").update({ email_sent_through: last.created_at }).eq("id", t.id);
+      sent++;
+    } catch (e) {
+      console.error("support reply email failed", e);
+    }
+  }
+  return sent;
 }

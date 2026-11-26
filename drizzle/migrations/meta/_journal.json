@@ -92,6 +92,13 @@
       "when": 1795688215933,
       "tag": "0012_support_events_and_editorial_articles",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795689187754,
+      "tag": "0013_support_email_batching",
+      "breakpoints": true
     }
   ]
 }

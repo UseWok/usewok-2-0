@@ -10,13 +10,14 @@ interface Props {
   replyText?: string
   stickerUrl?: string
   imageUrls?: string[]
+  replies?: { text?: string; images?: string[] }[]
   workspaceUrl?: string
   logoUrl?: string
 }
 
 const font = 'Helvetica,Arial,sans-serif'
 
-const SupportReply = ({ agentName = 'UseWok Team', agentAvatar = 'https://usewok.com/logo.png', replyText = '', stickerUrl, imageUrls = [], workspaceUrl = 'https://usewok.com/workspace', logoUrl = 'https://usewok.com/logo.png' }: Props) => (
+const SupportReply = ({ agentName = 'UseWok Team', agentAvatar = 'https://usewok.com/logo.png', replyText = '', stickerUrl, imageUrls = [], replies, workspaceUrl = 'https://usewok.com/workspace', logoUrl = 'https://usewok.com/logo.png' }: Props) => (
   <Html lang="en">
     <Head><meta name="viewport" content="width=device-width" /></Head>
     <Body style={{ margin: 0, padding: 0, background: '#ffffff' }}>
@@ -35,8 +36,12 @@ const SupportReply = ({ agentName = 'UseWok Team', agentAvatar = 'https://usewok
                         <img src={stickerUrl} width={72} height={72} alt="" style={{ display: 'block', width: 72, height: 72, border: 0 }} />
                       ) : (
                         <>
-                          {replyText ? replyText.split('\n').map((l, i) => <p key={i} style={{ margin: i ? '8px 0 0' : 0 }}>{l || '\u00a0'}</p>) : null}
-                          {imageUrls.map((u, i) => <img key={i} src={u} alt="" style={{ display: 'block', maxWidth: '100%', height: 'auto', marginTop: replyText || i ? 8 : 0, border: 0 }} />)}
+                          {(replies && replies.length ? replies : [{ text: replyText, images: imageUrls }]).map((r, j) => (
+                            <div key={j} style={{ marginTop: j ? 12 : 0 }}>
+                              {r.text ? r.text.split('\n').map((l, i) => <p key={i} style={{ margin: i ? '8px 0 0' : 0 }}>{l || '\u00a0'}</p>) : null}
+                              {(r.images ?? []).map((u, i) => <img key={i} src={u} alt="" style={{ display: 'block', maxWidth: '100%', height: 'auto', marginTop: r.text || i ? 8 : 0, border: 0 }} />)}
+                            </div>
+                          ))}
                         </>
                       )}
                     </td>
@@ -59,7 +64,7 @@ const SupportReply = ({ agentName = 'UseWok Team', agentAvatar = 'https://usewok
                 <tbody>
                   <tr>
                     <td style={{ padding: 0, verticalAlign: 'middle' }}>
-                      <img src={logoUrl} height={26} alt="UseWok" style={{ display: 'block', height: 26, width: 'auto', border: 0 }} />
+                      <img src={logoUrl} height={26} alt="UseWok" style={{ display: 'block', height: 26, width: 'auto', border: 0, borderRadius: 6 }} />
                     </td>
                     <td style={{ padding: '0 0 0 8px', verticalAlign: 'middle', fontFamily: font, fontSize: 14, lineHeight: '20px', color: '#222222' }}>UseWok</td>
                   </tr>

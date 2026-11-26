@@ -877,6 +877,8 @@ export type Database = {
           admin_unread: boolean
           created_at: string
           email: string
+          email_due_at: string | null
+          email_sent_through: string | null
           id: string
           last_sender: string
           name: string
@@ -887,6 +889,8 @@ export type Database = {
           admin_unread?: boolean
           created_at?: string
           email?: string
+          email_due_at?: string | null
+          email_sent_through?: string | null
           id?: string
           last_sender?: string
           name?: string
@@ -897,6 +901,8 @@ export type Database = {
           admin_unread?: boolean
           created_at?: string
           email?: string
+          email_due_at?: string | null
+          email_sent_through?: string | null
           id?: string
           last_sender?: string
           name?: string

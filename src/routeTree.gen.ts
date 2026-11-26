@@ -56,6 +56,7 @@ import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
+import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -298,6 +299,12 @@ const ApiAdminSupportRoute = ApiAdminSupportRouteImport.update({
   path: '/api/admin/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsSupportEmailsRoute =
+  ApiPublicJobsSupportEmailsRouteImport.update({
+    id: '/api/public/jobs/support-emails',
+    path: '/api/public/jobs/support-emails',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -379,6 +386,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -434,6 +442,7 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -490,6 +499,7 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
+  '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -547,6 +557,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -602,6 +613,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -657,6 +669,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/admin/articles'
     | '/api/admin/support'
+    | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -713,6 +726,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
+  ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1052,6 +1066,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminSupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/support-emails': {
+      id: '/api/public/jobs/support-emails'
+      path: '/api/public/jobs/support-emails'
+      fullPath: '/api/public/jobs/support-emails'
+      preLoaderRoute: typeof ApiPublicJobsSupportEmailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -1145,6 +1166,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
+  ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
