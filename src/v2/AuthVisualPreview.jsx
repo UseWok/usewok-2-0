@@ -97,7 +97,7 @@ export default function AuthVisualPreview() {
             <Link className="uwav-forgot" to="/forgot-password">Forgot password?</Link>
             <button className="uwav-primary" type="button" disabled={busy} onClick={signIn}>{busy ? "Signing in…" : "Sign in"}</button>
           </div>
-          <Link className="uwav-center-link" to="/signup">No account yet? Create one</Link>
+          <a className="uwav-center-link" href="/signup">No account yet? Create one</a>
           {note && <small className="uwav-note uwav-action-status" role="alert" data-error={failed ? "" : undefined}>{note}</small>}
         </div></section>
         <aside className="uwav-ambient"><div className="uwav-wave" aria-hidden="true" /><div className="uwav-wave uwav-wave-b" aria-hidden="true" /><div className="uwav-veil" aria-hidden="true" /><div className="uwav-ambient-inner">
