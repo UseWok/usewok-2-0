@@ -188,6 +188,13 @@ export type ScanRun = {
   started_at: string | null;
 };
 
+/** A completed scan of the same address is reused for 120 h: no duplicate paid scan. */
+export const SCAN_CACHE_MS = 120 * 3600 * 1000;
+export function reusableRun(run: { status: string; url: string; started_at: string | null; created_at?: string }, url: string, now = Date.now()): boolean {
+  const t = Date.parse(run.started_at ?? run.created_at ?? '');
+  return run.status === 'completed' && run.url === url && Number.isFinite(t) && now - t < SCAN_CACHE_MS;
+}
+
 export async function latestRun(admin: any, workspaceId: string): Promise<ScanRun | null> {
   const { data } = await admin.from('scan_runs').select('*').eq('workspace_id', workspaceId)
     .order('created_at', { ascending: false }).limit(1).maybeSingle();
@@ -200,6 +207,7 @@ export async function ensureScan(admin: any, input: { userId: string; workspaceI
   if (active && (active.status === 'queued' || active.status === 'running')) return active;
   const url = safeUrl(input.url);
   if (!url) throw new Error('The website address is not valid');
+  if (active && reusableRun(active, url.toString())) return active;
   const { data, error } = await admin.from('scan_runs').insert({
     user_id: input.userId, workspace_id: input.workspaceId, url: url.toString(),
     status: 'queued', prompts_target: SCAN_PROMPT_COUNT,

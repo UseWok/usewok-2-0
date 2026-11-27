@@ -4,6 +4,7 @@
 - [ ] Landing descriptions only — blocked: no pack cards on Landing; actual Pricing names Starter/Pro/Business conflict with requested Starter/Growth/Pro mapping
 - [x] Shared real-response aggregation and exact-decimal credit formula with focused tests; helpers only, not wired to storage or UI
 - [ ] External provider catalog, supported search, pricing and credentials — blocked: no external AI connection or secret in this project; provider identification required
+- [x] 120 h scan reuse per address (tested)
 - [ ] Persistent bounded scan, one free scan, competitor entitlements, monitoring and five-second onboarding trigger — blocked: provider configuration and scan cost ceiling
 - [ ] Home data/chart adapters, assistant ledger/credit concurrency and scan-readiness gating
 - [ ] Workspace cold/warm performance, real scan/chat and end-to-end acceptance verification

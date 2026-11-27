@@ -77,3 +77,4 @@ use the editor.
 - PayPal removed from Stripe checkout methods; why: Stripe pins it above the card and order cannot be controlled.
 - External admin API lives at /api/v1/* (articles, publish/unpublish, media, quickstart, openapi.json), authenticated by one hashed full-access key (admin_api_keys, managed via /api/admin/api-key) and exempted from the session boundary in src/start.ts; it writes through editorial.server saveArticle like the admin editor; scope is strictly the blog (articles + media), never prices, notifications or other admin data; why: owner rule; agents and humans share one source of truth.
 - Workspace snapshot images, large stylesheets and large inline scripts are external content-hashed files in public/tt-img (not inline); why: 18% smaller document, images cached by the service worker.
+- Completed scans of the same address are reused for 120 h (reusableRun in scan.server); why: brief anti-abuse, no duplicate paid scans.
