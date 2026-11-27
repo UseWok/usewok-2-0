@@ -1,4 +1,12 @@
 # Roadmap
+## Consolidated continuation (27 Nov, no publication / design unchanged)
+- [x] Shared persisted observations for Home and Explorer, paginated workspace-scoped reads and no inference in the read path; duplicate Home requests prevented
+- [x] Explorer prompts, exact original answers, validated verbatim, sentiment, sources and observed competitor domains wired to the saved renderer; no generated markets, volumes or history
+- [x] Home unavailable-versus-zero correctness, deduplicated daily/hourly charts and actual citation destinations/frequencies; negative tone no longer treated as factual inaccuracy
+- [x] 54 focused tests including browser-adapter data roundtrip and detail aggregation; script syntax checks passed
+- [ ] Real authenticated scan → Home → Explorer acceptance and pixel-perfect comparison — session restoration opens Login and exposes no usable app token; no new inference or production records created
+- [ ] Remaining Explorer extraction: strengths, official-fact comparisons, full ranked competitors and +N per response, locale, measured duration and consulted-source metadata are not collected by the current scan schema
+- [ ] Independent workspace entitlements, complete admin customer management and shared cross-account public scan cache remain outside the implemented data connection
 ## Home functional layer (26 Nov, no publication / customer access closed)
 - [x] Uploaded circular browser icon served publicly; Workspace pack button radius 14 → 16 px (authenticated rendering unverified)
 - [ ] Landing descriptions only — blocked: no pack cards on Landing; actual Pricing names Starter/Pro/Business conflict with requested Starter/Growth/Pro mapping

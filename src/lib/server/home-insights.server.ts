@@ -53,21 +53,33 @@ function unavailable(kind: keyof typeof TITLES): HomeInsight {
 /** Derives card copy only from persisted observations. No inference and no invented missing fields. */
 export function buildHomeInsights(input: Row[], brandDomain: string): HomeInsight[] {
   const rows = input.filter((r) => r.status === 'ok').slice().reverse();
-  const wrong = rows.find((r) => typeof r.sentiment === 'number' && r.sentiment < 40 && evidence(r));
-  const positive = rows.filter((r) => typeof r.sentiment === 'number' && (r.sentiment ?? 0) >= 60 && evidence(r));
-  const differentiator = positive[0];
-  const missing = rows.find((r) => r.mentions_brand === false && promptOf(r));
+  // Low sentiment is not proof of an inaccurate factual claim. Official fact checks are not collected yet.
+  const missing = rows.find((r) => r.mentions_brand === false && r.competitor_domain && r.competitor_domain !== brandDomain && promptOf(r));
   const competitor = rows.find((r) => r.competitor_domain && r.competitor_domain !== brandDomain && (r.mentions_brand === false || (r.position ?? 1) > 1));
-  const reservation = rows.find((r) => typeof r.sentiment === 'number' && r.sentiment < 60 && evidence(r) && r.id !== differentiator?.id);
-  const linked = rows.find((r) => Array.isArray(r.citations) && r.citations.some((c: any) => c?.verified === true && c?.brand === true));
+  const reservation = rows.find((r) => typeof r.sentiment === 'number' && r.sentiment < 60 && r.mentions_brand === true && evidence(r));
+  const destinations = new Map<string, { count: number; row: Row }>();
+  let total = 0;
+  for (const row of rows) if (Array.isArray(row.citations)) {
+    const urls = new Set<string>();
+    for (const c of row.citations) {
+      if (!c || c.verified !== true || typeof c.url !== 'string') continue;
+      try { const url = new URL(c.url); if (url.hostname.replace(/^www\./, '') !== brandDomain || !['https:', 'http:'].includes(url.protocol)) continue;
+        if (urls.has(url.href)) continue; urls.add(url.href); total++;
+        const prior = destinations.get(url.href); destinations.set(url.href, { count: (prior?.count ?? 0) + 1, row });
+      } catch { continue; }
+    }
+  }
+  const destination = [...destinations].sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]))[0];
+  const linked = destination?.[1].row;
+
 
   return [
-    wrong ? { kind: 'wrong', title: TITLES.wrong, body: evidence(wrong), available: true, observationId: wrong.id } : unavailable('wrong'),
-    differentiator ? { kind: 'differentiator', title: TITLES.differentiator, body: evidence(differentiator), available: true, observationId: differentiator.id } : unavailable('differentiator'),
+    unavailable('wrong'),
+    unavailable('differentiator'),
     missing ? { kind: 'missing', title: TITLES.missing, body: promptOf(missing), available: true, observationId: missing.id } : unavailable('missing'),
-    competitor ? { kind: 'competitor', title: TITLES.competitor, body: `${brandName(competitor.competitor_domain!)} appeared for “${promptOf(competitor)}”. ${competitor.mentions_brand === false ? 'Your brand was not mentioned.' : `Your brand ranked #${competitor.position}.`}`, available: true, observationId: competitor.id, domain: competitor.competitor_domain! } : unavailable('competitor'),
+    competitor ? { kind: 'competitor', title: 'Competitor recommendation gap', body: `${brandName(competitor.competitor_domain ?? '')} appeared for “${promptOf(competitor)}”. ${competitor.mentions_brand === false ? 'Your brand was not mentioned.' : `Your brand ranked #${competitor.position}.`}`, available: true, observationId: competitor.id, domain: competitor.competitor_domain ?? '' } : unavailable('competitor'),
     unavailable('customer'),
     reservation ? { kind: 'reservation', title: TITLES.reservation, body: evidence(reservation), available: true, observationId: reservation.id } : unavailable('reservation'),
-    linked ? { kind: 'links', title: TITLES.links, body: `Your verified domain was cited for “${promptOf(linked)}”.`, available: true, observationId: linked.id, sourceUrl: ((linked.citations as any[]).find((c) => c?.verified === true && c?.brand === true)?.url ?? '') } : unavailable('links'),
+    linked && destination ? { kind: 'links', title: TITLES.links, body: `${new URL(destination[0]).pathname} · ${destination[1].count} citations · ${Math.round(destination[1].count / total * 100)}% of observed brand citations.`, available: true, observationId: linked.id, sourceUrl: destination[0] } : unavailable('links'),
   ];
 }

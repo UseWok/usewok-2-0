@@ -8,10 +8,29 @@ const row = (id: string, at: string, mentions: string[]): SampledAnswer => ({
   positions: {}, sentiment: {}, citations: [],
 });
 const build = (rows: SampledAnswer[]) => buildHomeMetrics(rows, {
-  workspaceId: 'w', brandId: 'me.com', brandName: 'Me', brandDomain: 'me.com', competitorIds: ['rival.com'], pack: 'free' as never, status: 'ready', now,
+  workspaceId: 'w', brandId: 'me.com', brandName: 'Me', brandDomain: 'me.com', competitorIds: ['rival.com'], pack: 'free', status: 'ready', now,
 });
 
 describe('home metrics', () => {
+  it('does not report zero values or trends before any successful observation', () => {
+    const m = build([]);
+    expect(m.kpis.mentions).toMatchObject({ value: null, available: false, previous: null });
+    expect(m.kpis.citations.value).toBeNull();
+    expect(m.kpis.lostPrompts.value).toBeNull();
+  });
+  it('keeps a confirmed zero distinct from unavailable data', () => {
+    expect(build([row('1', '2026-11-26T12:05:00Z', [])]).kpis.mentions).toMatchObject({ value: 0, available: true, previous: null });
+  });
+  it('deduplicates responses consistently in the KPI, daily and hourly charts', () => {
+    const r = row('same', '2026-11-26T12:05:00Z', ['me.com']);
+    const m = build([r, r]);
+    expect(m.kpis.mentions.value).toBe(1);
+    expect(m.daily.at(-1)?.mentions).toBe(1);
+    expect(m.hourly.today[12]?.mentions).toBe(1);
+  });
+  it('includes the first calendar day regardless of its observation hour', () => {
+    expect(build([row('1', '2026-10-28T01:00:00Z', ['me.com'])]).kpis.mentions.value).toBe(1);
+  });
   it('counts each distinct response mentioning the brand once', () => {
     const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com']), row('2', '2026-11-26T12:10:00Z', ['me.com', 'rival.com']), row('3', '2026-11-26T12:15:00Z', [])]);
     expect(m.kpis.mentions.value).toBe(2);
@@ -20,14 +39,14 @@ describe('home metrics', () => {
     const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com'])]);
     const r = m.hourly.rolling;
     expect(r).toHaveLength(48);
-    expect(r[r.length - 1]!.at).toBe('2026-11-26T14:00:00.000Z');
-    expect(r.find((s) => s.at === '2026-11-26T12:00:00.000Z')!.mentions).toBe(1);
-    expect(r.find((s) => s.at === '2026-11-26T13:00:00.000Z')!.mentions).toBeNull();
+    expect(r.at(-1)?.at).toBe('2026-11-26T14:00:00.000Z');
+    expect(r.find((s) => s.at === '2026-11-26T12:00:00.000Z')?.mentions).toBe(1);
+    expect(r.find((s) => s.at === '2026-11-26T13:00:00.000Z')?.mentions).toBeNull();
   });
   it('gives competitors a 30-day series with nulls before the first scan', () => {
     const m = build([row('1', '2026-11-26T12:05:00Z', ['me.com', 'rival.com'])]);
-    const rival = m.competitors.find((c) => c?.domain === 'rival.com')!;
-    expect(rival.series.at(-1)).toBe(1);
-    expect(rival.series[0]).toBeNull();
+    const rival = m.competitors.find((c) => c?.domain === 'rival.com');
+    expect(rival?.series.at(-1)).toBe(1);
+    expect(rival?.series[0]).toBeNull();
   });
 });

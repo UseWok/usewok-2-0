@@ -15,6 +15,7 @@ function steps(p,r,m){var s=p.srcs;return [{i:'search',t:'Searched “'+p.t.toLo
 
 // host: an empty element. done(): called once the answer is fully written.
 function play(host,D,p,mk,done){stop();var r=p.res[mk],m=D.models.filter(function(z){return z.k===mk;})[0];
+  if(D.real){host.innerHTML='<div class=tt-ai-u><div class=tt-ai-u__b></div></div><div class=tt-ai-a><div class=tt-pd-who><img src="/models/'+mk+'.png" alt="">'+esc(m.n)+'</div><div class=tt-ai-md></div></div>';q('.tt-ai-u__b',host).textContent=p.t;var text=q('.tt-ai-md',host);text.style.whiteSpace='pre-wrap';text.textContent=r.text||'No verified data yet.';if(done)done(D.answer(p,mk));return;}
   host.innerHTML='<div class=tt-ai-u><div class=tt-ai-u__b></div></div>'+
     '<div class=tt-ai-a data-live data-open><div class=tt-pd-who><img src="/models/'+mk+'.png" data-m="'+mk+'" alt="">'+esc(m.n)+'</div>'+
     '<button type=button class=tt-ai-disc aria-expanded=true disabled><span class=tt-ai-disc__l><span class=tt-ai-shim>Thinking</span></span>'+icon('chev')+'</button>'+

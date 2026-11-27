@@ -16,29 +16,24 @@ function hover(el,xs,show,hide){var sv=el.querySelector('svg');
   sv.addEventListener('pointerleave',hide);}
 
 // o: {vals, labels, fmt, color, tipLab}
-function line(el,o){var F=frame(el),n=o.vals.length,mx=nice(Math.max.apply(0,o.vals)*1.15/4)*4,id='ttPdG'+(uid++);
-  var P=o.vals.map(function(v,i){return [F.l+(F.r-F.l)*i/(n-1),F.b-(F.b-F.t)*v/mx];}),c=curve(P);
-  var s='<svg viewBox="0 0 '+F.w+' '+F.h+'" width='+F.w+' height='+F.h+' role=img aria-label="'+esc(o.aria||'')+'"><defs><linearGradient id='+id+' x1=0 y1=0 x2=0 y2=1><stop offset=0% stop-color="'+o.color+'" stop-opacity=0.24></stop><stop offset=100% stop-color="'+o.color+'" stop-opacity=0></stop></linearGradient></defs>'+
-    ticks(F,mx,o.axis||o.fmt)+'<path class=tt-pd-area d="'+c+' L '+F.r+' '+F.b+' L '+F.l+' '+F.b+' Z" fill="url(#'+id+')"></path>'+
-    '<path class=tt-pd-line pathLength=1 d="'+c+'" fill=none stroke="'+o.color+'" stroke-width=2 stroke-linecap=round stroke-linejoin=round></path>';
-  P.forEach(function(p,i){var last=i===n-1;s+='<circle cx='+p[0]+' cy='+p[1]+' r=2.5 fill="var(--background)" stroke="var(--muted-foreground)" stroke-width=1.5 class=tt-pd-pt style="--i:'+i+'"></circle>'+
-    '<text x='+(last?F.w-2:p[0])+' y='+(p[1]-7)+' text-anchor='+(last?'end':'middle')+' fill="'+o.color+'" stroke="var(--card)" stroke-width=3 stroke-linejoin=round paint-order=stroke class="tt-pd-vl" style="--i:'+i+'">'+o.fmt(o.vals[i])+'</text>'+
-    '<text x='+p[0]+' y='+(F.h-6)+' text-anchor=middle class=tt-pd-ax>'+esc(o.labels[i])+'</text>';});
-  s+='<circle class=tt-pd-hdot r=3.5 fill="var(--background)" stroke="'+o.color+'" stroke-width=1.5 cx=-10 cy=-10></circle></svg>';
-  el.innerHTML=s;var a=el.querySelector('.tt-pd-hdot'),t=tip(el);
-  hover(el,P.map(function(p){return p[0];}),function(i){a.setAttribute('cx',P[i][0]);a.setAttribute('cy',P[i][1]);a.style.opacity=1;
-    t.innerHTML='<span>'+esc(o.tipLab?o.tipLab(i):o.labels[i])+'</span><b><i style="background:'+o.color+'"></i>'+o.fmt(o.vals[i])+'</b>';t.style.left=Math.min(F.w-150,Math.max(0,P[i][0]-70))+'px';t.setAttribute('data-on','');},
-    function(){a.style.opacity=0;t.removeAttribute('data-on');});}
+function line(el,o){var F=frame(el),n=o.vals.length,valid=function(v){return typeof v==='number'&&isFinite(v);},mx=nice(Math.max.apply(0,[0].concat(o.vals.filter(valid)))*1.15/4)*4,id='ttPdG'+(uid++);
+  var P=o.vals.map(function(v,i){return [n<=1?F.r:F.l+(F.r-F.l)*i/(n-1),valid(v)?F.b-(F.b-F.t)*v/mx:F.b];}),segments=[],part=[];
+  o.vals.forEach(function(v,i){if(valid(v))part.push(P[i]);else if(part.length){segments.push(part);part=[];}});if(part.length)segments.push(part);
+  var s='<svg viewBox="0 0 '+F.w+' '+F.h+'" width='+F.w+' height='+F.h+' role=img aria-label="'+esc(o.aria||'')+'"><defs><linearGradient id='+id+' x1=0 y1=0 x2=0 y2=1><stop offset=0% stop-color="'+o.color+'" stop-opacity=0.24></stop><stop offset=100% stop-color="'+o.color+'" stop-opacity=0></stop></linearGradient></defs>'+ticks(F,mx,o.axis||o.fmt);
+  segments.forEach(function(points){var c=curve(points);s+='<path class=tt-pd-area d="'+c+' L '+points[points.length-1][0]+' '+F.b+' L '+points[0][0]+' '+F.b+' Z" fill="url(#'+id+')"></path><path class=tt-pd-line pathLength=1 d="'+c+'" fill=none stroke="'+o.color+'" stroke-width=2 stroke-linecap=round stroke-linejoin=round></path>';});
+  P.forEach(function(p,i){if(valid(o.vals[i]))s+='<circle cx='+p[0]+' cy='+p[1]+' r=2.5 fill="var(--background)" stroke="var(--muted-foreground)" stroke-width=1.5 class=tt-pd-pt style="--i:'+i+'"></circle><text x='+p[0]+' y='+(p[1]-7)+' text-anchor=middle fill="'+o.color+'" class=tt-pd-vl>'+o.fmt(o.vals[i])+'</text>';s+='<text x='+p[0]+' y='+(F.h-6)+' text-anchor=middle class=tt-pd-ax>'+esc(o.labels[i])+'</text>';});
+  s+='<circle class=tt-pd-hdot r=3.5 fill="var(--background)" stroke="'+o.color+'" stroke-width=1.5 cx=-10 cy=-10></circle></svg>';el.innerHTML=s;var dot=el.querySelector('.tt-pd-hdot'),t=tip(el);
+  hover(el,P.map(function(p){return p[0];}),function(i){dot.setAttribute('cx',P[i][0]);dot.setAttribute('cy',P[i][1]);dot.style.opacity=valid(o.vals[i])?1:0;t.innerHTML='<span>'+esc(o.tipLab?o.tipLab(i):o.labels[i])+'</span><b><i style="background:'+o.color+'"></i>'+(valid(o.vals[i])?o.fmt(o.vals[i]):'No data yet')+'</b>';t.style.left=Math.min(F.w-150,Math.max(0,P[i][0]-70))+'px';t.setAttribute('data-on','');},function(){dot.style.opacity=0;t.removeAttribute('data-on');});}
 
 // o: {vals, kinds ('c'|'r'|'n'), labels, max, fmt, kindLab, tipLab}
 function bars(el,o){var F=frame(el),n=o.vals.length,mx=o.max||nice(Math.max.apply(0,o.vals)),slot=(F.r-F.l)/n,bw=Math.min(22,slot*.58),xs=[];
   var s='<svg viewBox="0 0 '+F.w+' '+F.h+'" width='+F.w+' height='+F.h+' role=img aria-label="'+esc(o.aria||'')+'">'+ticks(F,mx,o.fmt);
-  o.vals.forEach(function(v,i){var x=F.l+slot*i+(slot-bw)/2,hh=Math.max(3,(F.b-F.t)*v/mx);xs.push(x+bw/2);
-    s+='<rect class=tt-pd-bar data-k='+o.kinds[i]+' x='+x.toFixed(1)+' y='+(F.b-hh).toFixed(1)+' width='+bw.toFixed(1)+' height='+hh.toFixed(1)+' rx=3 style="--i:'+i+'"></rect>';
+  o.vals.forEach(function(v,i){var x=F.l+slot*i+(slot-bw)/2,known=typeof v==='number',hh=known?Math.max(0,(F.b-F.t)*v/mx):0;xs.push(x+bw/2);
+    s+='<rect class=tt-pd-bar data-k='+(known?o.kinds[i]:'u')+' x='+x.toFixed(1)+' y='+(F.b-hh).toFixed(1)+' width='+bw.toFixed(1)+' height='+hh.toFixed(1)+' rx=3 style="--i:'+i+'"></rect>';
     if(i%2===n%2||i===n-1)s+='<text x='+(x+bw/2)+' y='+(F.h-6)+' text-anchor=middle class=tt-pd-ax>'+esc(o.labels[i])+'</text>';});
   s+='</svg>';el.innerHTML=s;var rs=[].slice.call(el.querySelectorAll('rect')),t=tip(el);
   hover(el,xs,function(i){rs.forEach(function(r,j){r.toggleAttribute('data-dim',j!==i);});
-    t.innerHTML='<span>'+esc(o.tipLab(i))+'</span><b><i data-k='+o.kinds[i]+'></i>'+esc(o.kindLab(i))+'</b>';t.style.left=Math.min(F.w-170,Math.max(0,xs[i]-80))+'px';t.setAttribute('data-on','');},
+    t.innerHTML='<span>'+esc(o.tipLab(i))+'</span><b><i data-k='+(known?o.kinds[i]:'u')+'></i>'+esc(o.kindLab(i))+'</b>';t.style.left=Math.min(F.w-170,Math.max(0,xs[i]-80))+'px';t.setAttribute('data-on','');},
     function(){rs.forEach(function(r){r.removeAttribute('data-dim');});t.removeAttribute('data-on');});}
 
 window.ttPdChart={line:line,bars:bars};

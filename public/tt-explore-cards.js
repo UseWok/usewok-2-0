@@ -14,31 +14,31 @@ var I={tag:S('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/
   copy:S('<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),globe:S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
   arrow:S('<path d="M8 16L16 8M9 8h7v7"/>'),eyeOff:S('<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>'),
   eye:S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),chain:S('<path d="M9 15l6-6M11 6l1-1a4 4 0 0 1 5.7 5.7l-1 1M13 18l-1 1a4 4 0 0 1-5.7-5.7l1-1"/>')};
-var VERD={c:'Cited',r:'Cited with caveat',n:'Not cited'};
-function k1(v){return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
+var VERD={c:'Cited',r:'Cited with caveat',m:'Mentioned without citation',n:'Not mentioned',f:'Failed',u:'No data yet'};
+function k1(v){if(v==null)return '—';return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
 function mName(D,k){return D.models.filter(function(m){return m.k===k;})[0].n;}
 function hl(D,t){return esc(t).split(esc(D.brand)).join('<mark>'+esc(D.brand)+'</mark>');}
 
 // the preview changes from one card to the next, so the grid never repeats itself:
 // what the assistant answers, the last 14 runs, or the podium it ranks
 function pvAnswer(p,m,res,a,D){var ks={};p.rivals.forEach(function(c){ks[c.n]=c.k;});
-  return '<div class=tt-xc__win><div class=tt-xc__bar><img src="/models/'+m+'.png" data-m="'+m+'" alt=""><span>'+esc(mName(D,m))+'</span><em data-v='+res.v+'>'+(res.v!=='n'?VERD[res.v]+' · #'+res.pos:VERD.n)+'</em></div>'+
-    '<div class=tt-xc__q>'+esc(p.t)+'</div><p class=tt-xc__a>'+hl(D,a.list.map(function(x,i){return (i+1)+'. '+x.n;}).slice(0,4).join('  '))+'</p></div>';}
-function pvRuns(p){var n=p.hist.filter(function(h){return h!=='n';}).length;
+  return '<div class=tt-xc__win><div class=tt-xc__bar><img src="/models/'+m+'.png" data-m="'+m+'" alt=""><span>'+esc(mName(D,m))+'</span><em data-v='+res.v+'>'+(res.v!=='n'?VERD[res.v]+(res.pos==null?'':' · #'+res.pos):VERD.n)+'</em></div>'+
+    '<div class=tt-xc__q>'+esc(p.t)+'</div><p class=tt-xc__a>'+hl(D,D.real?a.text:a.list.map(function(x,i){return (i+1)+'. '+x.n;}).slice(0,4).join('  '))+'</p></div>';}
+function pvRuns(p){var n=p.hist.filter(function(h){return h==='c'||h==='r';}).length;if(p.history){var count=p.hist.filter(function(h){return ['c','r','m','n'].indexOf(h)>=0;}).length;return '<div class=tt-xc__runs><div class=tt-xc__rh><b>'+n+'<small>/'+count+'</small></b><span>runs cited<br>recorded runs</span></div><span class=tt-xc__rbs>'+Array(14-p.hist.length).fill('<i data-v=u title="No data yet"></i>').join('')+p.history.map(function(h,i){return '<i data-v="'+h.v+'" style="--i:'+i+'" title="'+esc(h.at+' · '+VERD[h.v])+'"></i>';}).join('')+'</span></div>';}
   return '<div class=tt-xc__runs><div class=tt-xc__rh><b>'+n+'<small>/14</small></b><span>runs cited<br>last 14 days</span></div><span class=tt-xc__rbs>'+p.hist.map(function(v,i){return '<i data-v='+v+' style="--i:'+i+'"></i>';}).join('')+'</span></div>';}
 function pvRank(p,m,a,D,ctx){var ks={};p.rivals.forEach(function(c){ks[c.n]=c.k;});
   return '<div class=tt-xc__rkh><img src="/models/'+m+'.png" data-m="'+m+'" alt="">'+esc(mName(D,m))+' ranks</div><div class=tt-xc__rk>'+a.list.slice(0,4).map(function(it,i){return '<span class=tt-xc__t'+(it.me?' data-me':'')+' title="'+esc((i+1)+'. '+it.n)+'"><i class=tt-xc__md data-n='+(i+1)+'>'+(i+1)+'</i>'+
     '<span class=tt-xc__tl><img src="'+(it.me?ctx.logo:'/brands/'+ks[it.n]+'.png')+'" alt=""></span><small>'+esc(it.n)+'</small></span>';}).join('')+'</div>';}
 function card(r,j,D,ctx){var p=r.p,m=r.m,res=p.res[m],a=D.answer(p,m),kind=['answer','runs','rank'][j%3];
-  var src=0;D.models.forEach(function(x){src+=p.res[x.k].src;});
+  var src=D.real?'—':0;if(!D.real)D.models.forEach(function(x){src+=p.res[x.k].src;});
   var pv=kind==='answer'?pvAnswer(p,m,res,a,D):kind==='runs'?pvRuns(p):pvRank(p,m,a,D,ctx);
-  var sub=res.v!=='n'?'<i class=tt-xc__dot data-v='+res.v+'></i>'+esc(mName(D,m))+'<i class=tt-xc__sep></i><strong>#'+res.pos+'</strong>':'<i class=tt-xc__dot data-v=n></i>Not cited<i class=tt-xc__sep></i>'+esc(p.lead.n)+' leads';
+  var sub=res.v!=='n'?'<i class=tt-xc__dot data-v='+res.v+'></i>'+esc(mName(D,m))+'<i class=tt-xc__sep></i><strong>'+(res.pos==null?'—':'#'+res.pos)+'</strong>':'<i class=tt-xc__dot data-v=n></i>Not cited<i class=tt-xc__sep></i>'+esc(p.lead.n)+' leads';
   var more=p.mk.length-1,on=saved[p.id];
   return '<article class=tt-xc data-card="'+esc(r.key)+'" data-open="'+p.id+'" data-m="'+m+'" tabindex=0 style="--r:'+j+'" aria-label="'+esc(p.t)+'">'+
     '<div class=tt-xc__chips><span class=tt-xc__chip>'+I.tag+'<b>'+esc(D.intent[p.intent])+'</b></span>'+
-      '<span class=tt-xc__chip><img class=tt-xc__fl src="/flags/'+p.mk[0]+'.png" alt=""><b>'+p.mk[0].toUpperCase()+'</b>'+(more>0?'<span>+'+more+'</span>':'')+'</span>'+
+      '<span class=tt-xc__chip>'+(p.mk[0]?'<img class=tt-xc__fl src="/flags/'+p.mk[0]+'.png" alt="">':I.globe)+'<b>'+(p.mk[0]||'—').toUpperCase()+'</b>'+(more>0?'<span>+'+more+'</span>':'')+'</span>'+
       '<span class=tt-xc__chip><i class=tt-xc__st>'+I.star+'</i><b>'+(p.rank?'#'+p.rank:'—')+'</b></span></div>'+
-    '<div class=tt-xc__kpi><span>'+I.bars+'<b>'+k1(p.vol)+'</b><em>/mo</em></span><span>'+I.bot+'<b>'+p.cited+'</b><em>/'+D.models.length+' cited</em></span><span>'+I.link+'<b>'+src+'</b><em>sources</em></span></div>'+
+    '<div class=tt-xc__kpi><span>'+I.bars+'<b>'+k1(p.vol)+'</b><em>/mo</em></span><span>'+I.bot+'<b>'+p.cited+'</b><em>/'+(D.real?p.sampled:D.models.length)+' cited</em></span><span>'+I.link+'<b>'+src+'</b><em>sources</em></span></div>'+
     '<div class=tt-xc__pv data-pv='+kind+'>'+pv+'</div>'+
     '<footer class=tt-xc__ft><span class=tt-xc__lg><span><img src="/models/'+m+'.png" data-m="'+m+'" alt=""></span></span>'+
       '<div class=tt-xc__nm><b data-card-name title="'+esc(p.t)+'">'+esc(p.t)+'</b><span>'+sub+'</span></div>'+

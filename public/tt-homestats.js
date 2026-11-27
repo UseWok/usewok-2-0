@@ -88,7 +88,7 @@ function nice(v){var p=Math.pow(10,Math.floor(Math.log10(Math.max(1,v)))),t=Math
 var lo=0,hi=nice(Math.max.apply(null,[1].concat(cur.filter(real)))),W=600,H=200;function Y(v){return H-(v-lo)/(hi-lo)*H;}function X(i,len){return i/(len-1)*W;}
 // unobserved days sit flat on the baseline (drawn only, never counted); the first real result rises at its own day
 var cp=cur.map(function(v,i){return [X(i,DAYS),Y(real(v)?v:lo)];}),pp=[];
-var observed=cur.some(real),curvePath=line(cp),areaPath=line(cp)+'L600,200L0,200Z';
+var observed=cur.some(real),segments=[],segment=[];cur.forEach(function(v,i){if(real(v))segment.push(cp[i]);else if(segment.length){segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);var curvePath=segments.map(line).join(''),areaPath=segments.map(function(a){return line(a)+'L'+a[a.length-1][0]+',200L'+a[0][0]+',200Z';}).join('');
 var gid='ttHsG'+Math.random().toString(36).slice(2,7);
 var curve=svg(W,H,'<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+
   '<path d="M0,200L600,200" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7" vector-effect="non-scaling-stroke"/>'+
@@ -127,10 +127,11 @@ var s2='<section class="tt-hs-sec" style="--i:1"><h2 class="tt-hs-h">Today</h2><
  '<div class="tt-hs-grid">'+yAxis(['0',String(top/2),String(top)])+'<div class="tt-hs-plot" data-hs="bars" role="img" aria-label="AI answers mentioning you per hour, today and yesterday">'+gl(3)+svg(W,H,bars)+'<div class="tt-hs-tip"></div></div><div class="tt-hs-x" aria-hidden="true">'+hx+'</div></div></div></div></section>';
 
 // ---------- competitors ----------
-function spark(seed,up,a){a=a||series(10,up?1:-.6,seed,14);var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),p=a.map(function(v,i){return [i/(a.length-1)*96,26-(v-mn)/(mx-mn||1)*24];}),c=up?'var(--success)':'var(--destructive)',g='ttHsS'+seed;
-  return '<svg class="tt-hs-sp" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true" style="color:'+c+'"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="'+line(p)+'L96,28L0,28Z" fill="url(#'+g+')"/><path d="'+line(p)+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';}
+function spark(seed,up,a){var vals=a.filter(real);if(!vals.length)return '';var mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),parts=[],part=[];a.forEach(function(v,i){if(real(v))part.push([a.length===1?96:i/(a.length-1)*96,26-(v-mn)/(mx-mn||1)*24]);else if(part.length){parts.push(part);part=[];}});if(part.length)parts.push(part);var c=up?'var(--success)':'var(--destructive)',g='ttHsS'+seed;
+  return '<svg class="tt-hs-sp" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true" style="color:'+c+'"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity=".12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>'+parts.map(function(p){return '<path d="'+line(p)+'L'+p[p.length-1][0]+',28L'+p[0][0]+',28Z" fill="url(#'+g+')"/><path d="'+line(p)+'" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'+ (p.length===1?'<circle cx="'+p[0][0]+'" cy="'+p[0][1]+'" r="1.5" fill="currentColor"/>':'');}).join('')+'</svg>';}
+
 var me=(window.ttWS&&ttWS.cur&&ttWS.cur())||{};
-var rows=ROWS.map(function(r,j){var sr=(r[8]||[]),sv=sr.some(real)?sr.map(function(v){return real(v)?v:0;}):null;var you=r[7],sc=r[5]>=75?'var(--success)':r[5]>=68?'var(--muted-foreground)':'var(--destructive)';
+var rows=ROWS.map(function(r,j){var sr=(r[8]||[]),sv=sr.some(real)?sr:null;var you=r[7],sc=r[5]>=75?'var(--success)':r[5]>=68?'var(--muted-foreground)':'var(--destructive)';
   return '<tr'+(you?' class="tt-hs-me"':'')+'><td><span class="tt-hs-br"><span class="tt-hs-lo"><img alt="" width="24" height="24" decoding="async" src="'+esc(you&&me.logo?me.logo:fav(r[1]||''))+'" onerror="this.onerror=null;this.src=\'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2212%22 fill=%22%23e5e5e5%22/%3E%3C/svg%3E\'"></span><span>'+r[0]+'</span>'+(you?'<span class="tt-hs-you">You</span>':'')+'</span></td>'+
   '<td><span class="tt-hs-sov"><span class="tt-hs-trk"><i style="width:'+(real(r[2])?r[2]:0)+'%"></i></span><span style="min-width:44px;text-align:right">'+(real(r[2])?r[2].toFixed(1)+'%':'—')+'</span></span></td><td>'+show(r[3])+'</td><td>'+(real(r[4])?r[4].toFixed(1):'—')+'</td>'+
   '<td><span class="tt-hs-sn" style="color:'+sc+'"><i></i><span style="color:var(--foreground)">'+(real(r[5])?n(r[5])+'%':'—')+'</span></span></td><td>'+(sv?spark(j+2,sv[sv.length-1]>=sv[0],sv):'<svg class="tt-hs-sp" viewBox="0 0 96 28" aria-label="No data yet"><text x="48" y="18" text-anchor="middle" fill="var(--muted-foreground)">—</text></svg>')+'</td></tr>';}).join('');
@@ -151,14 +152,16 @@ function tipAt(plot,tip,px,html){tip.innerHTML=html;var w=plot.clientWidth,tw=ti
   plot.addEventListener('pointermove',move);plot.addEventListener('pointerdown',move);
   plot.addEventListener('pointerleave',function(){plot.removeAttribute('data-on');});});
 }
-var last=null,tick=null;function schedule(){clearTimeout(tick);tick=setTimeout(function(){render(last);load();schedule();},Math.floor(Date.now()/36e5+1)*36e5-Date.now()+1500);}
+var last=null,tick=null,inflight=null;function schedule(){clearTimeout(tick);tick=setTimeout(function(){render(last);load();schedule();},Math.floor(Date.now()/36e5+1)*36e5-Date.now()+1500);}
 render(null);schedule();
 function load(){
+ if(inflight)return inflight;
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},15000);
- Promise.resolve().then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
+ inflight=Promise.resolve(window.ttAuthReady).then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
   if(!token||!String(token).trim()||controller.signal.aborted)throw new Error('Unavailable');
   return fetch('/api/home-metrics',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:controller.signal});
- }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;window.ttHomeMetrics=payload;d.dispatchEvent(new CustomEvent('tt-home-metrics',{detail:payload}));render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);});
+ }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;window.ttHomeMetrics=payload;d.dispatchEvent(new CustomEvent('tt-home-metrics',{detail:payload}));render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);inflight=null;});
+ return inflight;
 }
 load();
 })();

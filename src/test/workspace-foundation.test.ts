@@ -22,9 +22,9 @@ describe('Workspace sampled response metrics', () => {
   it('keeps hours outside a selected sub-period unavailable', () => { const hours = hourlyMentions([answer], { ...filter, from: '2026-11-26T11:00:00Z', to: '2026-11-26T12:00:00Z' }, '2026-11-26'); expect(hours[0]?.mentions).toBeNull(); expect(hours[11]?.mentions).toBe(1); expect(hours[23]?.mentions).toBeNull(); });
 });
 describe('Exact AI credit conversion', () => {
-  it('charges exactly 0.465 credits for EUR 0.01 at 365 percent markup', () => { expect(creditsForEuroCost('0.01')).toBe('0.465'); });
-  it('does not introduce binary float errors', () => { expect(creditsForEuroCost('0.000001')).toBe('0.0000465'); });
-  it('records full cost of the final accepted request and clamps balance to zero', () => { expect(completedCreditDebit('0.1', '0.01')).toEqual({ creditsDebited: '0.465', availableCredits: '0' }); });
+  it('charges exactly 0.46 credits for EUR 0.01 at 360 percent markup', () => { expect(creditsForEuroCost('0.01')).toBe('0.46'); });
+  it('does not introduce binary float errors', () => { expect(creditsForEuroCost('0.000001')).toBe('0.4'); });
+  it('records full cost of the final accepted request and clamps balance to zero', () => { expect(completedCreditDebit('0.1', '0.01')).toEqual({ creditsDebited: '0.46', availableCredits: '0' }); });
   it('blocks a request with zero available credits', () => { expect(() => completedCreditDebit('0', '0.01')).toThrow('Credits exhausted'); });
   it('rejects negative and malformed provider costs', () => { expect(() => creditsForEuroCost('-1')).toThrow(); expect(() => creditsForEuroCost('NaN')).toThrow(); });
 });

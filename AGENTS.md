@@ -79,3 +79,5 @@ use the editor.
 - Workspace snapshot images, large stylesheets and large inline scripts are external content-hashed files in public/tt-img (not inline); why: 18% smaller document, images cached by the service worker.
 - Completed scans of the same address are reused for 120 h (reusableRun in scan.server); why: brief anti-abuse, no duplicate paid scans.
 - Scans query one provider model per pack engine (ENGINE_MODEL in scan.server, PACK_ENGINES/PACK_QUESTIONS in entitlements); why: owner rule, pack AIs only, free 15 / paid 20 questions.
+
+- Home and Explorer share the bounded /api/home-metrics observation projection in scan-analytics; why: identical source, no inference on navigation, no fabricated analytics.

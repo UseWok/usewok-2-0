@@ -20,6 +20,16 @@ describe('Home smart insights', () => {
     expect(cards.find((c) => c.kind === 'links')).toMatchObject({ available: true, sourceUrl: 'https://usewok.com/features' });
   });
 
+  it('never assigns the absent brand a recommendation barrier or mistakes negative tone for factual inaccuracy', () => {
+    const cards = buildHomeInsights([base], 'usewok.com');
+    expect(cards.find((c) => c.kind === 'reservation')?.available).toBe(false);
+    expect(cards.find((c) => c.kind === 'wrong')?.available).toBe(false);
+  });
+  it('reports the most cited company page with genuine frequency', () => {
+    const rows = [1, 2].map((n) => ({ ...base, id: String(n), citations: [{ url: 'https://usewok.com/features', verified: true, brand: true }] }));
+    rows.push({ ...base, id: '3', citations: [{ url: 'https://usewok.com/pricing', verified: true, brand: true }] });
+    expect(buildHomeInsights(rows, 'usewok.com').find((c) => c.kind === 'links')).toMatchObject({ sourceUrl: 'https://usewok.com/features', body: '/features · 2 citations · 67% of observed brand citations.' });
+  });
   it('does not turn unverified sentiment text into a quotation', () => {
     const cards = buildHomeInsights([{ ...base, response_text: '{"evidence":"Different text"}' }], 'usewok.com');
     expect(cards.find((c) => c.kind === 'wrong')?.available).toBe(false);

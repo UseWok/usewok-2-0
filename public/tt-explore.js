@@ -30,7 +30,7 @@ function brand(){return window.ttBrand?ttBrand():'Antoine Valton';}
 function logo(){var w=window.ttWS&&ttWS.cur&&ttWS.cur();return (w&&w.logo)||'/logo.png';}
 function mName(k){return D.models.filter(function(m){return m.k===k;})[0].n;}
 function hl(t){return esc(t).split(esc(D.brand)).join('<mark>'+esc(D.brand)+'</mark>');}
-function k1(v){return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
+function k1(v){if(v==null)return '—';return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
 function seed(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;}
 
 // ---------- the original table's building blocks ----------
@@ -58,13 +58,13 @@ function strip(tiles,n,lab,feed){return '<div data-slot=cell-thumb-strip data-si
   '</span><span data-slot=cell-thumb-strip-caption class="truncate text-micro text-muted-foreground"><span class="flex min-w-0 items-baseline gap-1"><span class="text-caption font-semibold tabular-nums text-foreground">'+n+'</span> <span class="truncate text-micro font-semibold leading-4 text-muted-foreground">'+lab+'</span></span></span></div>';}
 function pile(a){return '<span data-slot=cell-flags class=tt-ex-pile>'+a.map(function(s){return '<img src="'+s+'" alt="">';}).join('')+'</span>';}
 function num(v){return String(v).replace(/[\d.]+/g,function(x){return x.split('').map(function(c){return '<span class=font-semibold>'+c+'</span>';}).join('');});}
-function spark(vals,up){var mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),n=vals.length,p=vals.map(function(v,i){return [i/(n-1)*64,1.5+(1-(v-mn)/(mx-mn||1))*30];}),id='ttExG'+(gid++);
+function spark(vals,up){if(D&&D.real)return '';var mn=Math.min.apply(0,vals),mx=Math.max.apply(0,vals),n=vals.length,p=vals.map(function(v,i){return [i/(n-1)*64,1.5+(1-(v-mn)/(mx-mn||1))*30];}),id='ttExG'+(gid++);
   var dd='M '+p[0][0].toFixed(2)+' '+p[0][1].toFixed(2);for(var i=1;i<n;i++){var a=p[i-1],b=p[i],dx=(b[0]-a[0])/3;dd+=' C '+(a[0]+dx).toFixed(2)+' '+a[1].toFixed(2)+', '+(b[0]-dx).toFixed(2)+' '+b[1].toFixed(2)+', '+b[0].toFixed(2)+' '+b[1].toFixed(2);}
   var c=up?'text-success':'text-destructive';
   return '<span data-metric-curve=true class="flex justify-end min-w-0 flex-1" style=min-width:64px><span class="relative block rounded-sm" style=width:100%;max-width:160px;height:56px><svg class="shrink-0 overflow-visible '+c+'" width=100% height=56 fill=none aria-hidden=true>'+
     '<svg width=100% height=56 viewBox="0 0 64 56" preserveAspectRatio=none overflow=visible><defs><linearGradient id='+id+' x1=0 y1=0 x2=0 y2=1><stop offset=0% stop-color=currentColor stop-opacity=0.12></stop><stop offset=100% stop-color=currentColor stop-opacity=0></stop></linearGradient></defs>'+
     '<g><path d="'+dd+' L 64 56 L 0 56 Z" fill="url(#'+id+')"></path><path d="'+dd+'" class=stroke-current stroke-width=1.5 stroke-linecap=round stroke-linejoin=round vector-effect=non-scaling-stroke fill=none></path></g></svg></svg></span></span>';}
-function series(s,up,n){var r=seed(s),a=[],v=50;for(var i=0;i<(n||6);i++){r=(r*1103515245+12345)>>>0;v+=(up?4:-4)+((r%1000)/1000-.5)*14;a.push(v);}return a;}
+function series(s,up,n){if(D&&D.real)return [];var r=seed(s),a=[],v=50;for(var i=0;i<(n||6);i++){r=(r*1103515245+12345)>>>0;v+=(up?4:-4)+((r%1000)/1000-.5)*14;a.push(v);}return a;}
 function metric(val,sub,curve,live){return '<div data-slot=cell-metric data-curve='+(curve?'beside':'none')+' class="'+(curve?'@container flex w-full min-w-0 items-center gap-2 [&>div:first-child]:min-w-14':'[contain:inline-size] flex w-full min-w-0 items-center gap-3')+'">'+
   '<div class="flex flex-col gap-1.5 min-w-(--cell-value-floor) flex-none" style=--cell-value-floor:'+(curve?'84px':'84px')+'><span class="flex w-full min-w-0 items-center gap-1.5">'+
   (live!=null?'<span class="flex shrink-0 items-center text-muted-foreground"><span data-slot=status-dot data-status='+(live?'live':'idle')+' class="size-1.5 shrink-0 rounded-full '+(live?'live-dot bg-status-dot':'tt-ex-idle')+'"></span></span>':'')+
@@ -72,35 +72,35 @@ function metric(val,sub,curve,live){return '<div data-slot=cell-metric data-curv
   '<span class="flex min-w-0 items-center gap-1.5 truncate text-micro text-muted-foreground">'+sub+'</span></div>'+(curve||'')+'</div>';}
 function txt(t,mu){return '<div class="tt-ex-tx'+(mu?' mu':'')+'">'+t+'</div>';}
 function ago(s){return '<span class=leading-3>'+s+'</span>';}
-function srcLogo(k){return k==='medium'?'/models/medium.png':'/brands/'+k+'.png';}
+function srcLogo(k){return k.indexOf('.')>=0?'/api/logo?domain='+encodeURIComponent(k):k==='medium'?'/models/medium.png':'/brands/'+k+'.png';}
 function srcTiles(list){return list.slice(0,3).map(function(s){return [lt(srcLogo(s[0])),s[1]];});}
 function srcsFor(ps){var seen={},out=[];ps.forEach(function(p){p.srcs.forEach(function(s){if(!seen[s[0]]){seen[s[0]]=1;out.push(s);}});});return out;}
-function trend(v){return (v>=0?'+':'−')+Math.abs(v);}
-var TONE={pos:'Positive',neu:'Neutral',res:'Reserved'},VERD={c:'Cited',r:'Cited with caveat',n:'Not cited'},TV={pos:'c',neu:'c',res:'r'};
+function trend(v){if(v==null)return '—';return (v>=0?'+':'−')+Math.abs(v);}
+var TONE={pos:'Positive',neu:'Neutral',res:'Reserved'},VERD={c:'Cited',r:'Cited with caveat',m:'Mentioned without citation',n:'Not mentioned',f:'Failed',u:'No data yet'},TV={pos:'c',neu:'c',res:'r'};
 
 // ---------- one table per tab: [label, icon, width] columns, then rows ----------
 var TAB_DEFS={
   prompts:function(){return {cols:[['Prompt',I.prompt,320],['Intent',I.tag,156],['Sources cited',I.link,256],['Avg. rank',I.hash,112],['Asks/mo',I.bars,140],['Assistants',I.bot,136],['Last 14 runs',I.act,196]],
     rows:D.prompts.slice().sort(function(a,b){return b.vol-a.vol;}).map(function(p){
-      var m=mf||(p.best?p.best.k:'chatgpt'),vd=mf?p.res[mf].v:p.verdict,src=0;D.models.forEach(function(x){src+=p.res[x.k].src;});
-      var on=D.models.filter(function(x){return p.res[x.k].v!=='n';}),acc=0;
+      var m=mf||(p.best?p.best.k:D.models[0].k),vd=mf?p.res[mf].v:p.verdict,src=D.real?'—':0;if(!D.real)D.models.forEach(function(x){src+=p.res[x.k].src;});
+      var on=D.models.filter(function(x){return (p.res[x.k].v==='c'||p.res[x.k].v==='r');}),acc=0;
       return {id:p.id,m:m,p:p,key:p.id,text:p.t+' '+D.intent[p.intent]+' '+p.lead.n,cells:[
-        entity(media(ap(m,vd),'landscape','h-11 w-20',p.mk[0]),p.t,D.intent[p.intent]+' prompt · '+(mf?mName(mf)+': ':'')+VERD[vd],'~'+k1(p.vol)+' asks / mo',p.id),
-        chips(chip(D.intent[p.intent],I.tag),chip(p.lead.n,null,'/brands/'+p.lead.k+'.png'),p.rivals.length-1,p.rivals.slice(1).map(function(c){return c.n;}).join(', ')),
+        entity(media(ap(m,vd),'landscape','h-11 w-20',p.mk[0]),p.t,D.intent[p.intent]+' prompt · '+(mf?mName(mf)+': ':'')+VERD[vd],(p.vol==null?'—': '~'+k1(p.vol))+' asks / mo',p.id),
+        chips(chip(D.intent[p.intent],I.tag),p.rivals.length?chip(p.lead.n,null,p.lead.logo||'/brands/'+p.lead.k+'.png'):'—',p.rivals.length-1,p.rivals.slice(1).map(function(c){return c.n;}).join(', ')),
         strip(srcTiles(p.srcs),src,'Sources read'),
         metric(p.rank?'#'+num(p.rank):'—',ago(p.best?'Best on '+p.best.n:'Not in answers')),
         metric(num(k1(p.vol)),pile(p.mk.map(function(f){return '/flags/'+f+'.png';})),spark(series(p.id,p.verdict!=='n'),p.verdict!=='n'),null),
-        metric(num(p.cited)+'<span class=text-muted-foreground>/'+D.models.length+'</span>',on.length?pile(on.slice(0,3).map(function(x){return mimg(x.k);})):ago('No assistant'),spark(p.hist.map(function(h){acc+=h==='c'?1:h==='r'?.6:0;return acc;}),runs>=7),p.cited>0),
-        runs(p.hist)]};})};},
+        metric(num(p.cited)+'<span class=text-muted-foreground>/'+(D.real?p.sampled:D.models.length)+'</span>',on.length?pile(on.slice(0,3).map(function(x){return mimg(x.k);})):ago('No assistant'),spark(p.hist.map(function(h){acc+=h==='c'?1:h==='r'?.6:0;return acc;}),runs>=7),p.cited>0),
+        runs(p.hist,p.history)]};})};},
   verbatim:function(){return {cols:[['Assistant',I.bot,248],['Tone',I.smile,156],['What it says, word for word',I.quote,516],['Prompt',I.prompt,256],['Sources',I.link,116]],
     rows:D.quotes.map(function(q,i){var r=q.p.res[q.m];return {id:q.p.id,m:q.m,ms:[q.m],key:'q'+i,text:q.t+' '+mName(q.m)+' '+q.p.t,cells:[
       entity(media(ap(q.m,TV[q.tone]),'landscape','h-11 w-20',q.p.mk[0]),mName(q.m),'Seen '+q.ago+' ago',D.intent[q.p.intent]+' prompt','q'+i),
       chips(chip(TONE[q.tone],'<span class="tt-ex-td" data-t="'+q.tone+'"></span>'),chip(VERD[r.v],I.crown)),
-      txt('“'+hl(q.t)+'”'),txt(esc(q.p.t),1),metric(num(r.src),ago('pages read'))]};})};},
+      txt('“'+hl(q.t)+'”'),txt(esc(q.p.t),1),metric(r.src==null?'—':num(r.src),ago('pages read'))]};})};},
   sentiment:function(){return {cols:[['Assistant',I.bot,248],['Words it uses about you',I.quote,256],['Positive',I.smile,152],['Neutral',I.bars,112],['Reserved',I.bars,112],['Its main reservation',I.bulb,412]],
     rows:D.sentiment.map(function(s){return {key:'s'+s.m,m:s.m,ms:[s.m],text:mName(s.m)+' '+s.words.join(' ')+' '+s.warn,cells:[
       entity(media(ap(s.m,'c'),'landscape','h-11 w-20'),mName(s.m),'Last 30 days',trend(s.chg)+' pts positive','s'+s.m),
-      chips(chip(s.words[0],I.tag),chip(s.words[1],I.tag),s.words.length-2,s.words.slice(2).join(', ')),
+      s.words.length?chips(chip(s.words[0],I.tag),chip(s.words[1],I.tag),Math.max(0,s.words.length-2),s.words.slice(2).join(', ')):'—',
       metric(num(s.pos)+'%',ago(trend(s.chg)+' pts'),spark(series('s'+s.m,s.chg>=0),s.chg>=0)),metric(num(s.neu)+'%',ago('of answers')),metric(num(s.res)+'%',ago('of answers')),txt(esc(s.warn),1)]};})};},
   traits:function(){return {cols:[['How AI sees you',I.scale,248],['Agreed by',I.bot,256],['Share of answers',I.bars,152],['How they put it',I.quote,336],['What to do next',I.bulb,300]],
     rows:D.traits.map(function(t,i){var s=t.k==='s';return {key:'t'+i,ms:t.ms,text:t.t+' '+t.q+' '+t.fix,cells:[
@@ -108,14 +108,14 @@ var TAB_DEFS={
       strip(t.ms.slice(0,3).map(function(k){return [lt(mimg(k)),mName(k)];}),t.ms.length,'Assistants'),
       metric(num(t.f)+'%',ago('of answers'),spark(series('t'+i,s),s)),txt('“'+hl(t.q)+'”'),txt(esc(t.fix),1)]};})};},
   rivals:function(){var n=D.prompts.length,mr=D.sum.rank;return {cols:[['Competitor',I.users,248],['Strongest on',I.bot,156],['Sources behind them',I.link,256],['Avg. rank',I.hash,112],['Beats you on',I.crown,152],['Gap, 30 days',I.act,152],['What AI repeats',I.quote,216]],
-    rows:D.rivals.map(function(r){var ps=D.prompts.filter(function(p){return p.lead===r.c;}),ss=srcsFor(ps.length?ps:D.prompts.slice(0,2));
+    rows:D.rivals.map(function(r){var ps=D.prompts.filter(function(p){return p.rivals.some(function(c){return c.k===r.c.k;});}),ss=srcsFor(ps.length?ps:D.prompts.slice(0,2));
       return {id:ps[0]&&ps[0].id,key:'c'+r.c.k,text:r.c.n+' '+r.c.r,cells:[
-      entity(media(lt('/brands/'+r.c.k+'.png'),'landscape','h-11 w-20 tt-ex-wl'),r.c.n,r.c.k+'.com','Named first on '+ps.length+' prompts','c'+r.c.k),
-      chips(chip(mName(r.top),null,mimg(r.top)),chip(r.rank<mr?'Ranks above you':'Ranks below you',I.hash)),
+      entity(media(lt(r.c.logo||'/brands/'+r.c.k+'.png'),'landscape','h-11 w-20 tt-ex-wl'),r.c.n,r.c.k,(D.real?'Observed on ':'Named first on ')+ps.length+' prompts','c'+r.c.k),
+      chips(chip(mName(r.top),null,mimg(r.top)),r.rank==null?'—':chip(r.rank<mr?'Ranks above you':'Ranks below you',I.hash)),
       strip(srcTiles(ss),ss.length,'Sources'),
-      metric('#'+num(r.rank),ago('You #'+mr)),
+      metric(r.rank==null?'—':'#'+num(r.rank),ago(mr==null?'No ranked data':'You #'+mr)),
       metric(num(r.wins),ago('of '+n+' prompts'),spark(series('w'+r.c.k,r.wins>n/2),r.wins<=n/2)),
-      metric(num(trend(r.gap))+' pts',ago(r.gap>0?'Ahead of you':'Behind you'),spark(series('g'+r.c.k,r.gap>0),r.gap<=0)),
+      metric(r.gap==null?'—':num(trend(r.gap))+' pts',ago(r.gap==null?'No earlier data':r.gap>0?'Ahead of you':'Behind you'),spark(series('g'+r.c.k,r.gap>0),r.gap<=0)),
       txt('“'+esc(r.c.r)+'”',1)]};})};},
   markets:function(){return {cols:[['Market',I.globe,248],['Leader there',I.crown,156],['Sources there',I.link,256],['Rank',I.hash,112],['Mentioned in',I.bars,152],['Top assistant',I.bot,152],['Last 14 runs',I.act,216]],
     rows:D.markets.map(function(m){var ps=D.prompts.filter(function(p){return p.mk.indexOf(m.f)>=0;}),ss=srcsFor(ps),tm=ps.slice(0,3);
@@ -129,7 +129,7 @@ var TAB_DEFS={
       runs(mix(ps))]};})};}};
 // the last 14 daily runs, one bar per day: cited, cited with a caveat, or left out
 function mix(ps){var o=[];for(var i=0;i<14;i++){var c=0,r=0;ps.forEach(function(p){if(p.hist[i]==='c')c++;else if(p.hist[i]==='r')r++;});o.push(c>=ps.length/2?'c':c+r>=ps.length/2?'r':'n');}return o;}
-function runs(h){var n=h.filter(function(x){return x!=='n';}).length,t=new Date();
+function runs(h,history){if(D&&D.real){var total=h.filter(function(v){return ['c','r','m','n'].indexOf(v)>=0;}).length,cited=h.filter(function(v){return v==='c'||v==='r';}).length;return '<div class=tt-ex-runs><span class=tt-ex-rb>'+Array(14-h.length).fill('<i data-v=u title="No data yet"></i>').join('')+h.map(function(v,i){return '<i data-v="'+(v==='m'?'n':v)+'" title="'+esc((history&&history[i]?history[i].at+' · ':'')+VERD[v])+'"></i>';}).join('')+'</span><span class=tt-ex-rc><b>'+cited+'/'+total+'</b> runs cited</span></div>';}var n=h.filter(function(x){return x!=='n';}).length,t=new Date();
   return '<div class=tt-ex-runs><span class=tt-ex-rb>'+h.map(function(v,i){var dt=new Date(t.getFullYear(),t.getMonth(),t.getDate()-13+i);
     return '<i data-v='+v+' style="--i:'+i+'" title="'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' · '+VERD[v]+'"></i>';}).join('')+'</span>'+
     '<span class=tt-ex-rc><b>'+n+'/14</b> runs cited · 14d</span></div>';}
@@ -143,7 +143,7 @@ function w(c){return 'width:'+c+'px;min-width:'+c+'px;max-width:'+c+'px';}
 function render(){gid=0;root.toggleAttribute('data-hid',showHidden);var t=TAB_DEFS[cur](),q=query.toLowerCase();
   var hidN=t.rows.filter(function(r){return hidden[cur+':'+r.key];}).length;
   var rows=t.rows.filter(function(r){var h=!!hidden[cur+':'+r.key];if(showHidden?!h:h)return false;
-    if(mf&&r.ms&&r.ms.indexOf(mf)<0)return false;
+    if(mf&&r.ms&&r.ms.indexOf(mf)<0)return false;if(mf&&r.p&&['u'].indexOf(r.p.res[mf].v)>=0)return false;
     if(!q)return true;return r.p&&window.ttExSearch?!!ttExSearch.match(D,r.p,mf,q,fields):r.text.toLowerCase().indexOf(q)>=0;});
   if(!rows.length){root.innerHTML=emptyState(q||mf,hidN);syncHidden();return;}
   // phones and tablets: prompts as cards, one or two per row
@@ -161,6 +161,7 @@ function render(){gid=0;root.toggleAttribute('data-hid',showHidden);var t=TAB_DE
 function emptyState(q,hidN){var t,s,b='';
   if(showHidden&&!q){t='Nothing hidden';s='Rows you hide stay here, so you can bring them back at any time.';b='<button type=button class=tt-ex-go data-x=back>Back to all '+tabName()[4]+'</button>';}
   else if(q||mf){t=query?'No results for “'+esc(query)+'”'+(mf?' in '+esc(mName(mf)):''):'Nothing from '+esc(mName(mf))+' here';s='Try another word, another assistant, or another tab.';b='<button type=button class=tt-ex-go data-x=clear>Clear search</button>';}
+  else if(!hidN){t='No verified data yet';s='';}
   else{t='Everything here is hidden';s=hidN+' hidden '+tabName()[4]+'. Open Hidden to bring them back.';b='<button type=button class=tt-ex-go data-x=hidden>Show hidden</button>';}
   return '<div class="rounded-xl border border-border tt-ex-empty"><span class=tt-ex-ei>'+(q?I.search:I.eyeOff)+'</span><b>'+t+'</b><p>'+s+'</p>'+b+'</div>';}
 function hiddenCount(){var n=0;for(var k in hidden)if(hidden[k]&&k.indexOf(cur+':')===0)n++;return n;}
@@ -241,5 +242,6 @@ var last=brand();
 function visible(){return V.style.display!=='none'&&V.offsetParent!==null;}
 function check(){if(!visible()){if(window.ttExReplay)ttExReplay.close(true);return;}if(!shown||brand()!==last){shown=true;last=brand();reveal();}}
 new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['style','class','hidden']});
+d.addEventListener('tt-home-metrics',function(){if(window.ttExReplay)ttExReplay.close(true);D=ttExData(brand());last=brand();if(shown){ready=true;render();}});
 root.innerHTML=skeleton();check();addEventListener('load',check);
 })();

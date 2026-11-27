@@ -28,7 +28,7 @@ function rail(D,p){var X=W().derive(D,p);
     '<div class=tt-pd-ng><p class=tt-pd-gl>Explorer</p>'+SECT().map(function(s){var c=s[0]==='sources'?p.srcs.length:s[0]==='rivals'?p.rivals.length:s[0]==='markets'?p.mk.length:null;return nav(s[0],s[1],s[2],c);}).join('')+'</div>'+
     // the assistants fold away under one chevron, closed by default, so the rail stays short
     '<div class="tt-pd-ng tt-pd-ag"><button type=button class="tt-pd-gl tt-pd-gt" data-pd=grp aria-expanded=false><span>Assistants</span><em>'+X.N+'</em>'+CHEV+'</button><div class=tt-pd-gc><div>'+D.models.map(function(m){var r=p.res[m.k];
-      return nav('answer',m.n,'<img src="/models/'+m.k+'.png" data-m="'+m.k+'" alt="">',r.v==='n'?'Not cited':'<i class="live-dot bg-status-dot"></i><b>#'+r.pos+'</b>',' data-k="'+m.k+'"');}).join('')+'</div></div></div>'+
+      return nav('answer',m.n,'<img src="/models/'+m.k+'.png" data-m="'+m.k+'" alt="">',W().vlab(r),' data-k="'+m.k+'"');}).join('')+'</div></div></div>'+
     '<div class=tt-pd-ng><span class=tt-pd-hr></span>'+nav('ai','Ask UseWok AI',I.spark)+'</div></nav>';}
 // the Explorer tabs, each one seen from this prompt
 function SECT(){var M=window.ttPdMore.icons;return [['verbatim','Verbatim',M.quote],['sentiment','Sentiment',M.smile],['traits','Strengths',M.scale],['sources','Sources',W().icons.link],['rivals','Competitors',W().icons.users],['markets','Markets',M.globe]];}
@@ -42,7 +42,7 @@ function header(D,p){var X=W().derive(D,p),on=saved()[p.id],b=p.best;
   return '<div class=tt-pd__id><span class=tt-pd-av><img src="'+(b?'/models/'+b.k+'.png':logo())+'" alt=""'+(b?' data-m="'+b.k+'"':'')+'></span>'+
     '<div class=tt-pd-idt><div class=tt-pd-idt__r><h1 title="'+esc(p.t)+'">'+esc(p.t)+'</h1><span class=tt-pd-bd>'+esc(D.intent[p.intent])+'</span></div>'+
     '<div class=tt-pd-facts><span class=tt-pd-fl>'+p.mk.map(function(f){return '<img src="/flags/'+f+'.png" alt="">';}).join('')+'</span><span>'+p.mk.map(function(f){return f.toUpperCase();}).join(', ')+'</span><i>·</i>'+
-      '<span><b>~'+W().k1(p.vol)+'</b> asks / mo</span><i>·</i><span><b>'+p.cited+'</b>/'+X.N+' assistants cite you</span>'+(p.rank?'<i class=tt-pd-wd>·</i><span class=tt-pd-wd>Avg. rank <b>#'+p.rank+'</b></span>':'')+'</div></div>'+
+      '<span><b>'+(p.vol==null?'—':'~'+W().k1(p.vol))+'</b> asks / mo</span><i>·</i><span><b>'+p.cited+'</b>/'+X.N+' assistants cite you</span>'+(p.rank?'<i class=tt-pd-wd>·</i><span class=tt-pd-wd>Avg. rank <b>#'+p.rank+'</b></span>':'')+'</div></div>'+
     '<div class=tt-pd-act><button type=button class=tt-pd-btn data-pd=copy aria-label="Copy prompt" title="Copy prompt">'+I.copy+'</button>'+
       '<button type=button class=tt-pd-btn data-pd=save aria-pressed='+(on?'true':'false')+'>'+(on?I.markOn:I.mark)+'<span>'+(on?'Saved':'Save')+'</span></button>'+
       '<span class=tt-pd-ctl><button type=button class=tt-pd-ic data-pd=close aria-label=Close>'+I.x+'</button></span></div></div>';}
@@ -68,7 +68,7 @@ function answer(B){var D=st.D,p=st.p,mk=st.mk,r=p.res[mk];
     return '<button type=button role=radio data-ans="'+m.k+'" aria-checked='+(m.k===mk)+'>'+W().mlogo(m.k,x.v==='n')+'<span>'+esc(m.n)+'</span></button>';}).join('')+'</div>'+
     '<span class=tt-pd-v data-v='+r.v+'>'+W().vlab(r)+'</span></div><div class=tt-pd-chat></div><div class=tt-pd-ans__meta></div></main>';
   ttPdAnswer.play(q('.tt-pd-chat',B),D,p,mk,function(){var m=q('.tt-pd-ans__meta',B);if(!m)return;
-    m.innerHTML='<span>Sources in this answer</span>'+p.srcs.slice(0,4).map(function(s){return '<span class=tt-pd-pill><span class=tt-pd-lg><img src="'+(s[0]==='medium'?'/models/medium.png':'/brands/'+s[0]+'.png')+'" alt=""></span><span>'+esc(s[1])+'</span></span>';}).join('');m.setAttribute('data-on','');});}
+    m.innerHTML='<span>Sources in this answer</span>'+(D.real?r.sources.map(function(s){return [s.domain,s.domain,s.url];}):p.srcs).slice(0,4).map(function(s){return '<a class=tt-pd-pill target=_blank rel=noopener href="'+esc(s[2]||'https://'+s[1])+'"><span class=tt-pd-lg><img src="'+(D.real?'/api/logo?domain='+encodeURIComponent(s[0]):s[0]==='medium'?'/models/medium.png':'/brands/'+s[0]+'.png')+'" alt=""></span><span>'+esc(s[1])+'</span></a>';}).join('');m.setAttribute('data-on','');});}
 
 // charts, at the container's real size
 var CH={vis:[['mention',function(v){return Math.round(v)+'%';},'var(--pd-c1)'],['asks',function(v){return W().k1(v);},'var(--pd-c2)'],['pages',function(v){return String(Math.round(v));},'var(--pd-c3)']],
@@ -80,7 +80,7 @@ function draw(){if(!box||st.v!=='overview')return;var X=W().derive(st.D,st.p),C=
     function cut(a){return a.slice(o);}
     if(c==='vis')C.line(el,{vals:cut(X[s[0]]),labels:cut(X.mon),fmt:s[1],color:s[2],tipLab:function(j){return X.monL[j+o];},aria:'AI visibility'});
     else if(s[0]==='cite')C.bars(el,{vals:cut(X.cite),kinds:cut(st.p.hist),labels:cut(X.days),max:Math.ceil(X.N/4)*4,fmt:function(v){return String(Math.round(v));},aria:'Daily runs',
-      tipLab:function(j){return X.daysL[j+o];},kindLab:function(j){var h=st.p.hist[j+o];return h==='n'?'Not cited':X.cite[j+o]+' of '+X.N+' assistants'+(h==='r'?' · caveat':'');}});
+      tipLab:function(j){return X.daysL[j+o];},kindLab:function(j){var h=st.p.hist[j+o];return X.cite[j+o]==null?'No data yet':st.D.real?X.cite[j+o]+' recorded citations':h==='n'?'Not cited':X.cite[j+o]+' of '+X.N+' assistants'+(h==='r'?' · caveat':'');}});
     else C.line(el,{vals:cut(X[s[0]]),labels:cut(X.days),fmt:s[1],color:s[2],tipLab:function(j){return X.daysL[j+o];},aria:'Daily runs'});});}
 // a new period for a card: its pill, its figures and its chart follow
 function period(c,n){var ch=q('[data-chart='+c+']');if(!ch)return;var cd=ch.closest('.tt-pd-card'),lb=cd&&cd.querySelector('.tt-pd-rng>span');if(lb)lb.textContent=ttPdRange.label(c);

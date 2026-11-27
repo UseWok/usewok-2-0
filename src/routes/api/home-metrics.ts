@@ -4,8 +4,7 @@ import { buildHomeMetrics } from '@/lib/server/home-metrics.server';
 import { buildHomeInsights } from '@/lib/server/home-insights.server';
 import { activePack } from '@/lib/server/credits.server';
 import { domainOf, latestRun } from '@/lib/server/scan.server';
-import { PACK_COMPETITORS } from '@/lib/entitlements';
-import type { SampledAnswer } from '@/lib/workspace-metrics';
+import { buildExplorer, sampledAnswers, trackedCompetitors, type StoredObservation } from '@/lib/server/scan-analytics';
 
 const STATUS: Record<string, string> = {
   missing: 'empty', queued: 'scanning', running: 'scanning', failed: 'failed', completed: 'ready',
@@ -25,38 +24,29 @@ export const Route = createFileRoute('/api/home-metrics')({
         const pack = await activePack(c.admin, c.user.id);
         const run = await latestRun(c.admin, workspaceId);
         const brandId = domainOf(run?.url ?? '');
-        const { data: rows } = await c.admin.from('scan_observations')
-          .select('*').eq('workspace_id', workspaceId).order('created_at', { ascending: true });
-
-        const observations: SampledAnswer[] = (rows ?? []).map((r: any) => ({
-          id: String(r.id),
-          workspaceId: String(r.workspace_id),
-          modelId: String(r.model ?? 'unknown'),
-          prompt: String(r.prompt ?? ''),
-          observedAt: String(r.created_at),
-          status: r.status === 'ok' ? 'completed' : 'failed',
-          mentions: [...(r.mentions_brand === true && brandId ? [brandId] : []), ...(r.competitor_domain && r.competitor_domain !== brandId ? [String(r.competitor_domain)] : [])],
-          positions: { [brandId]: typeof r.position === 'number' ? r.position : null },
-          sentiment: {
-            [brandId]: typeof r.sentiment === 'number' && r.sentiment_evidence
-              ? { score: r.sentiment, evidence: String(r.sentiment_evidence) }
-              : null,
-          },
-          citations: Array.isArray(r.citations)
-            ? r.citations.map((x: any) => ({ url: String(x?.url ?? ''), verified: x?.verified === true }))
-            : [],
-        }));
-
-        const tracked = [...new Set((rows ?? []).map((r: any) => r.competitor_domain).filter(Boolean))]
-          .filter((d: any) => d !== brandId)
-          .slice(0, PACK_COMPETITORS[pack]) as string[];
+        const rows: StoredObservation[] = [];
+        // Explicit pagination avoids the Data API's silent 1,000-row truncation.
+        for (let offset = 0; offset < 5000; offset += 500) {
+          const { data, error } = await c.admin.from('scan_observations')
+            .select('id,workspace_id,run_id,model,prompt,created_at,status,response_text,mentions_brand,position,sentiment,sentiment_evidence,competitor_domain,citations')
+            .eq('workspace_id', workspaceId)
+            .order('created_at', { ascending: false }).order('id').range(offset, offset + 499);
+          if (error) return Response.json({ error: 'analytics_unavailable' }, { status: 503, headers: PRIVATE_HEADERS });
+          rows.push(...(data ?? []) as StoredObservation[]);
+          if ((data?.length ?? 0) < 500) break;
+        }
+        rows.reverse();
+        const observations = sampledAnswers(rows, workspaceId, brandId);
+        const tracked = trackedCompetitors(rows, brandId, pack);
+        const answers = access.answers as Record<string, unknown>;
+        const brandName = typeof answers['brand'] === 'string' ? answers['brand'] : brandId;
 
         const metrics = buildHomeMetrics(observations, {
           workspaceId, brandId, brandDomain: brandId,
-          brandName: String(c.profile.display_name ?? ''),
+          brandName,
           competitorIds: tracked, pack, status: STATUS[run?.status ?? 'missing'] ?? 'empty',
         });
-        return Response.json({ ...metrics, insights: buildHomeInsights(rows ?? [], brandId) }, { headers: PRIVATE_HEADERS });
+        return Response.json({ ...metrics, truncated: rows.length === 5000, insights: buildHomeInsights(rows, brandId), explorer: buildExplorer(rows, workspaceId, brandName, brandId, pack) }, { headers: PRIVATE_HEADERS });
       },
     },
   },

@@ -24,10 +24,10 @@ function donut(parts,mid,sub){var R=56,C=2*Math.PI*R,o=0,g=1.2;
 // rows whose background fills to their share, like "Targeting Mix"
 function fills(rows){return '<div class=tt-mx-fl>'+rows.map(function(r,i){return '<div class=tt-mx-f style="--i:'+i+'"><span class=tt-mx-f__b style="width:'+r[2]+'%;background:'+(r[4]||'var(--muted)')+'"></span>'+(r[0]||'')+'<span class=tt-mx-f__t>'+r[1]+'</span><span class=tt-mx-f__v>'+r[3]+'</span></div>';}).join('')+'</div>';}
 var C1='var(--pd-c1)',CN='color-mix(in oklch,var(--pd-c1) 32%,var(--muted))',CR='#e5a23a';
-function sign(v){return (v>=0?'+':'−')+Math.abs(v);}
+function sign(v){if(v==null)return '—';return (v>=0?'+':'−')+Math.abs(v);}
 
 // ---------- Verbatim: what each assistant says about you for this exact prompt ----------
-function verbatim(D,p){var cnt=0,me=0;
+function verbatim(D,p){if(D.real){var quotes=D.quotes.filter(function(q){return q.p.id===p.id;});return card('tt-pd-wide',head(I.quote,'What AI says, word for word',quotes.length+' verified quotes')+'<ol class=tt-mx-qg>'+quotes.map(function(q,i){return '<li class=tt-mx-q style="--i:'+i+'" data-k="'+q.m+'" tabindex=0 role=button><div class=tt-mx-q__h>'+V().mlogo(q.m)+'<b>'+esc(mName(D,q.m))+'</b><span>'+esc(q.at)+'</span></div><blockquote>'+hl(D,q.t)+'</blockquote></li>';}).join('')+'</ol>');}var cnt=0,me=0;
   var cards=D.models.map(function(m,i){var r=p.res[m.k],A=D.answer(p,m.k),mine=A.list.filter(function(x){return x.n===D.brand;})[0],f=A.list[0];if(mine)me++;if(r.v!=='n')cnt++;
     var t=mine?D.brand+', '+mine.d+'.':f.n+', '+f.d+'.';
     return '<li class=tt-mx-q style="--i:'+i+'" data-v='+r.v+' data-k="'+m.k+'" tabindex=0 role=button aria-label="Read '+esc(m.n)+'’s answer"><div class=tt-mx-q__h>'+V().mlogo(m.k)+'<b>'+esc(m.n)+'</b><span class=tt-pd-v data-v='+r.v+'>'+V().vlab(r)+'</span></div>'+
@@ -38,7 +38,7 @@ function verbatim(D,p){var cnt=0,me=0;
     (qs.length?card('tt-pd-wide',head(I.quote,'Seen recently',qs.length+' quotes')+'<ol class=tt-mx-tl>'+qs.map(function(q,i){return '<li style="--i:'+i+'"><span class=tt-mx-tl__d>'+V().mlogo(q.m)+'</span><div><div class=tt-mx-tl__h><b>'+esc(mName(D,q.m))+'</b><span class=tt-mx-tone data-t='+q.tone+'>'+({pos:'Positive',neu:'Neutral',res:'Reserved'})[q.tone]+'</span><em>'+esc(q.ago)+' ago</em></div><blockquote>'+hl(D,q.t)+'</blockquote></div></li>';}).join('')+'</ol>'):'');}
 
 // ---------- Sentiment: how warm each assistant is about you ----------
-function sentiment(D){var L=D.sentiment,n=L.length,av=function(k){return Math.round(L.reduce(function(a,s){return a+s[k];},0)/n);},pos=av('pos'),neu=av('neu'),res=Math.max(0,100-pos-neu),chg=Math.round(L.reduce(function(a,s){return a+s.chg;},0)/n);
+function sentiment(D,p){if(D.real){var L=D.models.map(function(m){var obs=(p.observations||[]).filter(function(r){return r.model===p.res[m.k].model&&r.status==='ok'&&r.mentions_brand===true&&r.sentiment_evidence&&typeof r.sentiment==='number';});if(!obs.length)return null;function pct(fn){return Math.round(obs.filter(function(r){return fn(r.sentiment);}).length/obs.length*100);}var reserved=obs.find(function(r){return r.sentiment<60;});return {m:m.k,pos:pct(function(n){return n>=60;}),neu:pct(function(n){return n>=40&&n<60;}),res:pct(function(n){return n<40;}),words:[],warn:reserved?reserved.sentiment_evidence:'',chg:null};}).filter(Boolean);if(!L.length)return card('tt-pd-wide',head(I.smile,'Each assistant, in detail','No verified data yet'));D=Object.assign({},D,{sentiment:L});}var L=D.sentiment,n=L.length,av=function(k){return Math.round(L.reduce(function(a,s){return a+s[k];},0)/n);},pos=av('pos'),neu=av('neu'),res=Math.max(0,100-pos-neu),chg=D.real?null:Math.round(L.reduce(function(a,s){return a+s.chg;},0)/n);
   var best=L.slice().sort(function(a,b){return b.pos-a.pos;})[0],low=L.slice().sort(function(a,b){return a.pos-b.pos;})[0];
   var words={};L.forEach(function(s){s.words.forEach(function(w,i){words[w]=(words[w]||0)+(s.words.length-i);});});
   var W=Object.keys(words).sort(function(a,b){return words[b]-words[a];}).slice(0,14),wm=words[W[0]]||1;
@@ -56,7 +56,7 @@ function sentiment(D){var L=D.sentiment,n=L.length,av=function(k){return Math.ro
       card('',head(I.bulb,'Where to win warmth back',esc(mName(D,low.m)))+fills(L.slice().sort(function(a,b){return b.res-a.res;}).slice(0,4).map(function(s){return [V().mlogo(s.m),esc(s.warn),Math.max(6,s.res*2),s.res+'% reserved','color-mix(in oklch,'+CR+' 16%,transparent)'];})))+'</div>';}
 
 // ---------- Strengths: what assistants agree you do well, and where they hesitate ----------
-function traits(D){var S=D.traits.filter(function(x){return x.k==='s';}),Wk=D.traits.filter(function(x){return x.k==='w';});
+function traits(D){if(D.real)return card('tt-pd-wide',head(I.scale,'How AI weighs you','No verified data yet'));var S=D.traits.filter(function(x){return x.k==='s';}),Wk=D.traits.filter(function(x){return x.k==='w';});
   var avg=function(a){return a.length?Math.round(a.reduce(function(s,x){return s+x.f;},0)/a.length):0;},net=avg(S)-avg(Wk);
   var mx=Math.max.apply(0,D.traits.map(function(x){return x.f;}))||1;
   var bal='<div class=tt-mx-bl><div class=tt-mx-bl__h><span>Weaknesses</span><span>Strengths</span></div>'+

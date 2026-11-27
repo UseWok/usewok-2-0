@@ -11,8 +11,10 @@ export function buildHomeMetrics(
   input: { workspaceId: string; brandId: string; brandName: string; brandDomain: string; competitorIds: string[]; pack: Pack; status: string; now?: Date },
 ) {
   const now = input.now ?? new Date();
+  const midnight = Date.parse(now.toISOString().slice(0, 10) + 'T00:00:00Z');
   const to = now.toISOString();
-  const from = new Date(now.getTime() - 29 * DAY).toISOString();
+  const from = new Date(midnight - 29 * DAY).toISOString();
+  rows = [...new Map(rows.filter((r) => r.workspaceId === input.workspaceId && Date.parse(r.observedAt) <= now.getTime()).map((r) => [r.id, r])).values()];
   const filter = {
     workspaceId: input.workspaceId, brandId: input.brandId, trackedBrandIds: input.competitorIds,
     brandDomain: input.brandDomain, from, to,
@@ -20,8 +22,8 @@ export function buildHomeMetrics(
   const current = aggregateWorkspaceMetrics(rows, filter);
   const previous = aggregateWorkspaceMetrics(rows, {
     ...filter,
-    from: new Date(now.getTime() - 59 * DAY).toISOString(),
-    to: new Date(now.getTime() - 30 * DAY).toISOString(),
+    from: new Date(midnight - 59 * DAY).toISOString(),
+    to: new Date(midnight - 29 * DAY - 1).toISOString(),
   });
 
   const daily: { date: string; mentions: number | null; available: boolean }[] = [];
@@ -57,12 +59,12 @@ export function buildHomeMetrics(
   const competitors = [
     { name: input.brandName || input.brandDomain, domain: input.brandDomain, you: true,
       shareOfVoice: share === null ? null : Number(share.toFixed(1)),
-      mentions: current.mentions, avgPosition: current.averagePosition === null ? null : Number(current.averagePosition.toFixed(1)),
+      mentions: current.successfulResponses ? current.mentions : null, avgPosition: current.averagePosition === null ? null : Number(current.averagePosition.toFixed(1)),
       sentiment: current.sentiment === null ? null : Math.round(current.sentiment), trend: null as 'up' | 'down' | null, series: dailyFor(input.brandId) },
     ...current.competitors.map((c) => ({
       name: c.brandId, domain: c.brandId, you: false,
       shareOfVoice: c.shareOfVoice === null ? null : Number(c.shareOfVoice.toFixed(1)),
-      mentions: c.mentions, avgPosition: null as number | null, sentiment: null as number | null, trend: null as 'up' | 'down' | null, series: dailyFor(c.brandId),
+      mentions: current.successfulResponses ? c.mentions : null, avgPosition: null as number | null, sentiment: null as number | null, trend: null as 'up' | 'down' | null, series: dailyFor(c.brandId),
     })),
   ];
 
@@ -70,7 +72,8 @@ export function buildHomeMetrics(
   const visible = [competitors[0], ...competitors.slice(1).filter((c) => !c.you).sort((a, b) => (b.mentions ?? 0) - (a.mentions ?? 0)).slice(0, limit)];
 
   const kpi = (value: number | null, previousValue: number | null, hint: string) => ({
-    value, available: value !== null, previous: previousValue, hint: previousValue === null ? 'No earlier data yet' : hint,
+    value: current.successfulResponses ? value : null, available: current.successfulResponses > 0 && value !== null,
+    previous: previous.successfulResponses ? previousValue : null, hint: !previous.successfulResponses || previousValue === null ? 'No earlier data yet' : hint,
   });
   const pct = (v: number | null) => (v === null ? null : Number(v.toFixed(1)));
 
