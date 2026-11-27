@@ -215,7 +215,7 @@ export type ScanRun = {
 export const SCAN_CACHE_MS = 120 * 3600 * 1000;
 export function reusableRun(run: { status: string; url: string; started_at: string | null; created_at?: string }, url: string, now = Date.now()): boolean {
   const t = Date.parse(run.started_at ?? run.created_at ?? '');
-  return run.status === 'completed' && run.url === url && Number.isFinite(t) && now - t < SCAN_CACHE_MS;
+  return run.status === 'completed' && run.url === url && Number.isFinite(t) && now >= t && now - t < SCAN_CACHE_MS;
 }
 
 export async function latestRun(admin: any, workspaceId: string): Promise<ScanRun | null> {
@@ -231,6 +231,13 @@ export async function ensureScan(admin: any, input: { userId: string; workspaceI
   const url = safeUrl(input.url);
   if (!url) throw new Error('The website address is not valid');
   if (active && reusableRun(active, url.toString())) return active;
+  const cutoff = new Date(Date.now() - SCAN_CACHE_MS).toISOString();
+  const { data: cached, error: cacheError } = await admin.from('scan_runs').select('*')
+    .eq('workspace_id', input.workspaceId).eq('url', url.toString()).eq('status', 'completed')
+    .or(`started_at.gte.${cutoff},and(started_at.is.null,created_at.gte.${cutoff})`)
+    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (cacheError) throw new Error('Unable to check the analysis cache');
+  if (cached && reusableRun(cached, url.toString())) return cached as ScanRun;
   const plan = scanPlan(input.pack);
   const { data, error } = await admin.from('scan_runs').insert({
     user_id: input.userId, workspace_id: input.workspaceId, url: url.toString(),
@@ -273,6 +280,20 @@ async function verifiedCompetitor(candidates: { name: string; domain: string }[]
  */
 export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Promise<ScanRun> {
   if (run.status === 'completed' || run.status === 'failed' || run.status === 'cancelled') return run;
+  // A running batch belongs to another request. Do not spend again while it is in flight.
+  if (run.status === 'running') return run;
+  const { data: claimed, error: claimError } = await admin.from('scan_runs').update({
+    status: 'running', started_at: run.started_at ?? new Date().toISOString(), attempts: run.attempts + 1,
+    updated_at: new Date().toISOString(),
+  }).eq('id', run.id).eq('status', 'queued').eq('attempts', run.attempts).select('*').maybeSingle();
+  if (claimError) throw new Error('Unable to claim the analysis');
+  if (!claimed) {
+    const { data: current, error: readError } = await admin.from('scan_runs').select('*').eq('id', run.id).maybeSingle();
+    if (readError) throw new Error('Unable to read the analysis');
+    return (current as ScanRun) ?? run;
+  }
+  run = claimed as ScanRun;
+  try {
   if (!providerConfigured()) {
     const { data } = await admin.from('scan_runs').update({ status: 'failed', error: 'provider_not_configured', updated_at: new Date().toISOString() })
       .eq('id', run.id).select('*').single();
@@ -290,17 +311,12 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
   const prompts = discoveryPrompts(brand, brandDomain, description, excerpt).slice(0, questions);
   const tasks = prompts.flatMap((prompt) => models.map((model) => ({ prompt, model })));
 
-  const { data: done } = await admin.from('scan_observations').select('prompt, model').eq('run_id', run.id);
+  const { data: done, error: doneError } = await admin.from('scan_observations').select('prompt, model').eq('run_id', run.id);
+  if (doneError) throw new Error('Unable to read completed analysis tasks');
   const already = new Set((done ?? []).map((o: any) => `${o.model}\n${o.prompt}`));
-  let cost = Number(run.cost_usd), status = run.status, error: string | null = null;
+  let cost = Number(run.cost_usd), error: string | null = null;
   const ceiling = Number(run.cost_ceiling_usd);
   let executed = 0;
-
-  const { data: marked } = await admin.from('scan_runs').update({
-    status: 'running', started_at: run.started_at ?? new Date().toISOString(), attempts: run.attempts + 1,
-    updated_at: new Date().toISOString(),
-  }).eq('id', run.id).select('*').single();
-  if (marked) run = marked as ScanRun;
 
   for (const { prompt, model } of tasks) {
     if (already.has(`${model}\n${prompt}`)) continue;
@@ -319,11 +335,18 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
       timeoutMs: 45_000,
     });
     if (!result.ok) {
-      await admin.from('scan_observations').insert({
+      const { error: saveError } = await admin.from('scan_observations').insert({
         run_id: run.id, workspace_id: run.workspace_id, user_id: run.user_id, prompt,
         model, status: 'failed', response_text: null, cost_usd: '0',
       });
+      if (saveError) throw new Error('Unable to save the analysis task');
+      already.add(`${model}\n${prompt}`);
       error = result.error;
+      const { data: ticked, error: tickError } = await admin.from('scan_runs').update({
+        prompts_done: already.size, updated_at: new Date().toISOString(),
+      }).eq('id', run.id).eq('attempts', run.attempts).select('*').single();
+      if (tickError) throw new Error('Unable to save analysis progress');
+      if (ticked) run = ticked as ScanRun;
       continue;
     }
     cost += result.usage.costUsd;
@@ -332,7 +355,7 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
       ? await Promise.all(parsed.citations.slice(0, 5).map((c) => verifyCitation(c, brandDomain)))
       : [];
     const competitor = await verifiedCompetitor(parsed?.otherBrands ?? [], brandDomain);
-    await admin.from('scan_observations').insert({
+    const { error: saveError } = await admin.from('scan_observations').insert({
       run_id: run.id, workspace_id: run.workspace_id, user_id: run.user_id, prompt,
       model, status: 'ok', response_text: result.text.slice(0, 20_000),
       mentions_brand: parsed ? parsed.mentioned : null,
@@ -344,25 +367,43 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
       prompt_tokens: result.usage.promptTokens, completion_tokens: result.usage.completionTokens,
       cost_usd: result.usage.costUsd.toFixed(8),
     });
-    const { data: ticked } = await admin.from('scan_runs').update({
+    if (saveError) throw new Error('Unable to save the analysis response');
+    already.add(`${model}\n${prompt}`);
+    const { data: ticked, error: tickError } = await admin.from('scan_runs').update({
       cost_usd: cost.toFixed(8),
-      prompts_done: Math.min(tasks.length, (done?.length ?? 0) + executed),
+      prompts_done: already.size,
       updated_at: new Date().toISOString(),
-    }).eq('id', run.id).select('*').single();
+    }).eq('id', run.id).eq('attempts', run.attempts).select('*').single();
+    if (tickError) throw new Error('Unable to save analysis progress');
     if (ticked) run = ticked as ScanRun;
   }
 
-  const remaining = tasks.filter((t) => !already.has(`${t.model}\n${t.prompt}`)).length - executed;
-  // Prompts still queued: stay running so the next poll resumes instead of restarting.
-  if (remaining > 0 && error !== 'cost_ceiling_reached') return run;
+  const remaining = tasks.filter((t) => !already.has(`${t.model}\n${t.prompt}`)).length;
+  // Release the batch only after all observations and progress have been persisted.
+  if (remaining > 0 && error !== 'cost_ceiling_reached') {
+    const { data: queued, error: queueError } = await admin.from('scan_runs').update({
+      status: 'queued', updated_at: new Date().toISOString(),
+    }).eq('id', run.id).eq('attempts', run.attempts).select('*').single();
+    if (queueError) throw new Error('Unable to release the analysis batch');
+    return (queued as ScanRun) ?? run;
+  }
 
-  const { count: usable } = await admin.from('scan_observations')
+  const { count: usable, error: countError } = await admin.from('scan_observations')
     .select('id', { count: 'exact', head: true }).eq('run_id', run.id).eq('status', 'ok');
+  if (countError) throw new Error('Unable to verify analysis results');
   const finished = (usable ?? 0) > 0 && error !== 'cost_ceiling_reached' ? 'completed' : 'failed';
-  const { data: final } = await admin.from('scan_runs').update({
+  const { data: final, error: finalError } = await admin.from('scan_runs').update({
     status: finished,
     error: finished === 'completed' ? null : (error ?? 'no_usable_observations'),
     cost_usd: cost.toFixed(8), finished_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-  }).eq('id', run.id).select('*').single();
+  }).eq('id', run.id).eq('attempts', run.attempts).select('*').single();
+  if (finalError) throw new Error('Unable to finish the analysis');
   return (final as ScanRun) ?? run;
+  } catch (error) {
+    // An uncertain storage outcome must never silently re-run a paid provider request.
+    await admin.from('scan_runs').update({
+      status: 'failed', error: 'analysis_storage_error', updated_at: new Date().toISOString(),
+    }).eq('id', run.id).eq('attempts', run.attempts);
+    throw error;
+  }
 }

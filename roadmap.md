@@ -1,4 +1,9 @@
 # Roadmap
+## Continuation safeguards (27 Nov, no publication / design unchanged)
+- [x] Atomic scan batch claim using existing run fields; overlapping polls must not invoke the provider twice
+- [x] Reuse matching historical workspace scans within 120 h; persist failed-task progress and fail closed on storage errors
+- [x] Focused regression tests for concurrent polls, batch resume, cache reuse and storage failure
+- [ ] Real authenticated scan acceptance remains unverified; provider-interrupted running batches require usage reconciliation before safe recovery (automatic replay deliberately disabled)
 ## Consolidated continuation (27 Nov, no publication / design unchanged)
 - [x] Shared persisted observations for Home and Explorer, paginated workspace-scoped reads and no inference in the read path; duplicate Home requests prevented
 - [x] Explorer prompts, exact original answers, validated verbatim, sentiment, sources and observed competitor domains wired to the saved renderer; no generated markets, volumes or history
