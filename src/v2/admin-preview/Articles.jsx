@@ -5,7 +5,7 @@ import StarterKit from "@tiptap/starter-kit";
 import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
-import { Bold, Italic, Underline, List, ListOrdered, Quote, Table2, ImagePlus, Link2, Unlink, Undo2, Redo2, Minus, Eye, Trash2, Plus, Search } from "lucide-react";
+import { Bold, Italic, Underline, List, ListOrdered, Quote, Table2, ImagePlus, Link2, Unlink, Undo2, Redo2, Minus, Eye, Trash2, Plus, Search, Copy, Check, KeyRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { MediaPicker, uploadMediaFile } from "@/v2/lib/admin-media";
 
@@ -26,6 +26,41 @@ const live = (a) => a.status === "published" || (a.status === "scheduled" && a.p
 const toLocal = (iso) => (iso ? new Date(new Date(iso).getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 const fromLocal = (v) => (v ? new Date(v).toISOString() : null);
 const slugify = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 200);
+
+// UseWok API key: generated once (full key shown until the page is left), then only its masked hint.
+async function keyApi(method) {
+  const { data } = await supabase.auth.getSession();
+  const t = data.session?.access_token;
+  if (!t) throw new Error("Session expirée, reconnectez-vous.");
+  const res = await fetch("/api/admin/api-key", { method, headers: { authorization: `Bearer ${t}` } });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(json.error || "Erreur serveur.");
+  return json;
+}
+function ApiKeyCard() {
+  const [info, setInfo] = useState(undefined);
+  const [secret, setSecret] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { keyApi("GET").then((r) => setInfo(r.key)).catch(() => setInfo(null)); }, []);
+  const copy = async (v) => { await navigator.clipboard.writeText(v); setCopied(true); toast.success("Copié"); setTimeout(() => setCopied(false), 1500); };
+  const gen = async () => { setBusy(true); try { const r = await keyApi("POST"); setSecret(r.key); setInfo(r.current); await copy(r.key); } catch (e) { toast.error(e.message); } setBusy(false); };
+  const revoke = async () => { setBusy(true); try { await keyApi("DELETE"); setSecret(""); setInfo(null); toast.success("Clé révoquée"); } catch (e) { toast.error(e.message); } setBusy(false); };
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-background px-4 py-3">
+      <span className="min-w-0">
+        <span className="flex items-center gap-1.5 text-sm font-medium"><KeyRound className="h-4 w-4 shrink-0" />UseWok API Key</span>
+        <span className="block truncate font-mono text-xs text-muted-foreground">{secret || info?.hint || (info === undefined ? "…" : "Aucune clé")}</span>
+        <a href="/api/v1" target="_blank" rel="noreferrer" className="text-xs underline text-muted-foreground">AI Quickstart</a><span className="text-xs text-muted-foreground"> · </span><a href="/api/v1/openapi.json" target="_blank" rel="noreferrer" className="text-xs underline text-muted-foreground">OpenAPI</a>
+      </span>
+      <span className="flex shrink-0 items-center gap-2">
+        {secret && <button aria-label="Copier la clé" title="Copier" onClick={() => copy(secret)} className="grid h-9 w-9 place-items-center rounded-lg border border-border">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}</button>}
+        <button disabled={busy} onClick={gen} className="rounded-lg border border-border px-3 py-2 text-sm">{info ? "Régénérer" : "Générer"}</button>
+        {info && <button disabled={busy} onClick={revoke} className="rounded-lg border border-border px-3 py-2 text-sm text-destructive">Révoquer</button>}
+      </span>
+    </div>
+  );
+}
 
 export default function Articles() {
   const [list, setList] = useState(null);
@@ -53,6 +88,7 @@ export default function Articles() {
         <select value={fEdition} onChange={(e) => setFEdition(e.target.value)} className="rounded-lg border border-border bg-background px-2 text-sm"><option value="all">Blog + Advertise</option><option value="blog">Blog</option><option value="advertise">Advertise</option></select>
         <select value={fStatus} onChange={(e) => setFStatus(e.target.value)} className="rounded-lg border border-border bg-background px-2 text-sm"><option value="all">Tous les statuts</option>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
       </div>
+      <ApiKeyCard />
       {error && <div role="alert" className="rounded-lg border border-destructive p-3 text-sm">{error}</div>}
       {!list ? <p role="status" className="text-sm text-muted-foreground">Chargement des articles…</p> : (
         <div className="overflow-hidden rounded-xl border border-border bg-background">

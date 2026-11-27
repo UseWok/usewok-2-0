@@ -1,0 +1,11 @@
+CREATE TABLE public.admin_api_keys (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), key_hash text NOT NULL UNIQUE, hint text NOT NULL, created_by uuid, created_at timestamptz NOT NULL DEFAULT now(), revoked_at timestamptz, last_used_at timestamptz);
+GRANT ALL ON public.admin_api_keys TO service_role;
+ALTER TABLE public.admin_api_keys ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.admin_api_audit (id bigserial PRIMARY KEY, key_id uuid, method text NOT NULL, path text NOT NULL, status integer NOT NULL, target text, created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.admin_api_audit TO service_role;
+GRANT USAGE ON SEQUENCE public.admin_api_audit_id_seq TO service_role;
+ALTER TABLE public.admin_api_audit ENABLE ROW LEVEL SECURITY;
+CREATE INDEX admin_api_audit_key_idx ON public.admin_api_audit (key_id, created_at DESC);
+CREATE TABLE public.admin_api_idempotency (idem_key text PRIMARY KEY, request_hash text NOT NULL, status integer NOT NULL, response jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.admin_api_idempotency TO service_role;
+ALTER TABLE public.admin_api_idempotency ENABLE ROW LEVEL SECURITY;

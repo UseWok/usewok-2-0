@@ -75,3 +75,4 @@ use the editor.
 - Workspace notifications come from the admin draft (notifications[]), read state only in localStorage; why: admin-sent, clickable, manageable.
 - Editor tables are rewritten by blogTables() into the blog's data-table markup on save; why: identical look to native blog tables.
 - PayPal removed from Stripe checkout methods; why: Stripe pins it above the card and order cannot be controlled.
+- External admin API lives at /api/v1/* (articles, publish/unpublish, media, quickstart, openapi.json), authenticated by one hashed full-access key (admin_api_keys, managed via /api/admin/api-key) and exempted from the session boundary in src/start.ts; it writes through editorial.server saveArticle like the admin editor; why: agents and humans share one source of truth.

@@ -162,6 +162,13 @@
       "when": 1795715465077,
       "tag": "0022_add_workspace_slugs",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1795801390120,
+      "tag": "0023_admin_api",
+      "breakpoints": true
     }
   ]
 }

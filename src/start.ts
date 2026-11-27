@@ -31,7 +31,7 @@ const accountBoundary = createMiddleware().server(async ({ next }) => {
   const path = new URL(request.url).pathname;
   const aliases: Record<string, string> = { '/onboarding.html': '/onboarding', '/onboarding-plan.html': '/onboarding-plan', '/onboarding-ready.html': '/onboarding-ready', '/_snapshots/workspace.html': '/workspace' };
   if (aliases[path]) return new Response(null, { status: 303, headers: { location: aliases[path], 'cache-control': 'no-store' } });
-  if (request.headers.has('authorization') && (!path.startsWith('/api/public/') && path.startsWith('/api/') || path.includes('_serverFn'))) {
+  if (request.headers.has('authorization') && (!path.startsWith('/api/public/') && !path.startsWith('/api/v1/') && path.startsWith('/api/') || path.includes('_serverFn'))) {
     const { accountCaller, PRIVATE_HEADERS } = await import('@/lib/account-access.server');
     if (!await accountCaller(request)) return Response.json({ error: 'unauthorized' }, { status: 401, headers: PRIVATE_HEADERS });
   }

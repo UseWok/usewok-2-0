@@ -65,18 +65,26 @@ import { Route as InviteCodeRouteImport } from './routes/invite_.$code'
 import { Route as MediaNameRouteImport } from './routes/media.$name'
 import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/deletion'
 import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
+import { Route as ApiAdminApiKeyRouteImport } from './routes/api/admin/api-key'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
 import { Route as ApiAdminMediaRouteImport } from './routes/api/admin/media'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiStrategistPlanRouteImport } from './routes/api/strategist/plan'
 import { Route as ApiStrategistPolicyRouteImport } from './routes/api/strategist/policy'
+import { Route as ApiV1IndexRouteImport } from './routes/api/v1/index'
+import { Route as ApiV1MediaRouteImport } from './routes/api/v1/media'
+import { Route as ApiV1OpenapiDotjsonRouteImport } from './routes/api/v1/openapi[.]json'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiV1ArticlesIndexRouteImport } from './routes/api/v1/articles/index'
+import { Route as ApiV1ArticlesRefRouteImport } from './routes/api/v1/articles/$ref'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 import { Route as ApiPublicAuthOtpRequestRouteImport } from './routes/api/public/auth/otp/request'
 import { Route as ApiPublicAuthOtpVerifyRouteImport } from './routes/api/public/auth/otp/verify'
+import { Route as ApiV1ArticlesRefPublishRouteImport } from './routes/api/v1/articles/$ref.publish'
+import { Route as ApiV1ArticlesRefUnpublishRouteImport } from './routes/api/v1/articles/$ref.unpublish'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -358,6 +366,11 @@ const ApiAccountSessionsRoute = ApiAccountSessionsRouteImport.update({
   path: '/sessions',
   getParentRoute: () => ApiAccountRoute,
 } as any)
+const ApiAdminApiKeyRoute = ApiAdminApiKeyRouteImport.update({
+  id: '/api/admin/api-key',
+  path: '/api/admin/api-key',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
   id: '/api/admin/articles',
   path: '/api/admin/articles',
@@ -383,6 +396,21 @@ const ApiStrategistPolicyRoute = ApiStrategistPolicyRouteImport.update({
   path: '/api/strategist/policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1IndexRoute = ApiV1IndexRouteImport.update({
+  id: '/api/v1/',
+  path: '/api/v1/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1MediaRoute = ApiV1MediaRouteImport.update({
+  id: '/api/v1/media',
+  path: '/api/v1/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1OpenapiDotjsonRoute = ApiV1OpenapiDotjsonRouteImport.update({
+  id: '/api/v1/openapi.json',
+  path: '/api/v1/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsSupportEmailsRoute =
   ApiPublicJobsSupportEmailsRouteImport.update({
     id: '/api/public/jobs/support-emails',
@@ -395,6 +423,16 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1ArticlesIndexRoute = ApiV1ArticlesIndexRouteImport.update({
+  id: '/api/v1/articles/',
+  path: '/api/v1/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1ArticlesRefRoute = ApiV1ArticlesRefRouteImport.update({
+  id: '/api/v1/articles/$ref',
+  path: '/api/v1/articles/$ref',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -421,6 +459,17 @@ const ApiPublicAuthOtpVerifyRoute = ApiPublicAuthOtpVerifyRouteImport.update({
   path: '/api/public/auth/otp/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1ArticlesRefPublishRoute = ApiV1ArticlesRefPublishRouteImport.update({
+  id: '/publish',
+  path: '/publish',
+  getParentRoute: () => ApiV1ArticlesRefRoute,
+} as any)
+const ApiV1ArticlesRefUnpublishRoute =
+  ApiV1ArticlesRefUnpublishRouteImport.update({
+    id: '/unpublish',
+    path: '/unpublish',
+    getParentRoute: () => ApiV1ArticlesRefRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -479,18 +528,26 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
+  '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
+  '/api/v1/media': typeof ApiV1MediaRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1/': typeof ApiV1IndexRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/v1/articles/': typeof ApiV1ArticlesIndexRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
+  '/api/v1/articles/$ref/publish': typeof ApiV1ArticlesRefPublishRoute
+  '/api/v1/articles/$ref/unpublish': typeof ApiV1ArticlesRefUnpublishRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -549,18 +606,26 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
+  '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
+  '/api/v1/media': typeof ApiV1MediaRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1': typeof ApiV1IndexRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/v1/articles': typeof ApiV1ArticlesIndexRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
+  '/api/v1/articles/$ref/publish': typeof ApiV1ArticlesRefPublishRoute
+  '/api/v1/articles/$ref/unpublish': typeof ApiV1ArticlesRefUnpublishRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -620,18 +685,26 @@ export interface FileRoutesById {
   '/blog/': typeof BlogIndexRoute
   '/api/account/deletion': typeof ApiAccountDeletionRoute
   '/api/account/sessions': typeof ApiAccountSessionsRoute
+  '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
   '/api/strategist/policy': typeof ApiStrategistPolicyRoute
+  '/api/v1/media': typeof ApiV1MediaRoute
+  '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
+  '/api/v1/': typeof ApiV1IndexRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/v1/articles/': typeof ApiV1ArticlesIndexRoute
   '/api/public/auth/otp/request': typeof ApiPublicAuthOtpRequestRoute
   '/api/public/auth/otp/verify': typeof ApiPublicAuthOtpVerifyRoute
+  '/api/v1/articles/$ref/publish': typeof ApiV1ArticlesRefPublishRoute
+  '/api/v1/articles/$ref/unpublish': typeof ApiV1ArticlesRefUnpublishRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -692,18 +765,26 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/account/deletion'
     | '/api/account/sessions'
+    | '/api/admin/api-key'
     | '/api/admin/articles'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
+    | '/api/v1/media'
+    | '/api/v1/openapi.json'
+    | '/api/v1/'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
+    | '/api/v1/articles/$ref'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/v1/articles/'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
+    | '/api/v1/articles/$ref/publish'
+    | '/api/v1/articles/$ref/unpublish'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -762,18 +843,26 @@ export interface FileRouteTypes {
     | '/blog'
     | '/api/account/deletion'
     | '/api/account/sessions'
+    | '/api/admin/api-key'
     | '/api/admin/articles'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
+    | '/api/v1/media'
+    | '/api/v1/openapi.json'
+    | '/api/v1'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
+    | '/api/v1/articles/$ref'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/v1/articles'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
+    | '/api/v1/articles/$ref/publish'
+    | '/api/v1/articles/$ref/unpublish'
   id:
     | '__root__'
     | '/'
@@ -832,18 +921,26 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/api/account/deletion'
     | '/api/account/sessions'
+    | '/api/admin/api-key'
     | '/api/admin/articles'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
     | '/api/strategist/policy'
+    | '/api/v1/media'
+    | '/api/v1/openapi.json'
+    | '/api/v1/'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
+    | '/api/v1/articles/$ref'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/v1/articles/'
     | '/api/public/auth/otp/request'
     | '/api/public/auth/otp/verify'
+    | '/api/v1/articles/$ref/publish'
+    | '/api/v1/articles/$ref/unpublish'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -901,16 +998,22 @@ export interface RootRouteChildren {
   MediaNameRoute: typeof MediaNameRoute
   AdminIndexRoute: typeof AdminIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  ApiAdminApiKeyRoute: typeof ApiAdminApiKeyRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
   ApiAdminMediaRoute: typeof ApiAdminMediaRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
   ApiStrategistPlanRoute: typeof ApiStrategistPlanRoute
   ApiStrategistPolicyRoute: typeof ApiStrategistPolicyRoute
+  ApiV1MediaRoute: typeof ApiV1MediaRoute
+  ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
+  ApiV1IndexRoute: typeof ApiV1IndexRoute
   ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiV1ArticlesRefRoute: typeof ApiV1ArticlesRefRouteWithChildren
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
+  ApiV1ArticlesIndexRoute: typeof ApiV1ArticlesIndexRoute
   ApiPublicAuthOtpRequestRoute: typeof ApiPublicAuthOtpRequestRoute
   ApiPublicAuthOtpVerifyRoute: typeof ApiPublicAuthOtpVerifyRoute
 }
@@ -1309,6 +1412,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAccountSessionsRouteImport
       parentRoute: typeof ApiAccountRoute
     }
+    '/api/admin/api-key': {
+      id: '/api/admin/api-key'
+      path: '/api/admin/api-key'
+      fullPath: '/api/admin/api-key'
+      preLoaderRoute: typeof ApiAdminApiKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/admin/articles': {
       id: '/api/admin/articles'
       path: '/api/admin/articles'
@@ -1344,6 +1454,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStrategistPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/': {
+      id: '/api/v1/'
+      path: '/api/v1'
+      fullPath: '/api/v1/'
+      preLoaderRoute: typeof ApiV1IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/media': {
+      id: '/api/v1/media'
+      path: '/api/v1/media'
+      fullPath: '/api/v1/media'
+      preLoaderRoute: typeof ApiV1MediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/openapi.json': {
+      id: '/api/v1/openapi.json'
+      path: '/api/v1/openapi.json'
+      fullPath: '/api/v1/openapi.json'
+      preLoaderRoute: typeof ApiV1OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/support-emails': {
       id: '/api/public/jobs/support-emails'
       path: '/api/public/jobs/support-emails'
@@ -1356,6 +1487,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/payments/webhook'
       fullPath: '/api/public/payments/webhook'
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/articles/': {
+      id: '/api/v1/articles/'
+      path: '/api/v1/articles'
+      fullPath: '/api/v1/articles/'
+      preLoaderRoute: typeof ApiV1ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/articles/$ref': {
+      id: '/api/v1/articles/$ref'
+      path: '/api/v1/articles/$ref'
+      fullPath: '/api/v1/articles/$ref'
+      preLoaderRoute: typeof ApiV1ArticlesRefRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/auth/preview': {
@@ -1393,6 +1538,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicAuthOtpVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/articles/$ref/publish': {
+      id: '/api/v1/articles/$ref/publish'
+      path: '/publish'
+      fullPath: '/api/v1/articles/$ref/publish'
+      preLoaderRoute: typeof ApiV1ArticlesRefPublishRouteImport
+      parentRoute: typeof ApiV1ArticlesRefRoute
+    }
+    '/api/v1/articles/$ref/unpublish': {
+      id: '/api/v1/articles/$ref/unpublish'
+      path: '/unpublish'
+      fullPath: '/api/v1/articles/$ref/unpublish'
+      preLoaderRoute: typeof ApiV1ArticlesRefUnpublishRouteImport
+      parentRoute: typeof ApiV1ArticlesRefRoute
+    }
   }
 }
 
@@ -1409,6 +1568,19 @@ const ApiAccountRouteChildren: ApiAccountRouteChildren = {
 const ApiAccountRouteWithChildren = ApiAccountRoute._addFileChildren(
   ApiAccountRouteChildren,
 )
+
+interface ApiV1ArticlesRefRouteChildren {
+  ApiV1ArticlesRefPublishRoute: typeof ApiV1ArticlesRefPublishRoute
+  ApiV1ArticlesRefUnpublishRoute: typeof ApiV1ArticlesRefUnpublishRoute
+}
+
+const ApiV1ArticlesRefRouteChildren: ApiV1ArticlesRefRouteChildren = {
+  ApiV1ArticlesRefPublishRoute: ApiV1ArticlesRefPublishRoute,
+  ApiV1ArticlesRefUnpublishRoute: ApiV1ArticlesRefUnpublishRoute,
+}
+
+const ApiV1ArticlesRefRouteWithChildren =
+  ApiV1ArticlesRefRoute._addFileChildren(ApiV1ArticlesRefRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -1465,16 +1637,22 @@ const rootRouteChildren: RootRouteChildren = {
   MediaNameRoute: MediaNameRoute,
   AdminIndexRoute: AdminIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
+  ApiAdminApiKeyRoute: ApiAdminApiKeyRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
   ApiAdminMediaRoute: ApiAdminMediaRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
   ApiStrategistPlanRoute: ApiStrategistPlanRoute,
   ApiStrategistPolicyRoute: ApiStrategistPolicyRoute,
+  ApiV1MediaRoute: ApiV1MediaRoute,
+  ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
+  ApiV1IndexRoute: ApiV1IndexRoute,
   ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiV1ArticlesRefRoute: ApiV1ArticlesRefRouteWithChildren,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
+  ApiV1ArticlesIndexRoute: ApiV1ArticlesIndexRoute,
   ApiPublicAuthOtpRequestRoute: ApiPublicAuthOtpRequestRoute,
   ApiPublicAuthOtpVerifyRoute: ApiPublicAuthOtpVerifyRoute,
 }

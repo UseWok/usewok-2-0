@@ -14,6 +14,90 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_api_audit: {
+        Row: {
+          created_at: string
+          id: number
+          key_id: string | null
+          method: string
+          path: string
+          status: number
+          target: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          key_id?: string | null
+          method: string
+          path: string
+          status: number
+          target?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          key_id?: string | null
+          method?: string
+          path?: string
+          status?: number
+          target?: string | null
+        }
+        Relationships: []
+      }
+      admin_api_idempotency: {
+        Row: {
+          created_at: string
+          idem_key: string
+          request_hash: string
+          response: Json
+          status: number
+        }
+        Insert: {
+          created_at?: string
+          idem_key: string
+          request_hash: string
+          response: Json
+          status: number
+        }
+        Update: {
+          created_at?: string
+          idem_key?: string
+          request_hash?: string
+          response?: Json
+          status?: number
+        }
+        Relationships: []
+      }
+      admin_api_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          hint: string
+          id: string
+          key_hash: string
+          last_used_at: string | null
+          revoked_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          hint: string
+          id?: string
+          key_hash: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          hint?: string
+          id?: string
+          key_hash?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+        }
+        Relationships: []
+      }
       ai_chats: {
         Row: {
           chats: Json

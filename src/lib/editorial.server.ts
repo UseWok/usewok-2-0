@@ -122,3 +122,27 @@ export async function editorialTransform(path: string): Promise<{ version: strin
     },
   };
 }
+
+const safeUrl = (s: string) => (!s || /^https:\/\//.test(s) || s.startsWith("/") ? s : "");
+
+/** Single write path for articles (admin editor and external API). Returns the saved row or an error with HTTP status. */
+export async function saveArticle(a: import("./editorial-schema").ArticleInputT): Promise<{ article: Article } | { error: string; status: number }> {
+  if (a.status === "scheduled" && !a.published_at) return { error: "published_at is required when status is scheduled.", status: 400 };
+  const row = {
+    ...a,
+    slug: slugify(a.slug || a.title),
+    scope: a.scope || "main",
+    body: cleanBody(a.body, a.sponsored),
+    cover: safeUrl(a.cover), thumb: safeUrl(a.thumb), og_image: safeUrl(a.og_image), canonical_url: safeUrl(a.canonical_url),
+    published_at: a.status === "published" && !a.published_at ? new Date().toISOString() : a.published_at,
+    updated_at: new Date().toISOString(),
+  };
+  const { id, ...fields } = row;
+  const db = await admin();
+  const { data, error } = id
+    ? await db.from("editorial_articles").update(fields).eq("id", id).select("*").single()
+    : await db.from("editorial_articles").insert(fields).select("*").single();
+  if (error) return error.code === "23505" ? { error: "slug_taken", status: 409 } : { error: error.message, status: error.code === "PGRST116" ? 404 : 500 };
+  clearArticleCache();
+  return { article: data as Article };
+}
