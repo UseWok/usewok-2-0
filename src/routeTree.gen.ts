@@ -78,7 +78,6 @@ import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/pub
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiV1ArticlesIndexRouteImport } from './routes/api/v1/articles/index'
 import { Route as ApiV1ArticlesRefRouteImport } from './routes/api/v1/articles/$ref'
-import { Route as ApiV1SiteSectionRouteImport } from './routes/api/v1/site.$section'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -434,11 +433,6 @@ const ApiV1ArticlesRefRoute = ApiV1ArticlesRefRouteImport.update({
   path: '/api/v1/articles/$ref',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiV1SiteSectionRoute = ApiV1SiteSectionRouteImport.update({
-  id: '/api/v1/site/$section',
-  path: '/api/v1/site/$section',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/lovable/email/auth/preview',
   path: '/lovable/email/auth/preview',
@@ -546,7 +540,6 @@ export interface FileRoutesByFullPath {
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
-  '/api/v1/site/$section': typeof ApiV1SiteSectionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -625,7 +618,6 @@ export interface FileRoutesByTo {
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
-  '/api/v1/site/$section': typeof ApiV1SiteSectionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -705,7 +697,6 @@ export interface FileRoutesById {
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
-  '/api/v1/site/$section': typeof ApiV1SiteSectionRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -786,7 +777,6 @@ export interface FileRouteTypes {
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
-    | '/api/v1/site/$section'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -865,7 +855,6 @@ export interface FileRouteTypes {
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
-    | '/api/v1/site/$section'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -944,7 +933,6 @@ export interface FileRouteTypes {
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
-    | '/api/v1/site/$section'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
@@ -1022,7 +1010,6 @@ export interface RootRouteChildren {
   ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiV1ArticlesRefRoute: typeof ApiV1ArticlesRefRouteWithChildren
-  ApiV1SiteSectionRoute: typeof ApiV1SiteSectionRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -1516,13 +1503,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1ArticlesRefRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/v1/site/$section': {
-      id: '/api/v1/site/$section'
-      path: '/api/v1/site/$section'
-      fullPath: '/api/v1/site/$section'
-      preLoaderRoute: typeof ApiV1SiteSectionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/lovable/email/auth/preview': {
       id: '/lovable/email/auth/preview'
       path: '/lovable/email/auth/preview'
@@ -1669,7 +1649,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiV1ArticlesRefRoute: ApiV1ArticlesRefRouteWithChildren,
-  ApiV1SiteSectionRoute: ApiV1SiteSectionRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
