@@ -19,6 +19,7 @@ GET    /articles/{id_or_slug}
 DELETE /articles/{id_or_slug}
 POST   /articles/{id_or_slug}/unpublish
 POST   /media {"url":"https://.../image.png"} or multipart field "file" -> data.url ("/media/..."), use in cover/thumb/og_image/body
+GET    /site/{notifications|whats-new|promotions|plans} -> list; POST {id?,...} create/update; DELETE /site/{section}?id= (not plans)
 GET    /openapi.json
 
 ## Article fields
@@ -54,6 +55,7 @@ export const OPENAPI = {
     },
     "/articles/{ref}/publish": { post: { summary: "Publish now, or schedule with {at}", parameters: [ref, idem], requestBody: { content: { "application/json": { schema: { type: "object", properties: { at: { type: "string", format: "date-time" } } } } } }, responses: { "200": env(art) } } },
     "/articles/{ref}/unpublish": { post: { summary: "Back to draft", parameters: [ref], responses: { "200": env(art) } } },
+    "/site/{section}": { get: { summary: "List notifications, whats-new, promotions or plans", parameters: [{ name: "section", in: "path", required: true, schema: { type: "string", enum: ["notifications", "whats-new", "promotions", "plans"] } }], responses: { "200": env({}) } }, post: { summary: "Create or update an entry (send id to update); plans replaces the plan set", parameters: [idem], responses: { "200": env({}) } }, delete: { summary: "Delete an entry by ?id=", responses: { "200": env({}) } } },
     "/media": { post: { summary: "Store an image from a URL or a file", parameters: [idem], requestBody: { content: { "application/json": { schema: { type: "object", properties: { url: { type: "string" } } } }, "multipart/form-data": { schema: { type: "object", properties: { file: { type: "string", format: "binary" } } } } } }, responses: { "200": env({ type: "object", properties: { url: { type: "string" } } }) } } },
   },
 };
