@@ -5,6 +5,11 @@ import { allowAuthConnection } from '@/lib/auth-connect-policy';
 
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
+  // Tablet (768-991px) reuses the mobile header values verbatim; the page's own scroll/menu script already runs below 992px.
+  "<style>@media screen and (min-width:768px) and (max-width:991px){.header{--_responsive---nav--nav-height:4.375em;--_responsive---padding--padding-horizontal:1.25em}" +
+  "body[data-scrolling-started=\"true\"][data-nav-status=\"closed\"] .header{padding:0.75em}.header .nav_button_wrap{display:none}" +
+  ".nav_menu_container{width:calc(100% - 1.25em);top:.5em;left:.625em;right:.625em}.nav_menu_eyebrow{top:.75em}.nav_menu_outer{top:-1em}" +
+  ".page-wrapper:has(.header>[data-announce]){padding-top:2.375em}.header:has(>[data-announce]) .nav_menu_container{max-height:calc(100dvh - 1em - 1.71875em)}}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
 // Registers the device cache (public/tt-sw.js) on the real site only: never inside the editor frame
 // or the preview, so editing always shows the latest files. localStorage "tt-sw-test" enables it for local checks.
@@ -15,7 +20,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s18";
+export const SNIPPET_VERSION = "s19";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };
