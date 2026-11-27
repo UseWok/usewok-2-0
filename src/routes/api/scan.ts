@@ -32,7 +32,7 @@ export const Route = createFileRoute('/api/scan')({
         if (!workspaceId) return Response.json({ error: 'no_workspace' }, { status: 409, headers: PRIVATE_HEADERS });
         const pack = await activePack(c.admin, c.user.id);
         let run = await latestRun(c.admin, workspaceId);
-        if (run && (run.status === 'queued' || run.status === 'running')) run = await advanceRun(c.admin, run, 1);
+        if (run && (run.status === 'queued' || run.status === 'running')) run = await advanceRun(c.admin, run, 3);
         return Response.json(view(run, pack), { headers: PRIVATE_HEADERS });
       },
       POST: async ({ request }) => {
@@ -52,8 +52,8 @@ export const Route = createFileRoute('/api/scan')({
         if (prior?.status === 'completed' && pack === 'free') {
           return Response.json(view(prior, pack), { headers: PRIVATE_HEADERS });
         }
-        let run = await ensureScan(c.admin, { userId: c.user.id, workspaceId, url: parsed.data.url });
-        run = await advanceRun(c.admin, run, 1);
+        let run = await ensureScan(c.admin, { userId: c.user.id, workspaceId, url: parsed.data.url, pack });
+        run = await advanceRun(c.admin, run, 3);
         return Response.json(view(run, pack), { headers: PRIVATE_HEADERS });
       },
     },

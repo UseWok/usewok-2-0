@@ -37,3 +37,16 @@ export function packFromOrders(
   for (const pack of order) if (live.some((o) => packFromProductCode(o.code) === pack)) return pack;
   return 'free';
 }
+
+/** AI engines queried per pack (order = pack cards in public/tt-plans.js). Free gets Starter's engines. */
+export type Engine = 'chatgpt' | 'gemini' | 'claude' | 'perplexity' | 'deepseek' | 'grok';
+const STARTER_ENGINES: Engine[] = ['chatgpt', 'gemini', 'claude'];
+export const PACK_ENGINES: Record<Pack, Engine[]> = {
+  free: STARTER_ENGINES,
+  starter: STARTER_ENGINES,
+  pro: [...STARTER_ENGINES, 'perplexity', 'deepseek'],
+  business: [...STARTER_ENGINES, 'perplexity', 'deepseek', 'grok'],
+};
+
+/** Discovery questions per scan: owner rule, free 15, every paid pack 20. */
+export const PACK_QUESTIONS: Record<Pack, number> = { free: 15, starter: 20, pro: 20, business: 20 };

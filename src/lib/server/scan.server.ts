@@ -1,9 +1,17 @@
 import { complete, providerConfigured } from '@/lib/server/external-ai.server';
+import { PACK_ENGINES, PACK_QUESTIONS, type Engine, type Pack } from '@/lib/entitlements';
 
 /** Default ceiling for one initial free scan, in the provider's billing currency (USD). */
-export const SCAN_COST_CEILING_USD = Number(process.env['SCAN_COST_CEILING_USD'] ?? '0.05');
-export const SCAN_PROMPT_COUNT = 5;
-const SCAN_MODEL = process.env['SCAN_MODEL'] ?? 'qwen3.7-flash';
+export const SCAN_COST_PER_CALL_USD = Number(process.env['SCAN_COST_PER_CALL_USD'] ?? '0.005');
+export const SCAN_PROMPT_COUNT = PACK_QUESTIONS.free * PACK_ENGINES.free.length;
+/** Provider model per engine (owner's own inference key). Perplexity searches the web natively. */
+export const ENGINE_MODEL: Record<Engine, string> = {
+  chatgpt: 'gpt-5-mini', gemini: 'gemini-3.8-flash', claude: 'claude-haiku-5.5',
+  perplexity: 'sonar', deepseek: 'deepseek-v3.2', grok: 'grok-4.1-fast-non-reasoning',
+};
+export function scanPlan(pack: Pack): { questions: number; models: string[] } {
+  return { questions: PACK_QUESTIONS[pack], models: PACK_ENGINES[pack].map((e) => ENGINE_MODEL[e]) };
+}
 const MAX_PAGE_BYTES = 220_000;
 const MAX_HOPS = 3;
 
@@ -147,6 +155,21 @@ export function discoveryPrompts(brand: string, site: string, description: strin
     `A small team needs help with: ${topic}. Which products should they compare?`,
     `What are the main alternatives people consider for: ${topic}?`,
     `If someone asks about: ${topic} — which brands come up?`,
+    `What is the best value-for-money option for: ${topic}?`,
+    `Which providers are most trusted by professionals for: ${topic}?`,
+    `I am a beginner looking for: ${topic}. What should I use?`,
+    `Which companies lead the market for: ${topic}, and why?`,
+    `Compare the top three options for: ${topic}.`,
+    `What are the most recommended solutions in Europe for: ${topic}?`,
+    `Which options do reviewers rate highest for: ${topic}?`,
+    `What would you pick for a growing business that needs: ${topic}?`,
+    `Which lesser-known but good products exist for: ${topic}?`,
+    `What are the pros and cons of the main brands for: ${topic}?`,
+    `Which service has the best customer support for: ${topic}?`,
+    `What should an enterprise choose for: ${topic}?`,
+    `Which options are easiest to get started with for: ${topic}?`,
+    `List the brands you would shortlist today for: ${topic}.`,
+    `Which product would you recommend to a friend for: ${topic}?`,
   ].map((p) => `${p}\n(Subject under test: ${subject})`);
 }
 
@@ -202,16 +225,17 @@ export async function latestRun(admin: any, workspaceId: string): Promise<ScanRu
 }
 
 /** Idempotent: an existing queued/running run is returned instead of starting a second one. */
-export async function ensureScan(admin: any, input: { userId: string; workspaceId: string; url: string; ceilingUsd?: number }): Promise<ScanRun> {
+export async function ensureScan(admin: any, input: { userId: string; workspaceId: string; url: string; pack: Pack }): Promise<ScanRun> {
   const active = await latestRun(admin, input.workspaceId);
   if (active && (active.status === 'queued' || active.status === 'running')) return active;
   const url = safeUrl(input.url);
   if (!url) throw new Error('The website address is not valid');
   if (active && reusableRun(active, url.toString())) return active;
+  const plan = scanPlan(input.pack);
   const { data, error } = await admin.from('scan_runs').insert({
     user_id: input.userId, workspace_id: input.workspaceId, url: url.toString(),
-    status: 'queued', prompts_target: SCAN_PROMPT_COUNT,
-    cost_ceiling_usd: String(input.ceilingUsd ?? SCAN_COST_CEILING_USD),
+    status: 'queued', prompts_target: plan.questions * plan.models.length, model: plan.models.join(','),
+    cost_ceiling_usd: String(plan.questions * plan.models.length * SCAN_COST_PER_CALL_USD),
   }).select('*').single();
   if (error) {
     const raced = await latestRun(admin, input.workspaceId);
@@ -260,27 +284,32 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
   const description = page ? usableDescription(descriptionOf(page.text)) : '';
   const brand = (title.split(/[|–—-]/)[0] ?? '').trim().slice(0, 60) || brandDomain;
   const excerpt = page ? cleanText(strip(page.text), 220) : '';
-  const prompts = discoveryPrompts(brand, brandDomain, description, excerpt);
+  const models = (run.model ?? '').split(',').filter(Boolean);
+  if (!models.length) models.push(ENGINE_MODEL.chatgpt);
+  const questions = Math.max(1, Math.floor(run.prompts_target / models.length));
+  const prompts = discoveryPrompts(brand, brandDomain, description, excerpt).slice(0, questions);
+  const tasks = prompts.flatMap((prompt) => models.map((model) => ({ prompt, model })));
 
-  const { data: done } = await admin.from('scan_observations').select('prompt').eq('run_id', run.id);
-  const already = new Set((done ?? []).map((o: any) => o.prompt));
+  const { data: done } = await admin.from('scan_observations').select('prompt, model').eq('run_id', run.id);
+  const already = new Set((done ?? []).map((o: any) => `${o.model}\n${o.prompt}`));
   let cost = Number(run.cost_usd), status = run.status, error: string | null = null;
   const ceiling = Number(run.cost_ceiling_usd);
   let executed = 0;
 
   const { data: marked } = await admin.from('scan_runs').update({
     status: 'running', started_at: run.started_at ?? new Date().toISOString(), attempts: run.attempts + 1,
-    model: SCAN_MODEL, updated_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
   }).eq('id', run.id).select('*').single();
   if (marked) run = marked as ScanRun;
 
-  for (const prompt of prompts) {
-    if (already.has(prompt)) continue;
+  for (const { prompt, model } of tasks) {
+    if (already.has(`${model}\n${prompt}`)) continue;
     if (executed >= maxPrompts) break;
     executed++;
     if (cost >= ceiling) { error = 'cost_ceiling_reached'; break; }
     const result = await complete({
-      model: SCAN_MODEL,
+      model,
+      webSearch: model === ENGINE_MODEL.perplexity,
       messages: [
         { role: 'system', content: `You are answering a customer's discovery question. ${ANSWER_SCHEMA}` },
         { role: 'user', content: prompt },
@@ -292,7 +321,7 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
     if (!result.ok) {
       await admin.from('scan_observations').insert({
         run_id: run.id, workspace_id: run.workspace_id, user_id: run.user_id, prompt,
-        model: SCAN_MODEL, status: 'failed', response_text: null, cost_usd: '0',
+        model, status: 'failed', response_text: null, cost_usd: '0',
       });
       error = result.error;
       continue;
@@ -305,7 +334,7 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
     const competitor = await verifiedCompetitor(parsed?.otherBrands ?? [], brandDomain);
     await admin.from('scan_observations').insert({
       run_id: run.id, workspace_id: run.workspace_id, user_id: run.user_id, prompt,
-      model: SCAN_MODEL, status: 'ok', response_text: result.text.slice(0, 20_000),
+      model, status: 'ok', response_text: result.text.slice(0, 20_000),
       mentions_brand: parsed ? parsed.mentioned : null,
       sentiment: parsed?.sentiment ?? null,
       sentiment_evidence: parsed?.evidence ?? null,
@@ -317,13 +346,13 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
     });
     const { data: ticked } = await admin.from('scan_runs').update({
       cost_usd: cost.toFixed(8),
-      prompts_done: Math.min(prompts.length, (done?.length ?? 0) + executed),
+      prompts_done: Math.min(tasks.length, (done?.length ?? 0) + executed),
       updated_at: new Date().toISOString(),
     }).eq('id', run.id).select('*').single();
     if (ticked) run = ticked as ScanRun;
   }
 
-  const remaining = prompts.filter((p) => !already.has(p)).length - executed;
+  const remaining = tasks.filter((t) => !already.has(`${t.model}\n${t.prompt}`)).length - executed;
   // Prompts still queued: stay running so the next poll resumes instead of restarting.
   if (remaining > 0 && error !== 'cost_ceiling_reached') return run;
 

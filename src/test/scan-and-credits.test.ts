@@ -45,10 +45,10 @@ describe('pack entitlements', () => {
 });
 
 describe('initial scan', () => {
-  it('asks exactly five discovery prompts, each naming the customer site', () => {
+  it('asks twenty distinct discovery prompts, each naming the customer site', () => {
     const prompts = discoveryPrompts('Acme', 'acme.com', 'AI visibility for small teams');
-    expect(prompts).toHaveLength(SCAN_PROMPT_COUNT);
-    expect(new Set(prompts).size).toBe(SCAN_PROMPT_COUNT);
+    expect(prompts).toHaveLength(20);
+    expect(new Set(prompts).size).toBe(20);
     prompts.forEach((p) => expect(p).toContain('acme.com'));
   });
 

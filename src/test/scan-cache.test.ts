@@ -8,3 +8,9 @@ describe('scan 120 h cache', () => {
   it('rescans another address', () => expect(reusableRun(run(1), 'https://b.com/', now)).toBe(false));
   it('does not reuse a failed scan', () => expect(reusableRun(run(1, { status: 'failed' }), 'https://a.com/', now)).toBe(false));
 });
+import { scanPlan } from '@/lib/server/scan.server';
+describe('scan plan per pack', () => {
+  it('free: Starter engines, 15 questions', () => expect(scanPlan('free')).toEqual({ questions: 15, models: scanPlan('starter').models }));
+  it('paid packs: 20 questions', () => (['starter', 'pro', 'business'] as const).forEach((p) => expect(scanPlan(p).questions).toBe(20)));
+  it('engines grow with the pack', () => expect([scanPlan('starter'), scanPlan('pro'), scanPlan('business')].map((p) => p.models.length)).toEqual([3, 5, 6]));
+});
