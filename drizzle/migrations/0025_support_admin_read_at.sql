@@ -1,0 +1,1 @@
+ALTER TABLE public.support_threads ADD COLUMN IF NOT EXISTS admin_read_at timestamptz;

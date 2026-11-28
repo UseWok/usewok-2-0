@@ -100,7 +100,7 @@ if(isConv){
   function wrap(inner,label){return '<div class=ic-in style=opacity:1><div tabindex=-1 role=none><div tabindex=-1 role=article aria-roledescription=message aria-label="'+esc(label)+'" data-testid=conversation-part class="'+inner[0]+' eqhze2h0">'+inner[1]+'</div></div></div>';}
   function para(t){return '<div class="intercom-1ip5b4f er4a1r20">'+t.split('\n').map(function(l){return '<div data-testid=paragraph-block dir=auto class="intercom-block-paragraph e16pl8n50 intercom-5et881">'+(esc(l)||'<br>')+'</div>';}).join('')+'</div>';}
   function partHtml(x,lastG,first){
-    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">Seen \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
+    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">'+(x.seen?'Seen':'Not seen')+' \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
     var pad=lastG?'intercom-1jsccv1':'intercom-y7iksr',body='',files='';
     if(x.files&&x.files.length)files='<div class=ic-files>'+x.files.map(function(f){if(f.img)return '<a class=ic-imgm href="'+f.img+'" target=_blank download="'+esc(f.n)+'"><img src="'+f.img+'" alt="'+esc(f.n)+'"></a>';
       var u=blobs[f.u]?f.u:'';return '<a class=ic-file'+(u?' href="'+u+'" target=_blank download="'+esc(f.n)+'"':'')+'>\uD83D\uDCCE <span>'+esc(f.n)+'</span></a>';}).join('')+'</div>';

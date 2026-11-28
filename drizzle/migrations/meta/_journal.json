@@ -176,6 +176,13 @@
       "when": 1795887681372,
       "tag": "0024_deliveries_directories_pack_override",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1795887979307,
+      "tag": "0025_support_admin_read_at",
+      "breakpoints": true
     }
   ]
 }

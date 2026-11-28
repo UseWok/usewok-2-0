@@ -30,7 +30,7 @@
     if(m.files&&m.files.length)x.files=m.files.map(function(f){var o={n:f.n,u:''};if(f.img)o.img=f.img;return o;});return x;}
   function thr(id){return threads.filter(function(t){return t.id===id;})[0]||null;}
   function curMsgs(){var t=thr(cur);return t?t.msgs:draft;}
-  function setThreads(list){threads=(list||[]).map(function(t){return {id:t.id,msgs:(t.messages||[]).map(map),d:Date.parse(t.updated_at)||0};});}
+  function setThreads(list){threads=(list||[]).map(function(t){var ra=Date.parse(t.admin_read_at)||0;return {id:t.id,msgs:(t.messages||[]).map(map).map(function(x){if(x.f==='me')x.seen=ra>=x.d;return x;}),d:Date.parse(t.updated_at)||0};});}
   function api(method,body){var t=tok();if(!t)return Promise.reject(new Error('signin'));
     return fetch('/api/support',{method:method,headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:body?JSON.stringify(body):undefined})
       .then(function(r){if(!r.ok)throw new Error(r.status===401?'signin':'failed');return r.json();});}

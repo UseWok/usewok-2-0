@@ -46,7 +46,7 @@ export function cleanFiles(raw: unknown): SupportFile[] {
 
 export async function listThreads(filter: { userId?: string }, limit = 50) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  let q = supabaseAdmin.from("support_threads").select("id, user_id, email, name, last_sender, admin_unread, created_at, updated_at").order("updated_at", { ascending: false }).limit(limit);
+  let q = supabaseAdmin.from("support_threads").select("id, user_id, email, name, last_sender, admin_unread, admin_read_at, created_at, updated_at").order("updated_at", { ascending: false }).limit(limit);
   if (filter.userId) q = q.eq("user_id", filter.userId);
   const { data: threads, error } = await q;
   if (error) throw error;
@@ -99,7 +99,7 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
     avatar_url: avatar,
   });
   if (error) throw error;
-  await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
+  await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user", ...(opts.sender === "admin" ? { admin_read_at: now } : {}) }).eq("id", threadId);
   // Agent replies are grouped: the first one starts a 60-second window, later ones join the same email.
   if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId!);
   return threadId;
