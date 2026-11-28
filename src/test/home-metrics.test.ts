@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildHomeMetrics } from '@/lib/server/home-metrics.server';
+import { buildHomeMetrics, homeMetricsRevision } from '@/lib/server/home-metrics.server';
 import type { SampledAnswer } from '@/lib/workspace-metrics';
 
 const now = new Date('2026-11-26T14:20:00Z');
@@ -9,6 +9,15 @@ const row = (id: string, at: string, mentions: string[]): SampledAnswer => ({
 });
 const build = (rows: SampledAnswer[]) => buildHomeMetrics(rows, {
   workspaceId: 'w', brandId: 'me.com', brandName: 'Me', brandDomain: 'me.com', competitorIds: ['rival.com'], pack: 'free', status: 'ready', now,
+});
+
+describe('home metrics revision', () => {
+  it('stays identical when only the request clock would change', () => {
+    const input = { workspaceId: 'w', runId: 'run', runStatus: 'completed', count: 4, latestId: 'obs', latestAt: '2026-11-01T00:00:00Z' };
+    expect(homeMetricsRevision(input)).toBe('v1:w:run:completed:4:obs:2026-11-01T00:00:00Z');
+    expect(homeMetricsRevision(input)).toBe(homeMetricsRevision({ ...input }));
+    expect(homeMetricsRevision({ ...input, count: 5 })).not.toBe(homeMetricsRevision(input));
+  });
 });
 
 describe('home metrics', () => {

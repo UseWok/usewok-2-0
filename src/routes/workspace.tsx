@@ -26,7 +26,7 @@ const WORKSPACE_SNIPPET =
   '[data-testid="account menu upgrade plan"]:hover,[data-testid="account menu upgrade plan"][data-highlighted]{background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 7%,transparent)!important}' +
   '[data-testid="logout-button"]:hover,[data-testid="logout-button"][data-highlighted]{background-color:color-mix(in oklch,#ef4444 7%,transparent)!important}' +
   '.tt-choose-pack{border-radius:20px!important}' +
-  '#tt-portal-account [data-testid="account menu"]{padding-top:10px!important;padding-bottom:11px!important}' +
+  '#tt-portal-account [data-testid="account menu"]{padding-bottom:8px!important}' +
   '[data-testid="billing-period-tabs"]{box-shadow:inset 0 0 0 999px rgba(120,120,120,.06)!important;padding-top:3px!important;padding-bottom:3px!important}' +
   '[data-testid="billing-period-tabs"] [role="tab"] span.rounded-md:not([data-testid]){background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 12%,transparent)!important;color:var(--color-brand,#6d5dfc)!important}' +
   "</style>";
@@ -39,6 +39,7 @@ const DARK_BG = "oklch(14.5% 0 0)";
 const WORKSPACE_HEAD =
   `<style>html[data-tt-loading]{background:${DARK_BG}!important}` +
   `#tt-wsl{--background:${DARK_BG};--foreground:oklch(98.5% 0 0)}</style>` +
+  "<script>navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='uw-auth'&&d.status&&d.status!==200)location.replace(d.location||'/login');});</script>" +
   "<script>(function(){try{sessionStorage.setItem('tt-wsl-once','1');}catch(e){}" +
   `var H=document.documentElement;H.style.background='${DARK_BG}';addEventListener('load',function(){H.style.background='';});})();</script>` +
   // Tooltips (idea lightbulb included) are kept inside the screen, whatever their length or language.
@@ -47,7 +48,7 @@ const WORKSPACE_HEAD =
   "var candidate=String(w.slug||''),id=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(candidate)&&candidate.length<=48?candidate:U.test(w.id||'')?w.id:/^u-/.test(w.id||'')&&U.test(own)?own:'';" +
   "var p=/^(en|fr|es|de|it|pt|nl|zh)$/.test(l)&&id?'/'+l+'/'+id:'/workspace';if(location.pathname!==p)history.replaceState(history.state,'',p+location.search+location.hash);}catch(e){}};</script>" +
   "<script>window.ttClampTip=function(t,cx){try{var w=t.getBoundingClientRect().width,m=8,vw=document.documentElement.clientWidth,half=w/2,x=Math.min(Math.max(cx,m+half),vw-m-half);t.style.left=x+'px';t.style.setProperty('--tt-tip-arrow',Math.max(5,Math.min(w-5,cx-(x-half)))+'px');}catch(e){}};</script>" +
-  '<script src="/tt-gate.js?v=3"></script><script src="/tt-account.js?v=6"></script><script src="/tt-workspaces.js?v=1" defer></script><script src="/tt-security.js?v=2" defer></script><script src="/tt-insights.js?v=1" defer></script><script src="/tt-usage.js?v=1" defer></script><script>window.ttLangUrl&&ttLangUrl();</script>';
+  '<script src="/tt-gate.js?v=3"></script><script src="/tt-account.js?v=6"></script><script src="/tt-workspaces.js?v=1" defer></script><script src="/tt-security.js?v=5" defer></script><script src="/tt-insights.js?v=1" defer></script><script src="/tt-usage.js?v=1" defer></script><script>window.ttLangUrl&&ttLangUrl();</script>';
 
 export { WORKSPACE_SNIPPET, WORKSPACE_HEAD };
 export { workspaceHtml };
@@ -55,7 +56,7 @@ export { workspaceHtml };
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w24" }),
+      GET: ({ request }) => accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w26" }),
     },
   },
 });

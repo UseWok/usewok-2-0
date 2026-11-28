@@ -12,7 +12,7 @@ var S=window.ttSession?window.ttSession():session();
 if(!S)return;
 var U=S.user,M=U.user_metadata||{},uid=U.id,email=U.email||'';
 // another account (or the old demo, which had no owner) used this browser: its workspace data and photo never leak into this one
-var owner=ls('tt-owner');if(owner!==uid){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^tt[-_]/.test(k)&&!KEEP[k])rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});}catch(e){}ls('tt-avatar',null);}
+var owner=ls('tt-owner');if(owner!==uid){try{var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^tt[-_]/.test(k)&&!KEEP[k])rm.push(k);}rm.forEach(function(k){localStorage.removeItem(k);});indexedDB.deleteDatabase('uw-workspace');}catch(e){}ls('tt-avatar',null);}
 ls('tt-owner',uid);
 var cache={};try{cache=JSON.parse(ls('tt-profile-cache')||'{}')||{};}catch(e){}if(cache.id!==uid)cache={};
 function clean(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,64);}

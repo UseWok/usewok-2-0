@@ -7,6 +7,7 @@ import GateSwitch from "./admin-preview/GateSwitch";
 import SupportInbox from "./admin-preview/SupportInbox";
 import Articles from "./admin-preview/Articles";
 import Notifications from "./admin-preview/Notifications";
+import Directories from "./admin-preview/Directories";
 
 import React from "react";
 import { useLocation, Navigate } from "@/v2/router-shim";
@@ -25,7 +26,8 @@ export default function ReactPreview() {
     notifications: "Notifications",
     pricing: "Tarifs des plans",
     support: "Discussions",
-    articles: "Articles"
+    articles: "Articles",
+    directory: "Annuaire et réseaux sociaux"
   };
 
   const section = pathname.split("/").filter(Boolean).pop();
@@ -37,7 +39,7 @@ export default function ReactPreview() {
 
   return (
     <AdminShell>
-      {section === "support" ? <SupportInbox /> : section === "articles" ? <Articles /> : <DraftSection section={section} />}
+      {section === "support" ? <SupportInbox /> : section === "articles" ? <Articles /> : section === "directory" ? <Directories /> : <DraftSection section={section} />}
     </AdminShell>
   );
 }

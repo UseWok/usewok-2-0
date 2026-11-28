@@ -152,15 +152,24 @@ function tipAt(plot,tip,px,html){tip.innerHTML=html;var w=plot.clientWidth,tw=ti
   plot.addEventListener('pointermove',move);plot.addEventListener('pointerdown',move);
   plot.addEventListener('pointerleave',function(){plot.removeAttribute('data-on');});});
 }
-var last=null,tick=null,inflight=null;function schedule(){clearTimeout(tick);tick=setTimeout(function(){render(last);load();schedule();},Math.floor(Date.now()/36e5+1)*36e5-Date.now()+1500);}
-render(null);schedule();
+var last=null,tick=null,inflight=null,SCHEMA=1;
+function ownerId(){try{return localStorage.getItem('tt-owner')||'';}catch(e){return '';}}
+function wsKey(){try{return localStorage.getItem('tt-wsid')||'';}catch(e){return '';}}
+function cacheKey(){return SCHEMA+'|'+ownerId()+'|'+wsKey()+'|home-metrics';}
+function db(){return new Promise(function(ok,no){var r=indexedDB.open('uw-workspace',1);r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains('sets'))r.result.createObjectStore('sets');};r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};});}
+function readCache(){return db().then(function(base){return new Promise(function(ok){var q=base.transaction('sets').objectStore('sets').get(cacheKey());q.onsuccess=function(){var row=q.result;ok(row&&row.schema===SCHEMA&&row.uid===ownerId()&&row.ws===wsKey()?row:null);};q.onerror=function(){ok(null);};});}).catch(function(){return null;});}
+function writeCache(row){return db().then(function(base){return new Promise(function(ok){var q=base.transaction('sets','readwrite').objectStore('sets').put(row,cacheKey());q.onsuccess=function(){ok();};q.onerror=function(){ok();};});}).catch(function(){});}
+function apply(payload){last=payload;window.ttHomeMetrics=payload;d.dispatchEvent(new CustomEvent('tt-home-metrics',{detail:payload}));render(payload);}
+function schedule(){clearTimeout(tick);tick=setTimeout(function(){render(last);load();schedule();},Math.floor(Date.now()/36e5+1)*36e5-Date.now()+1500);}
+schedule();
 function load(){
  if(inflight)return inflight;
  var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},15000);
- inflight=Promise.resolve(window.ttAuthReady).then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
+ inflight=readCache().then(function(hit){if(hit&&hit.payload)apply(hit.payload);return hit;}).then(function(hit){return Promise.resolve(window.ttAuthReady).then(function(){return typeof window.ttToken==='function'?window.ttToken():null;}).then(function(token){
   if(!token||!String(token).trim()||controller.signal.aborted)throw new Error('Unavailable');
-  return fetch('/api/home-metrics',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:controller.signal});
- }).then(function(response){if(!response.ok)throw new Error('Unavailable');return response.json();}).then(function(payload){if(!controller.signal.aborted){last=payload;window.ttHomeMetrics=payload;d.dispatchEvent(new CustomEvent('tt-home-metrics',{detail:payload}));render(payload);}}).catch(function(){render(last);}).finally(function(){clearTimeout(timer);inflight=null;});
+  var headers={Authorization:'Bearer '+token};if(hit&&hit.etag)headers['If-None-Match']=hit.etag;
+  return fetch('/api/home-metrics',{headers:headers,cache:'no-store',signal:controller.signal}).then(function(response){return {response:response,hit:hit};});
+ });}).then(function(x){if(x.response.status===304)return;if(x.response.status===401||x.response.status===403){db().then(function(base){base.transaction('sets','readwrite').objectStore('sets').delete(cacheKey());}).catch(function(){});throw new Error('Unavailable');}if(!x.response.ok)throw new Error('Unavailable');return x.response.json().then(function(payload){return {payload:payload,etag:x.response.headers.get('etag')||''};});}).then(function(saved){if(!saved||controller.signal.aborted)return;apply(saved.payload);if(saved.payload.revision&&saved.etag)writeCache({schema:SCHEMA,uid:ownerId(),ws:wsKey(),etag:saved.etag,revision:saved.payload.revision,payload:saved.payload});}).catch(function(){if(last)render(last);else apply({status:'empty'});}).finally(function(){clearTimeout(timer);inflight=null;});
  return inflight;
 }
 load();
