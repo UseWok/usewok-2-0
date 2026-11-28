@@ -22,7 +22,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s36";
+export const SNIPPET_VERSION = "s37";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };

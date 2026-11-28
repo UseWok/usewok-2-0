@@ -25,7 +25,7 @@ var css='@media screen and (max-width:991px){'+
 'body[data-nav-status=open] .nav_menu_container{box-sizing:border-box!important;max-height:calc(100dvh - 16px)!important;margin-bottom:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;border-radius:18px!important}'+
 'body[data-nav-status=open] .header{z-index:5!important}'+
 // Original open animation, with a 12px margin so the panel never meets the screen edge.
-'body[data-nav-status=open] .nav_menu_container{top:12px!important;right:8px!important;left:8px!important;width:auto!important;max-height:calc(100dvh - 24px)!important}'+
+'body[data-nav-status=open] .nav_menu_container{top:8px!important;right:10px!important;left:10px!important;width:auto!important;max-height:calc(100dvh - 16px)!important}'+
 // Opening must keep the header's vertical padding, or the button jumps up.
 '@media screen and (max-width:767px){body[data-scrolling-started=true][data-nav-status=open] .header{padding:0.75em!important}}'+
 '@media screen and (min-width:768px) and (max-width:991px){body[data-scrolling-started=true][data-nav-status=open] .header{padding:1em!important}}'+
