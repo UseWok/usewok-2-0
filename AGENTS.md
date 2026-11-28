@@ -82,6 +82,5 @@ use the editor.
 - Scans query one provider model per pack engine (ENGINE_MODEL in scan.server, PACK_ENGINES/PACK_QUESTIONS in entitlements); why: owner rule, pack AIs only, free 15 / paid 20 questions.
 
 - Home and Explorer share the bounded /api/home-metrics observation projection in scan-analytics; why: identical source, no inference on navigation, no fabricated analytics.
-- Manual deliveries (articles, social posts, directories, mentions) live in workspace_deliverables (staff-only RLS), entered at /admin/customers and read by customers only via /api/deliverables, which replaces directory names/URLs with "Directory" + /api/directory-logo; why: owner rule, customers must not learn directory platforms. AI Strategist marks a day published only from these rows.
+- Manual deliveries (articles, social posts, directories, mentions) live in workspace_deliverables (staff-only RLS), set at /admin/customers, served via /api/deliverables with directory names/URLs masked; why: customers must not learn directory platforms.
 - profiles.pack_override (admin-set) wins over Stripe orders in activePack; why: admin can change any user's pack.
-- Defense computes nothing for the free pack and shows the locked agents modal instead; why: owner rule.
