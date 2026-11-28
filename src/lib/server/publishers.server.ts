@@ -12,7 +12,8 @@ export function channelReady(ch: string): boolean {
     case 'medium': return !!env('MEDIUM_TOKEN');
     case 'substack': return !!(env('BROWSERBASE_API_KEY') && env('SUBSTACK_URL') && env('SUBSTACK_EMAIL') && env('SUBSTACK_PASSWORD'));
     case 'linkedin': return !!(env('LOVABLE_API_KEY') && env('LINKEDIN_API_KEY'));
-    case 'x': return !!(env('LOVABLE_API_KEY') && (env('X_API_KEY') || env('TWITTER_API_KEY')));
+    // The X connector is read-only (app token): posting stays off until X allows posting through it.
+    case 'x': return env('X_POSTING_ENABLED') === 'true' && !!(env('LOVABLE_API_KEY') && env('X_API_KEY'));
     case 'directory': return !!env('BROWSERBASE_API_KEY');
     default: return false;
   }
