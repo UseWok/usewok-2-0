@@ -116,6 +116,7 @@ export async function editorialTransform(path: string): Promise<{ version: strin
         const tags = `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article">` +
           (one.og_image || permanentImage(one) ? `<meta property="og:image" content="${esc(one.og_image || permanentImage(one))}"><meta name="twitter:card" content="summary_large_image">` : "") +
           `<link rel="canonical" href="${esc(one.canonical_url || "https://usewok.com/blog/" + one.slug)}">`;
+        html = html.replace(/<meta\b[^>]*\b(?:name|property)=["']?(?:description|og:title|og:description|og:type|og:image|twitter:card|twitter:title|twitter:description|twitter:image)["'\s>][^>]*>/gi, "").replace(/<link\b[^>]*rel=["']?canonical[^>]*>/gi, "");
         html = html.replace(/<\/title>/i, "</title>" + tags);
       }
       return html;
