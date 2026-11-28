@@ -28,7 +28,7 @@ export const Route = createFileRoute('/api/home-metrics')({
         // Explicit pagination avoids the Data API's silent 1,000-row truncation.
         for (let offset = 0; offset < 5000; offset += 500) {
           const { data, error } = await c.admin.from('scan_observations')
-            .select('id,workspace_id,run_id,model,prompt,created_at,status,response_text,mentions_brand,position,sentiment,sentiment_evidence,competitor_domain,citations')
+            .select('id,workspace_id,run_id,model,prompt,created_at,status,response_text,latency_ms,mentions_brand,position,sentiment,sentiment_evidence,competitor_domain,citations')
             .eq('workspace_id', workspaceId)
             .order('created_at', { ascending: false }).order('id').range(offset, offset + 499);
           if (error) return Response.json({ error: 'analytics_unavailable' }, { status: 503, headers: PRIVATE_HEADERS });

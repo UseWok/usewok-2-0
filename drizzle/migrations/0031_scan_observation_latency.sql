@@ -1,0 +1,1 @@
+ALTER TABLE public.scan_observations ADD COLUMN IF NOT EXISTS latency_ms integer;

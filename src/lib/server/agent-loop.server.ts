@@ -6,6 +6,8 @@ import { articlesDue, cleanArticleHtml, monthKey, PACK_ARTICLES_PER_MONTH, RESCA
 import { PACK_ALLOWANCE, type Pack } from '@/lib/entitlements';
 import { MASTER_EDITORIAL_SYSTEM } from '@/lib/ops/masterEditorialSystem';
 import { MARC_LOU_POST_SYSTEM } from '@/lib/ops/marclouPostSystem';
+// @ts-ignore verbatim owner prompts (JS)
+import { DIRECTORY_PROMPTS } from '@/lib/ops/directory-prompts.js';
 
 /**
  * Autonomous agent loop. Each tick: one lease, a bounded number of short steps (each one provider call),
@@ -332,7 +334,7 @@ async function dueDirectory(admin: any, ws: Ws): Promise<Step | null> {
     const profile = await companyProfile(admin, ws, run.url);
     // Same config + secret system as usewok-operations: credentials come from DIRECTORY_* project secrets named in ops_config.
     const config = { ...(res.ops_config ?? {}), submission_url: res.submission_url || res.website_url, homepage: res.website_url || res.submission_url,
-      prompt_template: res.default_task_description, login_instructions: res.notes || '', category_rules: '', workflow_notes: '' };
+      prompt_template: (DIRECTORY_PROMPTS as Record<string, { prompt_template?: string }>)[res.name]?.prompt_template || res.default_task_description, login_instructions: res.notes || '', category_rules: '', workflow_notes: '' };
     const job = { directory_name: res.name, configuration_snapshot: config };
     const { directoryCredentials } = await import('@/lib/ops/browserUseApi');
     const credentials = directoryCredentials(config);

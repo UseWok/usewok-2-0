@@ -1006,6 +1006,7 @@ export type Database = {
           cost_usd: number
           created_at: string
           id: string
+          latency_ms: number | null
           mentions_brand: boolean | null
           model: string
           position: number | null
@@ -1026,6 +1027,7 @@ export type Database = {
           cost_usd?: number
           created_at?: string
           id?: string
+          latency_ms?: number | null
           mentions_brand?: boolean | null
           model: string
           position?: number | null
@@ -1046,6 +1048,7 @@ export type Database = {
           cost_usd?: number
           created_at?: string
           id?: string
+          latency_ms?: number | null
           mentions_brand?: boolean | null
           model?: string
           position?: number | null

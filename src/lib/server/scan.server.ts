@@ -332,6 +332,7 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
     if (executed >= maxPrompts) break;
     executed++;
     if (cost >= ceiling) { error = 'cost_ceiling_reached'; break; }
+    const t0 = Date.now();
     const result = await complete({
       model,
       webSearch: model === ENGINE_MODEL.perplexity,
@@ -366,7 +367,7 @@ export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Prom
     const competitor = await verifiedCompetitor(parsed?.otherBrands ?? [], brandDomain);
     const { error: saveError } = await admin.from('scan_observations').insert({
       run_id: run.id, workspace_id: run.workspace_id, user_id: run.user_id, prompt,
-      model, status: 'ok', response_text: result.text.slice(0, 20_000),
+      model, status: 'ok', response_text: result.text.slice(0, 20_000), latency_ms: Date.now() - t0,
       mentions_brand: parsed ? parsed.mentioned : null,
       sentiment: parsed?.sentiment ?? null,
       sentiment_evidence: parsed?.evidence ?? null,

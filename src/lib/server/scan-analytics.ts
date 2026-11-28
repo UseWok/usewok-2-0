@@ -3,7 +3,7 @@ import type { SampledAnswer } from '@/lib/workspace-metrics';
 
 export type StoredObservation = {
   id: string; workspace_id: string; run_id: string; model: string; prompt: string;
-  created_at: string; status: string; response_text: string | null;
+  created_at: string; status: string; response_text: string | null; latency_ms?: number | null;
   mentions_brand: boolean | null; position: number | null; sentiment: number | null;
   sentiment_evidence: string | null; competitor_domain: string | null; citations: unknown;
 };
@@ -91,7 +91,7 @@ export function buildExplorer(rows: StoredObservation[], workspaceId: string, br
     const res = Object.fromEntries(models.map((m) => {
       const r = latest.find((o) => assistantOf(o.model)?.k === m.k);
       return [m.k, { v: r ? verdict(r) : 'u', pos: r?.mentions_brand === true ? r.position : null,
-        secs: null, src: null, text: r?.response_text ?? '', at: r?.created_at ?? null,
+        secs: typeof r?.latency_ms === 'number' ? Math.round(r.latency_ms / 100) / 10 : null, src: null, text: r?.response_text ?? '', at: r?.created_at ?? null,
         model: r?.model ?? null, evidence: r ? validatedQuote(r) : '',
         sources: r ? citedSources(r) : [], mentioned: r?.mentions_brand ?? null,
         competitor: r?.competitor_domain ?? null, sentiment: r && validatedQuote(r) ? r.sentiment : null,

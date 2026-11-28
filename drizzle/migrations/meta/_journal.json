@@ -218,6 +218,13 @@
       "when": 1795892228386,
       "tag": "0030_directory_ops_config",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795892628441,
+      "tag": "0031_scan_observation_latency",
+      "breakpoints": true
     }
   ]
 }
