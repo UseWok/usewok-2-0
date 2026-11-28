@@ -48,7 +48,7 @@
   function ago(d){var m=Math.floor((Date.now()-d)/60000);if(m<1)return 'Just now';return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
   function first(){var n='';try{n=localStorage.getItem('tt-display-name')||'';}catch(e){}return (n.trim().split(/\s+/)[0])||'there';}
   var W=document.createElement('div');W.id='tt-ic';W.className='notranslate';W.setAttribute('translate','no');W.setAttribute('role','dialog');W.setAttribute('aria-label','UseWok Messenger');
-  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.setAttribute('data-src','/ic/'+k+'.html?v=18');f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
+  var F={};['home','msgs','conv','help'].forEach(function(k){var f=document.createElement('iframe');f.title='Intercom live chat';f.setAttribute('data-src','/ic/'+k+'.html?v=19');f.setAttribute('allow','microphone; clipboard-write');F[k]=f;W.appendChild(f);});
   F.home.setAttribute('data-cur','');document.body.appendChild(W);
   function call(k,fn,arg){var f=F[k];if(!f)return;var run=function(){var x=f.contentWindow;if(x&&x[fn])x[fn](arg);};
     if(!f.getAttribute('src')){if(k!==curV)return;f.addEventListener('load',run,{once:true});f.src=f.getAttribute('data-src');return;}
@@ -58,7 +58,7 @@
   function rerender(){call('conv','icRender');call('home','icRefresh');call('msgs','icRefresh');}
   function toggle(v){var nv=v===undefined?!open:!!v;if(nv===open)return;open=nv;clearTimeout(ot);
     L.setAttribute('aria-expanded',open?'true':'false');L.setAttribute('aria-label',open?'Close Intercom Messenger':'Open Intercom Messenger');
-    if(open){W.removeAttribute('data-out');W.setAttribute('data-on','');rerender();go(curV);load();clearInterval(poll);poll=setInterval(load,15000);}
+    if(open){W.removeAttribute('data-out');W.setAttribute('data-on','');rerender();go(curV);load();clearInterval(poll);poll=setInterval(load,4000);}
     else{clearInterval(poll);W.removeAttribute('data-on');W.setAttribute('data-out','');ot=setTimeout(function(){W.removeAttribute('data-out');},200);}}
   window.ttIC={close:function(){toggle(false);},open:function(v,o){toggle(true);go(v||'home',o);},go:go,arts:function(){return ART;},msgs:curMsgs,blobs:function(){return blobs;},
     threads:function(){return threads;},select:function(id){cur=id;draft=[];},newConv:function(){cur=null;draft=[];},

@@ -123,5 +123,7 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 .ic-me .ic-foot{align-self:flex-end}
 .ic-foot.on{grid-template-rows:1fr;opacity:1;margin-top:6px}
 .ic-retry{align-self:flex-end;margin-top:4px;padding:0;border:0;background:none;color:#b42318;font:inherit;font-size:12px;line-height:16px;cursor:pointer}
-@media(max-width:767px){[data-testid=footer-container]{padding-bottom:env(safe-area-inset-bottom)}[aria-label="Emoji picker"],[aria-label="Gif picker"]{display:none!important}[data-testid=rich-text-editor-body]{min-height:0!important}[data-testid=rich-text-editor-content]{font-size:16px!important;min-height:24px!important;max-height:120px;overflow-y:auto;overflow-wrap:anywhere}.ic-me,.ic-them{min-width:0}.ic-ubub,.ic-tbub{max-width:min(280px,78%);overflow-wrap:anywhere}}
+@media(max-width:767px){[data-testid=footer-container]{padding-bottom:env(safe-area-inset-bottom)}[data-testid=rich-text-editor-body]{min-height:0!important}[data-testid=rich-text-editor-content]{font-size:16px!important;min-height:24px!important;max-height:120px;overflow-y:auto;overflow-wrap:anywhere}.ic-me,.ic-them{min-width:0}.ic-ubub,.ic-tbub{max-width:min(280px,78%);overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){.ic-in,.ic-pop,.ic-send-spinner svg{animation:none}}
+
+html.ic-phone [aria-label="Emoji picker"],html.ic-phone [aria-label="Gif picker"]{display:none!important}

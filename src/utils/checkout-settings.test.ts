@@ -17,7 +17,7 @@ describe('Stripe checkout presentation', () => {
     ]);
   });
 
-  it('uses Stripe’s most rounded border option', () => {
-    expect(CHECKOUT_BORDER_STYLE).toBe('pill');
+  it('uses moderately rounded corners', () => {
+    expect(CHECKOUT_BORDER_STYLE).toBe('rounded');
   });
 });
