@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Ported verbatim from usewok-operations (base44/shared); do not reword prompts.
-import {secrets} from 'base44:runtime';
+const secrets = { get: (k: string) => process.env[k] ?? '' };
 import {ionosMailboxHosts} from './emailVerificationPolicy';
 import {strictDirectoryConfig} from './directoryV3Policy';
 export async function browserApi(path,method='GET',body){
@@ -51,15 +51,15 @@ export function directoryCredentials(config){
     let email=secrets.get(emailRef);let password=secrets.get(passwordRef);
     if((!email||!password) && (emailRef==='DIRECTORY_CRUNCHBASE_EMAIL'||emailRef==='DIRECTORY_CRUNCHBASE_GOOGLE_EMAIL')){
       email=email||secrets.get('DIRECTORY_CRUNCHBASE_EMAIL')||'support@usewok.com';
-      password=password||secrets.get('DIRECTORY_CRUNCHBASE_PASSWORD')||'Antoine2010#';
+      password=password||secrets.get('DIRECTORY_CRUNCHBASE_PASSWORD');
     }
     if((!email||!password) && (emailRef==='DIRECTORY_MATAROA_USERNAME')){
      email=email||'usewok';
-     password=password||'Antoine2010#';
+     password=password;
     }
     if((!email||!password) && (emailRef==='DIRECTORY_RANTLI_USERNAME')){
      email=email||'usewok';
-     password=password||'Antoine2010#';
+     password=password;
     }
     if(!email||!password||email.length>1800||password.length>1800)throw new Error(`${label} credentials are missing or too long. Configure both referenced secrets before starting.`);
     for(const host of hosts){if(typeof host!=='string'||!/^[a-z0-9.-]+$/i.test(host))throw new Error(`${label} has an invalid credential host.`);allowed.add(host);}
