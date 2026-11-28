@@ -74,9 +74,9 @@ use the editor.
 - Admin media (blog images, What's new videos) live in private bucket site-media and are served same-origin at /media/<uuid>; links are imported server-side; why: frozen pages' CSP allows only 'self' images/media.
 - Workspace notifications come from the admin draft (notifications[]), read state only in localStorage; why: admin-sent, clickable, manageable.
 - Editor tables are rewritten by blogTables() into the blog's data-table markup on save; why: identical look to native blog tables.
-- PayPal removed from Stripe checkout methods; why: Stripe pins it above the card and order cannot be controlled.
+- No PayPal in Stripe checkout; why: can't control its order.
 - External admin API lives at /api/v1/* (articles, publish/unpublish, media, quickstart, openapi.json), authenticated by one hashed full-access key (admin_api_keys, managed via /api/admin/api-key) and exempted from the session boundary in src/start.ts; it writes through editorial.server saveArticle like the admin editor; scope is strictly the blog (articles + media), never prices, notifications or other admin data; why: owner rule; agents and humans share one source of truth.
-- Workspace snapshot images, large stylesheets and large inline scripts are external content-hashed files in public/tt-img (not inline); why: 18% smaller document, images cached by the service worker.
+- Workspace big images/CSS/scripts are hashed files in public/tt-img; why: smaller cached document.
 - Completed scans of the same address are reused for 120 h (reusableRun in scan.server); why: brief anti-abuse, no duplicate paid scans.
 - Scan batches atomically claim queued runs by status and attempts, release only after persistence, and fail closed on storage errors; why: concurrent polls must not duplicate provider spend. A running batch silent for 5 min is released back to queued and resumes (stored prompts never re-run); why: killed requests left onboarding loading forever.
 - Scans query one provider model per pack engine (ENGINE_MODEL in scan.server, PACK_ENGINES/PACK_QUESTIONS in entitlements); why: owner rule, pack AIs only, free 15 / paid 20 questions.
@@ -87,3 +87,4 @@ use the editor.
 - Dynamic /sitemap.xml route; one self-canonical, no hreflang alternates; why: SEO.
 - Agent actions gate on beginAgentAction, ledger kind 'agent'; why: real debit, stop at 0.
 - Agents: cron /api/public/jobs/agents → src/lib/server/agent-loop.server.ts (lease, gated+charged one-call steps, dedupe_key); all inference via CheaperInference, never Lovable AI; scope ws-* articles hidden from main listing; why: bounded real-cost automation, owner rule.
+- Directories: 40 ops directory-spec rows in delivery_resources (ops_config = login flags + DIRECTORY_* secret names); verbatim src/lib/ops prompts; run only with own prompt_template; X via paid API v2 OAuth1 (X_CONSUMER_KEY/SECRET, X_ACCESS_TOKEN/SECRET); why: owner rule.

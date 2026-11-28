@@ -229,6 +229,7 @@ export type Database = {
           name: string
           normalized_name: string | null
           notes: string | null
+          ops_config: Json
           priority: number
           quality_status: string
           region: string
@@ -258,6 +259,7 @@ export type Database = {
           name: string
           normalized_name?: string | null
           notes?: string | null
+          ops_config?: Json
           priority?: number
           quality_status?: string
           region?: string
@@ -287,6 +289,7 @@ export type Database = {
           name?: string
           normalized_name?: string | null
           notes?: string | null
+          ops_config?: Json
           priority?: number
           quality_status?: string
           region?: string

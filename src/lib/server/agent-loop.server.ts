@@ -269,16 +269,7 @@ async function dueSocial(admin: any, ws: Ws): Promise<Step | null> {
     const pub = await import('@/lib/server/publishers.server');
     const text = r.text.replace(/^["']|["']$/g, '').trim();
     const now = new Date().toISOString();
-    if (d.channel === 'x') {
-      // X posting through a real browser on UseWok's own account (the X connector is read-only).
-      const t = await pub.startBrowserTask({ startUrl: 'https://x.com/compose/post', maxSteps: 25,
-        systemPrompt: 'You post exactly one post on the operator\'s own X account. Never like, follow, reply, DM or change settings.',
-        instruction: `Sign in if needed with ${process.env['X_EMAIL']} and password ${process.env['X_PASSWORD']}. Post exactly this text once:\n${text.slice(0, 280)}\nThen open the new post and stay on its page.` });
-      if (!t.ok) throw new Error(t.error);
-      await admin.from('workspace_deliverables').update({ external_ref: t.sessionId, result: { text }, updated_at: now }).eq('id', d.id);
-      return;
-    }
-    const out = await pub.postLinkedIn(text);
+    const out = d.channel === 'x' ? await pub.postX(text) : await pub.postLinkedIn(text);
     await admin.from('workspace_deliverables').update(out.ok ? { status: 'published', published_at: now, url: out.url, result: { text }, updated_at: now } : { status: 'cancelled', result: { error: out.error, text }, updated_at: now }).eq('id', d.id);
     if (!out.ok) throw new Error(out.error);
   };
@@ -303,7 +294,7 @@ const PACK_DIRECTORIES: Record<Pack, number> = { free: 0, starter: 30, pro: 45, 
 async function ensureDirectoryPlan(admin: any, ws: Ws) {
   const { count } = await admin.from('workspace_deliverables').select('id', { count: 'exact', head: true }).eq('workspace_id', ws.workspaceId).eq('kind', 'directory');
   if ((count ?? 0) > 0) return;
-  const { data: dirs } = await admin.from('delivery_resources').select('id').eq('resource_type', 'directory').eq('active', true).eq('quality_status', 'approved')
+  const { data: dirs } = await admin.from('delivery_resources').select('id').eq('resource_type', 'directory').eq('active', true).eq('quality_status', 'approved').not('default_task_description', 'is', null)
     .order('priority', { ascending: false }).order('domain_rating', { ascending: false, nullsFirst: false }).limit(PACK_DIRECTORIES[ws.pack]);
   const list = dirs ?? [];
   const start = Date.now();
@@ -339,13 +330,15 @@ async function dueDirectory(admin: any, ws: Ws): Promise<Step | null> {
     const run = await latestRun(admin, ws.workspaceId);
     if (!res || !run) return;
     const profile = await companyProfile(admin, ws, run.url);
-    const config = { submission_url: res.submission_url || res.destination_url || res.website_url, homepage: res.website_url || res.destination_url || res.submission_url,
-      prompt_template: res.default_task_description || `Submit {{client_profile}} to ${res.name}. {{custom_instructions}}`, login_instructions: res.notes || '', category_rules: '', workflow_notes: '', platform: res.name };
+    // Same config + secret system as usewok-operations: credentials come from DIRECTORY_* project secrets named in ops_config.
+    const config = { ...(res.ops_config ?? {}), submission_url: res.submission_url || res.website_url, homepage: res.website_url || res.submission_url,
+      prompt_template: res.default_task_description, login_instructions: res.notes || '', category_rules: '', workflow_notes: '' };
     const job = { directory_name: res.name, configuration_snapshot: config };
-    const credentials = { bindings: [] };
+    const { directoryCredentials } = await import('@/lib/ops/browserUseApi');
+    const credentials = directoryCredentials(config);
     const p = taskPayload(job, profile, credentials, '', '');
     void clientIdentityBlock;
-    const t = await pub.startBrowserTask({ startUrl: p.startUrl, instruction: p.task, systemPrompt: p.systemPromptExtension, maxSteps: p.maxSteps });
+    const t = await pub.startBrowserTask({ startUrl: p.startUrl, instruction: p.task, systemPrompt: p.systemPromptExtension, maxSteps: p.maxSteps, variables: credentials.payload });
     if (!t.ok) throw new Error(t.error);
     await admin.from('workspace_deliverables').update({ external_ref: t.sessionId, attempts: (d.attempts ?? 0) + 1, channel: 'directory', updated_at: now }).eq('id', d.id);
   };

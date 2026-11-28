@@ -12,8 +12,8 @@ export function channelReady(ch: string): boolean {
     case 'medium': return !!(env('BROWSERBASE_API_KEY') && env('MEDIUM_EMAIL') && env('MEDIUM_PASSWORD'));
     case 'substack': return !!(env('BROWSERBASE_API_KEY') && env('SUBSTACK_URL') && env('SUBSTACK_EMAIL') && env('SUBSTACK_PASSWORD'));
     case 'linkedin': return !!(env('LOVABLE_API_KEY') && env('LINKEDIN_API_KEY'));
-    // The X connector is read-only (app token): posting stays off until X allows posting through it.
-    case 'x': return !!(env('BROWSERBASE_API_KEY') && env('X_EMAIL') && env('X_PASSWORD'));
+    // Official X API v2 (pay-per-use), OAuth 1.0a user context of UseWok's own account.
+    case 'x': return !!(env('X_CONSUMER_KEY') && env('X_CONSUMER_SECRET') && env('X_ACCESS_TOKEN') && env('X_ACCESS_TOKEN_SECRET'));
     case 'directory': return !!env('BROWSERBASE_API_KEY');
     default: return false;
   }
@@ -61,13 +61,23 @@ export async function postLinkedIn(text: string): Promise<PubResult> {
   return { ok: true, url: id ? `https://www.linkedin.com/feed/update/${id}` : 'https://www.linkedin.com/feed/' };
 }
 
+const pct = (v: string) => encodeURIComponent(v).replace(/[!'()*]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+async function oauth1(method: string, url: string): Promise<string> {
+  const o: Record<string, string> = { oauth_consumer_key: env('X_CONSUMER_KEY'), oauth_nonce: crypto.randomUUID().replace(/-/g, ''), oauth_signature_method: 'HMAC-SHA1',
+    oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_token: env('X_ACCESS_TOKEN'), oauth_version: '1.0' };
+  const params = Object.keys(o).sort().map((k) => `${pct(k)}=${pct(o[k]!)}`).join('&');
+  const base = `${method}&${pct(url)}&${pct(params)}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(`${pct(env('X_CONSUMER_SECRET'))}&${pct(env('X_ACCESS_TOKEN_SECRET'))}`), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const sig = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(base)))));
+  o['oauth_signature'] = sig;
+  return 'OAuth ' + Object.keys(o).sort().map((k) => `${pct(k)}="${pct(o[k]!)}"`).join(', ');
+}
+
+/** Posts on UseWok's own X account through the official paid API v2 (link preview card shows the article image). */
 export async function postX(text: string): Promise<PubResult> {
-  const key = env('X_API_KEY') || env('TWITTER_API_KEY');
-  const conn = env('X_API_KEY') ? 'x' : 'twitter';
-  const r = await fetch(`${GW}/${conn}/2/tweets`, {
-    method: 'POST', headers: { authorization: `Bearer ${env('LOVABLE_API_KEY')}`, 'X-Connection-Api-Key': key, 'content-type': 'application/json' },
-    body: JSON.stringify({ text: text.slice(0, 280) }), signal: AbortSignal.timeout(20_000),
-  });
+  const url = 'https://api.x.com/2/tweets';
+  const r = await fetch(url, { method: 'POST', headers: { authorization: await oauth1('POST', url), 'content-type': 'application/json' },
+    body: JSON.stringify({ text: text.slice(0, 280) }), signal: AbortSignal.timeout(20_000) });
   if (!r.ok) return fail(r, 'x');
   const id = (await r.json() as any)?.data?.id;
   return id ? { ok: true, url: `https://x.com/i/web/status/${id}` } : { ok: false, error: 'x_no_id' };
@@ -79,7 +89,7 @@ const shHeaders = () => ({ 'x-bb-api-key': env('BROWSERBASE_API_KEY'), 'x-model-
 const MODEL = () => ({ modelName: 'openai/gpt-5-mini', apiKey: env('CheaperInference_API_KEY'), baseURL: env('CheaperInference_BASE_URL') });
 
 /** Starts a kept-alive browser session and launches the agent; returns the session id at once. */
-export async function startBrowserTask(t: { startUrl: string; instruction: string; systemPrompt: string; maxSteps: number }): Promise<{ ok: true; sessionId: string } | { ok: false; error: string }> {
+export async function startBrowserTask(t: { startUrl: string; instruction: string; systemPrompt: string; maxSteps: number; variables?: Record<string, string> }): Promise<{ ok: true; sessionId: string } | { ok: false; error: string }> {
   const s = await fetch(`${SH}/sessions/start`, { method: 'POST', headers: shHeaders(), signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({ modelName: MODEL().modelName, browserbaseSessionCreateParams: { keepAlive: true, timeout: 3600, browserSettings: { solveCaptchas: false } } }) });
   if (!s.ok) return { ok: false, error: `browserbase_${s.status}:${(await s.text()).slice(0, 200)}` };
@@ -88,7 +98,7 @@ export async function startBrowserTask(t: { startUrl: string; instruction: strin
   await fetch(`${SH}/sessions/${sessionId}/navigate`, { method: 'POST', headers: shHeaders(), body: JSON.stringify({ url: t.startUrl }), signal: AbortSignal.timeout(20_000) }).catch(() => null);
   // The agent keeps running in the remote browser; the result is read later from the page with extract().
   void fetch(`${SH}/sessions/${sessionId}/agentExecute`, { method: 'POST', headers: shHeaders(),
-    body: JSON.stringify({ agentConfig: { model: MODEL(), systemPrompt: t.systemPrompt }, executeOptions: { instruction: t.instruction, maxSteps: t.maxSteps } }) }).catch(() => null);
+    body: JSON.stringify({ agentConfig: { model: MODEL(), systemPrompt: t.systemPrompt }, executeOptions: { instruction: t.instruction, maxSteps: t.maxSteps, ...(t.variables && Object.keys(t.variables).length ? { variables: t.variables } : {}) } }) }).catch(() => null);
   return { ok: true, sessionId };
 }
 
