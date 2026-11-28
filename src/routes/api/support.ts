@@ -14,7 +14,7 @@ async function caller(request: Request) {
 }
 function headers(cookie: string | null) { return cookie ? { ...noStore, 'set-cookie': cookie } : noStore; }
 
-const cloud = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const cloud = !!(process.env["SUPABASE_URL"] && process.env["SUPABASE_SERVICE_ROLE_KEY"]);
 type DevMsg = { id: string; thread_id: string; sender: "user"; author: string; body: string; files: ReturnType<typeof cleanFiles>; created_at: string; sender_identity: null; avatar_url: null; kind: null };
 type DevThread = { id: string; user_id: string; email: string; name: string; last_sender: "user"; admin_unread: boolean; admin_read_at: null; created_at: string; updated_at: string; messages: DevMsg[] };
 const devThreads: DevThread[] = [];

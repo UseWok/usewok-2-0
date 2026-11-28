@@ -2,9 +2,9 @@ import { serveStaticPage } from '@/lib/static-page';
 
 /** Visual workspace preview only — no account APIs, no cloud data. Disabled when the key env is unset (production default). */
 export function workspacePreviewKey(): string {
-  const fromEnv = process.env.WORKSPACE_PREVIEW_KEY?.trim();
+  const fromEnv = process.env["WORKSPACE_PREVIEW_KEY"]?.trim();
   if (fromEnv) return fromEnv;
-  return process.env.NODE_ENV === 'development' ? 'local' : '';
+  return process.env["NODE_ENV"] === 'development' ? 'local' : '';
 }
 
 export function workspacePreviewAuthorized(request: Request): boolean {
