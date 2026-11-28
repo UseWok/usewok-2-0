@@ -38,7 +38,8 @@ function monthNow(){var t=new Date(),y=t.getFullYear(),m=t.getMonth()+mo;return 
 function shown(){return D.items.filter(function(it){return filter==='all'||it.dest===filter;});}
 function count(){var L=shown(),a=L.length,p=L.reduce(function(s,x){return s+x.nets.length;},0);
   return kind==='articles'?a+' article'+(a===1?'':'s'):kind==='posts'?p+' post'+(p===1?'':'s'):a+' articles, '+p+' posts';}
-function opts(){return {M:M,st:st,STL:STL,dlogo:dlogo,filter:filter,filterLabel:KL[kind],reviewLabel:polLabel(),today:mo===0?D.today:0,
+function paidAcc(){try{if(localStorage.getItem('tt-paid')==='1')return true;return !!(JSON.parse(localStorage.getItem('tt-onb')||'{}')||{}).plan;}catch(e){return false;}}
+function opts(){return {locked:!paidAcc(),M:M,st:st,STL:STL,dlogo:dlogo,filter:filter,filterLabel:KL[kind],reviewLabel:polLabel(),today:mo===0?D.today:0,
   month:new Date(D.y,D.m,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),min:mo<=-3,max:mo>=2,off:mo!==0,count:count()};}
 // platform tab and content filter: the calendar stays drawn, the rows fold away or come back
 function applyFilter(){var box=root.querySelector('[data-st=cal]');if(!box)return;box.setAttribute('data-kind',kind);
@@ -166,7 +167,16 @@ function check(){if(!ready)return;
   var k='uw-st-intro';try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1');}catch(_){return;}
   requestAnimationFrame(function(){if(V.style.display!=='none')play(shown());});}
 new MutationObserver(check).observe(V,{attributes:true,attributeFilter:['style']});
+// adaptive hint: only on a content logo, after a deliberate hover, never repeated on the same logo right away
+(function(){var tip=null,tm=0,last=0,lastEl=null;
+function hide(){clearTimeout(tm);if(tip){tip.remove();tip=null;last=Date.now();}}
+root.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('.tt-st-it[data-ad] .tt-cal-tile');if(!t||(tip&&t===lastEl))return;clearTimeout(tm);if(t===lastEl&&Date.now()-last<6000)return;
+  tm=setTimeout(function(){hide();lastEl=t;var r=t.getBoundingClientRect();tip=d.createElement('div');tip.className='tt-st-tip';tip.setAttribute('role','tooltip');
+    tip.textContent='Adaptive content: your AI may adjust its topic or date as new visibility insights appear.';d.body.appendChild(tip);
+    var w=tip.offsetWidth,h=tip.offsetHeight,top=r.top-h-8;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=(top<8?r.bottom+8:top)+'px';},500);});
+root.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('.tt-cal-tile');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hide();});
+addEventListener('scroll',hide,true);})();
 // the page's security policy allows inline styles only, so the stylesheet is injected as a <style>
-Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=2'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
+Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=3'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
   var s=d.createElement('style');s.id='tt-st-css';s.textContent=t.join('\n');d.head.appendChild(s);ready=true;check();});
 })();

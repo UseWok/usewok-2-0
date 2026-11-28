@@ -15,12 +15,12 @@ html,body{height:100%;margin:0;overflow:hidden}
 .ic-me-av{padding-right:34px}
 .ic-av{position:absolute;right:0;bottom:0;width:26px;height:26px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(9,14,21,.06)}
 .ic-av-l{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
-.ic-ubub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(3,8,1);color:#fff;float:right;border-radius:20px 20px 4px 20px;box-sizing:border-box;font-size:14px;line-height:1.4}
-.ic-ubub.mid{border-radius:20px 4px 4px 20px}
+.ic-ubub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(3,8,1);color:#fff;float:right;border-radius:20px;box-sizing:border-box;font-size:14px;line-height:1.4}
+.ic-ubub.mid{border-radius:20px}
 .ic-ubub .intercom-comment{color:#fff}
 .ic-ubub.ic-plain{background:transparent;padding:12px 0}
-.ic-tbub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(245,245,245);float:left;border-radius:20px 20px 20px 4px;box-sizing:border-box}
-.ic-tbub.mid{border-radius:4px 20px 20px 4px}
+.ic-tbub{position:relative;text-align:left;display:flex;flex-direction:column;max-width:520px;padding:12px 16px;background-color:rgb(245,245,245);float:left;border-radius:20px;box-sizing:border-box}
+.ic-tbub.mid{border-radius:20px}
 .ic-meta-on{max-height:40px!important;opacity:1!important}
 .ic-files{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .ic-file{display:inline-flex;align-items:center;gap:8px;max-width:260px;padding:10px 12px;border-radius:12px;background:rgb(245,245,245);color:rgb(20,22,26);text-decoration:none;font-size:14px}
@@ -90,3 +90,6 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 /* a little more air between the latest message, its time and the composer */
 [data-testid=conversation-parts-inner-wrapper]{padding-bottom:14px!important}
 .ekd1qb46{margin-top:6px!important}
+
+.ic-files{margin:0}.ic-imgm{line-height:0}.ic-imgm img[src*="giphy.com"],.ic-imgm img[src*="klipy.com"]{width:220px;max-height:220px;object-fit:cover}
+.ic-them+.ic-them,.ic-me .ic-files+div{margin-top:0}

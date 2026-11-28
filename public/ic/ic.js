@@ -100,20 +100,20 @@ if(isConv){
   function wrap(inner,label){return '<div class=ic-in style=opacity:1><div tabindex=-1 role=none><div tabindex=-1 role=article aria-roledescription=message aria-label="'+esc(label)+'" data-testid=conversation-part class="'+inner[0]+' eqhze2h0">'+inner[1]+'</div></div></div>';}
   function para(t){return '<div class="intercom-1ip5b4f er4a1r20">'+t.split('\n').map(function(l){return '<div data-testid=paragraph-block dir=auto class="intercom-block-paragraph e16pl8n50 intercom-5et881">'+(esc(l)||'<br>')+'</div>';}).join('')+'</div>';}
   function partHtml(x,lastG,first){
-    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">'+(x.seen?'Seen':'Not seen')+' \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
+    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">'+(x.seen?'Seen':'Not seen')+' \u2022 '+P.ago(x.d)+'</div>':''):'';
     var pad=lastG?'intercom-1jsccv1':'intercom-y7iksr',body='',files='';
     if(x.files&&x.files.length)files='<div class=ic-files>'+x.files.map(function(f){if(f.img)return '<a class=ic-imgm href="'+f.img+'" target=_blank download="'+esc(f.n)+'"><img src="'+f.img+'" alt="'+esc(f.n)+'"></a>';
       var u=blobs[f.u]?f.u:'';return '<a class=ic-file'+(u?' href="'+u+'" target=_blank download="'+esc(f.n)+'"':'')+'>\uD83D\uDCCE <span>'+esc(f.n)+'</span></a>';}).join('')+'</div>';
     if(x.f==='me'){
       if(x.voice)body='<div class="ic-ubub'+(lastG?'':' mid')+'"><div>\uD83C\uDF99\uFE0F Voice message \u00b7 '+esc(x.voice)+'</div>'+(x.audio&&blobs[x.audio]?'<audio controls src="'+x.audio+'"></audio>':'')+meta+'</div>';
       else if(x.t&&emojiOnly(x.t))body='<div data-testid=conversation-comment-container role=none tabindex=-1 class="intercom-drthay ekd1qb49"><div class="intercom-comment-single intercom-1ja904c ekd1qb48"><div role=img class="intercom-1g2xuyx e61srep1">'+esc(x.t)+'</div></div>'+meta+'</div>';
-      else body=(files?'<div style=float:right;clear:both;margin-bottom:4px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div style="clear:both;position:relative;float:right;height:4px">'+meta+'</div>':''));
-      var av=lastG&&P.avatar?P.avatar():'';
+      else body=(files?'<div style=float:right;clear:both;margin:2px 0 6px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div style="clear:both;position:relative;float:right;height:4px">'+meta+'</div>':''));
+      var av='';
       return wrap([pad,'<div class="ic-me'+(av?' ic-me-av':'')+'">'+body+(av?'<img class=ic-av src="'+esc(av)+'" alt="'+esc(P.name())+'">':'')+'</div>'],P.name()+' says\u2026');}
     var themBody='';
     if(x.t&&emojiOnly(x.t)&&!files)themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="intercom-3ld1lz ekd1qb49"><div role=img class="intercom-1g2xuyx e61srep1">'+esc(x.t)+'</div>'+meta+'</div>';
     else themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+files+(x.t?para(x.t):'')+'</div>'+meta+'</div>';
-    var teamAv=lastG?(x.av||'/logo.png'):'';
+    var teamAv='';
     return wrap([pad,'<div class="ic-them'+(teamAv?' ic-them-av':'')+'">'+themBody+(teamAv?'<img class=ic-av src="'+esc(teamAv)+'" alt="'+esc(x.n||'UseWok Team')+'">':'')+'</div>'],(x.n||'UseWok Team')+' says\u2026');}
   var shown=0;
   // header: rounded UseWok logo, brand name, and the identity currently answering

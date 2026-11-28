@@ -52,3 +52,6 @@ html.dark .tt-st-rv2{background:var(--secondary)}
 @keyframes tt-st-in{from{opacity:0;transform:translateY(4px)}}
 [data-st=cal][data-reveal] .tt-st-it{animation:tt-st-in .38s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0)*12ms)}
 @media (prefers-reduced-motion:reduce){[data-st=cal][data-reveal] .tt-st-it{animation:none}}
+
+.tt-cal-day{position:relative}.tt-st-lock{position:absolute;top:8px;right:8px;width:13px;height:13px;color:var(--muted-foreground,#8a8a8a);opacity:.75;pointer-events:none}.tt-st-lock svg{width:100%;height:100%;display:block}
+.tt-st-tip{position:fixed;z-index:2147483000;max-width:240px;padding:7px 10px;border-radius:8px;background:rgba(17,17,17,.94);color:#fff;font-size:12px;line-height:1.4;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.18);animation:ttStTip .16s ease-out}@keyframes ttStTip{from{opacity:0;transform:translateY(2px)}}
