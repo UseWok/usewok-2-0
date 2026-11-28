@@ -50,7 +50,7 @@ export const Route = createFileRoute("/api/admin/customers")({
             status: d.item.status, scheduled_for: at, published_at: d.item.status === "published" ? at : null,
           }));
         } else if (d.action === "update") {
-          const patch: Record<string, unknown> = { ...d.item, updated_at: new Date().toISOString() };
+          const patch: { [k: string]: any } = { ...d.item, updated_at: new Date().toISOString() };
           if (d.item.status === "published") patch["published_at"] = new Date().toISOString();
           ({ error } = await a.from("workspace_deliverables").update(patch).eq("id", d.id));
         } else {
