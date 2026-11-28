@@ -74,7 +74,7 @@ use the editor.
 - Admin media (blog images, What's new videos) live in private bucket site-media and are served same-origin at /media/<uuid>; links are imported server-side; why: frozen pages' CSP allows only 'self' images/media.
 - Workspace notifications come from the admin draft (notifications[]), read state only in localStorage; why: admin-sent, clickable, manageable.
 - Editor tables are rewritten by blogTables() into the blog's data-table markup on save; why: identical look to native blog tables.
-- PayPal removed from Stripe checkout methods; why: Stripe pins it above the card and order cannot be controlled.
+- Stripe checkout methods are card (with Apple Pay) and Link only; why: owner rule, other methods get pinned above the card.
 - External admin API lives at /api/v1/* (articles, publish/unpublish, media, quickstart, openapi.json), authenticated by one hashed full-access key (admin_api_keys, managed via /api/admin/api-key) and exempted from the session boundary in src/start.ts; it writes through editorial.server saveArticle like the admin editor; scope is strictly the blog (articles + media), never prices, notifications or other admin data; why: owner rule; agents and humans share one source of truth.
 - Workspace snapshot images, large stylesheets and large inline scripts are external content-hashed files in public/tt-img (not inline); why: 18% smaller document, images cached by the service worker.
 - Completed scans of the same address are reused for 120 h (reusableRun in scan.server); why: brief anti-abuse, no duplicate paid scans.
@@ -83,5 +83,7 @@ use the editor.
 
 - Home and Explorer share the bounded /api/home-metrics observation projection in scan-analytics; why: identical source, no inference on navigation, no fabricated analytics.
 - Public portrait tablets reuse tt-mnav mobile rules and timing; landscape is unchanged. Rendered article headings are numbered by article-outline, never saved over editor content; why: one animation reference and dynamic TOC parity.
-- Messenger phone-only UI uses parent width (html.ic-phone), not iframe media queries; why: iframe ≤400px.
+- Messenger phone-only UI uses parent width (html.ic-phone); why: iframe ≤400px.
 - Workspace i18n pipe lists must match KEYS length; why: a gap shifts later translations.
+
+- Page smooth-scroll skips trackpad deltas; messenger re-renders only on change; why: no stutter.
