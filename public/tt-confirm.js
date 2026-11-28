@@ -3,8 +3,8 @@
 // drawn like the app's own dialogs, the red button stays off until the exact text is typed.
 var d=document;
 var st=d.createElement('style');st.textContent=
-'.tt-cf-bd{position:fixed;inset:0;z-index:2147483000;background:rgb(0 0 0/.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .16s ease}'+
-'.tt-cf{position:fixed;z-index:2147483001;top:50%;left:50%;width:calc(100% - 2rem);max-width:400px;max-height:calc(100dvh - 2rem);translate:-50% -50%;scale:.96;opacity:0;display:flex;flex-direction:column;border-radius:var(--radius-card,16px);background:var(--muted);padding:4px;color:var(--popover-foreground);box-shadow:0 0 0 1px rgb(0 0 0/.06),0 24px 48px -12px rgb(0 0 0/.3);transition:opacity .16s ease,scale .18s cubic-bezier(.22,1,.36,1);outline:none}'+
+'.tt-cf-bd{position:fixed;inset:0;z-index:2147483645;background:rgb(0 0 0/.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .16s ease}'+
+'.tt-cf{position:fixed;z-index:2147483646;top:50%;left:50%;width:calc(100% - 2rem);max-width:400px;max-height:calc(100dvh - 2rem);translate:-50% -50%;scale:.96;opacity:0;display:flex;flex-direction:column;border-radius:var(--radius-card,16px);background:var(--muted);padding:4px;color:var(--popover-foreground);box-shadow:0 0 0 1px rgb(0 0 0/.06),0 24px 48px -12px rgb(0 0 0/.3);transition:opacity .16s ease,scale .18s cubic-bezier(.22,1,.36,1);outline:none}'+
 '.tt-cf-bd[data-on],.tt-cf[data-on]{opacity:1;scale:1}'+
 '.tt-cf__s{display:flex;flex-direction:column;gap:16px;overflow-y:auto;border-radius:12px;border:1px solid var(--border);background:var(--popover);padding:20px}'+
 '.tt-cf__h{display:flex;flex-direction:column;gap:6px}.tt-cf__h h2{margin:0;font-size:var(--ds-text-lg,16px);line-height:1.4;font-weight:600}'+
