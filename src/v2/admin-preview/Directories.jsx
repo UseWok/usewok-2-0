@@ -3,6 +3,8 @@ import { Trash2 } from "lucide-react";
 import { AdminDenied, useAdminGuard } from "@/components/admin/AdminChrome";
 import { supabase } from "@/integrations/supabase/client";
 import directoryPrompts from "./directory-prompts.json";
+import { DIRECTORY_PROMPTS } from "@/lib/ops/directory-prompts.js";
+const zipPrompt = (n) => DIRECTORY_PROMPTS[n]?.prompt_template || "";
 
 const REGIONS = ["Global", "United States", "Europe", "United Kingdom"];
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -86,6 +88,7 @@ export default function AdminDirectories() {
     setAssign({ ...assign, picked: [] });
   };
 
+  const [edit, setEdit] = React.useState(null);
   const update = async (id, patch) => { await supabase.from("delivery_resources").update(patch).eq("id", id); load(); };
   const F = (k, label, props = {}) => <label className="uw-ed-field"><span>{label}</span><input value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} {...props} /></label>;
 
@@ -129,11 +132,12 @@ export default function AdminDirectories() {
 
         <SocialChannels />
         <div className="uw-ad-table-wrap"><table className="uw-ad-table"><thead><tr><th /><th>Directory</th><th>Region</th><th>Category</th><th>Priority</th><th>DR</th><th>Status</th><th /></tr></thead><tbody>
+          {edit ? <tr><td colSpan={8}><p className="uw-ad-state">Prompt · <strong>{edit.name}</strong> — utilisé tel quel par l'agent dès l'enregistrement.</p><textarea className="uw-dir-bulk" rows={14} value={edit.text} onChange={(e) => setEdit({ ...edit, text: e.target.value })} /><div className="uw-ad-actions"><button type="button" className="uw-ad-btn" data-tone="solid" onClick={async () => { const { error } = await supabase.from("delivery_resources").update({ default_task_description: edit.text }).eq("id", edit.id); setMsg(error ? "Enregistrement impossible." : "Prompt enregistré."); if (!error) { setEdit(null); load(); } }}>Enregistrer</button><button type="button" className="uw-ad-btn" onClick={() => setEdit({ ...edit, text: zipPrompt(edit.name) })}>Restaurer l'original</button><button type="button" className="uw-ad-btn" onClick={() => setEdit(null)}>Fermer</button></div></td></tr> : null}
           {rows.length === 0 ? <tr><td colSpan={8}>No directories yet.</td></tr> : rows.map((r) => <tr key={r.id}>
             <td><input type="checkbox" aria-label={`Select ${r.name}`} checked={assign.picked.includes(r.id)} onChange={(e) => setAssign({ ...assign, picked: e.target.checked ? [...assign.picked, r.id] : assign.picked.filter((x) => x !== r.id) })} /></td>
-            <td><strong>{r.name}</strong>{r.domain ? <div className="uw-ad-slug">{r.domain}</div> : null}{catalog(r.name) ? <div className="uw-ad-slug">Prompt prêt</div> : null}</td><td>{r.region}</td><td>{r.category || "—"}</td><td>{r.priority}</td><td>{r.domain_rating ?? "—"}</td>
+            <td><strong>{r.name}</strong>{r.domain ? <div className="uw-ad-slug">{r.domain}</div> : null}{(r.default_task_description || zipPrompt(r.name)) ? <div className="uw-ad-slug">Prompt prêt</div> : <div className="uw-ad-slug">Prompt manquant</div>}</td><td>{r.region}</td><td>{r.category || "—"}</td><td>{r.priority}</td><td>{r.domain_rating ?? "—"}</td>
             <td><button type="button" className="uw-ad-btn" onClick={() => update(r.id, { active: !r.active })}>{r.active ? "Active" : "Inactive"}</button></td>
-            <td><div className="uw-dir-row-actions">{catalog(r.name) ? <button type="button" className="uw-ad-btn" data-tone="solid" onClick={() => runDirectory(r, false).then((d) => setMsg(d?.replay ? `Session ${d.replay}` : "Session lancée.")).catch((e) => setMsg(e.message || "Lancement impossible."))}>Lancer</button> : null}
+            <td><div className="uw-dir-row-actions"><button type="button" className="uw-ad-btn" onClick={() => setEdit(edit?.id === r.id ? null : { id: r.id, name: r.name, text: r.default_task_description || zipPrompt(r.name) })}>Prompt</button>{catalog(r.name) ? <button type="button" className="uw-ad-btn" data-tone="solid" onClick={() => runDirectory(r, false).then((d) => setMsg(d?.replay ? `Session ${d.replay}` : "Session lancée.")).catch((e) => setMsg(e.message || "Lancement impossible."))}>Lancer</button> : null}
             {catalog(r.name) ? <button type="button" className="uw-ad-btn" onClick={() => runDirectory(r, true).then(() => setMsg("Relance demandée.")).catch((e) => setMsg(e.message || "Relance impossible."))}>Relancer</button> : null}
             <button type="button" className="uw-ad-btn" data-tone={r.quality_status === "approved" ? "solid" : "danger"} onClick={() => update(r.id, { quality_status: r.quality_status === "approved" ? "rejected" : "approved" })}>{r.quality_status === "approved" ? "Vert" : "Rouge"}</button>
             <button type="button" className="uw-ad-btn" data-tone="danger" aria-label="Delete" onClick={async () => { if (window.confirm(`Delete ${r.name}?`)) { const { error } = await supabase.from("delivery_resources").delete().eq("id", r.id); if (error) setMsg("In use — set it inactive instead."); load(); } }}><Trash2 size={13} /></button></div></td>
