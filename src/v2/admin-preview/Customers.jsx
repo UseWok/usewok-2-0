@@ -48,7 +48,7 @@ export default function Customers() {
       </div>
       <div className="uw-ad-table-wrap"><table className="uw-ad-table"><thead><tr><th>Client</th><th>Pack</th><th>Analyses</th><th>Mention</th><th>Livraisons</th><th /></tr></thead><tbody>
         {d.customers.length === 0 ? <tr><td colSpan={6}>Aucun client.</td></tr> : d.customers.map((c) => <React.Fragment key={c.id}>
-          <tr><td><strong>{c.name || c.email}</strong><div className="uw-ad-slug">{c.email}</div></td>
+          <tr><td><strong>{c.name || c.email}</strong><div className="uw-ad-slug">{c.email}</div>{c.alias ? <div className="uw-ad-slug">Annuaires : {c.alias} · {({ ready: "prête", creating: "création…", waiting_manual: "action manuelle", error: "erreur" })[c.alias_status] || "en attente"}</div> : null}</td>
             <td><select value={c.pack_override || "auto"} onChange={(e) => act({ action: "pack", user: c.id, pack: e.target.value }, "Pack mis à jour")}>
               <option value="auto">Auto (Stripe) · {c.pack}</option><option value="free">Free</option><option value="starter">Starter</option><option value="pro">Pro</option><option value="business">Business</option></select></td>
             <td>{c.scans}</td><td>{pct(c.mention_rate)}</td><td>{c.deliverables.length}</td>

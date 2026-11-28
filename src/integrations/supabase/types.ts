@@ -115,7 +115,11 @@ export type Database = {
       }
       agent_workspace_state: {
         Row: {
+          alias_attempts: number
+          alias_session: string | null
+          alias_status: string | null
           company_profile: Json | null
+          directory_email_alias: string | null
           last_article_at: string | null
           last_error: string | null
           last_scan_at: string | null
@@ -126,7 +130,11 @@ export type Database = {
           workspace_id: string
         }
         Insert: {
+          alias_attempts?: number
+          alias_session?: string | null
+          alias_status?: string | null
           company_profile?: Json | null
+          directory_email_alias?: string | null
           last_article_at?: string | null
           last_error?: string | null
           last_scan_at?: string | null
@@ -137,7 +145,11 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          alias_attempts?: number
+          alias_session?: string | null
+          alias_status?: string | null
           company_profile?: Json | null
+          directory_email_alias?: string | null
           last_article_at?: string | null
           last_error?: string | null
           last_scan_at?: string | null

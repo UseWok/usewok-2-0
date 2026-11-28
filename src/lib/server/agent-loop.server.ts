@@ -309,6 +309,8 @@ async function ensureDirectoryPlan(admin: any, ws: Ws) {
 async function dueDirectory(admin: any, ws: Ws): Promise<Step | null> {
   const { channelReady } = await import('@/lib/server/publishers.server');
   if (!channelReady('directory')) return null;
+  const alias = await ensureAlias(admin, ws);
+  if (alias !== true) return alias;
   await ensureDirectoryPlan(admin, ws);
   const { data: d } = await admin.from('workspace_deliverables').select('id, resource_id, external_ref, updated_at, attempts').eq('workspace_id', ws.workspaceId).eq('kind', 'directory').eq('status', 'scheduled').lte('scheduled_for', new Date().toISOString()).order('scheduled_for').limit(1).maybeSingle();
   if (!d?.resource_id) return null;
@@ -343,5 +345,36 @@ async function dueDirectory(admin: any, ws: Ws): Promise<Step | null> {
     const t = await pub.startBrowserTask({ startUrl: p.startUrl, instruction: p.task, systemPrompt: p.systemPromptExtension, maxSteps: p.maxSteps, variables: credentials.payload });
     if (!t.ok) throw new Error(t.error);
     await admin.from('workspace_deliverables').update({ external_ref: t.sessionId, attempts: (d.attempts ?? 0) + 1, channel: 'directory', updated_at: now }).eq('id', d.id);
+  };
+}
+
+/** Per-client private alias <startup>@usewok.com, created in IONOS by the browser agent (verbatim zip task) before any directory. */
+async function ensureAlias(admin: any, ws: Ws): Promise<true | Step | null> {
+  const { data: st } = await admin.from('agent_workspace_state').select('directory_email_alias, alias_status, alias_session, alias_attempts, updated_at').eq('workspace_id', ws.workspaceId).maybeSingle();
+  if (st?.alias_status === 'ready') return true;
+  if (st?.alias_status === 'waiting_manual' || (st?.alias_attempts ?? 0) >= 3) return null;
+  if (!process.env['DIRECTORY_IONOS_PASSWORD']) return null;
+  return async () => {
+    const pub = await import('@/lib/server/publishers.server');
+    const m = await import('@/lib/ops/ionosAliasAgent');
+    if (st?.alias_session) {
+      const got = await pub.collectBrowserTask(st.alias_session, m.ionosAliasOutput);
+      if (!got.done) return;
+      const o = got.data ?? {};
+      await setState(admin, ws, { alias_session: null, alias_status: o.outcome === 'SUCCESS' ? 'ready' : o.outcome === 'WAITING_MANUAL' ? 'waiting_manual' : 'error', last_error: o.outcome === 'SUCCESS' ? null : `ionos_alias:${o.error_message || got.error || ''}`.slice(0, 300) });
+      if (o.outcome === 'SUCCESS') {
+        const { data: s2 } = await admin.from('agent_workspace_state').select('company_profile').eq('workspace_id', ws.workspaceId).maybeSingle();
+        if (s2?.company_profile) await setState(admin, ws, { company_profile: { ...s2.company_profile, directory_email_alias: st.directory_email_alias, contact_email: st.directory_email_alias } });
+      }
+      return;
+    }
+    const run = await latestRun(admin, ws.workspaceId);
+    if (!run) return;
+    const profile = await companyProfile(admin, ws, run.url);
+    const alias = st?.directory_email_alias || m.aliasForStartup(profile?.startup_name && profile.startup_name !== 'UNKNOWN' ? profile.startup_name : domainOf(run.url).split('.')[0]);
+    const t = m.ionosAliasTask({ id: ws.workspaceId, directory_email_alias: alias }, (st?.alias_attempts ?? 0) + 1);
+    const r = await pub.startBrowserTask({ startUrl: t.startUrl, instruction: t.task, systemPrompt: '', maxSteps: t.maxSteps, variables: t.secrets });
+    if (!r.ok) throw new Error(r.error);
+    await setState(admin, ws, { directory_email_alias: alias, alias_status: 'creating', alias_session: r.sessionId, alias_attempts: (st?.alias_attempts ?? 0) + 1 });
   };
 }

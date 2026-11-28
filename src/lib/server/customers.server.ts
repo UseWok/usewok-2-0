@@ -12,6 +12,7 @@ export async function listCustomers(admin: any) {
     .select('id,email,display_name,workspace_id,pack_override,created_at').order('created_at', { ascending: false }).limit(500);
   const rows = (profiles ?? []).filter((p: any) => !staff.has(p.id));
   const ids = rows.map((p: any) => p.id);
+  const { data: aliases } = ids.length ? await admin.from('agent_workspace_state').select('user_id,directory_email_alias,alias_status').in('user_id', ids) : { data: [] as any[] };
   const [{ data: obs }, { data: runs }, { data: dels }] = await Promise.all([
     ids.length ? admin.from('scan_observations').select('user_id,mentions_brand,sentiment,position,cost_usd').in('user_id', ids).limit(20000) : { data: [] },
     ids.length ? admin.from('scan_runs').select('user_id,status').in('user_id', ids).limit(5000) : { data: [] },
@@ -23,7 +24,7 @@ export async function listCustomers(admin: any) {
     const sent = o.map((x: any) => Number(x.sentiment)).filter(Number.isFinite);
     const pos = o.map((x: any) => Number(x.position)).filter((n: number) => Number.isFinite(n) && n > 0);
     return {
-      id: p.id, email: p.email, name: p.display_name, workspace_id: p.workspace_id, created_at: p.created_at,
+      id: p.id, email: p.email, name: p.display_name, workspace_id: p.workspace_id, created_at: p.created_at, alias: (aliases ?? []).find((a: any) => a.user_id === p.id)?.directory_email_alias ?? null, alias_status: (aliases ?? []).find((a: any) => a.user_id === p.id)?.alias_status ?? null,
       pack: await activePack(admin, p.id), pack_override: p.pack_override,
       scans: r.filter((x: any) => x.status === 'completed').length, responses: o.length,
       mention_rate: o.length ? o.filter((x: any) => x.mentions_brand).length / o.length : null,

@@ -225,6 +225,13 @@
       "when": 1795892628441,
       "tag": "0031_scan_observation_latency",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795893143705,
+      "tag": "0032_client_directory_alias",
+      "breakpoints": true
     }
   ]
 }
