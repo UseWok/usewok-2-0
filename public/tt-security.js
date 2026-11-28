@@ -6,6 +6,7 @@ function api(body){var t=tok();if(!t)return Promise.reject(new Error('signed out
 function ago(iso){var t=Date.parse(iso||'');if(!t)return '—';var m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
 var table,body,tplCur,tplOther,others,one,all,oneConfirm,allConfirm;
 function closeDialog(portal){var x=portal&&portal.querySelector('[data-slot=dialog-close]');if(x)x.click();}
+var hide=d.createElement('style');hide.textContent='#tt-portal-settings-revoke-one,#tt-portal-settings-revoke-all{display:none!important}';d.head.appendChild(hide);
 function setup(){table=d.querySelector('table[aria-label="UseWok sessions"]');if(!table||table.__tt)return !!table;table.__tt=1;
   body=table.querySelector('tbody');var rows=body?body.querySelectorAll('tr'):[],curTemplate=d.getElementById('uw-session-current'),otherTemplate=d.getElementById('uw-session-other');
   if(curTemplate){tplCur=curTemplate.content.firstElementChild.cloneNode(true);tplOther=(otherTemplate||curTemplate).content.firstElementChild.cloneNode(true);}else{if(!rows.length)return false;tplCur=rows[0].cloneNode(true);tplOther=(rows[1]||rows[0]).cloneNode(true);}
