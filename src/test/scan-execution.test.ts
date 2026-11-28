@@ -8,7 +8,7 @@ vi.mock('node:dns/promises', () => ({ resolve4: async () => ['8.8.8.8'], resolve
 const initial = (): ScanRun => ({
   id: 'run', user_id: 'user', workspace_id: 'workspace', url: 'https://acme.com/',
   status: 'queued', model: 'gpt-5-mini', prompts_target: 1, prompts_done: 0,
-  cost_ceiling_usd: '0.005', cost_usd: '0', attempts: 0, started_at: null, error: null,
+  cost_ceiling_usd: '0.005', cost_usd: '0', attempts: 0, started_at: null, updated_at: new Date().toISOString(), error: null,
 });
 
 function store(options: { saveError?: boolean; historical?: boolean; target?: number } = {}) {
