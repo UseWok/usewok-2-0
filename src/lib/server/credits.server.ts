@@ -5,6 +5,8 @@ type Admin = Awaited<ReturnType<typeof import('@/integrations/supabase/client.se
 
 /** The customer's active pack, from paid and unexpired orders only. */
 export async function activePack(admin: any, userId: string): Promise<Pack> {
+  const { data: prof } = await admin.from('profiles').select('pack_override').eq('id', userId).maybeSingle();
+  if (prof?.pack_override) return prof.pack_override as Pack;
   const { data: orders, error } = await admin
     .from('orders')
     .select('status, fulfillment_status, ends_at, product_id')

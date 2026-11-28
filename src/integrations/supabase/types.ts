@@ -162,53 +162,89 @@ export type Database = {
         Row: {
           active: boolean
           audience_fit: string
+          category: string | null
+          country: string | null
           created_at: string
           default_task_description: string | null
           default_task_title: string | null
           destination_url: string | null
+          domain: string | null
+          domain_rating: number | null
           estimated_cost_cents: number
           id: string
+          industry_tags: string[]
+          language: string
+          logo_url: string | null
           name: string
+          normalized_name: string | null
           notes: string | null
+          priority: number
           quality_status: string
+          region: string
           resource_type: string
+          submission_url: string | null
           supported_network: string
           tags: string[]
           updated_at: string
+          website_url: string | null
         }
         Insert: {
           active?: boolean
           audience_fit?: string
+          category?: string | null
+          country?: string | null
           created_at?: string
           default_task_description?: string | null
           default_task_title?: string | null
           destination_url?: string | null
+          domain?: string | null
+          domain_rating?: number | null
           estimated_cost_cents?: number
           id?: string
+          industry_tags?: string[]
+          language?: string
+          logo_url?: string | null
           name: string
+          normalized_name?: string | null
           notes?: string | null
+          priority?: number
           quality_status?: string
+          region?: string
           resource_type: string
+          submission_url?: string | null
           supported_network?: string
           tags?: string[]
           updated_at?: string
+          website_url?: string | null
         }
         Update: {
           active?: boolean
           audience_fit?: string
+          category?: string | null
+          country?: string | null
           created_at?: string
           default_task_description?: string | null
           default_task_title?: string | null
           destination_url?: string | null
+          domain?: string | null
+          domain_rating?: number | null
           estimated_cost_cents?: number
           id?: string
+          industry_tags?: string[]
+          language?: string
+          logo_url?: string | null
           name?: string
+          normalized_name?: string | null
           notes?: string | null
+          priority?: number
           quality_status?: string
+          region?: string
           resource_type?: string
+          submission_url?: string | null
           supported_network?: string
           tags?: string[]
           updated_at?: string
+          website_url?: string | null
         }
         Relationships: []
       }
@@ -474,6 +510,7 @@ export type Database = {
           questionnaire_answers: Json
           selected_social_networks: string[]
           slug: string | null
+          target_market: string | null
           updated_at: string
           website_url: string | null
         }
@@ -494,6 +531,7 @@ export type Database = {
           questionnaire_answers?: Json
           selected_social_networks?: string[]
           slug?: string | null
+          target_market?: string | null
           updated_at?: string
           website_url?: string | null
         }
@@ -514,6 +552,7 @@ export type Database = {
           questionnaire_answers?: Json
           selected_social_networks?: string[]
           slug?: string | null
+          target_market?: string | null
           updated_at?: string
           website_url?: string | null
         }
@@ -824,6 +863,7 @@ export type Database = {
           email: string | null
           full_name: string | null
           id: string
+          pack_override: string | null
           preferences: Json
           updated_at: string
           username: string | null
@@ -837,6 +877,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id: string
+          pack_override?: string | null
           preferences?: Json
           updated_at?: string
           username?: string | null
@@ -850,6 +891,7 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           id?: string
+          pack_override?: string | null
           preferences?: Json
           updated_at?: string
           username?: string | null
@@ -1099,6 +1141,33 @@ export type Database = {
         }
         Relationships: []
       }
+      social_channels: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          name: string
+          requires_feature: string | null
+          sort_order: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          name: string
+          requires_feature?: string | null
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          name?: string
+          requires_feature?: string | null
+          sort_order?: number
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           cancel_at_period_end: boolean | null
@@ -1287,6 +1356,65 @@ export type Database = {
         }
         Relationships: []
       }
+      workspace_deliverables: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          platform: string | null
+          published_at: string | null
+          resource_id: string | null
+          scheduled_for: string
+          source: string
+          status: string
+          title: string
+          updated_at: string
+          url: string | null
+          user_id: string
+          workspace_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          platform?: string | null
+          published_at?: string | null
+          resource_id?: string | null
+          scheduled_for?: string
+          source?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          platform?: string | null
+          published_at?: string | null
+          resource_id?: string | null
+          scheduled_for?: string
+          source?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          url?: string | null
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_deliverables_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1305,6 +1433,10 @@ export type Database = {
       }
       ai_credit_balance: {
         Args: { _allowance: number; _workspace: string }
+        Returns: number
+      }
+      assign_directories: {
+        Args: { _count?: number; _order_id: string; _resource_ids?: string[] }
         Returns: number
       }
       charge_ai_credits: {

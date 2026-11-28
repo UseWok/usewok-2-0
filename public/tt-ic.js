@@ -64,7 +64,7 @@
       var body=(t||'').trim()||(m.voice?'Voice message':'');
       var files=(m.files||[]).map(function(fl){var o={n:fl.n};if(fl.img)o.img=fl.img;return o;});
       sending++;api('POST',{thread:cur,body:body,files:files}).then(function(j){sending--;cur=j.thread;draft=[];setThreads(j.threads);rerender();},
-        function(e){sending--;var i=list.indexOf(m);if(i>=0)list.splice(i,1);note(e&&e.message==='signin'?'Sign in to your UseWok account to start a conversation with our team: usewok.com/login':'Your message was not sent. Please try again.');});}};
+        function(e){sending--;var i=list.indexOf(m);if(i>=0)list.splice(i,1);if(!(e&&e.message==='signin'))note('Your message was not sent. Please try again.');});}};
   L.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle();},true);
   L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&open&&!document.documentElement.hasAttribute('data-modal-open'))toggle(false);});

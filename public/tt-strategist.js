@@ -52,7 +52,13 @@ function strip(){var it=D.items,pub=0,rev=0,ech=0;it.forEach(function(x){var s=s
     return '<div class=tt-st-kp__c><span class=tt-st-kp__l><i style="--c:'+c[3]+'"></i>'+c[0]+'</span><span class=tt-st-kp__v><b>'+c[1]+'</b><small>'+c[2]+'</small></span></div>';}).join('');}
 // the plan's source: questions from this workspace's own scans (no AI call, no cost)
 var REAL=null;tok().then(function(t){if(!t)return;return fetch('/api/strategist/plan',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){if(v&&v.opportunities&&v.opportunities.length){REAL=v.opportunities;if(D&&!root.hasAttribute('data-busy'))build();}});}).catch(function(){});
-function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow(),REAL);D.logo=w.logo||'/logo.png';
+// real deliveries entered by the UseWok team (admin manual mode): only these count as published
+var DELIV=null;tok().then(function(t){if(!t)return;return fetch('/api/deliverables',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){if(v&&v.items){DELIV=v.items;if(D&&!root.hasAttribute('data-busy'))build();}});}).catch(function(){});
+function real(D){var L=DELIV||[];D.items.forEach(function(it){it.pub=false;it.dirs=[];});
+  L.forEach(function(x){var at=new Date(x.published_at||x.scheduled_for);if(at.getFullYear()!==D.y||at.getMonth()!==D.m)return;var it=D.byDay[at.getDate()];if(!it)return;
+    if(x.kind==='article'){it.title=x.title||it.title;if(x.url)it.url=x.url;var pl=String(x.platform||'').toLowerCase();it.dest=/medium/.test(pl)?'medium':/substack/.test(pl)?'substack':'blog';it.pub=x.status==='published';it.real=true;}
+    else if(x.kind==='directory')it.dirs.push(x);});}
+function build(){var w=ws();D=ttStData(brand(),w.slug,monthNow(),REAL);D.logo=w.logo||'/logo.png';real(D);
   var pub=D.items.filter(function(x){return x.pub;}).length,nx=D.items.filter(function(x){return !x.pub;})[0];
   root.innerHTML='<header class=tt-st-hd2><h1 class=sr-only data-tt-notr>AI Strategist</h1><div class=tt-st-bar><div class=tt-st-review hidden>'+
     '<div class=tt-st-pop role=dialog aria-label="Human review"><div class=tt-st-pop__h><span class=tt-st-pop__ic>'+SHIELD+'</span><b>'+PL[POL.mode]+(POL.mode==='window'?' · '+POL.review_hours+'h':'')+'</b></div>'+

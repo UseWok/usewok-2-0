@@ -34,6 +34,8 @@ import { Route as LangWsRouteImport } from './routes/$lang.$ws'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnnouncementsRouteImport } from './routes/admin.announcements'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
+import { Route as AdminCustomersRouteImport } from './routes/admin.customers'
+import { Route as AdminDirectoryRouteImport } from './routes/admin.directory'
 import { Route as AdminNotificationsRouteImport } from './routes/admin.notifications'
 import { Route as AdminPricingRouteImport } from './routes/admin.pricing'
 import { Route as AdminPromotionsRouteImport } from './routes/admin.promotions'
@@ -45,6 +47,8 @@ import { Route as ApiAiChatsRouteImport } from './routes/api/ai-chats'
 import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as ApiCreditsRouteImport } from './routes/api/credits'
+import { Route as ApiDeliverablesRouteImport } from './routes/api/deliverables'
+import { Route as ApiDirectoryLogoRouteImport } from './routes/api/directory-logo'
 import { Route as ApiGateRouteImport } from './routes/api/gate'
 import { Route as ApiGifsRouteImport } from './routes/api/gifs'
 import { Route as ApiHomeMetricsRouteImport } from './routes/api/home-metrics'
@@ -67,6 +71,7 @@ import { Route as ApiAccountDeletionRouteImport } from './routes/api/account/del
 import { Route as ApiAccountSessionsRouteImport } from './routes/api/account/sessions'
 import { Route as ApiAdminApiKeyRouteImport } from './routes/api/admin/api-key'
 import { Route as ApiAdminArticlesRouteImport } from './routes/api/admin/articles'
+import { Route as ApiAdminCustomersRouteImport } from './routes/api/admin/customers'
 import { Route as ApiAdminMediaRouteImport } from './routes/api/admin/media'
 import { Route as ApiAdminSupportRouteImport } from './routes/api/admin/support'
 import { Route as ApiStrategistPlanRouteImport } from './routes/api/strategist/plan'
@@ -211,6 +216,16 @@ const AdminArticlesRoute = AdminArticlesRouteImport.update({
   path: '/admin/articles',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/admin/customers',
+  path: '/admin/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDirectoryRoute = AdminDirectoryRouteImport.update({
+  id: '/admin/directory',
+  path: '/admin/directory',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
   id: '/admin/notifications',
   path: '/admin/notifications',
@@ -264,6 +279,16 @@ const ApiContactRoute = ApiContactRouteImport.update({
 const ApiCreditsRoute = ApiCreditsRouteImport.update({
   id: '/api/credits',
   path: '/api/credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDeliverablesRoute = ApiDeliverablesRouteImport.update({
+  id: '/api/deliverables',
+  path: '/api/deliverables',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDirectoryLogoRoute = ApiDirectoryLogoRouteImport.update({
+  id: '/api/directory-logo',
+  path: '/api/directory-logo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiGateRoute = ApiGateRouteImport.update({
@@ -374,6 +399,11 @@ const ApiAdminApiKeyRoute = ApiAdminApiKeyRouteImport.update({
 const ApiAdminArticlesRoute = ApiAdminArticlesRouteImport.update({
   id: '/api/admin/articles',
   path: '/api/admin/articles',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminCustomersRoute = ApiAdminCustomersRouteImport.update({
+  id: '/api/admin/customers',
+  path: '/api/admin/customers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminMediaRoute = ApiAdminMediaRouteImport.update({
@@ -496,6 +526,8 @@ export interface FileRoutesByFullPath {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/directory': typeof AdminDirectoryRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
@@ -507,6 +539,8 @@ export interface FileRoutesByFullPath {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/credits': typeof ApiCreditsRoute
+  '/api/deliverables': typeof ApiDeliverablesRoute
+  '/api/directory-logo': typeof ApiDirectoryLogoRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -530,6 +564,7 @@ export interface FileRoutesByFullPath {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/customers': typeof ApiAdminCustomersRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
@@ -574,6 +609,8 @@ export interface FileRoutesByTo {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/directory': typeof AdminDirectoryRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
@@ -585,6 +622,8 @@ export interface FileRoutesByTo {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/credits': typeof ApiCreditsRoute
+  '/api/deliverables': typeof ApiDeliverablesRoute
+  '/api/directory-logo': typeof ApiDirectoryLogoRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -608,6 +647,7 @@ export interface FileRoutesByTo {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/customers': typeof ApiAdminCustomersRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
@@ -653,6 +693,8 @@ export interface FileRoutesById {
   '/$lang/$ws': typeof LangWsRoute
   '/admin/announcements': typeof AdminAnnouncementsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/directory': typeof AdminDirectoryRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/pricing': typeof AdminPricingRoute
   '/admin/promotions': typeof AdminPromotionsRoute
@@ -664,6 +706,8 @@ export interface FileRoutesById {
   '/api/checkout': typeof ApiCheckoutRoute
   '/api/contact': typeof ApiContactRoute
   '/api/credits': typeof ApiCreditsRoute
+  '/api/deliverables': typeof ApiDeliverablesRoute
+  '/api/directory-logo': typeof ApiDirectoryLogoRoute
   '/api/gate': typeof ApiGateRoute
   '/api/gifs': typeof ApiGifsRoute
   '/api/home-metrics': typeof ApiHomeMetricsRoute
@@ -687,6 +731,7 @@ export interface FileRoutesById {
   '/api/account/sessions': typeof ApiAccountSessionsRoute
   '/api/admin/api-key': typeof ApiAdminApiKeyRoute
   '/api/admin/articles': typeof ApiAdminArticlesRoute
+  '/api/admin/customers': typeof ApiAdminCustomersRoute
   '/api/admin/media': typeof ApiAdminMediaRoute
   '/api/admin/support': typeof ApiAdminSupportRoute
   '/api/strategist/plan': typeof ApiStrategistPlanRoute
@@ -733,6 +778,8 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/customers'
+    | '/admin/directory'
     | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
@@ -744,6 +791,8 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/credits'
+    | '/api/deliverables'
+    | '/api/directory-logo'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -767,6 +816,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/api-key'
     | '/api/admin/articles'
+    | '/api/admin/customers'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
@@ -811,6 +861,8 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/customers'
+    | '/admin/directory'
     | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
@@ -822,6 +874,8 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/credits'
+    | '/api/deliverables'
+    | '/api/directory-logo'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -845,6 +899,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/api-key'
     | '/api/admin/articles'
+    | '/api/admin/customers'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
@@ -889,6 +944,8 @@ export interface FileRouteTypes {
     | '/$lang/$ws'
     | '/admin/announcements'
     | '/admin/articles'
+    | '/admin/customers'
+    | '/admin/directory'
     | '/admin/notifications'
     | '/admin/pricing'
     | '/admin/promotions'
@@ -900,6 +957,8 @@ export interface FileRouteTypes {
     | '/api/checkout'
     | '/api/contact'
     | '/api/credits'
+    | '/api/deliverables'
+    | '/api/directory-logo'
     | '/api/gate'
     | '/api/gifs'
     | '/api/home-metrics'
@@ -923,6 +982,7 @@ export interface FileRouteTypes {
     | '/api/account/sessions'
     | '/api/admin/api-key'
     | '/api/admin/articles'
+    | '/api/admin/customers'
     | '/api/admin/media'
     | '/api/admin/support'
     | '/api/strategist/plan'
@@ -968,6 +1028,8 @@ export interface RootRouteChildren {
   LangWsRoute: typeof LangWsRoute
   AdminAnnouncementsRoute: typeof AdminAnnouncementsRoute
   AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminDirectoryRoute: typeof AdminDirectoryRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminPricingRoute: typeof AdminPricingRoute
   AdminPromotionsRoute: typeof AdminPromotionsRoute
@@ -979,6 +1041,8 @@ export interface RootRouteChildren {
   ApiCheckoutRoute: typeof ApiCheckoutRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiCreditsRoute: typeof ApiCreditsRoute
+  ApiDeliverablesRoute: typeof ApiDeliverablesRoute
+  ApiDirectoryLogoRoute: typeof ApiDirectoryLogoRoute
   ApiGateRoute: typeof ApiGateRoute
   ApiGifsRoute: typeof ApiGifsRoute
   ApiHomeMetricsRoute: typeof ApiHomeMetricsRoute
@@ -1000,6 +1064,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   ApiAdminApiKeyRoute: typeof ApiAdminApiKeyRoute
   ApiAdminArticlesRoute: typeof ApiAdminArticlesRoute
+  ApiAdminCustomersRoute: typeof ApiAdminCustomersRoute
   ApiAdminMediaRoute: typeof ApiAdminMediaRoute
   ApiAdminSupportRoute: typeof ApiAdminSupportRoute
   ApiStrategistPlanRoute: typeof ApiStrategistPlanRoute
@@ -1195,6 +1260,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArticlesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/customers': {
+      id: '/admin/customers'
+      path: '/admin/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/directory': {
+      id: '/admin/directory'
+      path: '/admin/directory'
+      fullPath: '/admin/directory'
+      preLoaderRoute: typeof AdminDirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/notifications': {
       id: '/admin/notifications'
       path: '/admin/notifications'
@@ -1270,6 +1349,20 @@ declare module '@tanstack/react-router' {
       path: '/api/credits'
       fullPath: '/api/credits'
       preLoaderRoute: typeof ApiCreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/deliverables': {
+      id: '/api/deliverables'
+      path: '/api/deliverables'
+      fullPath: '/api/deliverables'
+      preLoaderRoute: typeof ApiDeliverablesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/directory-logo': {
+      id: '/api/directory-logo'
+      path: '/api/directory-logo'
+      fullPath: '/api/directory-logo'
+      preLoaderRoute: typeof ApiDirectoryLogoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/gate': {
@@ -1424,6 +1517,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/articles'
       fullPath: '/api/admin/articles'
       preLoaderRoute: typeof ApiAdminArticlesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/customers': {
+      id: '/api/admin/customers'
+      path: '/api/admin/customers'
+      fullPath: '/api/admin/customers'
+      preLoaderRoute: typeof ApiAdminCustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/media': {
@@ -1607,6 +1707,8 @@ const rootRouteChildren: RootRouteChildren = {
   LangWsRoute: LangWsRoute,
   AdminAnnouncementsRoute: AdminAnnouncementsRoute,
   AdminArticlesRoute: AdminArticlesRoute,
+  AdminCustomersRoute: AdminCustomersRoute,
+  AdminDirectoryRoute: AdminDirectoryRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminPricingRoute: AdminPricingRoute,
   AdminPromotionsRoute: AdminPromotionsRoute,
@@ -1618,6 +1720,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCheckoutRoute: ApiCheckoutRoute,
   ApiContactRoute: ApiContactRoute,
   ApiCreditsRoute: ApiCreditsRoute,
+  ApiDeliverablesRoute: ApiDeliverablesRoute,
+  ApiDirectoryLogoRoute: ApiDirectoryLogoRoute,
   ApiGateRoute: ApiGateRoute,
   ApiGifsRoute: ApiGifsRoute,
   ApiHomeMetricsRoute: ApiHomeMetricsRoute,
@@ -1639,6 +1743,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   ApiAdminApiKeyRoute: ApiAdminApiKeyRoute,
   ApiAdminArticlesRoute: ApiAdminArticlesRoute,
+  ApiAdminCustomersRoute: ApiAdminCustomersRoute,
   ApiAdminMediaRoute: ApiAdminMediaRoute,
   ApiAdminSupportRoute: ApiAdminSupportRoute,
   ApiStrategistPlanRoute: ApiStrategistPlanRoute,

@@ -8,16 +8,14 @@ describe('Stripe checkout presentation', () => {
   it('preserves pack/referral discounts without incompatible promotion-code configuration', () => {
     expect(checkoutDiscountOptions('friend10')).toEqual({ discounts: [{ coupon: 'friend10' }] });
   });
-  it('offers card, Link and the requested methods, without Klarna, Amazon Pay or PayPal', () => {
+  it('offers only card (Apple Pay, Google Pay) and Link', () => {
     expect([...CHECKOUT_PAYMENT_METHODS]).toEqual([
       'card',
       'link',
-      'revolut_pay',
-      'pay_by_bank',
     ]);
   });
 
-  it('uses Stripe’s most rounded border option', () => {
-    expect(CHECKOUT_BORDER_STYLE).toBe('pill');
+  it('uses rounded, not pill, corners', () => {
+    expect(CHECKOUT_BORDER_STYLE).toBe('rounded');
   });
 });

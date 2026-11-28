@@ -169,6 +169,13 @@
       "when": 1795801390120,
       "tag": "0023_admin_api",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1795887681372,
+      "tag": "0024_deliveries_directories_pack_override",
+      "breakpoints": true
     }
   ]
 }

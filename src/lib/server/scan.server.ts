@@ -12,6 +12,8 @@ export const ENGINE_MODEL: Record<Engine, string> = {
 export function scanPlan(pack: Pack): { questions: number; models: string[] } {
   return { questions: PACK_QUESTIONS[pack], models: PACK_ENGINES[pack].map((e) => ENGINE_MODEL[e]) };
 }
+/** A running batch silent for this long was killed mid-flight and may be resumed. */
+export const SCAN_STALE_MS = 5 * 60_000;
 const MAX_PAGE_BYTES = 220_000;
 const MAX_HOPS = 3;
 
@@ -208,7 +210,7 @@ export type ScanRun = {
   id: string; workspace_id: string; user_id: string; url: string; status: string;
   model: string | null; prompts_target: number; prompts_done: number;
   cost_ceiling_usd: string; cost_usd: string; error: string | null; attempts: number;
-  started_at: string | null;
+  started_at: string | null; updated_at: string;
 };
 
 /** A completed scan of the same address is reused for 120 h: no duplicate paid scan. */
@@ -280,8 +282,15 @@ async function verifiedCompetitor(candidates: { name: string; domain: string }[]
  */
 export async function advanceRun(admin: any, run: ScanRun, maxPrompts = 1): Promise<ScanRun> {
   if (run.status === 'completed' || run.status === 'failed' || run.status === 'cancelled') return run;
-  // A running batch belongs to another request. Do not spend again while it is in flight.
-  if (run.status === 'running') return run;
+  // A running batch belongs to another request. Do not spend again while it is in flight,
+  // unless it stopped updating (killed request): stored prompts are never re-run, so it resumes.
+  if (run.status === 'running') {
+    if (Date.now() - Date.parse(run.updated_at) < SCAN_STALE_MS) return run;
+    const { data: freed } = await admin.from('scan_runs').update({ status: 'queued', updated_at: new Date().toISOString() })
+      .eq('id', run.id).eq('status', 'running').eq('updated_at', run.updated_at).select('*').maybeSingle();
+    if (!freed) return run;
+    run = freed as ScanRun;
+  }
   const { data: claimed, error: claimError } = await admin.from('scan_runs').update({
     status: 'running', started_at: run.started_at ?? new Date().toISOString(), attempts: run.attempts + 1,
     updated_at: new Date().toISOString(),

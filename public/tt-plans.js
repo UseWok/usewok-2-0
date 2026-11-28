@@ -22,7 +22,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var FEAT=['Articles & SEO/AEO','Social brand mentions','Hosted blog','Multi-platform sync','UseWok blog article','Priority support'];
 var QN=['Articles','Brand Mentions','Directory Backlinks','Prompts','AI Agent Credits','Competitors'];
 var PLANS={
-  starter:{price:[89,189,499],save:[0,29,53],was:[0,267,1068],feat:[1,1,1,1,0,0],q:['18/mo','18/mo','30','15/mo','200/mo','1']},
+  starter:{price:[89,189,499],save:[0,29,53],was:[0,267,1068],feat:[1,1,1,1,1,0],q:['18/mo','18/mo','30','15/mo','200/mo','1']},
   pro:{price:[169,349,999],save:[0,31,51],was:[0,507,2028],feat:[1,1,1,1,1,0],q:['36/mo','36/mo','45','40/mo','450/mo','5']},
   business:{price:[299,629,1799],save:[0,30,50],was:[0,897,3588],feat:[1,1,1,1,1,1],q:['60/mo','60/mo','60','60/mo','1000/mo','10']}
 };
@@ -32,6 +32,9 @@ var PER=['/ one time','/ one time','/ one time'];
   p.price=[v.monthly,v.quarterly,v.yearly].map(Math.round);p.was=[0,p.price[0]*3,p.price[0]*12];
   p.save=[0,Math.max(0,Math.round((1-p.price[1]/p.was[1])*100)),Math.max(0,Math.round((1-p.price[2]/p.was[2])*100))];});})();
 window.ttPlans=PLANS;
+// monthly quotas become the period total on 3-month and annual passes
+function QV(v,idx){var m=/^(\d+)\/mo$/.exec(String(v));if(!m||!idx)return String(v).replace('/mo',' / mo').replace('1000','1,000');return (m[1]*[1,3,12][idx]).toLocaleString('en-US')+' total';}
+function setQ(idx){qa('[data-tt-q]').forEach(function(x){x.textContent=QV(x.getAttribute('data-tt-q'),idx);});}
 
 // ---------- pricing page ----------
 var ROW='data-wf--element-pricing-details-row--settings-variant---settings';
@@ -48,7 +51,7 @@ if(cards.length){
     qa('.pricing_price__freq',card).forEach(function(x){x.style.display='none';});
     var fl=label(card,'Features'),ql=label(card,'Quotas'),fb=fl&&fl.nextElementSibling,qb=ql&&ql.nextElementSibling;if(!fb||!qb)return;
     var fi=icons(fb),qi=icons(qb).concat(fi).slice(0,6);
-    qb.innerHTML=QN.map(function(n,i){return row('base',qi[i],n,'<div class="text-fade text-s">'+p.q[i]+'</div>');}).join('');
+    qb.innerHTML=QN.map(function(n,i){return row('base',qi[i],n,'<div class="text-fade text-s" data-tt-q="'+p.q[i]+'">'+p.q[i]+'</div>');}).join('');
     fb.innerHTML=FEAT.map(function(n,i){var ok=p.feat[i];return row(ok?'available':'not-available',fi[i],n,'<div><div class=pricing_boolean>'+(ok?CHECK:CROSS)+'</div></div>');}).join('');
   });
   // "instead of" reference price follows the selected period
@@ -58,7 +61,7 @@ if(cards.length){
   var K3=['starter','pro','business'],PERIOD=['30 days','90 days','1 year'];
   var heads=qa('.plan_header .text-s.text-fade').filter(function(x){return /per month|one.time/.test(x.textContent);}).slice(0,3);
   function setHead(idx){heads.forEach(function(x,k){var p=PLANS[K3[k]];if(p)x.textContent=p.price[idx]+CS+' / one time';});}
-  function Q(i){return K3.map(function(k){return PLANS[k].q[i].replace('/mo',' / mo').replace('1000','1,000');});}
+  function Q(i){return K3.map(function(k){return {q:PLANS[k].q[i]};});}
   function F(i){return K3.map(function(k){return PLANS[k].feat[i];});}
   var lists=qa('.plan_list');
   if(lists.length){
@@ -80,7 +83,7 @@ if(cards.length){
         ['Competitors tracked','Benchmark your share of voice in AI answers against the brands you compete with.',Q(5)],
         ['AI agent credits','Credits for the UseWok AI agent: visibility audits, content briefs, rewrites and answers about your brand.',Q(4)]]],
       ['Brand & distribution',[
-        ['Brand mentions','Your brand placed in relevant articles, roundups and communities that AI models learn from.',Q(1).map(function(v){return {m:v};})],
+        ['Brand mentions','Your brand placed in relevant articles, roundups and communities that AI models learn from.',Q(1).map(function(v){return {m:v.q};})],
         ['Social brand mentions','Mentions in Reddit threads, forums and social posts that shape what AI assistants say about you.',F(1)],
         ['Multi-platform publishing','Every article goes live on your UseWok blog and is syndicated to Medium, Substack and Hashnode for extra reach and citations.','platforms'],
         ['Multi-platform sync','Edit an article once and every published copy updates automatically, everywhere.',F(3)]]],
@@ -90,8 +93,9 @@ if(cards.length){
     function cell(v,k){
       if(v===1)return CK;if(v===0)return CX;
       if(v==='models')return '<div class="flex-row center tt-models" data-tt-light>'+MOD.slice(0,MN[k]).map(function(m){return '<img src="/models/'+m[0]+'.png" data-w="'+(m[2]?'/models/'+m[0]+'-w.png':'')+'" alt="'+m[1]+'" title="'+m[1]+'" class="tt-model tt-m-'+m[0]+'">';}).join('')+'</div>';
-      if(v&&v.m)return '<div style="display:flex;flex-direction:column;align-items:center;gap:.5em"><div class="text-s weight-500">'+esc(v.m)+'</div><div class="flex-row center tt-models" data-tt-light>'+[['quora','Quora'],['x','X',1],['linkedin','LinkedIn'],['mastodon','Mastodon']].map(function(m){return '<img src="/models/'+m[0]+'.svg" data-w="'+(m[2]?'/models/'+m[0]+'-w.svg':'')+'" alt="'+m[1]+'" title="'+m[1]+'" class="tt-model tt-plat">';}).join('')+'</div></div>';
+      if(v&&v.m)return '<div style="display:flex;flex-direction:column;align-items:center;gap:.5em"><div class="text-s weight-500" data-tt-q="'+esc(v.m)+'">'+esc(QV(v.m,0))+'</div><div class="flex-row center tt-models" data-tt-light>'+[['quora','Quora'],['x','X',1],['linkedin','LinkedIn'],['mastodon','Mastodon']].map(function(m){return '<img src="/models/'+m[0]+'.svg" data-w="'+(m[2]?'/models/'+m[0]+'-w.svg':'')+'" alt="'+m[1]+'" title="'+m[1]+'" class="tt-model tt-plat">';}).join('')+'</div></div>';
       if(v==='platforms')return '<div class="flex-row center tt-models">'+PLAT.map(function(p){return '<img src="'+p[0]+'" alt="'+p[1]+'" title="'+p[1]+'" class="tt-model tt-plat">';}).join('')+'</div>';
+      if(v&&v.q)return '<div class="text-s weight-500" data-tt-q="'+esc(v.q)+'">'+esc(QV(v.q,0))+'</div>';
       return '<div class="text-s weight-500">'+esc(v)+'</div>';}
     var frag=d.createDocumentFragment();
     DATA.forEach(function(g){var l=L0.cloneNode(false),t=tTitle.cloneNode(true),tl=q('div',t);if(tl)tl.textContent=g[0];l.appendChild(t);
@@ -103,7 +107,7 @@ if(cards.length){
       qa('img[data-w]',box).forEach(function(i){var w=i.getAttribute('data-w');if(w)i.src=w;});});
   }
   var IDX={monthly:0,quarterly:1,yearly:2};
-  function setPeriod(i){setWas(i);setHead(i);}
+  function setPeriod(i){setWas(i);setHead(i);setQ(i);}
   qa('[data-pricing=button]').forEach(function(b){b.addEventListener('click',function(){setPeriod(IDX[b.getAttribute('data-pricing-name')]||0);});});
   var act=q('[data-pricing=button][data-pricing-status=active]')||qa('[data-pricing=button]').pop();setPeriod(act?IDX[act.getAttribute('data-pricing-name')]||0:0);
 }
@@ -115,7 +119,7 @@ if(secs.length){
   var avail=null,miss=null;
   secs.forEach(function(s){qa('li',s).forEach(function(li){if(q('.sr-only',li.lastElementChild||li)){if(!miss)miss=li;}else if(!avail)avail=li;});});
   function li(tpl,iconLi,name,val){var x=tpl.cloneNode(true),b=q('.plan-bubble',x),ib=iconLi&&q('.plan-bubble',iconLi);if(b&&ib)b.innerHTML=ib.innerHTML;
-    var n=q('span.min-w-0:not(.flex)',x);if(n)n.textContent=name;if(val!=null)x.lastElementChild.textContent=val;return x;}
+    var n=q('span.min-w-0:not(.flex)',x);if(n)n.textContent=name;if(val!=null){x.lastElementChild.textContent=val;if(/\/mo$/.test(val))x.lastElementChild.setAttribute('data-tt-q',val);}return x;}
   secs.forEach(function(s){
     var p=PLANS[WS[s.getAttribute('data-testid').replace('billing plan ','')]],uls=qa('ul',s);if(!p||uls.length<2||!avail||!miss)return;
     var qIcons=qa('li',uls[0]),fIcons=qa('li',uls[1]),all=qIcons.concat(fIcons);
@@ -131,7 +135,7 @@ if(secs.length){
   // next to each price: the reference price struck through and the discount of the chosen period, as on the pricing page
   var pidx=0;
   window.ttPlansPer=function(i){per(i);};
-  function per(idx){pidx=idx;qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(save,0);}
+  function per(idx){pidx=idx;setQ(idx);qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(save,0);}
   addEventListener('load',function(){setTimeout(save,0);});
   // the event colour while a promotion runs, the brand violet otherwise
   function sc(){var k=window.ttPromoKit;return k&&k.promo?k.theme()[0]:'#7d68f2';}

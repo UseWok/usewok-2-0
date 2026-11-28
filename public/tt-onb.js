@@ -210,7 +210,7 @@ function ready(){
         else{unavailable();return;}
       }
       var p=v.progress,progress=p&&typeof p.done==='number'&&typeof p.total==='number'&&isFinite(p.done)&&isFinite(p.total);
-      message(progress?p.done+'/'+p.total:'',false);
+      message('',false);
       pollTimer=setTimeout(poll,2000);
     }).catch(unavailable);
   }

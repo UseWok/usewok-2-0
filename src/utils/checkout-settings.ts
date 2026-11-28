@@ -2,14 +2,12 @@
 // PayPal removed: Stripe pins it above the card form.
 // Card (including Apple Pay) and Link stay first; Klarna and Amazon Pay removed (owner: Stripe pinned them at the top).
 export const CHECKOUT_PAYMENT_METHODS = [
-  'card',
+  'card', // includes Apple Pay and Google Pay wallets
   'link',
-  'revolut_pay',
-  'pay_by_bank',
 ] as const;
 
-// Stripe's "pill" branding option is its most rounded border style.
-export const CHECKOUT_BORDER_STYLE = 'pill' as const;
+// Owner rule: softly rounded corners, not the most rounded (pill) style.
+export const CHECKOUT_BORDER_STYLE = 'rounded' as const;
 
 // Checkout does not accept an entered promotion code alongside a preset discount.
 export function checkoutDiscountOptions(couponId?: string) {
