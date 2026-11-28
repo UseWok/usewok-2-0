@@ -115,6 +115,7 @@ export type Database = {
       }
       agent_workspace_state: {
         Row: {
+          company_profile: Json | null
           last_article_at: string | null
           last_error: string | null
           last_scan_at: string | null
@@ -125,6 +126,7 @@ export type Database = {
           workspace_id: string
         }
         Insert: {
+          company_profile?: Json | null
           last_article_at?: string | null
           last_error?: string | null
           last_scan_at?: string | null
@@ -135,6 +137,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          company_profile?: Json | null
           last_article_at?: string | null
           last_error?: string | null
           last_scan_at?: string | null
@@ -1407,13 +1410,17 @@ export type Database = {
       workspace_deliverables: {
         Row: {
           article_id: string | null
+          attempts: number
+          channel: string | null
           created_at: string
           dedupe_key: string | null
+          external_ref: string | null
           id: string
           kind: string
           platform: string | null
           published_at: string | null
           resource_id: string | null
+          result: Json | null
           scheduled_for: string
           source: string
           status: string
@@ -1425,13 +1432,17 @@ export type Database = {
         }
         Insert: {
           article_id?: string | null
+          attempts?: number
+          channel?: string | null
           created_at?: string
           dedupe_key?: string | null
+          external_ref?: string | null
           id?: string
           kind: string
           platform?: string | null
           published_at?: string | null
           resource_id?: string | null
+          result?: Json | null
           scheduled_for?: string
           source?: string
           status?: string
@@ -1443,13 +1454,17 @@ export type Database = {
         }
         Update: {
           article_id?: string | null
+          attempts?: number
+          channel?: string | null
           created_at?: string
           dedupe_key?: string | null
+          external_ref?: string | null
           id?: string
           kind?: string
           platform?: string | null
           published_at?: string | null
           resource_id?: string | null
+          result?: Json | null
           scheduled_for?: string
           source?: string
           status?: string

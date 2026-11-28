@@ -14,3 +14,15 @@ describe('agent pacing', () => {
     expect(cleanArticleHtml('<p onclick="x()">a</p><script>alert(1)</script>')).toBe('<p>a</p>');
   });
 });
+
+import { articleChannel } from '@/lib/server/agent-loop.server';
+describe('article channels', () => {
+  it('sends 40% to the Advertise blog and rotates the rest', () => {
+    const all = Array.from({ length: 10 }, (_, i) => articleChannel(i + 1, () => true));
+    expect(all.filter((c) => c === 'blog').length).toBe(4);
+    expect(new Set(all.filter((c) => c !== 'blog'))).toEqual(new Set(['medium', 'hashnode', 'substack']));
+  });
+  it('falls back to the blog when no external channel is configured', () => {
+    expect(articleChannel(3, () => false)).toBe('blog');
+  });
+});
