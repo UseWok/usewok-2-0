@@ -50,7 +50,7 @@ export const Route = createFileRoute("/api/admin/customers")({
             status: d.item.status, scheduled_for: at, published_at: d.item.status === "published" ? at : null,
           }));
         } else if (d.action === "update") {
-          const patch = { ...d.item, updated_at: new Date().toISOString(), ...(d.item.status === "published" ? { published_at: new Date().toISOString() } : {}) };
+          const patch = { ...Object.fromEntries(Object.entries(d.item).filter(([, v]) => v !== undefined)) as { status?: string; title?: string; url?: string | null }, updated_at: new Date().toISOString(), ...(d.item.status === "published" ? { published_at: new Date().toISOString() } : {}) };
           ({ error } = await a.from("workspace_deliverables").update(patch).eq("id", d.id));
         } else {
           ({ error } = await a.from("workspace_deliverables").update({ status: "cancelled", updated_at: new Date().toISOString() }).eq("id", d.id));
