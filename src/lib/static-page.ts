@@ -10,7 +10,7 @@ const SNIPPET =
   "body[data-scrolling-started=\"true\"][data-nav-status=\"closed\"] .header{padding:0.75em}.header .nav_button_wrap{display:none}" +
   ".nav_menu_container{width:calc(100% - 1.25em);top:.5em;left:.625em;right:.625em}.nav_menu_eyebrow{top:.75em}.nav_menu_outer{top:-1em}" +
   ".page-wrapper:has(.header>[data-announce]){padding-top:2.375em}.header:has(>[data-announce]) .nav_menu_container{max-height:calc(100dvh - 1em - 1.71875em)}}</style>" +
-  "<style>@media screen and (max-width:991px){body[data-nav-status=\"open\"] .header:not(:has(>[data-announce])){padding-top:0.75em}.tt-burger{transition:transform .35s cubic-bezier(.32,.72,0,1)}body[data-nav-status=\"open\"] .tt-burger{transform:translateX(-2px)}}</style>" +
+  "<style>@media screen and (max-width:991px){body[data-nav-status=\"open\"] .header:not(:has(>[data-announce])){padding-top:0.75em}.header .menu-button{transition:color var(--animation),background-color var(--animation),box-shadow var(--animation),outline-color var(--animation),translate .3s cubic-bezier(.32,.72,0,1)}}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
 // Registers the device cache (public/tt-sw.js) on the real site only: never inside the editor frame
 // or the preview, so editing always shows the latest files. localStorage "tt-sw-test" enables it for local checks.
@@ -21,7 +21,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s23";
+export const SNIPPET_VERSION = "s25";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };

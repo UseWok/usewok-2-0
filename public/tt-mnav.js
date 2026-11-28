@@ -43,15 +43,15 @@ else box.innerHTML='<a class="tt-mb tt-mb--in" href="/login">'+T[0]+'</a><a clas
 
 var mb=d.querySelector('.header .menu-button'),hd=d.querySelector('.header'),ct=d.querySelector('.nav_menu_container'),pad=null;
 function isOpen(){return d.body.getAttribute('data-nav-status')==='open';}
-function centre(){if(!ct||!mb||!isOpen())return;mb.style.translate='';
-  var c=ct.getBoundingClientRect(),ty=new DOMMatrix(getComputedStyle(ct).transform).m42,b=mb.getBoundingClientRect(),gt=b.top-(c.top-ty),gr=c.right-b.right;
+function centre(){if(!ct||!mb||!isOpen())return;var cur=parseFloat(mb.style.translate)||0;
+  var c=ct.getBoundingClientRect(),ty=new DOMMatrix(getComputedStyle(ct).transform).m42,b=mb.getBoundingClientRect(),gt=b.top-(c.top-ty),gr=c.right-(b.right-cur);
   if(gt>0&&gt<40)mb.style.translate=(gr-gt).toFixed(1)+'px 0';}
 // the close button keeps the bar's padding, then sits at the same distance from the top and the right edge of the menu
 if(mb&&hd){mb.addEventListener('pointerdown',function(){if(!isOpen()){var c=getComputedStyle(hd);pad=[c.paddingLeft,c.paddingRight];}},true);
   new MutationObserver(function(){mb.style.translate='';
     if(isOpen()){if(ct&&!ct._pre){ct._pre=1;[].forEach.call(ct.querySelectorAll('a[href$=".html"]'),function(a){var l=d.createElement('link');l.rel='prefetch';l.as='document';l.href=a.getAttribute('href');d.head.appendChild(l);});}
       if(!pad){var cs=getComputedStyle(hd);pad=[cs.paddingLeft,cs.paddingRight];}hd.style.setProperty('padding-left',pad[0],'important');hd.style.setProperty('padding-right',pad[1],'important');
-      centre();setTimeout(centre,450);}
+      setTimeout(centre,380);}
     else{pad=null;hd.style.removeProperty('padding-left');hd.style.removeProperty('padding-right');}}).observe(d.body,{attributes:true,attributeFilter:['data-nav-status']});}
 // a link closes the menu while the next page loads
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.nav_menu_container a[href]');if(!a||!mb||!isOpen()||a.closest('[data-mega=trigger]'))return;

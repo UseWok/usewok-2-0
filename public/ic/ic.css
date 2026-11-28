@@ -93,3 +93,5 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 
 .ic-files{margin:0}.ic-imgm{line-height:0}.ic-imgm img[src*="giphy.com"],.ic-imgm img[src*="klipy.com"]{width:220px;max-height:220px;object-fit:cover}
 .ic-them+.ic-them,.ic-me .ic-files+div{margin-top:0}
+
+html,body{-webkit-tap-highlight-color:transparent;background:#fff}:focus:not(:focus-visible){outline:none!important;box-shadow:none}
