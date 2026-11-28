@@ -85,3 +85,4 @@ use the editor.
 - Manual deliveries (articles, social posts, directories, mentions) live in workspace_deliverables (staff-only RLS), set at /admin/customers, served via /api/deliverables with directory names/URLs masked; why: customers must not learn directory platforms.
 - profiles.pack_override (admin-set) wins over Stripe orders in activePack; why: admin can change any user's pack.
 - Dynamic /sitemap.xml route; one self-canonical, no hreflang alternates; why: SEO.
+- Agent actions pass beginAgentAction (credits.server) before running: strategy full/economy/essential/stopped from remaining allowance share, charged as ledger kind 'agent'; why: real debit, stop at zero.

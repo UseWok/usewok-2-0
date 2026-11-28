@@ -1,5 +1,5 @@
 import { PACK_ALLOWANCE, packFromOrders, type Pack } from '@/lib/entitlements';
-import { creditsForEuroCost, completedCreditDebit } from '@/lib/workspace-credit-math';
+import { creditsForEuroCost, completedCreditDebit, agentStrategy, agentMayRun } from '@/lib/workspace-credit-math';
 
 type Admin = Awaited<ReturnType<typeof import('@/integrations/supabase/client.server')['supabaseAdmin']['auth']['getUser']>> extends never ? never : any;
 
@@ -52,7 +52,7 @@ export function euroCost(usd: number): string {
  * and the balance is then clamped to zero by the server.
  */
 export async function chargeRequest(admin: any, input: {
-  workspaceId: string; userId: string; requestId: string; kind: 'chat' | 'scan'; model: string;
+  workspaceId: string; userId: string; requestId: string; kind: 'chat' | 'scan' | 'agent'; model: string;
   promptTokens: number; completionTokens: number; costUsd: number; allowance: number;
 }) {
   const credits = creditsForEuroCost(euroCost(input.costUsd));
@@ -67,3 +67,10 @@ export async function chargeRequest(admin: any, input: {
 }
 
 export { creditsForEuroCost, completedCreditDebit };
+
+/** Server gate run before every agent action: reads the real balance, picks the strategy, refuses when exhausted or deprioritized. */
+export async function beginAgentAction(admin: any, workspaceId: string, pack: Pack, priority: 'high' | 'normal' | 'low') {
+  const st = await creditState(admin, workspaceId, pack);
+  const strategy = agentStrategy(Number(st.available), st.allowance);
+  return { ...st, strategy, allowed: agentMayRun(strategy, priority) };
+}

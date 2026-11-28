@@ -183,6 +183,13 @@
       "when": 1795887979307,
       "tag": "0025_support_admin_read_at",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795889297268,
+      "tag": "0026_allow_agent_credit_kind",
+      "breakpoints": true
     }
   ]
 }

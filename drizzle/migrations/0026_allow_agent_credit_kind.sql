@@ -1,0 +1,2 @@
+ALTER TABLE public.ai_credit_ledger DROP CONSTRAINT IF EXISTS ai_credit_ledger_kind_check;
+ALTER TABLE public.ai_credit_ledger ADD CONSTRAINT ai_credit_ledger_kind_check CHECK (kind = ANY (ARRAY['chat','scan','agent']));

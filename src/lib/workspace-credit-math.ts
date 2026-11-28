@@ -22,3 +22,17 @@ export function completedCreditDebit(available: string, actualEuroCost: string) 
   const credits = creditsForEuroCost(actualEuroCost), cost = decimal(credits);
   return { creditsDebited: credits, availableCredits: format(balance > cost ? balance - cost : 0n) };
 }
+export type AgentStrategy = 'full' | 'economy' | 'essential' | 'stopped';
+/** Agent strategy from the remaining share of the pack allowance: >50% full, >20% economy, >0 essential, 0 stopped. */
+export function agentStrategy(available: number, allowance: number): AgentStrategy {
+  if (!(available > 0)) return 'stopped';
+  const share = allowance > 0 ? available / allowance : 1;
+  return share > 0.5 ? 'full' : share > 0.2 ? 'economy' : 'essential';
+}
+/** Whether an action of a given priority may run under a strategy. */
+export function agentMayRun(strategy: AgentStrategy, priority: 'high' | 'normal' | 'low'): boolean {
+  if (strategy === 'stopped') return false;
+  if (strategy === 'essential') return priority === 'high';
+  if (strategy === 'economy') return priority !== 'low';
+  return true;
+}
