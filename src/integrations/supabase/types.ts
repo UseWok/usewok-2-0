@@ -1208,7 +1208,6 @@ export type Database = {
       }
       support_threads: {
         Row: {
-          admin_read_at: string | null
           admin_unread: boolean
           created_at: string
           email: string
@@ -1221,7 +1220,6 @@ export type Database = {
           user_id: string
         }
         Insert: {
-          admin_read_at?: string | null
           admin_unread?: boolean
           created_at?: string
           email?: string
@@ -1234,7 +1232,6 @@ export type Database = {
           user_id: string
         }
         Update: {
-          admin_read_at?: string | null
           admin_unread?: boolean
           created_at?: string
           email?: string

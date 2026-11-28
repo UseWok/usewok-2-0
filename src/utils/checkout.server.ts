@@ -132,14 +132,12 @@ export async function startProCheckout({ priceId, currency, environment, returnU
         client_reference_id: userId,
         // Remove only the artificial zero rate; do not change applicable tax calculation settings.
         payment_method_types: [...CHECKOUT_PAYMENT_METHODS],
-        // No billing-address section: Stripe asks only what the card itself requires.
-        billing_address_collection: 'auto',
         // The owner's Stripe branding, applied identically in test and live, with the UseWok logo as icon.
         branding_settings: {
           display_name: 'UseWok',
-          background_color: '#ffffff',
+          background_color: '#2d2f34',
           button_color: '#1502cf',
-          font_family: 'default',
+          font_family: 'inter',
           border_style: CHECKOUT_BORDER_STYLE,
           icon: { type: 'url', url: 'https://usewok.com/logo.png' },
         },

@@ -49,9 +49,7 @@ var st=d.createElement('style');st.textContent=
 d.head.appendChild(st);
 
 function placeMk(){if(!mk||!btn)return;var a=bg.getBoundingClientRect(),b=btn.getBoundingClientRect();
-  var mobile=matchMedia('(max-width:767px)').matches;
-  mk.style.left=(mobile?Math.min(b.right-a.left-20-14-mk.lastChild.offsetWidth,b.left-a.left+b.width*.58):b.right-a.left+2-4.5/24*20)+'px';
-  mk.style.top=(mobile?b.bottom-a.top+6:b.top-a.top+b.height*.62-2.8/24*20)+'px';mk.classList.add('is-on');}
+  mk.style.left=(b.right-a.left+2-4.5/24*20)+'px';mk.style.top=(b.top-a.top+b.height*.62-2.8/24*20)+'px';mk.classList.add('is-on');}
 placeMk();addEventListener('load',placeMk);addEventListener('resize',placeMk);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(placeMk);
 
 // questions real teams ask about their brand in AI answers

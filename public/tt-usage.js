@@ -13,7 +13,7 @@ function load(force){if(busy||(!force&&Date.now()-last<5000))return;if(typeof wi
   .then(function(j){last=Date.now();if(j&&typeof j.allowance==='number')paint(j);}).catch(function(){}).then(function(){busy=false;});}
 // re-read after every AI chat request
 var F=window.fetch;window.fetch=function(u){var p=F.apply(this,arguments);if(typeof u==='string'&&u.indexOf('/api/ai-chat')===0)p.then(function(){setTimeout(function(){load(true);},300);},function(){});return p;};
-var uq=0;new MutationObserver(function(){if(uq)return;uq=setTimeout(function(){uq=0;var r=row();if(r&&r.offsetParent!==null)load(false);},400);}).observe(d.documentElement,{attributes:true,subtree:true,attributeFilter:['style','hidden','data-state']});
+new MutationObserver(function(){var r=row();if(r&&r.offsetParent!==null)load(false);}).observe(d.documentElement,{attributes:true,subtree:true,attributeFilter:['style','hidden','data-state']});
 addEventListener('focus',function(){load(true);});
 if(d.readyState!=='loading')load(true);else d.addEventListener('DOMContentLoaded',function(){load(true);});
 })();

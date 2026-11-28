@@ -1,2 +1,0 @@
-ALTER TABLE public.support_threads ADD COLUMN IF NOT EXISTS admin_read_at timestamptz;
-COMMENT ON COLUMN public.support_threads.admin_read_at IS 'Last explicit admin read action; messenger Seen receipts must not be fabricated.';

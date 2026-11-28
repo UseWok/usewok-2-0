@@ -47,7 +47,7 @@ export default function SupportInbox() {
   const endRef = useRef(null);
 
   const load = useCallback(() => call("GET").then((t) => { setThreads(t); setError(""); }).catch((e) => setError(e.message)), []);
-  useEffect(() => { load(); const id = setInterval(load, 4000); return () => clearInterval(id); }, [load]);
+  useEffect(() => { load(); const id = setInterval(load, 15000); return () => clearInterval(id); }, [load]);
 
   const current = threads?.find((t) => t.id === openId) ?? null;
   useEffect(() => { endRef.current?.scrollIntoView({ block: "end" }); }, [current?.messages.length, openId]);

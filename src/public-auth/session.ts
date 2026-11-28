@@ -28,7 +28,6 @@ function clearPrivateData() {
     if ((/^tt[-_]/.test(key) && !keep.has(key)) || /^sb-.+-auth-token/.test(key) || /^usewok\./.test(key) || key === 'uw.after-auth') localStorage.removeItem(key);
   }
   sessionStorage.clear();
-  try { indexedDB.deleteDatabase('uw-workspace'); } catch { /* private mode */ }
   window.dispatchEvent(new Event('uw:signed-out'));
 }
 async function signOut() {

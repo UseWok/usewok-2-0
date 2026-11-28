@@ -1,4 +1,4 @@
-html,body{height:100%;margin:0;overflow:hidden;background:#fff!important;opacity:1!important}
+html,body{height:100%;margin:0;overflow:hidden}
 .intercom-namespace,.intercom-namespace>div{height:100%}
 .intercom-1dz79gw{height:100%!important;width:100%!important}
 /* home: the page scrolls inside the frame and the tab bar stays pinned at the bottom */
@@ -90,7 +90,3 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 /* a little more air between the latest message, its time and the composer */
 [data-testid=conversation-parts-inner-wrapper]{padding-bottom:14px!important}
 .ekd1qb46{margin-top:6px!important}
-
-/* phones only: no emoji or GIF button (the frame is always narrow, so the parent width decides) */
-html.ic-phone [aria-label="Emoji picker"],html.ic-phone [aria-label="Gif picker"]{display:none!important}
-.intercom-cq70hw{opacity:1!important}

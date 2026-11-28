@@ -2,7 +2,7 @@
 // the saved workspace and its static files are answered from the device instantly,
 // then refreshed in the background so the next visit gets any new version.
 // Never cached: API calls, sign-in, payments, server functions and dev-server files.
-var V = 'uw-sw-22';
+var V = 'uw-sw-19';
 var STATIC_EXT = /\.(?:js|css|png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i;
 var NEVER = /^\/(?:api\/|_serverFn|@|src\/|node_modules\/|auth|login|signup|checkout)/;
 
@@ -40,46 +40,14 @@ function networkFirst(e, key, ms) {
   });
 }
 
-function accessHash(req) {
-  var c = req.headers.get('cookie') || '';
-  var m = /(?:^|;\s*)uw_access=([^;]+)/.exec(c);
-  if (!m) return '';
-  var h = 2166136261;
-  for (var i = 0; i < m[1].length; i++) { h ^= m[1].charCodeAt(i); h = Math.imul(h, 16777619); }
-  return (h >>> 0).toString(16);
-}
-function workspaceShell(e, req) {
-  var hash = accessHash(req);
-  var key = hash ? new Request(req.url + '#uw-' + hash) : null;
-  return caches.open(V).then(function (cache) {
-    var read = key ? cache.match(key) : Promise.resolve(undefined);
-    return read.then(function (hit) {
-      var net = fetch(req, { redirect: 'manual' }).then(function (res) {
-        var ok = res.status === 200 && (res.headers.get('content-type') || '').indexOf('text/html') >= 0;
-        if (ok && key) cache.put(key, res.clone());
-        else if (key) cache.delete(key);
-        if (hit && !ok) {
-          self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-            list.forEach(function (c) { c.postMessage({ type: 'uw-auth', status: res.status || 401, location: res.headers.get('location') || '/login' }); });
-          });
-        }
-        return res;
-      });
-      if (hit) { e.waitUntil(net.catch(function () {})); return hit; }
-      return net;
-    });
-  });
-}
-
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin || NEVER.test(url.pathname)) return;
   if (url.pathname === '/workspace' || /^\/(en|fr|es|de|it|pt|nl|zh)\/[\w-]{1,64}$/.test(url.pathname)) {
-    // The shell can paint from this device after a real authorized response.
-    // Revalidation still hits the server. A revoked session is never kept.
-    e.respondWith(workspaceShell(e, req));
+    // Protected documents must always pass server access checks, including warm caches.
+    e.respondWith(fetch(req));
     return;
   }
   if (url.pathname === '/uw-site-config.js') { e.respondWith(networkFirst(e, req, 1500)); return; }

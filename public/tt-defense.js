@@ -30,7 +30,7 @@ function labels(){var r=root.querySelector('[data-dh-l=range]'),g=root.querySele
 function build(){stopLive();window.ttDfPlay&&ttDfPlay.stop();D=ttDfData(brand());filter='all';logI=7;
   chrome();
   root.innerHTML=hero()+'<div class=tt-df-row data-k=a>'+P.market(D)+(window.ttDfMore?ttDfMore.omni(D):P.gauge(D))+'</div>'+P.positions(D,filter)+
-    ''+
+    (window.ttDfMore?'<div class=tt-df-row data-k=c>'+ttDfMore.said(D)+ttDfMore.threats(D)+'</div>':'')+
     '<div class=tt-df-row data-k=b>'+P.log(D)+P.agents(D)+'</div>';
   // set aside for later, kept in the parts file: P.matrix(D) ("They measure. UseWok defends.") and P.pack(D) (the pack summary)
   C=ttDfErosion(root.querySelector('[data-df-chart]'),D,{onPick:function(v){ttGo({view:v,modal:null});}});C.render();startLive();}

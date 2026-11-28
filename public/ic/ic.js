@@ -2,7 +2,6 @@
 var P=parent&&parent!==window&&parent.ttIC;if(!P)return;var d=document;
 function q(s,r){return (r||d).querySelector(s);}function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-(function(){function ph(){try{d.documentElement.classList.toggle('ic-phone',parent.matchMedia('(max-width:767px)').matches);}catch(e){}}ph();try{parent.addEventListener('resize',ph);}catch(e){}})();
 var isHome=!!q('#spaces-home'),isHelp=!!q('#spaces-help'),isConv=!!q('[role=log]'),isMsgs=!isConv&&!!q('[data-testid=messages-body]');
 
 // ---------- shared: tabs, close, keyboard ----------
@@ -101,7 +100,7 @@ if(isConv){
   function wrap(inner,label){return '<div class=ic-in style=opacity:1><div tabindex=-1 role=none><div tabindex=-1 role=article aria-roledescription=message aria-label="'+esc(label)+'" data-testid=conversation-part class="'+inner[0]+' eqhze2h0">'+inner[1]+'</div></div></div>';}
   function para(t){return '<div class="intercom-1ip5b4f er4a1r20">'+t.split('\n').map(function(l){return '<div data-testid=paragraph-block dir=auto class="intercom-block-paragraph e16pl8n50 intercom-5et881">'+(esc(l)||'<br>')+'</div>';}).join('')+'</div>';}
   function partHtml(x,lastG,first){
-    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">'+(x.seen?'Seen':'Not seen yet')+' \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
+    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">Seen \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
     var pad=lastG?'intercom-1jsccv1':'intercom-y7iksr',body='',files='';
     if(x.files&&x.files.length)files='<div class=ic-files>'+x.files.map(function(f){if(f.img)return '<a class=ic-imgm href="'+f.img+'" target=_blank download="'+esc(f.n)+'"><img src="'+f.img+'" alt="'+esc(f.n)+'"></a>';
       var u=blobs[f.u]?f.u:'';return '<a class=ic-file'+(u?' href="'+u+'" target=_blank download="'+esc(f.n)+'"':'')+'>\uD83D\uDCCE <span>'+esc(f.n)+'</span></a>';}).join('')+'</div>';
@@ -124,9 +123,7 @@ if(isConv){
     if(hav)hav.innerHTML='<img class="ic-hd-av'+(team?' ic-hd-logo':'')+'" src="'+esc(av)+'" alt="'+esc(who?who.n:'UseWok')+'">';
     if(hsub)hsub.textContent=who?who.n:'Active';}
   window.icRender=function(){var m=P.msgs(),h='';head(m);m.forEach(function(x,i){if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
-    // polls re-render only when something changed, and only follow the bottom when new messages arrive or the reader is already there
-    if(h===box2.__h)return;box2.__h=h;var near=log.scrollHeight-log.scrollTop-log.clientHeight<80,grew=m.length>shown;
-    box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;if(grew||near)log.scrollTop=log.scrollHeight;};
+    box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
   window.icFocus=function(){ed.focus();};
 
   // attachments

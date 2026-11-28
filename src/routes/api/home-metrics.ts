@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { accountAccess, accountCaller, PRIVATE_HEADERS } from '@/lib/account-access.server';
-import { buildHomeMetrics, homeMetricsRevision } from '@/lib/server/home-metrics.server';
+import { buildHomeMetrics } from '@/lib/server/home-metrics.server';
 import { buildHomeInsights } from '@/lib/server/home-insights.server';
 import { activePack } from '@/lib/server/credits.server';
 import { domainOf, latestRun } from '@/lib/server/scan.server';
@@ -23,18 +23,6 @@ export const Route = createFileRoute('/api/home-metrics')({
 
         const pack = await activePack(c.admin, c.user.id);
         const run = await latestRun(c.admin, workspaceId);
-        const [{ count }, { data: latest }] = await Promise.all([
-          c.admin.from('scan_observations').select('id', { count: 'exact', head: true }).eq('workspace_id', workspaceId),
-          c.admin.from('scan_observations').select('id,created_at').eq('workspace_id', workspaceId).order('created_at', { ascending: false }).limit(1).maybeSingle(),
-        ]);
-        const revision = homeMetricsRevision({
-          workspaceId, runId: run?.id ?? '', runStatus: run?.status ?? 'missing',
-          count: count ?? 0, latestId: latest?.id ?? '', latestAt: latest?.created_at ?? '',
-        });
-        const etag = `"${revision}"`;
-        if (request.headers.get('if-none-match') === etag) {
-          return new Response(null, { status: 304, headers: { ...PRIVATE_HEADERS, etag } });
-        }
         const brandId = domainOf(run?.url ?? '');
         const rows: StoredObservation[] = [];
         // Explicit pagination avoids the Data API's silent 1,000-row truncation.
@@ -58,7 +46,7 @@ export const Route = createFileRoute('/api/home-metrics')({
           brandName,
           competitorIds: tracked, pack, status: STATUS[run?.status ?? 'missing'] ?? 'empty',
         });
-        return Response.json({ ...metrics, revision, truncated: rows.length === 5000, insights: buildHomeInsights(rows, brandId), explorer: buildExplorer(rows, workspaceId, brandName, brandId, pack) }, { headers: { ...PRIVATE_HEADERS, etag } });
+        return Response.json({ ...metrics, truncated: rows.length === 5000, insights: buildHomeInsights(rows, brandId), explorer: buildExplorer(rows, workspaceId, brandName, brandId, pack) }, { headers: PRIVATE_HEADERS });
       },
     },
   },

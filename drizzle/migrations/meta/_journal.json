@@ -169,13 +169,6 @@
       "when": 1795801390120,
       "tag": "0023_admin_api",
       "breakpoints": true
-    },
-    {
-      "idx": 24,
-      "version": "7",
-      "when": 1795850553201,
-      "tag": "0024_support_read_receipts",
-      "breakpoints": true
     }
   ]
 }

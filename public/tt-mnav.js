@@ -26,7 +26,7 @@ var css='@media screen and (max-width:991px){'+
 'body[data-nav-status=open] .menu_bg{touch-action:none!important}'+
 '}'+
 // phones, at the very top of the page: no blur under the bar, and the bar sits a hair closer to the centre
-'@media screen and (max-width:767px),screen and (min-width:768px) and (max-width:991px) and (orientation:portrait){'+
+'@media screen and (max-width:767px){'+
 'html[data-tt-top] .header_bg{visibility:hidden}'+
 '.header .nav_wrap{transition:padding .35s cubic-bezier(.32,.72,0,1)}'+
 'html[data-tt-top] body[data-nav-status=closed] .header .nav_wrap{padding-left:.625em;padding-right:.625em}'+
@@ -61,7 +61,7 @@ d.addEventListener('pointerup',function(e){var t=e.target.closest&&e.target.clos
 
 // phones: the blur under the bar only switches on, at once, just before the "Trusted by" line reaches the bar
 var pill=[].filter.call(d.querySelectorAll('main .text-s.weight-500'),function(x){return /^Trusted by \d/.test(x.textContent.trim());})[0];
-if(pill&&hd){pill=pill.parentNode;var nw=d.querySelector('.header .nav_wrap')||hd,mq=matchMedia('(max-width:767px), (min-width:768px) and (max-width:991px) and (orientation:portrait)'),lim=8;
+if(pill&&hd){pill=pill.parentNode;var nw=d.querySelector('.header .nav_wrap')||hd,mq=matchMedia('(max-width:767px)'),lim=8;
   function measure(){lim=Math.max(8,pill.getBoundingClientRect().top+pageYOffset-nw.getBoundingClientRect().bottom-12);}
   function top(){de.toggleAttribute('data-tt-top',mq.matches&&pageYOffset<lim);}
   measure();top();addEventListener('scroll',top,{passive:true});

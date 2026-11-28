@@ -5,26 +5,15 @@ function api(body){var t=tok();if(!t)return Promise.reject(new Error('signed out
   return fetch('/api/account/sessions',{method:body?'POST':'GET',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'failed');return j;});});}
 function ago(iso){var t=Date.parse(iso||'');if(!t)return '—';var m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
 var table,body,tplCur,tplOther,others,one,all,oneConfirm,allConfirm;
-function closeDialog(portal){if(!portal)return;portal.style.display='none';var x=portal.querySelector('[data-slot=dialog-close]');if(x)x.click();}
-function ask(o){if(window.ttConfirm){ttConfirm(o);return;}if(window.confirm(o.title+'\n'+o.text))o.onConfirm&&o.onConfirm();}
+function closeDialog(portal){var x=portal&&portal.querySelector('[data-slot=dialog-close]');if(x)x.click();}
 function setup(){table=d.querySelector('table[aria-label="UseWok sessions"]');if(!table||table.__tt)return !!table;table.__tt=1;
   body=table.querySelector('tbody');var rows=body?body.querySelectorAll('tr'):[],curTemplate=d.getElementById('uw-session-current'),otherTemplate=d.getElementById('uw-session-other');
   if(curTemplate){tplCur=curTemplate.content.firstElementChild.cloneNode(true);tplOther=(otherTemplate||curTemplate).content.firstElementChild.cloneNode(true);}else{if(!rows.length)return false;tplCur=rows[0].cloneNode(true);tplOther=(rows[1]||rows[0]).cloneNode(true);}
+  body.textContent='';
   var row=d.getElementById('settings-security-sessions-revoke-others');others=row&&row.querySelector('button');
   one=d.getElementById('tt-portal-settings-revoke-one');all=d.getElementById('tt-portal-settings-revoke-all');
   oneConfirm=one&&one.querySelector('[data-variant=destructive]');allConfirm=all&&all.querySelector('[data-variant=destructive]');
-  d.addEventListener('click',function(e){
-    var allBtn=e.target.closest&&e.target.closest('#settings-security-sessions-revoke-others button');
-    var cell=e.target.closest&&e.target.closest('table[aria-label="UseWok sessions"] td button');
-    var oneBtn=e.target.closest&&e.target.closest('button[data-revoke]');
-    if(!oneBtn&&cell&&/^\s*Revoke\s*$/i.test(cell.textContent||''))oneBtn=cell;
-    if(oneBtn&&!oneBtn.disabled){e.preventDefault();e.stopPropagation();closeDialog(one);closeDialog(all);
-      var id=oneBtn.getAttribute('data-revoke'),device=oneBtn.getAttribute('data-device')||'this device';
-      ask({title:'Revoke this session?',text:'This will sign '+device+' out of UseWok.',note:'That device will need to sign in again.',cta:'Revoke session',onConfirm:function(){if(!id)return;api({revoke:id}).then(render).catch(function(err){alert(err.message||'Could not revoke this session.');});}});return;}
-    if(!allBtn||allBtn.disabled)return;e.preventDefault();e.stopPropagation();closeDialog(one);closeDialog(all);
-    ask({title:'Revoke other sessions?',text:'Every other device signed in to this account will be signed out.',note:'This device stays signed in.',cta:'Revoke sessions',onConfirm:function(){api({revoke:'others'}).then(render).catch(function(err){alert(err.message||'Could not revoke the other sessions.');});}});
-  },true);
-  body.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-revoke]');if(!b||!one||window.ttConfirm)return;
+  body.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-revoke]');if(!b||!one)return;
     one.setAttribute('data-session',b.getAttribute('data-revoke'));var p=one.querySelector('[data-slot=dialog-description]');if(p)p.textContent='This will sign '+(b.getAttribute('data-device')||'this device')+' out of this UseWok app.';});
   if(oneConfirm)oneConfirm.addEventListener('click',function(){var id=one.getAttribute('data-session');if(!id)return;oneConfirm.disabled=true;api({revoke:id}).then(function(j){render(j);closeDialog(one);}).catch(function(){}).finally(function(){oneConfirm.disabled=false;});});
   if(allConfirm)allConfirm.addEventListener('click',function(){allConfirm.disabled=true;api({revoke:'others'}).then(function(j){render(j);closeDialog(all);}).catch(function(){}).finally(function(){allConfirm.disabled=false;load();});});

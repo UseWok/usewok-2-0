@@ -1,6 +1,5 @@
 /* Scoped visual prototype; does not change the live theme. */
-.uwav { --uw-blue:#2563eb; --uw-light:#60a5fa; min-height:100dvh; box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:24px 16px; background:#09090b; color:#fafafa; font:14px/1.5 Inter,system-ui,sans-serif; color-scheme:dark; }
-@media (min-width:640px) { .uwav { padding:32px; } }
+.uwav { --uw-blue:#2563eb; --uw-light:#60a5fa; min-height:100dvh; box-sizing:border-box; display:flex; align-items:center; justify-content:center; padding:64px 24px 32px; background:#09090b; color:#fafafa; font:14px/1.5 Inter,system-ui,sans-serif; color-scheme:dark; }
 .uwav *, .uwav *::before, .uwav *::after {box-sizing:border-box;}
 .uwav button,.uwav input {font:inherit;}
 .uwav button {cursor:pointer;}
@@ -10,7 +9,7 @@
 .uwav-brand img {width:26px;height:26px;object-fit:contain;border-radius:6px;}
 .uwav-shell {width:min(94vw,1440px);}
 .uwav-shell>.uwav-brand {margin-bottom:24px;}
-.uwav-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border-radius:32px;background:#292929;height:max(22rem,min(52rem,calc(100dvh - 11rem)));}
+.uwav-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border-radius:32px;background:#18181b;min-height: max(352px,min(832px,calc(100dvh - 176px)));}
 .uwav-left {display:flex;align-items:center;justify-content:center;padding:40px;}
 .uwav-login {width:100%;max-width:384px;display:flex;flex-direction:column;gap:24px;}
 .uwav h1,.uwav h2,.uwav p {margin:0;}

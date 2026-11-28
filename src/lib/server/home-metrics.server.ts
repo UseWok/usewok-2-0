@@ -105,8 +105,3 @@ export function buildHomeMetrics(
     limit,
   };
 }
-
-/** Stable across refreshes. A new clock time alone must not change it. */
-export function homeMetricsRevision(input: { workspaceId: string; runId: string; runStatus: string; count: number; latestId: string; latestAt: string }): string {
-  return `v1:${input.workspaceId}:${input.runId}:${input.runStatus}:${input.count}:${input.latestId}:${input.latestAt}`;
-}
