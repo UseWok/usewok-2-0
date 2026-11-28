@@ -83,5 +83,5 @@ use the editor.
 
 - Home and Explorer share the bounded /api/home-metrics observation projection in scan-analytics; why: identical source, no inference on navigation, no fabricated analytics.
 - Public portrait tablets reuse tt-mnav mobile rules and timing; landscape is unchanged. Rendered article headings are numbered by article-outline, never saved over editor content; why: one animation reference and dynamic TOC parity.
-- Messenger iframe decides phone-only UI (emoji/GIF hidden) from the parent window width via html.ic-phone, never iframe media queries; why: the iframe is always ≤400px wide.
-- Workspace i18n dictionaries are parallel pipe lists; every language list must have exactly as many entries as KEYS; why: one missing entry shifts all later translations.
+- Messenger phone-only UI uses parent width (html.ic-phone), not iframe media queries; why: iframe ≤400px.
+- Workspace i18n pipe lists must match KEYS length; why: a gap shifts later translations.
