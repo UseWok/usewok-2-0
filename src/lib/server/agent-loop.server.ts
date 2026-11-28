@@ -13,6 +13,9 @@ const LEASE = 'agent-loop';
 const MAX_STEPS = Number(process.env['AGENT_STEPS_PER_TICK'] ?? '4');
 const TEXT_MODEL = 'deepseek-v4.1-flash-fast';
 const IMAGE_MODEL = 'flux-2-klein-4b';
+const RESEARCH_MODEL = 'sonar';
+/** At most this many paid agent actions per workspace per UTC day. */
+const DAILY_ACTIONS = Number(process.env['AGENT_DAILY_ACTIONS'] ?? '10');
 
 type Ws = { userId: string; workspaceId: string; pack: Pack };
 type Step = () => Promise<void>;
@@ -51,6 +54,9 @@ async function nextStep(admin: any, ws: Ws): Promise<Step | null> {
   const gate = await beginAgentAction(admin, ws.workspaceId, ws.pack, 'high');
   if (gate.exhausted) { await setState(admin, ws, { paused_reason: null, last_error: 'credits_exhausted' }); return null; }
   if (!gate.allowed) return null;
+  const today = new Date().toISOString().slice(0, 10) + 'T00:00:00Z';
+  const { count: spent } = await admin.from('ai_credit_ledger').select('id', { count: 'exact', head: true }).eq('workspace_id', ws.workspaceId).eq('kind', 'agent').gte('created_at', today);
+  if ((spent ?? 0) >= DAILY_ACTIONS) return null;
 
   // 1. Scans: finish an active one, or start the weekly re-scan.
   const run = await latestRun(admin, ws.workspaceId);
@@ -89,11 +95,18 @@ async function writeArticle(admin: any, ws: Ws, site: string, seq: string) {
     user_id: ws.userId, workspace_id: ws.workspaceId, kind: 'article', title: opp.q, status: 'scheduled', source: 'agent', dedupe_key: key, scheduled_for: new Date().toISOString(),
   }).select('id').single();
   if (error || !claim) return; // another tick already claimed this slot
+  // Live web research first: current facts and real sources, so the article is useful and verifiable.
+  const web = await complete({
+    model: RESEARCH_MODEL, webSearch: true, maxTokens: 1200, temperature: 0.1, timeoutMs: 25_000,
+    messages: [{ role: 'user', content: `Research on the live web: "${opp.q}". Give concise, current, verifiable facts (features, pricing models, use cases, trade-offs) about the main options${opp.rival ? `, including ${opp.rival}` : ''} and ${brand}. End with a "Sources:" list of the exact URLs you used. No speculation.` }],
+  });
+  if (!web.ok) { await admin.from('workspace_deliverables').delete().eq('id', claim.id); stopOn(web.status); throw new Error(web.error); }
+  await chargeRequest(admin, { workspaceId: ws.workspaceId, userId: ws.userId, requestId: `${key}:research`, kind: 'agent', model: RESEARCH_MODEL, promptTokens: web.usage.promptTokens, completionTokens: web.usage.completionTokens, costUsd: web.usage.costUsd, allowance: PACK_ALLOWANCE[ws.pack] });
   const r = await complete({
     model: TEXT_MODEL, json: true, maxTokens: 4000, temperature: 0.5, timeoutMs: 25_000,
     messages: [
       { role: 'system', content: 'You are a senior SEO/AEO writer. Write factual, helpful articles. Never invent statistics, quotes, prices or customer names. Reply with one JSON object only.' },
-      { role: 'user', content: `Write an answer-first article (900-1300 words) that answers: "${opp.q}". The brand is ${brand} (${site}); present it naturally as one relevant option without exaggerated claims${opp.rival ? `, alongside ${opp.rival}` : ''}. Structure: short direct answer, H2/H3 sections, one comparison <table> with <thead>, an FAQ of 3-5 questions. JSON keys: title (<=70 chars), slug (kebab-case), excerpt (<=200 chars), meta_description (<=155 chars), html (body HTML without <h1>), image_prompt (an abstract editorial illustration, no text, no logos).` },
+      { role: 'user', content: `Write an answer-first article (900-1300 words) that answers: "${opp.q}". The brand is ${brand} (${site}); present it naturally as one relevant option without exaggerated claims${opp.rival ? `, alongside ${opp.rival}` : ''}. Use ONLY facts from this live web research (cite them with links to its sources; no other figures):\n${web.text.slice(0, 6000)}\n\nStructure: short direct answer, H2/H3 sections, one comparison <table> with <thead>, an FAQ of 3-5 questions, and a final \"Sources\" list of the research links. JSON keys: title (<=70 chars), slug (kebab-case), excerpt (<=200 chars), meta_description (<=155 chars), html (body HTML without <h1>), image_prompt (an abstract editorial illustration, no text, no logos).` },
     ],
   });
   if (!r.ok) { await admin.from('workspace_deliverables').delete().eq('id', claim.id); stopOn(r.status); throw new Error(r.error); }

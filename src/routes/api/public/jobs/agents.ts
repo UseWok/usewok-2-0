@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 
-// Every 10 minutes: the autonomous agent loop (scans, opportunities, article text + image, delivery).
+// Every 2 hours (≤10 agent actions per workspace per day): the autonomous agent loop (scans, opportunities, article text + image, delivery).
 export const Route = createFileRoute("/api/public/jobs/agents")({
   server: {
     handlers: {
