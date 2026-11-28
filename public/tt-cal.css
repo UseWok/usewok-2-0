@@ -1,0 +1,50 @@
+/* Content calendar: the utilities the calendar component uses that the workspace stylesheet does not ship, taken from the reference build. */
+:root{--media-canvas:#fff;--foreground-strong:#020617;--skeleton-fill:color-mix(in oklch,var(--foreground) 9%,transparent);--animate-pulse:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+html.dark,.dark{--foreground-strong:#fff;--skeleton-fill:var(--muted)}
+@keyframes pulse{50%{opacity:.5}}
+.mt-1\.5{margin-top:calc(var(--spacing)*1.5)}
+.h-44{height:calc(var(--spacing)*44)}
+.min-h-12{min-height:calc(var(--spacing)*12)}
+.w-36{width:calc(var(--spacing)*36)}
+.w-44{width:calc(var(--spacing)*44)}
+.w-48{width:calc(var(--spacing)*48)}
+.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bg-brand-ink{background-color:var(--brand-ink)}
+.bg-media-canvas{background-color:var(--media-canvas)}
+.bg-muted\/20{background-color:color-mix(in oklab,var(--muted) 20%,transparent)}
+.bg-muted\/40{background-color:color-mix(in oklab,var(--muted) 40%,transparent)}
+.object-contain{object-fit:contain}
+.tracking-\[0\.08em\]{--tw-tracking:.08em;letter-spacing:.08em}
+.text-brand-foreground{color:var(--brand-foreground)}
+.text-foreground-strong{color:var(--foreground-strong)}
+.text-muted-foreground\/50{color:color-mix(in oklab,var(--muted-foreground) 50%,transparent)}
+.last\:border-r-0:last-child{border-right-width:0}
+@media (hover:hover){.hover\:bg-muted\/40:hover{background-color:color-mix(in oklab,var(--muted) 40%,transparent)}}
+.active\:bg-muted\/70:active{background-color:color-mix(in oklab,var(--muted) 70%,transparent)}
+@media (prefers-reduced-motion:no-preference){.motion-safe\:transition-colors{transition-property:color,background-color,border-color,outline-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}
+.motion-safe\:duration-\[var\(--dur-instant\)\]{transition-duration:var(--dur-instant)}
+.motion-safe\:animate-pulse{animation:var(--animate-pulse)}}
+@media not all and (width>=64rem){.max-lg\:hidden{display:none}}
+@media (width>=40rem){.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (width>=64rem){.lg\:grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.max-h-\(--available-height\){max-height:var(--available-height)}
+.min-w-\(--anchor-width\){min-width:var(--anchor-width)}
+.scroll-my-1{scroll-margin-block:var(--spacing)}
+.base-ui-disable-scrollbar{scrollbar-width:none}
+.base-ui-disable-scrollbar::-webkit-scrollbar{display:none}
+:where(.space-y-2>:not(:last-child)){margin-block-end:calc(var(--spacing)*2)}
+.bg-\(--skeleton-fill\){background-color:var(--skeleton-fill)}
+.focus-visible\:ring-1:focus-visible{box-shadow:inset 0 0 0 1px var(--ring)}
+.data-highlighted\:bg-white\/8[data-highlighted]{background-color:rgb(255 255 255/.08)}
+
+/* the skeleton cells breathe one after the other, like a wave */
+.t-skeleton-wave>*>*{animation-delay:calc(var(--i,0)*45ms)}
+/* the filter list opens from its trigger */
+.tt-cal-pop{position:fixed;z-index:60;opacity:0;transform:translateY(-4px) scale(.96);transform-origin:0 0;pointer-events:none;transition:opacity .12s ease,transform .16s cubic-bezier(.2,0,0,1)}
+.tt-cal-pop[data-open]{opacity:1;transform:none;pointer-events:auto}
+.tt-cal-pop>[data-slot=select-content]{width:280px;box-sizing:border-box;padding:8px;border-radius:16px;max-height:min(var(--available-height,70vh),640px)}
+.tt-cal-pop[data-sub]>[data-slot=select-content]{width:296px}
+.tt-cal-pop [data-slot=select-item]{box-sizing:border-box;min-height:32px;gap:12px;padding:6px 8px;border-radius:8px;font-size:13px;line-height:20px;font-weight:400;transition:background-color .1s ease}
+.tt-cal-pop [data-slot=select-item][data-selected]{background-color:rgb(255 255 255/.08)}
+.tt-cal-pop [data-slot=select-item][data-highlighted]{background-color:rgb(255 255 255/.08)}
+@media (prefers-reduced-motion:reduce){.tt-cal-pop{transition:none}}

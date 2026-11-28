@@ -1,0 +1,2 @@
+REVOKE EXECUTE ON FUNCTION public.save_deliverable_draft(uuid,text) FROM PUBLIC,anon,authenticated;
+COMMENT ON FUNCTION public.save_deliverable_draft(uuid,text) IS 'DEPRECATED for customer use: delivered article/post text is read-only; customers approve or request corrections. Retained for existing administrative maintenance only.';

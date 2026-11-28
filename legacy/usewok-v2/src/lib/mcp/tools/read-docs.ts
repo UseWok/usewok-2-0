@@ -1,0 +1,2 @@
+import {z} from 'zod';import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'read_documentation',title:'Read documentation page',description:'Read one documentation page (full Markdown, id, revision, status) by slug before editing it.',inputSchema:{slug:z.string().max(100)},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'docs.read',input)});

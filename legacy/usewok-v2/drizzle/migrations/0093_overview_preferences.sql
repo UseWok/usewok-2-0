@@ -1,0 +1,2 @@
+ALTER TABLE public.user_workspace_preferences ADD COLUMN overview_prefs jsonb NOT NULL DEFAULT '{}'::jsonb;
+COMMENT ON COLUMN public.user_workspace_preferences.overview_prefs IS 'Customer overview customization: chart accent, planned-vs-delivered toggle, compact view, widget selection.';

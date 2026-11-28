@@ -1,0 +1,2 @@
+import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'list_documentation',title:'List documentation',description:'Read approved and draft documentation with their current revisions.',inputSchema:{},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'docs.list',input)});

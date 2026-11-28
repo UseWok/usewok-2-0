@@ -1,0 +1,3 @@
+ALTER TABLE public.agent_api_keys DROP CONSTRAINT agent_api_keys_scopes_check;
+ALTER TABLE public.agent_api_keys ADD CONSTRAINT agent_api_keys_scopes_check CHECK (scopes <@ ARRAY['blog:read','blog:write','blog:publish','blog:media','editorial:write','placements:write','social:write','youtube:write','clients:write']::text[]);
+COMMENT ON CONSTRAINT agent_api_keys_scopes_check ON public.agent_api_keys IS 'Capabilities are granted only by authenticated admins; clients:write permits audited external workspace grants, not Stripe payment verification.';

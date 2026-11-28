@@ -1,0 +1,2 @@
+ALTER TABLE public.audit_logs DROP CONSTRAINT audit_logs_actor_type_check;
+ALTER TABLE public.audit_logs ADD CONSTRAINT audit_logs_actor_type_check CHECK (actor_type=ANY(ARRAY['user','system','stripe_webhook','scheduled_job','ai_agent']::text[]));

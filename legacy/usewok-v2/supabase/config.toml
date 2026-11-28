@@ -1,0 +1,49 @@
+project_id = "insnzavveznkcwyzluvg"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.feeds]
+    verify_jwt = false
+  [functions.client-blog]
+    verify_jwt = false
+  [functions.preview-transactional-email]
+    verify_jwt = false
+  [functions.blog-agent]
+    verify_jwt = false
+
+[functions.site-signals]
+verify_jwt = false
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.purchase-addon]
+verify_jwt = false
+
+[functions.billing-summary]
+verify_jwt = false
+
+[functions.agent-api]
+verify_jwt = false
+
+[functions.search-console-ping]
+verify_jwt = false
+
+[functions.upgrade-pack]
+verify_jwt = false
+
+[functions.blog-seo-maintenance]
+verify_jwt = false
+
+[functions.admin-client-delivery]
+verify_jwt = false
+
+[functions.claim-addon-credit]
+verify_jwt = false
+
+[functions.review-digest]
+verify_jwt = false
+
+[functions.medium-publisher]
+verify_jwt = false

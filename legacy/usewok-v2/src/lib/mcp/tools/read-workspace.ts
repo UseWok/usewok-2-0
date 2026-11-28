@@ -1,0 +1,2 @@
+import {z} from 'zod';import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'read_workspace',title:'Read campaign workspace',description:'Read actual campaign work, stored brief and client instructions as an administrator.',inputSchema:{id:z.string().uuid()},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:true,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'workspaces.get',input)});

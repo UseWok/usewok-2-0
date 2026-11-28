@@ -1,0 +1,1 @@
+ALTER POLICY "Customer reads visible items" ON public.order_delivery_items TO authenticated USING (customer_visible AND status IN ('ready','scheduled','in_progress','submitted','delivered','verified','blocked') AND EXISTS (SELECT 1 FROM public.orders o WHERE o.id=order_delivery_items.order_id AND o.customer_id=auth.uid()));

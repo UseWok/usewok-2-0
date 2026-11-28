@@ -1,0 +1,2 @@
+import {z} from 'zod';import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'delete_documentation',title:'Delete documentation page',description:'Delete a documentation page permanently. Requires the current revision from list_documentation.',inputSchema:{id:z.string().uuid(),revision:z.number().int().min(1)},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:false,destructiveHint:true,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'docs.delete',input)});

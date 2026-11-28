@@ -1,0 +1,2 @@
+import {z} from 'zod';import {defineAdminTool,administrativeCall} from '../context';
+export default defineAdminTool({name:'reorder_documentation',title:'Reorder documentation pages',description:'Set the display order of documentation pages. Pass every page id in the wanted order; positions are assigned 1, 2, 3…',inputSchema:{order:z.array(z.object({id:z.string().uuid()}).strict()).min(1).max(200)},enabled:({appContext})=>appContext.admin,annotations:{readOnlyHint:false,openWorldHint:false},handler:(input,ctx)=>administrativeCall(ctx,'docs.reorder',input)});

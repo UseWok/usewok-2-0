@@ -1,0 +1,18 @@
+/* Pasted notification spec; shadcn tokens are HSL triplets, so they are wrapped in hsl(). */
+.toast-host { position: fixed; z-index: 9999; top: calc(var(--plan-bar-height, 0px) + 1rem); left: 16px; right: 16px; bottom: 16px; pointer-events: none; }
+.toast-stack { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: center; transition: 230ms cubic-bezier(0.21, 1.02, 0.73, 1); transform: translateY(0); }
+.toast { display: flex; align-items: center; line-height: 1.3; will-change: transform; max-width: 350px; padding: 8px 10px; pointer-events: auto; border-radius: var(--radius); background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); box-shadow: 0 0 0 1px color-mix(in oklab, hsl(var(--foreground)) 10%, transparent), 0 3px 10px #0000001a, 0 3px 3px #0000000d; animation-duration: .35s; animation-timing-function: cubic-bezier(.21, 1.02, .73, 1); animation-fill-mode: forwards; }
+.toast[data-state="open"] { animation-name: toast-in; }
+.toast[data-state="closed"] { animation-name: toast-out; }
+@keyframes toast-in { 0% { transform: translate3d(0, -200%, 0) scale(.6); opacity: .5; } 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } }
+@keyframes toast-out { 0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; } 100% { transform: translate3d(0, -200%, 0) scale(.6); opacity: .5; } }
+.toast-icon { position: relative; display: flex; justify-content: center; align-items: center; min-width: 20px; min-height: 20px; }
+.toast-spin { width: 12px; height: 12px; box-sizing: border-box; border: 2px solid hsl(var(--popover)); border-right-color: #00bb7f; border-radius: 100%; animation: toast-spin 1s linear infinite; }
+@keyframes toast-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.toast-badge { position: absolute; width: 20px; height: 20px; border-radius: 10px; background: #00bb7f; opacity: 0; transform: rotate(45deg); animation: toast-pop .3s cubic-bezier(.175, .885, .32, 1.275) forwards; animation-delay: 100ms; }
+@keyframes toast-pop { from { transform: scale(0) rotate(45deg); opacity: 0; } to { transform: scale(1) rotate(45deg); opacity: 1; } }
+.toast-badge:after { content: ""; box-sizing: border-box; position: absolute; border-right: 2px solid hsl(var(--popover)); border-bottom: 2px solid hsl(var(--popover)); bottom: 6px; left: 6px; height: 10px; width: 6px; opacity: 0; animation: toast-tick .2s ease-out forwards; animation-delay: 200ms; }
+@keyframes toast-tick { 0% { height: 0; width: 0; opacity: 0; } 40% { height: 0; width: 6px; opacity: 1; } 100% { opacity: 1; height: 10px; } }
+.toast .wrap-anywhere { overflow-wrap: anywhere; }
+/* Pressed state only scales (active:scale-[0.96]); no shadow or colour change. */
+.toast button:active:not([aria-haspopup]) { scale: 0.96; }

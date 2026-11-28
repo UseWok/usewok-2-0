@@ -1,0 +1,2 @@
+ALTER TABLE public.client_directory_listings ADD COLUMN IF NOT EXISTS tier text NOT NULL DEFAULT 'free';
+ALTER TABLE public.client_directory_jobs ADD COLUMN IF NOT EXISTS badge_checked_at timestamptz, ADD COLUMN IF NOT EXISTS badge_ok boolean, ADD COLUMN IF NOT EXISTS badge_alerted_at timestamptz;

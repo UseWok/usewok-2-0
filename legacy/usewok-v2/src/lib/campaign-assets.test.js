@@ -1,0 +1,4 @@
+import {test,expect} from "bun:test";
+import {campaignAssetType,campaignAssetError} from "./campaign-assets";
+test("campaign files accept exactly 10 MB but reject larger files",()=>{expect(campaignAssetError({name:"image.png",type:"image/png",size:10*1024*1024})).toBeNull();expect(campaignAssetError({name:"image.png",type:"image/png",size:10*1024*1024+1})).not.toBeNull();});
+test("supported file extensions work when a phone supplies no MIME type",()=>{expect(campaignAssetType({name:"reference.PDF",type:""})).toBe("application/pdf");expect(campaignAssetType({name:"program.exe",type:""})).toBeNull();expect(campaignAssetType({name:"reference.pdf",type:"text/html"})).toBeNull();});

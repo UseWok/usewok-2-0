@@ -1,0 +1,4 @@
+ALTER TABLE public.content_items DROP CONSTRAINT IF EXISTS content_items_content_type_check;
+ALTER TABLE public.content_items ADD CONSTRAINT content_items_content_type_check CHECK (content_type IN ('editorial','aeo_article','seo_article','long_term_seo','social_post','youtube_asset','youtube_video','youtube_short'));
+ALTER TABLE public.content_items ADD COLUMN IF NOT EXISTS youtube_url text, ADD COLUMN IF NOT EXISTS review_url text, ADD COLUMN IF NOT EXISTS thumbnail_url text, ADD COLUMN IF NOT EXISTS published_at timestamptz;
+CREATE POLICY "Customers read own organizations" ON public.organizations FOR SELECT TO authenticated USING (customer_owner_id = auth.uid());

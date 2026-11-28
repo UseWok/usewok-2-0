@@ -1,0 +1,3 @@
+ALTER TABLE public.blog_posts ADD COLUMN sponsored_domains text[] NOT NULL DEFAULT '{}';
+COMMENT ON COLUMN public.blog_posts.sponsored_domains IS 'Client destination hosts qualified as sponsored. Empty on a sponsored article qualifies all external links; internal UseWok links always remain ordinary.';
+UPDATE public.blog_posts b SET sponsored_domains=ARRAY(SELECT DISTINCT lower(l.domain) FROM public.client_directory_listings l WHERE l.status='published' AND (b.content ILIKE '%'||l.domain||'%' OR b.intro ILIKE '%'||l.domain||'%' OR b.title ILIKE '%'||l.name||'%')) WHERE b.link_mode='sponsored';

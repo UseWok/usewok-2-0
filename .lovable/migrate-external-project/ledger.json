@@ -1,0 +1,86 @@
+[
+  {
+    "capability": "public pages (14 saved HTML pages + assets)",
+    "source": "public/*.html",
+    "outcome": "migrate",
+    "status": "done",
+    "next_action": "none"
+  },
+  {
+    "capability": "blog articles (45, static catalog)",
+    "source": "public/blog-post.html",
+    "outcome": "migrate",
+    "status": "done",
+    "next_action": "none"
+  },
+  {
+    "capability": "full original source preserved",
+    "source": "archive",
+    "outcome": "copied to legacy/usewok-v2",
+    "status": "done",
+    "next_action": "port module by module"
+  },
+  {
+    "capability": "page API endpoints ai-chat, translate, contact, referral, tools-fetch, gifs",
+    "source": "public/tt-*.js",
+    "outcome": "migrate",
+    "status": "done except gifs",
+    "next_action": "gifs needs a GIF provider key (none in original)"
+  },
+  {
+    "capability": "schema (228 drizzle migrations)",
+    "source": "drizzle/migrations",
+    "outcome": "migrate to Lovable Cloud",
+    "status": "partial",
+    "next_action": "roles, admin drafts, profiles, products, orders, payments, pending checkouts, payment events and OTP challenges applied; consolidate the remaining history in batches"
+  },
+  {
+    "capability": "records",
+    "source": "Supabase project",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "user exports CSV per table"
+  },
+  {
+    "capability": "auth identities + first-login verification",
+    "source": "Supabase auth",
+    "outcome": "migrate",
+    "status": "partial",
+    "next_action": "login/forgot/reset and real signup OTP are wired; sending, resend limit, invalid and expired codes tested; valid-code completion needs a real inbox; uploaded templates wired with provider token/recipient; notify.usewok.com active; inbox delivery and valid-code completion unverified; user import pending exports"
+  },
+  {
+    "capability": "admin pages (promotions, announcements, pricing)",
+    "source": "src/v2/admin-preview",
+    "outcome": "migrate",
+    "status": "wired, unverified as admin",
+    "next_action": "owner role is assigned on signup for the configured owner email; verify save/reload with that account"
+  },
+  {
+    "capability": "55 edge functions (Stripe, PayPal payouts, growth AI, directory, blog agent, MCP, crons)",
+    "source": "supabase/functions",
+    "outcome": "migrate to server routes",
+    "status": "partial",
+    "next_action": "Pro checkout, checkout return, OTP request/verify and payments webhook ported; port the remaining functions in batches"
+  },
+  {
+    "capability": "Stripe, PayPal, Crisp, Google/Bing indexing",
+    "source": "env vars",
+    "outcome": "preserve",
+    "status": "Stripe test partial; others pending",
+    "next_action": "Pro 30/90-day test prices and embedded checkout created; signed webhook, duplicate delivery and refund tested locally; automated card submission remained Processing twice, so perform one manual test purchase; no live payment enabled"
+  },
+  {
+    "capability": "agent OAuth consent",
+    "source": "src/pages/AgentConsent.jsx",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "port with auth"
+  },
+  {
+    "capability": "verification / cutover",
+    "source": "-",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "after all above; do not publish unless the user asks"
+  }
+]

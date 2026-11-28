@@ -1,0 +1,9 @@
+# SEO infrastructure
+- Keep the existing sitemap generator; include only unique, public, due, published main-host self-canonical URLs verified HTTP 200 without redirects/noindex. Unavailable source or transient verification failures must fail safely, never silently publish stale/partial maps.
+- Sitemap lastmod uses only page-specific stored update/publication timestamps, never build time or the current date.
+- Keep source index.html frozen; add static head metadata through Vite's HTML transform. Prerendered articles replace template canonical/robots/og:url so each page owns one identity; retired publications remain archived and root article body content stays unchanged. Read these rules before changing scripts here.
+- Keep production SEO validation callable independently and in postbuild; live validation never follows redirects and distinguishes published output from pending local changes.
+- Derive static private entry documents from the router and share the private-path policy with early fallback metadata and validation; allow crawling of noindex entry pages without changing authorization. Never emit noindex during public content loading or a temporary fetch error.
+- New source-backed pages may be absent from the previous deployment; verify their actual generated HTML in postbuild before publication, rather than permanently omitting them based on an old live 404.
+- Postbuild validates stored public article link qualification on main and client hosts, excluding read copies; current-source fetch failures must never restore obsolete commercial links from cache.
+- Use seo-fetch for bounded read-only network requests through body consumption, retrying transient transport/HTTP failures only; exhausted retries fail with safe source/URL diagnostics, never empty or cached output.

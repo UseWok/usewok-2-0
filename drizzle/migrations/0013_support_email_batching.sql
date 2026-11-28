@@ -1,0 +1,2 @@
+ALTER TABLE public.support_threads ADD COLUMN IF NOT EXISTS email_due_at timestamptz, ADD COLUMN IF NOT EXISTS email_sent_through timestamptz;
+CREATE INDEX IF NOT EXISTS support_threads_email_due_idx ON public.support_threads (email_due_at) WHERE email_due_at IS NOT NULL;

@@ -1,0 +1,12 @@
+CREATE OR REPLACE FUNCTION public.account_session_active() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.active) AND NOT EXISTS (SELECT 1 FROM public.revoked_sessions r WHERE r.session_id::text = auth.jwt()->>'session_id') $$;
+REVOKE ALL ON FUNCTION public.account_session_active() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.account_session_active() TO authenticated, service_role;
+CREATE OR REPLACE FUNCTION public.workspace_access_allowed() RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$ SELECT public.account_session_active() AND EXISTS (SELECT 1 FROM public.onboarding_state s WHERE s.user_id = auth.uid() AND s.completed_at IS NOT NULL) AND public.has_role(auth.uid(), 'admin') $$;
+REVOKE ALL ON FUNCTION public.workspace_access_allowed() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.workspace_access_allowed() TO authenticated, service_role;
+CREATE POLICY "Active session boundary" ON public.profiles AS RESTRICTIVE FOR ALL TO authenticated USING (public.account_session_active()) WITH CHECK (public.account_session_active());
+CREATE POLICY "Active session boundary" ON public.orders AS RESTRICTIVE FOR ALL TO authenticated USING (public.account_session_active()) WITH CHECK (public.account_session_active());
+CREATE POLICY "Active session boundary" ON public.payments AS RESTRICTIVE FOR ALL TO authenticated USING (public.account_session_active()) WITH CHECK (public.account_session_active());
+CREATE POLICY "Active session boundary" ON public.subscriptions AS RESTRICTIVE FOR ALL TO authenticated USING (public.account_session_active()) WITH CHECK (public.account_session_active());
+CREATE POLICY "Workspace access boundary" ON public.organizations AS RESTRICTIVE FOR ALL TO authenticated USING (public.workspace_access_allowed()) WITH CHECK (public.workspace_access_allowed());
+CREATE POLICY "Workspace access boundary" ON public.ai_chats AS RESTRICTIVE FOR ALL TO authenticated USING (public.workspace_access_allowed()) WITH CHECK (public.workspace_access_allowed());

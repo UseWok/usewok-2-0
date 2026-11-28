@@ -1,0 +1,167 @@
+/* ---------- UseWok AI chat ---------- */
+#tt-ai{position:fixed;z-index:45;display:none;flex-direction:column;overflow:hidden;color:var(--foreground);font-size:var(--ds-text-base,14px);-webkit-font-smoothing:antialiased;isolation:isolate}
+#tt-ai[data-on]{display:flex}
+#tt-ai *{box-sizing:border-box}
+#tt-ai button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tt-ai__col{width:100%;max-width:768px;margin:0 auto;padding:0 20px}
+
+/* header */
+.tt-ai__top{position:relative;z-index:3;display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;flex-shrink:0}
+.tt-ai__top::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;pointer-events:none;background:linear-gradient(var(--tt-ai-bg),transparent);opacity:0;transition:opacity .2s}
+#tt-ai[data-scrolled] .tt-ai__top::after{opacity:1}
+.tt-ai__title{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;letter-spacing:-.005em}
+.tt-ai__title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(420px,60vw);transition:opacity .2s}
+.tt-ai__acts{display:flex;gap:2px}
+.tt-ai__ib{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;color:var(--muted-foreground)!important;flex-shrink:0;transition:background-color .15s,color .15s,scale .12s}
+.tt-ai__ib:hover,.tt-ai__ib[aria-expanded=true]{background-color:color-mix(in oklab,var(--foreground) 6%,transparent)!important;color:var(--foreground)!important}
+.tt-ai__ib:active{scale:.94}
+.tt-ai__ib svg{width:18px;height:18px}
+/* the attach control is a real file input laid over the icon, so the picker opens natively everywhere */
+.tt-ai__pick{overflow:hidden;cursor:pointer}
+.tt-ai__file{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:0}
+.tt-ai__file:disabled{cursor:default}
+.tt-ai__ib:focus-visible,.tt-ai__send:focus-visible,.tt-ai-disc:focus-visible{outline:2px solid var(--ring,#a594ff);outline-offset:-2px}
+
+/* history popover */
+.tt-ai__hist{position:absolute;top:50px;right:12px;width:min(340px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 140px));display:flex;flex-direction:column;border-radius:16px;background:var(--popover);color:var(--popover-foreground);box-shadow:0 0 0 1px var(--border),0 18px 48px -12px rgba(0,0,0,.28);transform-origin:top right;overflow:hidden}
+.tt-ai__hist[hidden]{display:none}
+.tt-ai__hist[data-in]{animation:ttAiPop .2s cubic-bezier(.22,1,.36,1)}
+.tt-ai__hist[data-out]{animation:ttAiPopOut .14s ease-in forwards}
+@keyframes ttAiPop{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+@keyframes ttAiPopOut{to{opacity:0;transform:translateY(-4px) scale(.97)}}
+.tt-ai-h__search{display:flex;align-items:center;gap:8px;margin:8px;padding:0 10px;height:36px;border-radius:10px;background:var(--input);color:var(--muted-foreground)}
+.tt-ai-h__search svg{width:15px;height:15px;flex-shrink:0}
+.tt-ai-h__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--foreground)}
+.tt-ai-h__search input::placeholder{color:var(--muted-foreground)}
+.tt-ai-h__list{flex:1;min-height:0;overflow-y:auto;padding:0 6px 6px;scrollbar-width:none;overscroll-behavior:contain}
+.tt-ai-h__g{padding:10px 8px 4px;font-size:var(--ds-text-xs,12px);color:var(--muted-foreground)}
+.tt-ai-h__row{position:relative;display:flex;align-items:center;border-radius:10px;transition:background-color .12s}
+.tt-ai-h__row:hover,.tt-ai-h__row[data-cur]{background:color-mix(in oklab,var(--foreground) 5%,transparent)}
+.tt-ai-h__open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 8px 9px 10px;text-align:left}
+.tt-ai-h__open .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-ai-h__open .m{font-size:var(--ds-text-xs,12px);color:var(--muted-foreground);font-variant-numeric:tabular-nums;transition:opacity .12s}
+.tt-ai-h__del{position:absolute;right:4px;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground)!important;opacity:0;transition:opacity .12s,background-color .12s,color .12s}
+.tt-ai-h__del svg{width:15px;height:15px}
+.tt-ai-h__row:hover .tt-ai-h__del,.tt-ai-h__del:focus-visible{opacity:1}
+.tt-ai-h__row:hover .m{opacity:0}
+.tt-ai-h__del:hover{background:color-mix(in oklab,var(--destructive,#e5484d) 12%,transparent)!important;color:var(--destructive,#e5484d)!important}
+@media (hover:none){.tt-ai-h__del{opacity:1}.tt-ai-h__open .m{display:none}}
+.tt-ai-h__empty{padding:28px 16px;text-align:center;color:var(--muted-foreground);font-size:var(--ds-text-sm,13px)}
+.tt-ai-h__foot{border-top:1px solid var(--border);padding:6px}
+.tt-ai-h__clear{width:100%;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:var(--ds-text-sm,13px);color:var(--muted-foreground)!important;transition:background-color .12s,color .12s}
+.tt-ai-h__clear svg{width:14px;height:14px}
+.tt-ai-h__clear:hover,.tt-ai-h__clear[data-armed]{background:color-mix(in oklab,var(--destructive,#e5484d) 10%,transparent)!important;color:var(--destructive,#e5484d)!important}
+
+/* log */
+.tt-ai__scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in oklab,var(--foreground) 14%,transparent) transparent}
+.tt-ai__scroll>.tt-ai__col{min-height:100%;display:flex;flex-direction:column}
+.tt-ai__log{flex:1;display:flex;flex-direction:column;gap:28px;padding:12px 0 40px}
+.tt-ai-a:not(:last-child) [data-ai=regen]{display:none}
+.tt-ai-u{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tt-ai-u__b{max-width:min(85%,560px);padding:10px 16px;border-radius:20px;background:var(--input);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.tt-ai-u__imgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tt-ai-u__imgs img{height:76px;max-width:136px;border-radius:12px;object-fit:cover;display:block;box-shadow:0 0 0 1px var(--border)}
+.tt-ai-in{animation:ttAiIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes ttAiIn{from{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+
+/* assistant turn */
+.tt-ai-a{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.tt-ai-disc{display:inline-flex;align-items:center;gap:4px;max-width:100%;color:var(--muted-foreground)!important;line-height:1.5;transition:color .15s}
+.tt-ai-disc:hover{color:var(--foreground)!important}
+.tt-ai-disc[disabled]{cursor:default}
+.tt-ai-disc svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.22,1,.36,1);opacity:.8}
+.tt-ai-a[data-open] .tt-ai-disc svg{transform:rotate(180deg)}
+.tt-ai-a[data-live] .tt-ai-disc svg{display:none}
+.tt-ai-disc__l{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt-ai-disc__l.tt-ai-swap{animation:ttAiSwap .35s ease both}
+@keyframes ttAiSwap{from{opacity:0;filter:blur(3px)}}
+.tt-ai-shim{background:linear-gradient(90deg,var(--muted-foreground) 0%,var(--muted-foreground) 35%,var(--foreground) 50%,var(--muted-foreground) 65%,var(--muted-foreground) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:ttAiShim 1.8s linear infinite}
+@keyframes ttAiShim{from{background-position:125% 0}to{background-position:-125% 0}}
+.tt-ai-act{display:grid;grid-template-rows:0fr;width:100%;opacity:0;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.tt-ai-act>div{min-height:0;overflow:hidden}
+.tt-ai-a[data-open] .tt-ai-act{grid-template-rows:1fr;opacity:1}
+.tt-ai-act__st{display:flex;flex-direction:column;gap:12px;margin:10px 0 2px 6px;padding:2px 0 4px 16px;border-left:1px solid var(--border)}
+.tt-ai-note{margin:0;line-height:1.6;color:color-mix(in oklab,var(--foreground) 80%,transparent)}
+.tt-ai-step{display:flex;align-items:center;gap:8px;color:var(--muted-foreground);line-height:1.5}
+.tt-ai-step svg{width:15px;height:15px;flex-shrink:0;opacity:.85}
+.tt-ai-step.h{color:var(--foreground);font-weight:500}
+.tt-ai-item{animation:ttAiItem .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes ttAiItem{from{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+
+/* markdown */
+.tt-ai-md{width:100%;min-width:0;line-height:1.65;overflow-wrap:anywhere}
+.tt-ai-md:not(:empty){margin-top:14px}
+.tt-ai-md>*:first-child{margin-top:0}.tt-ai-md>*:last-child{margin-bottom:0}
+.tt-ai-md p{margin:0 0 14px}
+.tt-ai-md h1,.tt-ai-md h2,.tt-ai-md h3,.tt-ai-md h4{margin:26px 0 10px;font-weight:600;letter-spacing:-.012em;line-height:1.35}
+.tt-ai-md h1{font-size:1.45em}.tt-ai-md h2{font-size:1.25em}.tt-ai-md h3{font-size:1.1em}.tt-ai-md h4{font-size:1em}
+.tt-ai-md ul,.tt-ai-md ol{margin:0 0 14px;padding-left:1.5em}
+.tt-ai-md li{margin:6px 0;padding-left:2px}
+.tt-ai-md li::marker{color:var(--muted-foreground)}
+.tt-ai-md strong{font-weight:600}
+.tt-ai-md a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in oklab,var(--foreground) 30%,transparent);text-underline-offset:3px}
+.tt-ai-md code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;padding:.12em .4em;border-radius:6px;background:var(--input)}
+.tt-ai-md pre{margin:0 0 14px;padding:14px 16px;border-radius:14px;background:var(--input);overflow-x:auto}
+.tt-ai-md pre code{padding:0;background:none}
+.tt-ai-md blockquote{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:color-mix(in oklab,var(--brand,#a594ff) 10%,transparent);box-shadow:inset 3px 0 0 var(--brand,#a594ff)}
+.tt-ai-md blockquote p:last-child{margin:0}
+.tt-ai-md hr{margin:22px 0;border:0;border-top:1px solid var(--border)}
+.tt-ai-md .tt-ai-tw{margin:0 0 16px;overflow-x:auto;border-radius:14px;box-shadow:0 0 0 1px var(--border)}
+.tt-ai-md table{width:100%;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums}
+.tt-ai-md th,.tt-ai-md td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.tt-ai-md th{font-weight:500;color:var(--muted-foreground);background:color-mix(in oklab,var(--foreground) 3%,transparent)}
+.tt-ai-md tr:last-child td{border-bottom:0}
+.tt-ai-md [data-pend]{display:none!important}
+.tt-w{opacity:0;filter:blur(2px);transition:opacity .38s ease,filter .38s ease}
+.tt-w.on{opacity:1;filter:none}
+
+/* tools under an answer */
+.tt-ai-tools{display:flex;gap:2px;margin:8px 0 0 -8px;opacity:0;transition:opacity .25s}
+.tt-ai-a[data-done] .tt-ai-tools{opacity:1}
+.tt-ai-tools .tt-ai__ib{width:32px;height:32px;border-radius:9px}
+.tt-ai-tools .tt-ai__ib svg{width:16px;height:16px}
+.tt-ai-err{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:3px 9px;border-radius:999px;font-size:var(--ds-text-xs,12px);color:var(--muted-foreground);background:var(--input)}
+
+/* empty state */
+.tt-ai-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100%;padding:24px 0 48px;text-align:center}
+.tt-ai-empty__logo{width:44px;height:44px;border-radius:12px;display:block}
+.tt-ai-empty h2{margin:0;font-size:var(--ds-text-2xl,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.tt-ai-empty__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+.tt-ai-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;box-shadow:0 0 0 1px var(--border);font-size:var(--ds-text-sm,13px);color:var(--foreground)!important;transition:background-color .15s,box-shadow .15s,scale .12s}
+.tt-ai-chip:hover{background:color-mix(in oklab,var(--foreground) 5%,transparent)!important}
+.tt-ai-chip:active{scale:.97}
+.tt-ai-chip svg{width:14px;height:14px;color:var(--muted-foreground)}
+
+/* composer: same shape as the Home search bar */
+.tt-ai__foot{position:relative;flex-shrink:0;padding:0 0 calc(10px + env(safe-area-inset-bottom))}
+.tt-ai__foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;pointer-events:none;background:linear-gradient(transparent,var(--tt-ai-bg))}
+.tt-ai__imgs{order:-1}
+.tt-ai__bar{row-gap:0!important}
+.tt-ai__bar{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;padding:4px;border-radius:var(--card-radius,14px);background:var(--input);border:1px solid transparent;transition:border-color .15s,box-shadow .2s;transform-origin:top left}
+.tt-ai__bar:focus-within{border-color:color-mix(in oklab,var(--foreground) 10%,transparent)}
+.tt-ai__lead{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;color:var(--muted-foreground)}
+.tt-ai__lead svg{width:18px;height:18px}
+.tt-ai__bar textarea{flex:1;min-width:0;min-height:36px;max-height:200px;resize:none;border:0;outline:0;background:transparent;padding:8px 6px 8px 0;font:inherit;line-height:20px;color:var(--foreground);scrollbar-width:none}
+.tt-ai__bar textarea::placeholder{color:var(--muted-foreground);opacity:1}
+.tt-ai__send{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;flex-shrink:0;background:var(--foreground)!important;color:var(--background)!important;transition:opacity .15s,scale .12s,background-color .15s}
+.tt-ai__send svg{width:18px;height:18px}
+.tt-ai__send:hover{opacity:.88}
+.tt-ai__send:active{scale:.94}
+.tt-ai__send[disabled]{opacity:.22;cursor:default;scale:1}
+.tt-ai__ib[data-on]{color:var(--foreground)!important}
+.tt-ai__ib[data-on]::after{content:"";position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--brand,#a594ff);animation:ttAiDot 1.2s ease-in-out infinite}
+@keyframes ttAiDot{50%{transform:scale(.6);opacity:.5}}
+.tt-ai__note{padding:8px 4px 0;text-align:center;font-size:var(--ds-text-xs,12px);color:var(--muted-foreground)}
+
+@media (max-width:640px){
+  .tt-ai__col{padding:0 14px}
+  .tt-ai__top{height:52px;padding:0 6px}
+  .tt-ai__log{gap:22px}
+  .tt-ai-u__b{max-width:88%}
+  .tt-ai__note{display:none}
+}
+/* keep the help launcher from covering the composer on small screens */
+@media (max-width:1023px){html[data-tt-ai] .intercom-lightweight-app-launcher,html[data-tt-ai] #tt-ic{opacity:0;pointer-events:none}}
+/* palette in AI mode */
+#explorer-search-palette[data-tt-ai] div:has(> [aria-label="Search surfaces"]){display:none}
+@media (prefers-reduced-motion:reduce){#tt-ai *,#tt-ai{animation-duration:1ms!important;transition-duration:1ms!important}}

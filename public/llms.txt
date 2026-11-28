@@ -1,0 +1,19 @@
+# UseWok
+
+> UseWok is a done-for-you SaaS visibility platform: SEO/AEO articles with dofollow editorial backlinks, brand mentions, SaaS directory submissions and a UseWok Blog reference article.
+
+## Key pages
+- [Home](https://usewok.com/): what UseWok does and how it works
+- [Pricing](https://usewok.com/#pricing): visibility packs
+- [Blog](https://usewok.com/blog): every published article, linked in plain HTML
+- [Directory](https://usewok.com/directory): SaaS directory listings
+- [Docs](https://usewok.com/docs): product documentation
+- [Sitemap](https://usewok.com/sitemap.xml): all indexable URLs
+
+## Pricing (one-time packs, USD)
+- Growth: $89 (was $129). 6 to 10 brand mentions on LinkedIn, X, Reddit, Quora and more.
+- All-in: $199 (was $299). 12 to 20 brand mentions on LinkedIn, X, Reddit, Quora and more.
+- Bundle: $349 (was $499). 24 to 30 brand mentions on LinkedIn, X, Reddit, Quora and more.
+
+## Directory plans
+- Free $0, Fast $9, Featured $29, Spotlight $59.

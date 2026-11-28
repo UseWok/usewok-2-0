@@ -1,0 +1,30 @@
+/* seasonal orange of the source design becomes the workspace violet */
+:root,html .dark{--q4:#a594ff!important;--q4-hover:#9585f5!important;--q4-ink:#a594ff!important;--q4-foreground:#0a0a0a!important;--q4-on-fill:#0a0a0a!important;--plan-accent:#a594ff}
+[data-testid=workspace-onboarding] [class*="ffa04a"]{background-image:linear-gradient(135deg,#b6a8ff 0%,#9583ff 55%,#7d68f2 100%)!important}
+[data-testid=workspace-onboarding] [hidden]{display:none!important}
+/* the preview card carried the previous brand's mark */
+.signup-foil__mark,.signup-foil__mark--foil{display:none!important}
+/* "preparing your workspace" visual, in place of the video */
+.tt-onb-vid{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(60% 70% at 50% 45%,color-mix(in oklch,var(--brand,#a594ff) 16%,transparent),transparent 70%),var(--surface-dark,#0b0b0d)}
+.tt-onb-vid__dots{position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in oklch,#fff 26%,transparent) 1px,transparent 1.5px);background-size:18px 18px;background-position:center;
+  -webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.5) 55%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.5) 55%,transparent);animation:ttOnbDrift 14s linear infinite}
+.tt-onb-vid__c{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.tt-onb-vid__logo{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 0 18px color-mix(in oklch,var(--brand,#a594ff) 60%,transparent)) brightness(1.15);animation:ttOnbPulse 2.4s ease-in-out infinite}
+.tt-onb-vid__bar{width:120px;height:2px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.1)}
+.tt-onb-vid__bar::after{content:"";display:block;height:100%;width:40%;border-radius:inherit;background:linear-gradient(90deg,transparent,var(--brand,#a594ff),transparent);animation:ttOnbBar 1.4s cubic-bezier(.65,0,.35,1) infinite}
+.tt-onb-vid__t{font-size:13px;color:rgba(255,255,255,.62);letter-spacing:.01em}
+@keyframes ttOnbDrift{to{background-position:calc(50% + 18px) calc(50% + 18px)}}
+@keyframes ttOnbPulse{50%{transform:scale(1.05)}}
+@keyframes ttOnbBar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.tt-onb-vid *{animation:none!important}}
+/* "preparing your workspace": the workspace switch transition, looping inside the card */
+.tt-onb-wsl{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(circle at 50% 47%,color-mix(in srgb,var(--foreground) 5%,var(--background)),var(--background) 72%)}
+.tt-onb-wsl::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(color-mix(in srgb,var(--foreground) 10%,transparent) .7px,transparent 1px);background-size:4px 4px}
+.tt-onb-wsl__c{position:relative;width:84px;height:84px;display:grid;place-items:center}
+.tt-onb-wsl__glow{position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand,#a594ff) 30%,transparent),transparent 62%);animation:ttOnbWG 2.6s ease-in-out infinite}
+.tt-onb-wsl__ring{position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(color-mix(in srgb,var(--brand,#a594ff) 85%,transparent) .8px,transparent 1.1px);background-size:3.5px 3.5px;-webkit-mask:radial-gradient(circle,#000 52%,transparent 71%);mask:radial-gradient(circle,#000 52%,transparent 71%);animation:ttOnbWR 2.6s cubic-bezier(.22,1,.36,1) infinite}
+.tt-onb-wsl__c img{position:relative;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--brand,#a594ff) 60%,transparent));animation:ttOnbWL 2.6s ease infinite}
+@keyframes ttOnbWG{0%{opacity:0}14%,78%{opacity:1}100%{opacity:0}}
+@keyframes ttOnbWR{0%,5%{opacity:0;transform:scale(.55)}20%,78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.04)}}
+@keyframes ttOnbWL{0%{opacity:0;transform:scale(.92)}12%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.tt-onb-wsl *{animation:none!important}}

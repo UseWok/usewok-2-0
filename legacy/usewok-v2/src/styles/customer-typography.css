@@ -1,0 +1,35 @@
+/* Self-hosted reference type: no remote stylesheet or frozen-head changes. */
+@font-face {
+  font-family: Geist;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-standard-normal.woff2') format('woff2');
+}
+:root {
+  --customer-font: Geist, ui-sans-serif, system-ui, sans-serif;
+  --customer-display-font: Newsreader, Georgia, serif;
+  --signin-paper: 0 0% 100%;
+  --signin-ink: 0 0% 7%;
+  --signin-line: 0 0% 89%;
+  --customer-control-shadow: 0 0 0 1px hsl(var(--workspace-border)), 0 1px 2px hsl(var(--foreground) / .04);
+}
+body.uw-in-workspace .uw-ws.uw-ws.uw-ws,
+body.uw-in-workspace [data-radix-popper-content-wrapper],
+body.uw-in-workspace [role=dialog],
+body.uw-in-workspace [role=alertdialog] {
+  --uw-font-primary: var(--customer-font);
+  font-family: var(--customer-font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-stroke: 0;
+}
+body.uw-in-workspace .uw-ws :is(h1,h2,h3,h4,h5,h6),body.uw-in-workspace .uw-menu { font-family: var(--customer-font); }
+.gs-auth { font-family: var(--customer-font); }
+.gs-preview-paper { --background: var(--signin-paper); --card: var(--signin-paper); background: hsl(var(--signin-paper)); }
