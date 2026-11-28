@@ -56,6 +56,8 @@ export async function complete(options: {
   /** Only models that genuinely advertise web-search may ask for it. */
   webSearch?: boolean;
   timeoutMs?: number;
+  /** Ask for a JSON object reply. */
+  json?: boolean;
 }): Promise<AiResult> {
   if (!providerConfigured()) return { ok: false, error: 'provider_not_configured' };
   const body: Record<string, unknown> = {
@@ -65,6 +67,7 @@ export async function complete(options: {
     temperature: options.temperature ?? 0.2,
     stream: false,
   };
+  if (options.json) body['response_format'] = { type: 'json_object' };
   if (options.webSearch) body['web_search_options'] = { search_context_size: 'medium' };
   try {
     const res = await fetch(`${BASE()}/chat/completions`, {
@@ -96,6 +99,33 @@ export async function complete(options: {
     }
     if (!Number.isFinite(costUsd) || costUsd < 0) return { ok: false, error: 'provider_cost_unknown' };
     return { ok: true, text, model: options.model, usage: { promptTokens, completionTokens, costUsd, costSource } };
+  } catch (e) {
+    const name = e instanceof Error ? e.name : '';
+    return { ok: false, error: name === 'TimeoutError' || name === 'AbortError' ? 'provider_timeout' : 'provider_unreachable' };
+  }
+}
+
+export type ImageResult = { ok: true; bytes: ArrayBuffer; type: string; costUsd: number } | { ok: false; error: string; status?: number };
+
+/** One image from the provider, with its own billed cost. */
+export async function generateImage(prompt: string, model = 'flux-2-klein-4b', timeoutMs = 25_000): Promise<ImageResult> {
+  if (!providerConfigured()) return { ok: false, error: 'provider_not_configured' };
+  try {
+    const res = await fetch(`${BASE()}/images/generations`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${KEY()}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model, prompt, size: '1024x576', n: 1 }),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) return { ok: false, error: `provider_${res.status}`, status: res.status };
+    const d = await res.json() as { data?: { b64_json?: string }[]; billing?: { billed_cost_usd?: string } };
+    const b64 = d.data?.[0]?.b64_json;
+    const cost = Number(d.billing?.billed_cost_usd);
+    if (!b64) return { ok: false, error: 'provider_empty_image' };
+    if (!Number.isFinite(cost) || cost < 0) return { ok: false, error: 'provider_cost_unknown' };
+    const bin = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const type = bin[0] === 0x89 ? 'image/png' : bin[0] === 0x52 ? 'image/webp' : 'image/jpeg';
+    return { ok: true, bytes: bin.buffer, type, costUsd: cost };
   } catch (e) {
     const name = e instanceof Error ? e.name : '';
     return { ok: false, error: name === 'TimeoutError' || name === 'AbortError' ? 'provider_timeout' : 'provider_unreachable' };

@@ -97,13 +97,14 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 export async function editorialTransform(path: string): Promise<{ version: string; apply: (html: string) => string }> {
   const rows = await liveArticles();
   const version = rows.reduce((m, a) => (a.updated_at > m ? a.updated_at : m), "") + rows.length;
-  const data = rows.map((a) => ({
+  const slug = (path.match(/^\/blog\/([a-z0-9][a-z0-9-]{0,220})$/) || [])[1];
+  // Agent-written customer articles (scope ws-*) live at their own URL but stay out of the main blog listing.
+  const data = rows.filter((a) => !a.scope.startsWith("ws-") || a.slug === slug).map((a) => ({
     slug: a.slug, title: a.title, scope: a.scope, category: a.category, excerpt: a.excerpt, author: a.author,
     published_at: a.published_at, edition: a.edition, cover: permanentImage(a), thumb: permanentImage(a), sponsored: a.sponsored,
     body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + a.body,
   }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
-  const slug = (path.match(/^\/blog\/([a-z0-9][a-z0-9-]{0,220})$/) || [])[1];
   const one = slug ? rows.find((a) => a.slug === slug) : undefined;
   return {
     version: String(Math.abs([...version].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))),

@@ -80,6 +80,7 @@ import { Route as ApiStrategistPolicyRouteImport } from './routes/api/strategist
 import { Route as ApiV1IndexRouteImport } from './routes/api/v1/index'
 import { Route as ApiV1MediaRouteImport } from './routes/api/v1/media'
 import { Route as ApiV1OpenapiDotjsonRouteImport } from './routes/api/v1/openapi[.]json'
+import { Route as ApiPublicJobsAgentsRouteImport } from './routes/api/public/jobs/agents'
 import { Route as ApiPublicJobsSupportEmailsRouteImport } from './routes/api/public/jobs/support-emails'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiV1ArticlesIndexRouteImport } from './routes/api/v1/articles/index'
@@ -447,6 +448,11 @@ const ApiV1OpenapiDotjsonRoute = ApiV1OpenapiDotjsonRouteImport.update({
   path: '/api/v1/openapi.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsAgentsRoute = ApiPublicJobsAgentsRouteImport.update({
+  id: '/api/public/jobs/agents',
+  path: '/api/public/jobs/agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsSupportEmailsRoute =
   ApiPublicJobsSupportEmailsRouteImport.update({
     id: '/api/public/jobs/support-emails',
@@ -579,6 +585,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/media': typeof ApiV1MediaRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/v1/': typeof ApiV1IndexRoute
+  '/api/public/jobs/agents': typeof ApiPublicJobsAgentsRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
@@ -663,6 +670,7 @@ export interface FileRoutesByTo {
   '/api/v1/media': typeof ApiV1MediaRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/v1': typeof ApiV1IndexRoute
+  '/api/public/jobs/agents': typeof ApiPublicJobsAgentsRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
@@ -748,6 +756,7 @@ export interface FileRoutesById {
   '/api/v1/media': typeof ApiV1MediaRoute
   '/api/v1/openapi.json': typeof ApiV1OpenapiDotjsonRoute
   '/api/v1/': typeof ApiV1IndexRoute
+  '/api/public/jobs/agents': typeof ApiPublicJobsAgentsRoute
   '/api/public/jobs/support-emails': typeof ApiPublicJobsSupportEmailsRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/v1/articles/$ref': typeof ApiV1ArticlesRefRouteWithChildren
@@ -834,6 +843,7 @@ export interface FileRouteTypes {
     | '/api/v1/media'
     | '/api/v1/openapi.json'
     | '/api/v1/'
+    | '/api/public/jobs/agents'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
@@ -918,6 +928,7 @@ export interface FileRouteTypes {
     | '/api/v1/media'
     | '/api/v1/openapi.json'
     | '/api/v1'
+    | '/api/public/jobs/agents'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
@@ -1002,6 +1013,7 @@ export interface FileRouteTypes {
     | '/api/v1/media'
     | '/api/v1/openapi.json'
     | '/api/v1/'
+    | '/api/public/jobs/agents'
     | '/api/public/jobs/support-emails'
     | '/api/public/payments/webhook'
     | '/api/v1/articles/$ref'
@@ -1085,6 +1097,7 @@ export interface RootRouteChildren {
   ApiV1MediaRoute: typeof ApiV1MediaRoute
   ApiV1OpenapiDotjsonRoute: typeof ApiV1OpenapiDotjsonRoute
   ApiV1IndexRoute: typeof ApiV1IndexRoute
+  ApiPublicJobsAgentsRoute: typeof ApiPublicJobsAgentsRoute
   ApiPublicJobsSupportEmailsRoute: typeof ApiPublicJobsSupportEmailsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiV1ArticlesRefRoute: typeof ApiV1ArticlesRefRouteWithChildren
@@ -1595,6 +1608,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1OpenapiDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/agents': {
+      id: '/api/public/jobs/agents'
+      path: '/api/public/jobs/agents'
+      fullPath: '/api/public/jobs/agents'
+      preLoaderRoute: typeof ApiPublicJobsAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/support-emails': {
       id: '/api/public/jobs/support-emails'
       path: '/api/public/jobs/support-emails'
@@ -1772,6 +1792,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1MediaRoute: ApiV1MediaRoute,
   ApiV1OpenapiDotjsonRoute: ApiV1OpenapiDotjsonRoute,
   ApiV1IndexRoute: ApiV1IndexRoute,
+  ApiPublicJobsAgentsRoute: ApiPublicJobsAgentsRoute,
   ApiPublicJobsSupportEmailsRoute: ApiPublicJobsSupportEmailsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiV1ArticlesRefRoute: ApiV1ArticlesRefRouteWithChildren,

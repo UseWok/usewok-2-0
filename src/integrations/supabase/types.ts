@@ -98,6 +98,54 @@ export type Database = {
         }
         Relationships: []
       }
+      agent_job_leases: {
+        Row: {
+          locked_until: string
+          name: string
+        }
+        Insert: {
+          locked_until?: string
+          name: string
+        }
+        Update: {
+          locked_until?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      agent_workspace_state: {
+        Row: {
+          last_article_at: string | null
+          last_error: string | null
+          last_scan_at: string | null
+          paused_at: string | null
+          paused_reason: string | null
+          updated_at: string
+          user_id: string
+          workspace_id: string
+        }
+        Insert: {
+          last_article_at?: string | null
+          last_error?: string | null
+          last_scan_at?: string | null
+          paused_at?: string | null
+          paused_reason?: string | null
+          updated_at?: string
+          user_id: string
+          workspace_id: string
+        }
+        Update: {
+          last_article_at?: string | null
+          last_error?: string | null
+          last_scan_at?: string | null
+          paused_at?: string | null
+          paused_reason?: string | null
+          updated_at?: string
+          user_id?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
       ai_chats: {
         Row: {
           chats: Json
@@ -1358,7 +1406,9 @@ export type Database = {
       }
       workspace_deliverables: {
         Row: {
+          article_id: string | null
           created_at: string
+          dedupe_key: string | null
           id: string
           kind: string
           platform: string | null
@@ -1374,7 +1424,9 @@ export type Database = {
           workspace_id: string
         }
         Insert: {
+          article_id?: string | null
           created_at?: string
+          dedupe_key?: string | null
           id?: string
           kind: string
           platform?: string | null
@@ -1390,7 +1442,9 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          article_id?: string | null
           created_at?: string
+          dedupe_key?: string | null
           id?: string
           kind?: string
           platform?: string | null
@@ -1476,6 +1530,11 @@ export type Database = {
       is_operator: { Args: { _uid: string }; Returns: boolean }
       is_owner: { Args: { _uid: string }; Returns: boolean }
       is_staff: { Args: { _uid: string }; Returns: boolean }
+      release_agent_lease: { Args: { _name: string }; Returns: undefined }
+      try_agent_lease: {
+        Args: { _name: string; _seconds: number }
+        Returns: boolean
+      }
       workspace_access_allowed: { Args: never; Returns: boolean }
     }
     Enums: {

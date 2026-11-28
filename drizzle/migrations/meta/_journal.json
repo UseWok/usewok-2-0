@@ -190,6 +190,13 @@
       "when": 1795889297268,
       "tag": "0026_allow_agent_credit_kind",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1795889625717,
+      "tag": "0027_agent_autonomous_loop",
+      "breakpoints": true
     }
   ]
 }
