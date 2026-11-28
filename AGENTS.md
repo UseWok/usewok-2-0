@@ -86,6 +86,4 @@ use the editor.
 - profiles.pack_override (admin-set) wins over Stripe orders in activePack; why: admin can change any user's pack.
 - Dynamic /sitemap.xml route; one self-canonical, no hreflang alternates; why: SEO.
 - Agent actions gate on beginAgentAction, ledger kind 'agent'; why: real debit, stop at 0.
-- Autonomous agents: /api/public/jobs/agents (managed cron every 10 min) runs src/lib/server/agent-loop.server.ts — lease, ≤AGENT_STEPS_PER_TICK one-call steps (scan / article text → draft / image → publish), each gated by beginAgentAction and charged via chargeRequest, deduped by workspace_deliverables.dedupe_key; why: bounded, idempotent, real-cost automation.
-- All inference (scans, chat, translate, agents, images) goes to CheaperInference via external-ai.server; Lovable AI Gateway is not used; why: owner rule, own provider only.
-- Agent-written customer articles use scope ws-<id6>: live at /blog/<slug> and in the sitemap, hidden from the main blog listing; why: no pollution of UseWok's own blog.
+- Agents: cron /api/public/jobs/agents → src/lib/server/agent-loop.server.ts (lease, gated+charged one-call steps, dedupe_key); all inference via CheaperInference, never Lovable AI; scope ws-* articles hidden from main listing; why: bounded real-cost automation, owner rule.
