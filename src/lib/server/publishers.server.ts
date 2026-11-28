@@ -8,12 +8,12 @@ const fail = async (r: Response, who: string): Promise<PubResult> => ({ ok: fals
 
 export function channelReady(ch: string): boolean {
   switch (ch) {
-    case 'hashnode': return !!(env('HASHNODE_TOKEN') && env('HASHNODE_PUBLICATION_ID'));
-    case 'medium': return !!env('MEDIUM_TOKEN');
+    case 'hashnode': return !!(env('BROWSERBASE_API_KEY') && env('HASHNODE_EMAIL') && env('HASHNODE_PASSWORD'));
+    case 'medium': return !!(env('BROWSERBASE_API_KEY') && env('MEDIUM_EMAIL') && env('MEDIUM_PASSWORD'));
     case 'substack': return !!(env('BROWSERBASE_API_KEY') && env('SUBSTACK_URL') && env('SUBSTACK_EMAIL') && env('SUBSTACK_PASSWORD'));
     case 'linkedin': return !!(env('LOVABLE_API_KEY') && env('LINKEDIN_API_KEY'));
     // The X connector is read-only (app token): posting stays off until X allows posting through it.
-    case 'x': return env('X_POSTING_ENABLED') === 'true' && !!(env('LOVABLE_API_KEY') && env('X_API_KEY'));
+    case 'x': return !!(env('BROWSERBASE_API_KEY') && env('X_EMAIL') && env('X_PASSWORD'));
     case 'directory': return !!env('BROWSERBASE_API_KEY');
     default: return false;
   }

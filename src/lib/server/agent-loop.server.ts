@@ -167,21 +167,29 @@ async function finishArticle(admin: any, ws: Ws, d: { id: string; article_id: st
     const html = (abs ? `<p><img src="${abs}" alt=""></p>` : '') + a.body;
     if (!a.cover) await admin.from('editorial_articles').update({ cover, thumb: cover }).eq('id', a.id);
     let r: import('@/lib/server/publishers.server').PubResult;
-    if (channel === 'hashnode') r = await pub.publishHashnode({ title: a.title, html: a.body, cover: abs });
-    else if (channel === 'medium') r = await pub.publishMedium({ title: a.title, html });
+    const E = (k: string) => process.env[k] ?? '';
+    const B: Record<string, { start: string; email: string; pass: string; ok: RegExp; how: string }> = {
+      substack: { start: `${E('SUBSTACK_URL')}/publish/post`, email: E('SUBSTACK_EMAIL'), pass: E('SUBSTACK_PASSWORD'), ok: /substack\.com\/p\/|\/p\//, how: 'Click Continue → Publish now (web only, do not email subscribers if a choice exists)' },
+      medium: { start: 'https://medium.com/new-story', email: E('MEDIUM_EMAIL'), pass: E('MEDIUM_PASSWORD'), ok: /medium\.com\/.+-[0-9a-f]{8,}/, how: 'Click Publish, add up to 3 relevant topics, then Publish now' },
+      hashnode: { start: 'https://hashnode.com/draft', email: E('HASHNODE_EMAIL'), pass: E('HASHNODE_PASSWORD'), ok: /hashnode\.dev\/|\/[a-z0-9-]+$/, how: 'Click Publish on the main publication and confirm' },
+    };
+    const api = channel === 'hashnode' && E('HASHNODE_TOKEN') ? await pub.publishHashnode({ title: a.title, html: a.body, cover: abs })
+      : channel === 'medium' && E('MEDIUM_TOKEN') ? await pub.publishMedium({ title: a.title, html }) : null;
+    if (api?.ok) r = api;
     else {
-      // Substack has no public API: a real browser session signs in and publishes; the proof is collected later.
+      // No usable API: a real Browserbase browser signs in to UseWok's own account and publishes; proof is read later.
+      const c = B[channel]!;
       if (!d.external_ref) {
-        const t = await pub.startBrowserTask({ startUrl: `${process.env['SUBSTACK_URL']}/publish/post`, maxSteps: 40,
-          systemPrompt: 'You publish one post on the operator\'s own Substack. Never change settings, never send paid emails, never delete anything.',
-          instruction: `Sign in to Substack with %email% / %password% if needed (email: ${process.env['SUBSTACK_EMAIL']}, password provided separately: ${process.env['SUBSTACK_PASSWORD']}). Create a new post titled "${a.title}" with this subtitle: "${a.excerpt}". Paste this body as rich text (keep headings, lists, table and links):\n${a.body.slice(0, 20000)}\nThen click Continue → Publish now (web only, do not email subscribers if a choice exists) and stay on the published post page.` });
+        const t = await pub.startBrowserTask({ startUrl: c.start, maxSteps: 45,
+          systemPrompt: `You publish one article on the operator's own ${channel} account. Never change settings, never pay, never delete anything, never publish twice.`,
+          instruction: `Sign in if needed with email ${c.email} and password ${c.pass} (use the email/password form; if the site sends a login link or code instead, stop). Create a new post titled "${a.title}"${a.excerpt ? ` with subtitle "${a.excerpt}"` : ''}. Insert the cover image from ${abs} if an image option exists. Paste this body as rich text (keep headings, lists, table and links):\n${a.body.slice(0, 20000)}\n${c.how}, then stay on the published post page.` });
         if (!t.ok) throw new Error(t.error);
         await admin.from('workspace_deliverables').update({ external_ref: t.sessionId, attempts: 1, updated_at: now }).eq('id', d.id);
         return;
       }
       const got = await pub.collectBrowserTask(d.external_ref, { type: 'object', properties: { published_url: { type: 'string' }, confirmation_text: { type: 'string' } }, required: ['published_url'] });
       const u = String(got.data?.published_url ?? '');
-      r = /^https:\/\/[^ ]*substack\.com\/p\//.test(u) || u.startsWith(String(process.env['SUBSTACK_URL'])) && u.includes('/p/') ? { ok: true, url: u } : { ok: false, error: got.error ?? 'substack_unconfirmed' };
+      r = /^https:\/\//.test(u) && c.ok.test(u) ? { ok: true, url: u } : { ok: false, error: got.error ?? `${channel}_unconfirmed` };
     }
     if (!r.ok) { await admin.from('workspace_deliverables').update({ status: 'cancelled', result: { error: r.error }, updated_at: now }).eq('id', d.id); throw new Error(r.error); }
     await admin.from('workspace_deliverables').update({ status: 'published', published_at: now, url: r.url, platform: channel, updated_at: now }).eq('id', d.id);
@@ -239,8 +247,18 @@ async function queueSocial(admin: any, ws: Ws, articleDeliverable: string, title
 }
 
 async function dueSocial(admin: any, ws: Ws): Promise<Step | null> {
-  const { data: d } = await admin.from('workspace_deliverables').select('id, title, url, channel').eq('workspace_id', ws.workspaceId).eq('kind', 'social').eq('source', 'agent').eq('status', 'scheduled').lte('scheduled_for', new Date().toISOString()).limit(1).maybeSingle();
+  const { data: d } = await admin.from('workspace_deliverables').select('id, title, url, channel, external_ref, updated_at, result').eq('workspace_id', ws.workspaceId).eq('kind', 'social').eq('source', 'agent').eq('status', 'scheduled').lte('scheduled_for', new Date().toISOString()).limit(1).maybeSingle();
   if (!d) return null;
+  if (d.external_ref) {
+    if (Date.now() - Date.parse(d.updated_at) < 10 * 60_000) return null;
+    return async () => {
+      const pub = await import('@/lib/server/publishers.server');
+      const got = await pub.collectBrowserTask(d.external_ref, { type: 'object', properties: { post_url: { type: 'string' } }, required: ['post_url'] });
+      const u = String(got.data?.post_url ?? ''), now = new Date().toISOString();
+      const ok = /^https:\/\/(x|twitter)\.com\/[^/]+\/status\/\d+/.test(u);
+      await admin.from('workspace_deliverables').update(ok ? { status: 'published', published_at: now, url: u, external_ref: null, updated_at: now } : { status: 'cancelled', external_ref: null, result: { ...(d.result ?? {}), error: got.error ?? 'x_unconfirmed' }, updated_at: now }).eq('id', d.id);
+    };
+  }
   return async () => {
     const r = await complete({ model: TEXT_MODEL, maxTokens: 900, temperature: 0.7, timeoutMs: 25_000, messages: [
       { role: 'system', content: MARC_LOU_POST_SYSTEM.slice(0, 12000) },
@@ -250,8 +268,17 @@ async function dueSocial(admin: any, ws: Ws): Promise<Step | null> {
     await chargeRequest(admin, { workspaceId: ws.workspaceId, userId: ws.userId, requestId: `agent:social:${d.id}`, kind: 'agent', model: TEXT_MODEL, promptTokens: r.usage.promptTokens, completionTokens: r.usage.completionTokens, costUsd: r.usage.costUsd, allowance: PACK_ALLOWANCE[ws.pack] });
     const pub = await import('@/lib/server/publishers.server');
     const text = r.text.replace(/^["']|["']$/g, '').trim();
-    const out = d.channel === 'x' ? await pub.postX(text) : await pub.postLinkedIn(text);
     const now = new Date().toISOString();
+    if (d.channel === 'x') {
+      // X posting through a real browser on UseWok's own account (the X connector is read-only).
+      const t = await pub.startBrowserTask({ startUrl: 'https://x.com/compose/post', maxSteps: 25,
+        systemPrompt: 'You post exactly one post on the operator\'s own X account. Never like, follow, reply, DM or change settings.',
+        instruction: `Sign in if needed with ${process.env['X_EMAIL']} and password ${process.env['X_PASSWORD']}. Post exactly this text once:\n${text.slice(0, 280)}\nThen open the new post and stay on its page.` });
+      if (!t.ok) throw new Error(t.error);
+      await admin.from('workspace_deliverables').update({ external_ref: t.sessionId, result: { text }, updated_at: now }).eq('id', d.id);
+      return;
+    }
+    const out = await pub.postLinkedIn(text);
     await admin.from('workspace_deliverables').update(out.ok ? { status: 'published', published_at: now, url: out.url, result: { text }, updated_at: now } : { status: 'cancelled', result: { error: out.error, text }, updated_at: now }).eq('id', d.id);
     if (!out.ok) throw new Error(out.error);
   };
