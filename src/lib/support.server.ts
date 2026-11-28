@@ -46,7 +46,7 @@ export function cleanFiles(raw: unknown): SupportFile[] {
 
 export async function listThreads(filter: { userId?: string }, limit = 50) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  let q = supabaseAdmin.from("support_threads").select("id, user_id, email, name, last_sender, admin_unread, created_at, updated_at").order("updated_at", { ascending: false }).limit(limit);
+  let q = supabaseAdmin.from("support_threads").select("id, user_id, email, name, last_sender, admin_unread, admin_read_at, created_at, updated_at").order("updated_at", { ascending: false }).limit(limit);
   if (filter.userId) q = q.eq("user_id", filter.userId);
   const { data: threads, error } = await q;
   if (error) throw error;
@@ -77,13 +77,14 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
   }
   const identity = opts.sender === "admin" ? (opts.identity ?? "team") : null;
   const presentation = identity ? SUPPORT_IDENTITIES[identity] : null;
+  if (!threadId) return null;
   const avatar = presentation ? absolute(presentation.avatar) : null;
   // First reply from a new identity: a persisted "Joined the conversation" event precedes it.
   if (identity) {
-    const { data: lastAdmin } = await supabaseAdmin.from("support_messages").select("sender_identity").eq("thread_id", threadId!).eq("sender", "admin").order("created_at", { ascending: false }).limit(1).maybeSingle();
-    if (!lastAdmin || lastAdmin.sender_identity !== identity) {
+    const { data: lastAdmin } = await supabaseAdmin.from("support_messages").select("sender_identity").eq("thread_id", threadId).eq("sender", "admin").order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (presentation && (!lastAdmin || lastAdmin.sender_identity !== identity)) {
       const { error: evErr } = await supabaseAdmin.from("support_messages").insert({
-        thread_id: threadId, sender: "admin", kind: "joined", author: presentation!.author, body: "", files: [],
+        thread_id: threadId, sender: "admin", kind: "joined", author: presentation.author, body: "", files: [],
         sender_identity: identity, avatar_url: avatar, created_at: new Date(Date.now() - 1).toISOString(),
       });
       if (evErr) throw evErr;
@@ -99,9 +100,10 @@ export async function addMessage(opts: { threadId: string | null; caller: Suppor
     avatar_url: avatar,
   });
   if (error) throw error;
-  await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
+  const { error: threadError } = await supabaseAdmin.from("support_threads").update({ updated_at: now, last_sender: opts.sender, admin_unread: opts.sender === "user" }).eq("id", threadId);
+  if (threadError) throw threadError;
   // Agent replies are grouped: the first one starts a 60-second window, later ones join the same email.
-  if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId!);
+  if (identity) await supabaseAdmin.from("support_threads").update({ email_due_at: new Date(Date.now() + 60_000).toISOString() }).eq("id", threadId);
   return threadId;
 }
 

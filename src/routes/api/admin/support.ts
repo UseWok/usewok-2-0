@@ -30,7 +30,8 @@ export const Route = createFileRoute("/api/admin/support")({
         if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400, headers: noStore });
         if (parsed.data.action === "read") {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          await supabaseAdmin.from("support_threads").update({ admin_unread: false }).eq("id", parsed.data.thread);
+          const { error } = await supabaseAdmin.from("support_threads").update({ admin_unread: false, admin_read_at: new Date().toISOString() }).eq("id", parsed.data.thread);
+          if (error) throw error;
         } else {
           const body = parsed.data.body.trim();
           const files = cleanFiles(parsed.data.files);

@@ -2,12 +2,13 @@
 // The page design stays untouched; only invisible wiring and the requested currency are adapted.
 import { currencyFromRequest } from '@/lib/currency';
 import { allowAuthConnection } from '@/lib/auth-connect-policy';
+import { publicPageSeo } from '@/lib/public-page-seo';
 
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
   // Tablet (768-991px) reuses the mobile header values verbatim; the page's own scroll/menu script already runs below 992px.
-  "<style>@media screen and (min-width:768px) and (max-width:991px){.header{--_responsive---nav--nav-height:4.375em;--_responsive---padding--padding-horizontal:1.25em}" +
-  "body[data-scrolling-started=\"true\"][data-nav-status=\"closed\"] .header{padding:0.75em}.header .nav_button_wrap{display:none}" +
+  "<style>@media screen and (min-width:768px) and (max-width:991px) and (orientation:portrait){.header{font-size:16px;--_responsive---nav--nav-height:4.375em;--_responsive---padding--padding-horizontal:1.25em}" +
+  "body[data-scrolling-started=\"true\"][data-nav-status=\"closed\"] .header{padding:0.75em}.header .nav_button_row>.nav_button_wrap:not(.cc-mobile){display:none}" +
   ".nav_menu_container{width:calc(100% - 1.25em);top:.5em;left:.625em;right:.625em}.nav_menu_eyebrow{top:.75em}.nav_menu_outer{top:-1em}" +
   ".page-wrapper:has(.header>[data-announce]){padding-top:2.375em}.header:has(>[data-announce]) .nav_menu_container{max-height:calc(100dvh - 1em - 1.71875em)}}</style>" +
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>";
@@ -20,7 +21,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s21";
+export const SNIPPET_VERSION = "s22";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };
@@ -79,6 +80,7 @@ export async function serveStaticPage(request: Request, file: string, options: S
   if (memoKey) { if (TRANSFORMED.size > 32) TRANSFORMED.clear(); TRANSFORMED.set(memoKey, html); }
   }
   if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
+  if (!/^\/(?:api|admin|workspace|onboarding|login|signup|auth|checkout|en|fr|es|de|it|pt|nl|zh)(?:\/|-|$)/.test(url.pathname) && !/^\/blog\/[^/]+/.test(url.pathname)) html = publicPageSeo(html, url.pathname);
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
   const headSnippet = browserAuthConfig() + currencyHead + AUTH_SNIPPET + (options.headSnippet ?? "");
   const opening = /<html[^>]*>/i.exec(html);

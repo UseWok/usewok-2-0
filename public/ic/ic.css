@@ -1,4 +1,5 @@
-html,body{height:100%;margin:0;overflow:hidden}
+:root{--ic-surface:#fff;--ic-ink:rgb(20,22,26);--ic-muted:rgb(108,111,116);--ic-soft:rgb(245,245,245)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ic-surface)!important;opacity:1!important}
 .intercom-namespace,.intercom-namespace>div{height:100%}
 .intercom-1dz79gw{height:100%!important;width:100%!important}
 /* home: the page scrolls inside the frame and the tab bar stays pinned at the bottom */
@@ -90,3 +91,17 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 /* a little more air between the latest message, its time and the composer */
 [data-testid=conversation-parts-inner-wrapper]{padding-bottom:14px!important}
 .ekd1qb46{margin-top:6px!important}
+/* Exactly one opaque iframe is visible; logo boxes never stretch with the header. */
+.intercom-cq70hw{opacity:1!important}
+[data-testid=home-header-logo] img{width:32px;height:32px;max-width:32px;max-height:32px;flex:0 0 32px;object-fit:contain;display:block}
+[data-testid=avatar-cutout-wrapper]{width:32px!important;height:32px!important;flex:0 0 32px;overflow:hidden}
+.ic-day{clear:both;text-align:center;margin:18px 0 12px;font-size:12px;line-height:18px;color:var(--ic-muted)}
+.ic-admin-detail{min-width:0;max-width:100%}
+.ic-admin-detail summary{cursor:pointer;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.ic-admin-detail-body{padding-top:8px}
+.ic-admin-detail[open] summary{color:var(--ic-muted)}
+.ic-send-spinner{display:inline-flex;width:16px;height:16px;align-items:center;justify-content:center;color:var(--ic-muted);margin:8px 16px;float:right;clear:both}
+.ic-send-spinner svg{width:16px;height:16px;animation:icSpin 1s linear infinite}
+@keyframes icSpin{to{transform:rotate(360deg)}}
+@media(max-width:450px){[data-testid=footer-container]{padding-bottom:env(safe-area-inset-bottom)}[data-testid=rich-text-editor-content]{font-size:16px!important;min-height:42px;max-height:144px;overflow-y:auto;overflow-wrap:anywhere}.ic-me,.ic-them{min-width:0}.ic-ubub,.ic-tbub{max-width:100%;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.ic-in,.ic-pop,.ic-send-spinner svg{animation:none}}

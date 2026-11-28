@@ -84,7 +84,7 @@ if(isConv){
   var compRoot=q('[aria-live=off].e1y8qs782'),compInner=compRoot.firstElementChild,preHost=q('.intercom-wbnp2s>div',compRoot);
   var pending=[],sel=null,blobs=P.blobs();
   function txt(){return (ed.innerText||'').replace(/\u00a0/g,' ').trim();}
-  function upd(){var v=txt();ph.style.display=v?'none':'';var ok=v||pending.length;if(ok){sb.removeAttribute('disabled');sb.setAttribute('aria-disabled','false');}else{sb.setAttribute('disabled','');sb.setAttribute('aria-disabled','true');}}
+  function upd(){var v=txt();ph.style.display=v?'none':'';var ok=(v||pending.length)&&!(P.sending&&P.sending());if(ok){sb.removeAttribute('disabled');sb.setAttribute('aria-disabled','false');}else{sb.setAttribute('disabled','');sb.setAttribute('aria-disabled','true');}}
   function clear(){ed.innerHTML='<p class=messenger-rte-paragraph dir=auto><br></p>';upd();}
   function send(){var v=txt();if(!v&&!pending.length)return;if(pending.some(function(p){return p.wait;}))return;var files=pending.map(function(p){var f={n:p.file.name,u:p.url};if(p.img)f.img=p.img;return f;});pending=[];renderPending();clear();P.add('me',v,{files:files});}
   ed.addEventListener('input',upd);
@@ -100,7 +100,7 @@ if(isConv){
   function wrap(inner,label){return '<div class=ic-in style=opacity:1><div tabindex=-1 role=none><div tabindex=-1 role=article aria-roledescription=message aria-label="'+esc(label)+'" data-testid=conversation-part class="'+inner[0]+' eqhze2h0">'+inner[1]+'</div></div></div>';}
   function para(t){return '<div class="intercom-1ip5b4f er4a1r20">'+t.split('\n').map(function(l){return '<div data-testid=paragraph-block dir=auto class="intercom-block-paragraph e16pl8n50 intercom-5et881">'+(esc(l)||'<br>')+'</div>';}).join('')+'</div>';}
   function partHtml(x,lastG,first){
-    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">Seen \u2022 '+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
+    var meta=lastG?(x.f==='me'?'<div class="intercom-l40kqx ekd1qb46 ic-meta-on">'+(x.seen?'Seen \u2022 ':'')+P.ago(x.d)+'</div>':'<div class="intercom-1uot37q ekd1qb46">'+esc(x.n||'UseWok')+' \u2022 '+P.ago(x.d)+'</div>'):'';
     var pad=lastG?'intercom-1jsccv1':'intercom-y7iksr',body='',files='';
     if(x.files&&x.files.length)files='<div class=ic-files>'+x.files.map(function(f){if(f.img)return '<a class=ic-imgm href="'+f.img+'" target=_blank download="'+esc(f.n)+'"><img src="'+f.img+'" alt="'+esc(f.n)+'"></a>';
       var u=blobs[f.u]?f.u:'';return '<a class=ic-file'+(u?' href="'+u+'" target=_blank download="'+esc(f.n)+'"':'')+'>\uD83D\uDCCE <span>'+esc(f.n)+'</span></a>';}).join('')+'</div>';
@@ -112,7 +112,7 @@ if(isConv){
       return wrap([pad,'<div class="ic-me'+(av?' ic-me-av':'')+'">'+body+(av?'<img class=ic-av src="'+esc(av)+'" alt="'+esc(P.name())+'">':'')+'</div>'],P.name()+' says\u2026');}
     var themBody='';
     if(x.t&&emojiOnly(x.t)&&!files)themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="intercom-3ld1lz ekd1qb49"><div role=img class="intercom-1g2xuyx e61srep1">'+esc(x.t)+'</div>'+meta+'</div>';
-    else themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+files+(x.t?para(x.t):'')+'</div>'+meta+'</div>';
+    else themBody='<div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-tbub'+(first?'':' mid')+' ekd1qb49"><div class="intercom-comment intercom-c6jzfa ekd1qb48">'+files+(x.t?'<details class="ic-admin-detail" data-message-id="'+esc(x.id||String(x.d))+'"><summary>'+esc(x.t.split('\n')[0].slice(0,140))+(x.t.length>140?'…':'')+'</summary><div class="ic-admin-detail-body">'+para(x.t)+'</div></details>':'')+'</div>'+meta+'</div>';
     var teamAv=lastG?(x.av||'/logo.png'):'';
     return wrap([pad,'<div class="ic-them'+(teamAv?' ic-them-av':'')+'">'+themBody+(teamAv?'<img class=ic-av src="'+esc(teamAv)+'" alt="'+esc(x.n||'UseWok Team')+'">':'')+'</div>'],(x.n||'UseWok Team')+' says\u2026');}
   var shown=0;
@@ -122,8 +122,9 @@ if(isConv){
     var av=who?(who.av||'/logo.png'):'/logo.png',team=!who||/\/logo\.png/.test(av);
     if(hav)hav.innerHTML='<img class="ic-hd-av'+(team?' ic-hd-logo':'')+'" src="'+esc(av)+'" alt="'+esc(who?who.n:'UseWok')+'">';
     if(hsub)hsub.textContent=who?who.n:'Active';}
-  window.icRender=function(){var m=P.msgs(),h='';head(m);m.forEach(function(x,i){if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
-    box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
+  window.icRender=function(){var m=P.msgs(),h='',day='',atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<60,oldTop=log.scrollTop,opened=qa('details[open]',box2).map(function(x){return x.getAttribute('data-message-id');});head(m);m.forEach(function(x,i){var date=new Date(x.d),key=date.toDateString();if(key!==day){day=key;var today=new Date(),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);var label=key===today.toDateString()?'Today':key===yesterday.toDateString()?'Yesterday':date.toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});h+='<div class="ic-day">'+esc(label)+'</div>';}if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
+    if(P.sending&&P.sending())h+='<span class="ic-send-spinner" role="status" aria-label="Sending"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></span>';
+    box2.innerHTML=h;qa('details',box2).forEach(function(x){x.open=opened.indexOf(x.getAttribute('data-message-id'))>=0;});var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});var changed=shown!==m.length;shown=m.length;log.scrollTop=atBottom||changed?log.scrollHeight:oldTop;upd();};
   window.icFocus=function(){ed.focus();};
 
   // attachments

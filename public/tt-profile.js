@@ -1,7 +1,7 @@
 (function(){
 // Settings > Profile: the avatar can be changed and removed, and the username is created from the display name.
 // it starts once the page is parsed, after the profile fields have read their saved values
-var d=document;if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init();
+var d=document;var style=d.createElement('style');style.textContent='#tt-portal-account>[data-base-ui-portal]>[role=presentation]{translate:0 -12px}';d.head.appendChild(style);if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init);else init();
 function init(){var P=d.getElementById('tt-portal-settings-profile');if(!P)return;
 var file=P.querySelector('input[type=file][aria-label="Avatar image"]'),change=P.querySelector('button[aria-label="Change photo"]'),rm=P.querySelector('button[aria-label=Remove]');
 var dn=P.querySelector('#settings-profile-display-name input'),un=P.querySelector('#settings-profile-username input'),AK='tt-avatar';

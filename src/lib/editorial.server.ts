@@ -1,5 +1,6 @@
 // Blog & Advertise articles stored in Lovable Cloud. Only server code touches the table.
 import sanitizeHtml from "sanitize-html";
+import { numberArticleHeadings } from '@/lib/article-outline';
 
 export type Article = {
   id: string; slug: string; edition: "blog" | "advertise"; scope: string; title: string; excerpt: string; body: string;
@@ -100,7 +101,8 @@ export async function editorialTransform(path: string): Promise<{ version: strin
   const data = rows.map((a) => ({
     slug: a.slug, title: a.title, scope: a.scope, category: a.category, excerpt: a.excerpt, author: a.author,
     published_at: a.published_at, edition: a.edition, cover: permanentImage(a), thumb: permanentImage(a), sponsored: a.sponsored,
-    body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + a.body,
+    body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + numberArticleHeadings(a.body),
+    seo_title: a.seo_title || a.title,
   }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   const slug = (path.match(/^\/blog\/([a-z0-9][a-z0-9-]{0,220})$/) || [])[1];
@@ -108,14 +110,24 @@ export async function editorialTransform(path: string): Promise<{ version: strin
   return {
     version: String(Math.abs([...version].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))),
     apply(html) {
+      // Keep every hierarchical section in the TOC, not a six-item sample; heading numbers come from the rendered body.
+      html = html.replace("let headings=main.length>=2?main:all;", "let headings=all;")
+        .replace("body.querySelectorAll('h2,h3')", "body.querySelectorAll('h2,h3,h4,h5,h6')")
+        .replace("if(headings.length>6){const old=headings;headings=Array.from({length:6},(_,i)=>old[Math.round(i*(old.length-1)/5)]);}", "")
+        .replace("title.textContent=p.title;document.title=p.title+' — UseWok';", "title.textContent=p.title;document.title=p.seo_title||p.title;")
+        .replace("document.querySelectorAll('meta[property^=\"og:\"],meta[name^=\"twitter:\"],meta[name=\"description\"],link[rel=\"canonical\"],script[type=\"application/ld+json\"]').forEach(x=>x.remove());", "/* Server metadata is authoritative; never remove it after hydration. */");
       html = html.replace(/(<script type="application\/json" id="uw-editorial-data">)[\s\S]*?(<\/script>)/, (_m, a, b) => a + json + b);
       if (one) {
         const title = one.seo_title || one.title;
-        const desc = one.meta_description || one.excerpt;
+        const desc = one.meta_description || one.excerpt || sanitizeHtml(one.body.replace(/<\/(?:h[2-6]|p|li)>/gi, '$& '), { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, ' ').trim().slice(0, 180);
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(title)}</title>`);
-        const tags = `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article">` +
-          (one.og_image || permanentImage(one) ? `<meta property="og:image" content="${esc(one.og_image || permanentImage(one))}"><meta name="twitter:card" content="summary_large_image">` : "") +
-          `<link rel="canonical" href="${esc(one.canonical_url || "https://usewok.com/blog/" + one.slug)}">`;
+        html = html.replace(/<meta\b[^>]*(?:property|name)=["'](?:og:[^"']+|twitter:[^"']+|description)["'][^>]*>/gi, '').replace(/<link\b[^>]*rel=["']?canonical["']?[^>]*>/gi, '');
+        const canonical = (one.canonical_url || "https://usewok.com/blog/" + one.slug).replace(/\/+$/, '');
+        const image = one.og_image || permanentImage(one);
+        const absoluteImage = image.startsWith('/media/') || image.startsWith('/uw-blog-media/') ? 'https://usewok.com' + image : /^https:\/\//.test(image) ? image : '';
+        const tags = `<meta name="description" content="${esc(desc)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta property="og:url" content="${esc(canonical)}">` +
+          (absoluteImage ? `<meta property="og:image" content="${esc(absoluteImage)}"><meta name="twitter:image" content="${esc(absoluteImage)}">` : "") +
+          `<link rel="canonical" href="${esc(canonical)}">`;
         html = html.replace(/<\/title>/i, "</title>" + tags);
       }
       return html;

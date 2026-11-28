@@ -61,7 +61,7 @@ use the editor.
 
 - Signup and magic-link auth actions render the same uploaded code template with provider token and recipient; recovery renders the uploaded link template with recipient; why: new and returning email-code users receive the same verification design.
 - Workspace loader waits for DOM readiness plus visible images, fonts, translation and its readiness curtain, not the whole window load; why: hidden support frames must not hold up refreshes or checkout returns.
-- Support messenger (public/tt-ic.js + public/ic/*) reads and writes cloud conversations through bearer-validated /api/support; the admin inbox at /admin/support uses /api/admin/support (user_roles admin); tables support_threads/support_messages are service-role only; why: per-account private chats, no sample conversation, team replies from admin.
+- Support messenger reuses /api/support and service-role-only support tables: validated accounts or opaque HttpOnly visitor cookies hashed into owner IDs; admin reads set admin_read_at; why: private persistent visitor conversations and genuine Seen receipts without creating auth accounts.
 - The workspace snapshot must not carry its own inline copy of the messenger; it loads /tt-ic.js; why: one implementation, no stale demo chat.
 - Email-code verification tries the email, magiclink and signup OTP types in turn; why: the same 6-digit code is issued as sign-in (existing account) or sign-up (new address).
 - Blog/Advertise articles live in public.editorial_articles (service-role only); /blog and /blog/$slug inject live rows into the saved page's uw-editorial-data block via serveStaticPage `dynamic`; why: editable content without touching the frozen design.
@@ -82,3 +82,4 @@ use the editor.
 - Scans query one provider model per pack engine (ENGINE_MODEL in scan.server, PACK_ENGINES/PACK_QUESTIONS in entitlements); why: owner rule, pack AIs only, free 15 / paid 20 questions.
 
 - Home and Explorer share the bounded /api/home-metrics observation projection in scan-analytics; why: identical source, no inference on navigation, no fabricated analytics.
+- Public portrait tablets reuse tt-mnav mobile rules and timing; landscape is unchanged. Rendered article headings are numbered by article-outline, never saved over editor content; why: one animation reference and dynamic TOC parity.

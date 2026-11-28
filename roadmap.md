@@ -1,4 +1,13 @@
 # Roadmap
+## Pass 1 (28 Nov, no publication)
+- [x] Exact homepage SEO; mobile labels and Marketer cursor; single canonical on public static pages; article SEO survives browser rendering
+- [x] Shared mobile engine and portrait-tablet header proportions; landscape unchanged; 0–750 ms sampled positions, curves and hamburger geometry match
+- [ ] Absolute scroll-trigger/pixel identity remains unproven: shared layout-derived threshold measures 48 px mobile / 81.53 px portrait tablet; sampled raster crops are not byte-identical (no approximation added)
+- [x] Full dynamic hierarchical article/TOC numbering except final Sources / Verified sources / References; preserve author HTML and IDs
+- [x] Opaque support views and fixed-size logo; visitor send/reload/isolation verified against Cloud; genuine admin_read_at receipt wiring, date separators, existing Lucide Loader2, admin-message details and mobile composer
+- [x] Raise profile-popover outer container 12 px without changing buttons
+- [ ] Admin reply/read/detail and authenticated profile acceptance blocked: restored requester session reaches admin UI but /api/admin/support returns 401; no invented admin reply/read timestamp
+- [x] 145 tests pass, modified JS syntax and diff checks pass, preview build OK; temporary visitor threads deleted; no publication
 ## Continuation safeguards (27 Nov, no publication / design unchanged)
 - [x] Atomic scan batch claim using existing run fields; overlapping polls must not invoke the provider twice
 - [x] Reuse matching historical workspace scans within 120 h; persist failed-task progress and fail closed on storage errors
