@@ -1,9 +1,10 @@
+(function(){if(document.getElementById('tt-sec-css'))return;var st=document.createElement('style');st.id='tt-sec-css';st.textContent='[id^=settings-] button,[id^=tt-portal-settings] button{border-radius:12px!important}button[data-revoke],#settings-security-sessions-revoke-others button,[id^=tt-portal-settings-revoke] button.bg-destructive,[id^=tt-portal-settings-revoke] button[class*=destructive]{border:0!important;box-shadow:none!important;background:rgba(239,68,68,.12)!important;color:#dc2626!important;font-weight:600}button[data-revoke]:hover,#settings-security-sessions-revoke-others button:hover{background:rgba(239,68,68,.18)!important}';document.head.appendChild(st);})();
 // Settings → Security: original reference rows and dialogs, connected only to real account sessions.
 (function(){var d=document;
 function tok(){try{if(window.ttToken)return ttToken();for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i)||'';if(/^sb-.+-auth-token$/.test(k)){var r=localStorage.getItem(k)||'';if(r.indexOf('base64-')===0)r=atob(r.slice(7));var o=JSON.parse(r);if(o&&o.access_token)return o.access_token;}}}catch(e){}return '';}
 function api(body){var t=tok();if(!t)return Promise.reject(new Error('signed out'));
   return fetch('/api/account/sessions',{method:body?'POST':'GET',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'failed');return j;});});}
-function ago(iso){var t=Date.parse(iso||'');if(!t)return '—';var m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+'m ago':m<1440?Math.round(m/60)+'h ago':Math.round(m/1440)+'d ago';}
+function ago(iso){var t=Date.parse(iso||'');if(!t)return '—';var m=Math.max(1,Math.round((Date.now()-t)/60000));function u(n,w){return n+' '+w+(n>1?'s':'')+' ago';}return m<60?u(m,'min'):m<1440?u(Math.round(m/60),'hour'):u(Math.round(m/1440),'day');}
 var table,body,tplCur,tplOther,others,one,all,oneConfirm,allConfirm;
 function closeDialog(portal){var x=portal&&portal.querySelector('[data-slot=dialog-close]');if(x)x.click();}
 function setup(){table=d.querySelector('table[aria-label="UseWok sessions"]');if(!table||table.__tt)return !!table;table.__tt=1;
