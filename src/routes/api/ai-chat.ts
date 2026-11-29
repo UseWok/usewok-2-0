@@ -33,9 +33,9 @@ export const Route = createFileRoute("/api/ai-chat")({
 
         const pack = await activePack(c.admin, c.user.id);
         const state = await creditState(c.admin, workspaceId, pack);
-        // Free accounts: 3 assistant answers per day, then a courteous invitation to choose a pack.
+        // Free accounts: 3 assistant answers per calendar month (UTC), then a courteous invitation to choose a pack.
         if (pack === "free") {
-          const since = new Date(Date.now() - 86_400_000).toISOString();
+          const now = new Date(); const since = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
           const { count } = await c.admin.from("ai_credit_ledger").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("kind", "chat").gte("created_at", since);
           if ((count ?? 0) >= FREE_CHAT_LIMIT) return Response.json({ error: "free_limit" }, { status: 402, headers: PRIVATE_HEADERS });
         }
