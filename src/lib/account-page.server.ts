@@ -1,5 +1,11 @@
 import { accountCaller, accountAccess, PRIVATE_HEADERS } from '@/lib/account-access.server';
-import { serveStaticPage, browserAuthConfig } from '@/lib/static-page';
+import { serveStaticPage, browserAuthConfig, SNIPPET_VERSION } from '@/lib/static-page';
+
+const HTML_SIG = new Map<string, string>();
+async function sha(text: string) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(b)].slice(0, 16).map((x) => x.toString(16).padStart(2, '0')).join('');
+}
 
 // The original interface is returned only after server-side access checks.
 // A browser-only session is first exchanged for an HttpOnly, same-origin cookie.
@@ -28,8 +34,14 @@ export async function accountPage(request: Request, file: string, kind: 'workspa
   // An unknown or foreign workspace address returns the signed-in account to its own workspace (never another customer's).
   if (owned && (owned.error || !owned.data)) return new Response(null, { status: 303, headers: { ...PRIVATE_HEADERS, location: '/workspace' } });
   const head = `<script>window.ttInitialAccess=${JSON.stringify(access).replace(/</g, '\\u003c')};localStorage.setItem('tt-lang',${JSON.stringify(access.language)});localStorage.setItem('tt-wsid',${JSON.stringify(access.workspaceId)});</script>`;
+  // Version tag of exactly this account's page: same code + same access → the device keeps its copy (304),
+  // still answered only after every check above.
+  let sig = options.html ? HTML_SIG.get(file) : '';
+  if (options.html && !sig) { sig = await sha(options.html); HTML_SIG.set(file, sig); }
+  const tag = `W/"${await sha([SNIPPET_VERSION, file, options.version ?? '', sig, request.headers.get('cf-ipcountry') ?? '', head, options.headSnippet ?? '', options.snippet ?? ''].join('|'))}"`;
+  if (request.headers.get('if-none-match') === tag) return new Response(null, { status: 304, headers: { ...PRIVATE_HEADERS, etag: tag } });
   const response = await serveStaticPage(request, file, { ...options, headSnippet: head + (options.headSnippet ?? '') });
   response.headers.set('cache-control', 'private, no-store');
-  response.headers.delete('etag');
+  response.headers.set('etag', tag);
   return response;
 }

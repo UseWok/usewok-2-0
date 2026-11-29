@@ -2,7 +2,7 @@
 // the saved workspace and its static files are answered from the device instantly,
 // then refreshed in the background so the next visit gets any new version.
 // Never cached: API calls, sign-in, payments, server functions and dev-server files.
-var V = 'uw-sw-21';
+var V = 'uw-sw-22';
 var STATIC_EXT = /\.(?:js|css|png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i;
 var NEVER = /^\/(?:api\/|_serverFn|@|src\/|node_modules\/|auth|login|signup|checkout)/;
 
@@ -40,14 +40,32 @@ function networkFirst(e, key, ms) {
   });
 }
 
+function workspaceDoc(req, url) {
+  var key = url.origin + url.pathname;
+  return caches.open(V).then(function (cache) {
+    return cache.match(key).then(function (hit) {
+      var tag = hit && hit.headers.get('etag');
+      var h = {};
+      if (tag) h['if-none-match'] = tag;
+      return fetch(url.href, { credentials: 'include', headers: h, redirect: 'manual', cache: 'no-store' }).then(function (res) {
+        if (res.status === 304 && hit) return hit;
+        if (res.status === 200 && res.type === 'basic' && res.headers.get('etag')) cache.put(key, res.clone());
+        else if (res.status !== 304) cache.delete(key);
+        return res.status === 304 ? fetch(req) : res;
+      });
+    });
+  }).catch(function () { return fetch(req); });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin || NEVER.test(url.pathname)) return;
   if (url.pathname === '/workspace' || /^\/(en|fr|es|de|it|pt|nl|zh)\/[\w-]{1,64}$/.test(url.pathname)) {
-    // Protected documents must always pass server access checks, including warm caches.
-    e.respondWith(fetch(req));
+    // Protected documents always pass the server access checks; the device copy is reused only when
+    // the server confirms (304) that code and access are unchanged, so refreshes skip the re-download.
+    e.respondWith(workspaceDoc(req, url));
     return;
   }
   if (url.pathname === '/uw-site-config.js') { e.respondWith(networkFirst(e, req, 1500)); return; }

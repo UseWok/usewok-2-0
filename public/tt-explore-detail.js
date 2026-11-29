@@ -48,6 +48,14 @@ function header(D,p){var X=W().derive(D,p),on=saved()[p.id],b=p.best;
       '<span class=tt-pd-ctl><button type=button class=tt-pd-ic data-pd=close aria-label=Close>'+I.x+'</button></span></div></div>';}
 
 // ---------- views ----------
+// Strengths and Sources are Pro: free and Starter accounts see them tagged "Pro" (same tag as "Soon") with an upgrade note
+var PRO_V={traits:1,sources:1},PACK=null;
+(function go(n){var t=typeof window.ttToken==='function'?window.ttToken():null;Promise.resolve(t).then(function(t){if(!t){if(n<20)setTimeout(function(){go(n+1);},300);else PACK='free';return;}
+  return fetch('/api/credits',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(v){PACK=v&&v.pack||'free';proTags();});}).catch(function(){PACK='free';});})(0);
+function proLocked(v){return PRO_V[v]&&PACK!=='pro'&&PACK!=='business';}
+function proTags(){if(!box)return;qa('.tt-pd-ni[data-v],.tt-pd-tab[data-v]').forEach(function(b){var v=b.getAttribute('data-v');if(!PRO_V[v]||b.querySelector('.tt-pro-b'))return;if(!proLocked(v))return;
+  var t=d.createElement('span');t.className='tt-soon-b tt-pro-b';t.textContent='Pro';t.style.marginLeft='6px';b.appendChild(t);});}
+function proView(){return '<main class=tt-pd-main><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:260px;padding:32px"><span class="tt-soon-b" style="margin:0">Pro</span><p style="font-size:15px;font-weight:500;margin:0">Available with the Pro pack</p><p style="font-size:13px;opacity:.65;max-width:340px;margin:0">Upgrade to Pro to unlock this view for every prompt.</p><a href="?modal=upgrade" style="margin-top:6px;font-size:13px;font-weight:500;padding:8px 16px;border-radius:999px;background:var(--foreground);color:var(--background);text-decoration:none">Choose a pack</a></div></main>';}
 function setView(v,k){if(!box)return;st.v=v;if(k)st.mk=k;if(window.ttPdAnswer)ttPdAnswer.stop();
   // in the AI answer, the assistant being read is the one selected
   if(v==='answer')group(true);
@@ -55,7 +63,8 @@ function setView(v,k){if(!box)return;st.v=v;if(k)st.mk=k;if(window.ttPdAnswer)tt
     if(b.classList.contains('tt-pd-ni')&&v==='answer'&&!b.hasAttribute('data-k'))a=false;
     b.toggleAttribute('data-active',a);b.setAttribute('aria-selected',a?'true':'false');if(a)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   var B=q('.tt-pd__body'),D=st.D,p=st.p;B.scrollTop=0;
-  if(v==='overview')B.innerHTML='<main class=tt-pd-main>'+W().overview(D,p,{mk:st.mk,logo:logo()})+'</main>';
+  if(proLocked(v))B.innerHTML=proView();
+  else if(v==='overview')B.innerHTML='<main class=tt-pd-main>'+W().overview(D,p,{mk:st.mk,logo:logo()})+'</main>';
   else if(v==='sources')B.innerHTML='<main class=tt-pd-main>'+W().sources(D,p)+'</main>';
   else if(v==='rivals')B.innerHTML='<main class=tt-pd-main>'+W().rivals(D,p,logo())+'</main>';
   else if(window.ttPdMore[v])B.innerHTML='<main class=tt-pd-main>'+ttPdMore[v](D,p)+'</main>';
@@ -95,7 +104,7 @@ function open(D,p,mk,view){if(box)close(true);st={D:D,p:p,mk:mk||(p.best&&p.best
   var col=false;try{col=localStorage.getItem(CK)==='1';}catch(e){}box.toggleAttribute('data-col',col);
   box.innerHTML='<aside class=tt-pd__rail>'+rail(D,p)+'</aside><div class=tt-pd__mainc>'+header(D,p)+tabs(D)+'<div class=tt-pd__body></div></div>';
   d.body.appendChild(box);place();q('[data-pd=col]').setAttribute('aria-expanded',col?'false':'true');
-  setView(view||'overview');requestAnimationFrame(function(){if(box)box.setAttribute('data-on','');box&&box.focus({preventScroll:true});});
+  setView(view||'overview');proTags();requestAnimationFrame(function(){if(box)box.setAttribute('data-on','');box&&box.focus({preventScroll:true});});
   if(window.ResizeObserver){ro=new ResizeObserver(function(){clearTimeout(ro.t);ro.t=setTimeout(draw,60);});ro.observe(q('.tt-pd__body'));}
   box.addEventListener('click',onClick);box.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('tr[data-k],.tt-mx-q[data-k]'))e.target.click();});}
 function close(now){if(!box)return;if(window.ttPdRange)ttPdRange.close();if(window.ttPdAnswer)ttPdAnswer.stop();if(window.ttPdAsk)ttPdAsk.close(true);tipOff();if(ro){ro.disconnect();ro=null;}var b=box;box=null;

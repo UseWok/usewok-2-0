@@ -237,7 +237,7 @@ function playSteps(j,steps,done,fast){var i=0;(function next(){if(j.stopped)retu
   if(i>=steps.length){j.timers.push(setTimeout(done,fast?280:700));return;}
   var s=steps[i++];j.am.steps.push(s);qa('.tt-ai-shim',j.el.st).forEach(function(x){x.classList.remove('tt-ai-shim');});j.el.st.appendChild(stepEl(s,s.k!=='note'));pin();
   j.timers.push(setTimeout(next,fast?R(260,440):(s.k==='note'?R(1500,2300):R(800,1400))));})();}
-var ERR={credits:'**UseWok AI is out of credits right now.**\n\nThis workspace has used all of its AI credits, so I can’t write a real answer at the moment. Credits refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.\n\nWant to see what an answer looks like? Send `..` to preview a sample response.',
+var ERR={free_limit:'**You’ve used your 3 free questions for today.**\n\nChoose a pack to keep chatting with UseWok AI without limits. [Choose a pack](?modal=upgrade)',credits:'**UseWok AI is out of credits right now.**\n\nThis workspace has used all of its AI credits, so I can’t write a real answer at the moment. Credits refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.\n\nWant to see what an answer looks like? Send `..` to preview a sample response.',
   other:'**I couldn’t reach UseWok AI.**\n\nSomething went wrong on our side. Please try again in a moment, or send `..` to preview a sample response.'};
 function run(chat){var am={r:'a',t:'',steps:[],secs:0},el=aiEl(am,true),t0=Date.now(),j={chat:chat,am:am,el:el,timers:[]};
   el.root.classList.add('tt-ai-in');log.appendChild(el.root);busy=j;setSend();pin(true);
@@ -254,7 +254,7 @@ function run(chat){var am={r:'a',t:'',steps:[],secs:0},el=aiEl(am,true),t0=Date.
         playSteps(j,st,function(){finish(j,String(res.j.answer),t0);},true);}
       else fail(j,res.j&&res.j.error,t0);})
     .catch(function(){if(!j.stopped)fail(j,'other',t0);});}
-function fail(j,err,t0){var c=err==='credits';j.am.err=c?'credits':'other';
+function fail(j,err,t0){if(err==='free_limit'){j.am.err='credits';finish(j,ERR.free_limit,t0);return;}var c=err==='credits';j.am.err=c?'credits':'other';
   playSteps(j,[{k:'step',i:'bolt',t:c?'Checking AI credits':'Connecting to UseWok AI'}],function(){finish(j,c?ERR.credits:ERR.other,t0);},true);}
 function newChat(){if(busy)stop();cur={id:uid(),title:'',ts:Date.now(),msgs:[]};renderAll();}
 function openChat(id){var c=chats.filter(function(x){return x.id===id;})[0];if(!c)return;if(busy)stop();cur=c;renderAll();}

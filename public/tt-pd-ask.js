@@ -109,7 +109,7 @@ function draw(){if(!rec||!P)return;var R=rec,cv=q('[data-pa-voice] canvas'),dpr=
 
 // ---------- chat ----------
 function bubble(t,ims){var u=d.createElement('div');u.className='tt-pa__u';u.innerHTML=(ims.length?'<span class=tt-pa__ui>'+ims.map(function(x){return '<img src="'+x+'" alt="">';}).join('')+'</span>':'')+(t?'<span class=tt-pa__ub>'+esc(t)+'</span>':'');return u;}
-var ERR={credits:'**UseWok AI is out of credits right now.** Your workspace has used all of its AI credits. They refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.',
+var ERR={free_limit:'**You’ve used your 3 free questions for today.** Choose a pack to keep chatting with UseWok AI without limits.',credits:'**UseWok AI is out of credits right now.** Your workspace has used all of its AI credits. They refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.',
   other:'**I couldn’t reach UseWok AI.** Something went wrong on our side. Please try again in a moment.'};
 function send(){if(busy){stopRun();return;}var ta=q('textarea'),t=ta.value.trim();if(!t&&!imgs.length)return;
   var ims=imgs.slice(),log=q('.tt-pa__log');imgs=[];thumbs();ta.value='';grow();
@@ -123,7 +123,7 @@ function send(){if(busy){stopRun();return;}var ta=q('textarea'),t=ta.value.trim(
   j.ctl=window.AbortController?new AbortController():null;busy=j;P.setAttribute('data-busy','');q('.tt-pa__send').setAttribute('data-stop','');q('.tt-pa__send').setAttribute('aria-label','Stop');sync();
   fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:msg}]}),signal:j.ctl&&j.ctl.signal})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(x){return {ok:r.ok,j:x};});})
-    .then(function(res){if(busy!==j)return;write(j,res.ok&&res.j.answer?String(res.j.answer):ERR[res.j&&res.j.error==='credits'?'credits':'other']);})
+    .then(function(res){if(busy!==j)return;write(j,res.ok&&res.j.answer?String(res.j.answer):ERR[res.j&&(res.j.error==='credits'||res.j.error==='free_limit')?res.j.error:'other']);})
     .catch(function(){if(busy===j)write(j,ERR.other);});}
 function write(j,txt){clearInterval(j.iv);var a=j.a,md=window.ttAI&&ttAI.md,el=a.querySelector('.tt-pa__md');a.querySelector('.tt-pa__think').remove();
   el.innerHTML=md?md(txt):'<p>'+esc(txt)+'</p>';var b=ctx.D.brand;if(b)el.innerHTML=el.innerHTML.split(esc(b)).join('<mark>'+esc(b)+'</mark>');

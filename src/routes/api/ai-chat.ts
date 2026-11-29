@@ -15,6 +15,8 @@ Rules: answer concisely in the user's language with practical, accurate guidance
 
 const ASSISTANT_MODEL = process.env["ASSISTANT_MODEL"] ?? "gemini-3.8-flash";
 
+const FREE_CHAT_LIMIT = 3;
+
 export const Route = createFileRoute("/api/ai-chat")({
   server: {
     handlers: {
@@ -31,6 +33,12 @@ export const Route = createFileRoute("/api/ai-chat")({
 
         const pack = await activePack(c.admin, c.user.id);
         const state = await creditState(c.admin, workspaceId, pack);
+        // Free accounts: 3 assistant answers per day, then a courteous invitation to choose a pack.
+        if (pack === "free") {
+          const since = new Date(Date.now() - 86_400_000).toISOString();
+          const { count } = await c.admin.from("ai_credit_ledger").select("id", { count: "exact", head: true }).eq("workspace_id", workspaceId).eq("kind", "chat").gte("created_at", since);
+          if ((count ?? 0) >= FREE_CHAT_LIMIT) return Response.json({ error: "free_limit" }, { status: 402, headers: PRIVATE_HEADERS });
+        }
         if (state.exhausted) return Response.json({ error: "credits", credits: { available: state.available } }, { status: 402, headers: PRIVATE_HEADERS });
         if (!providerConfigured()) return Response.json({ error: "other" }, { status: 503, headers: PRIVATE_HEADERS });
 

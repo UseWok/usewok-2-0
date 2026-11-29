@@ -172,13 +172,21 @@ function ready(){
     note.style.cssText='position:absolute;top:100%;left:0;width:100%;text-align:center;padding-top:4px';
     note.setAttribute('role','status');host.appendChild(note);
   }
-  function message(text,canRetry){
-    if(!note)return;note.textContent=text;
+  // ten short progress lines under the button while the first analysis runs (French when chosen, English otherwise)
+  var PH=(function(){try{return localStorage.getItem('tt-lang')==='fr';}catch(e){return false;}})()?
+    ['Découverte de votre marque…','Recherche de vos forces…','Exploration de votre secteur…','Analyse de vos concurrents…','Test des requêtes clés…','Vérification de votre visibilité…','Mesure de votre impact…','Détection des opportunités…','Création de votre stratégie…','Finalisation de votre espace…']:
+    ['Discovering your brand…','Finding your strengths…','Exploring your market…','Analyzing your competitors…','Testing key searches…','Checking your visibility…','Measuring your impact…','Spotting opportunities…','Building your strategy…','Finalizing your workspace…'];
+  var phI=0,phT=0;
+  function phrase(){if(ok||!note||retry)return;note.style.transition='opacity .35s ease';note.style.opacity='0';
+    setTimeout(function(){if(ok||retry)return;note.textContent=PH[phI];note.style.opacity='1';if(phI<PH.length-1){phI++;phT=setTimeout(phrase,2200);}},350);}
+  if(note){note.textContent=PH[0];phI=1;phT=setTimeout(phrase,2200);}
+  function message(text,canRetry){if(!text&&!canRetry)return;clearTimeout(phT);
+    if(!note)return;note.style.opacity='1';note.textContent=text;
     if(canRetry){retry=d.createElement('button');retry.type='button';retry.className='text-xs text-muted-foreground font-light';
       retry.style.cssText='margin-left:8px;text-decoration:underline';retry.textContent='Retry';
       retry.addEventListener('click',retryScan);note.appendChild(retry);}
   }
-  function unlock(){if(ok||!cacheReady||(!scanReady&&!(fallback&&deadline)))return;ok=true;clearTimeout(pollTimer);
+  function unlock(){if(ok||!cacheReady||(!scanReady&&!(fallback&&deadline)))return;ok=true;clearTimeout(pollTimer);clearTimeout(phT);
     if(note){note.remove();enter.parentNode.style.position=oldPosition;}
     if(enter){enter.textContent='';enter.appendChild(label);enter.style.width=oldWidth;enter.style.height=oldHeight;enter.removeAttribute('aria-busy');enter.removeAttribute('aria-label');}
     prerender();if(enter){enter.removeAttribute('aria-disabled');enter.style.opacity='';enter.style.cursor='';}if(want)open();}
