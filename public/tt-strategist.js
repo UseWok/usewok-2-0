@@ -29,7 +29,7 @@ function approve(it){OK[okKey(it)]=1;try{localStorage.setItem(OKK,JSON.stringify
   var sm=root.querySelector('.tt-st-kp');if(sm)sm.innerHTML=strip();
   window.ttSP&&ttSP.toast('Approved, it goes live '+ttSP.slot(it,D));}
 function ctx(){var w=ws();return {D:D,brand:brand(),logo:D.logo,slug:w.slug||(window.ttWS&&ttWS.slugify?ttWS.slugify(brand()):'brand'),st:st,STL:STL,dlogo:dlogo,approve:approve};}
-function openDay(n){if(!window.ttSPDay||root.hasAttribute('data-busy'))return;var c=root.querySelector('[data-day="'+n+'"]');if(c&&c.hasAttribute('data-off'))return;var it=D.byDay[n];if(it)ttSPDay.open(it,ctx());}
+function openDay(n){if(!paidAcc()&&window.ttSquad){ttSquad.open('strategist');return;}if(!window.ttSPDay||root.hasAttribute('data-busy'))return;var c=root.querySelector('[data-day="'+n+'"]');if(c&&c.hasAttribute('data-off'))return;var it=D.byDay[n];if(it)ttSPDay.open(it,ctx());}
 var STL={pub:'Published',sch:'Scheduled',rev:'Awaiting your approval'};
 
 // the calendar can move a few months back and ahead; past months are published, the next ones still to come
@@ -177,6 +177,6 @@ root.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.c
 root.addEventListener('mouseout',function(e){var t=e.target.closest&&e.target.closest('.tt-cal-tile');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hide();});
 addEventListener('scroll',hide,true);})();
 // the page's security policy allows inline styles only, so the stylesheet is injected as a <style>
-Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=3'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
+Promise.all(['/tt-cal.css?v=1','/tt-strategist.css?v=16','/tt-sp.css?v=4','/tt-strategist2.css?v=4'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';});})).then(function(t){
   var s=d.createElement('style');s.id='tt-st-css';s.textContent=t.join('\n');d.head.appendChild(s);ready=true;check();});
 })();
