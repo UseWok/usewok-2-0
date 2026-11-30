@@ -1,4 +1,7 @@
 # Roadmap
+## Article links and violet pulses (30 Nov)
+- [x] Restore native new-tab navigation for links inside Blog/Advertise article bodies; real article click verified on desktop/tablet/mobile
+- [x] Lighten only existing violet pulse colours; unchanged geometry and animation timing verified in browser
 ## Current request (30 Nov)
 - [x] Keep editor tables at full width without changing their existing design
 - [x] Show published Blog articles in Official and on their article page; verify the real published article
