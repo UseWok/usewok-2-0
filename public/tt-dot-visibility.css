@@ -1,9 +1,9 @@
 /* Only the existing violet pulse colours change; masks, timing and geometry remain intact. */
 .cta_mask__dots .cta_circle {
-  --pulse-violet-visible: color-mix(in oklab, var(--brand--green-dk) 85%, var(--neutral--white));
+  --pulse-violet-visible: color-mix(in oklab, var(--brand--green-dk) 68%, var(--neutral--white));
   border-color: var(--pulse-violet-visible);
 }
 .error-ambient.access-ambient {
-  --pulse-violet-visible: color-mix(in oklab, var(--brand) 85%, var(--surface-dark-foreground));
+  --pulse-violet-visible: color-mix(in oklab, var(--brand) 68%, var(--surface-dark-foreground));
   --error-px-lit: color-mix(in oklab, var(--pulse-violet-visible) 70%, transparent);
 }
