@@ -1,4 +1,8 @@
 # Roadmap
+## Current request (30 Nov)
+- [x] Keep editor tables at full width without changing their existing design
+- [x] Show published Blog articles in Official and on their article page; verify the real published article
+
 ## Continuation safeguards (27 Nov, no publication / design unchanged)
 - [x] Atomic scan batch claim using existing run fields; overlapping polls must not invoke the provider twice
 - [x] Reuse matching historical workspace scans within 120 h; persist failed-task progress and fail closed on storage errors

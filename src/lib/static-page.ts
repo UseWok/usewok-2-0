@@ -5,6 +5,8 @@ import { allowAuthConnection } from '@/lib/auth-connect-policy';
 
 const SNIPPET =
   "<style>#lovable-badge{display:none!important}</style>" +
+  // The saved blog resets every table to display:block; restore normal table layout for editor cards only.
+  "<style>.rich-text.cc-blog table[data-table=\"table\"]{display:table;width:100%}</style>" +
   // Tablet (768-991px) reuses the mobile header values verbatim; the page's own scroll/menu script already runs below 992px.
   "<style>@media screen and (min-width:768px) and (max-width:991px){.header{--_responsive---nav--nav-height:4.375em;--_responsive---padding--padding-horizontal:1.25em}" +
   "body[data-scrolling-started=\"true\"][data-nav-status=\"closed\"] .header{padding:0.75em}.header .nav_button_wrap{display:none}" +
@@ -21,7 +23,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s28";
+export const SNIPPET_VERSION = "s29";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };

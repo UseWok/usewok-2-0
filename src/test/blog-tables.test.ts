@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanBody } from "@/lib/editorial.server";
+import { cleanBody, pageEdition } from "@/lib/editorial.server";
 
 describe("blog tables", () => {
   it("gives editor tables the blog table design with header row and bold first column", () => {
@@ -11,5 +11,9 @@ describe("blog tables", () => {
   it("is stable when an already formatted table is saved again", () => {
     const once = cleanBody('<table><tr><th>A</th></tr><tr><td>B</td></tr></table>', false);
     expect(cleanBody(once, false)).toBe(once);
+  });
+  it("maps a published Blog article to the existing Official page edition", () => {
+    expect(pageEdition({ edition: "blog" })).toBe("official");
+    expect(pageEdition({ edition: "advertise" })).toBe("advertise");
   });
 });

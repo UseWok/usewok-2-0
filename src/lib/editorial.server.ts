@@ -91,6 +91,11 @@ export async function liveArticles(): Promise<Article[]> {
 }
 export function clearArticleCache() { cache = null; }
 
+// The editor stores the official edition as "blog"; the saved public page calls that same edition "official".
+export function pageEdition(a: Pick<Article, "edition">): "official" | "advertise" {
+  return a.edition === "blog" ? "official" : "advertise";
+}
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // Puts the live articles into the saved page's own data block (same shape the page script already reads).
@@ -101,7 +106,7 @@ export async function editorialTransform(path: string): Promise<{ version: strin
   // Agent-written customer articles (scope ws-*) live at their own URL but stay out of the main blog listing.
   const data = rows.filter((a) => !a.scope.startsWith("ws-") || a.slug === slug).map((a) => ({
     slug: a.slug, title: a.title, scope: a.scope, category: a.category, excerpt: a.excerpt, author: a.author,
-    published_at: a.published_at, edition: a.edition, cover: permanentImage(a), thumb: permanentImage(a), sponsored: a.sponsored,
+    published_at: a.published_at, edition: pageEdition(a), cover: permanentImage(a), thumb: permanentImage(a), sponsored: a.sponsored,
     body: (a.sponsored ? '<p class="uw-sponsored-note"><em>Sponsored — this article is a paid partnership.</em></p>' : "") + a.body,
   }));
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
