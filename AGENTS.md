@@ -54,7 +54,7 @@ use the editor.
 - Explorer Strengths/Sources Pro-only; free chat 3/calendar month server-side; why: owner rule.
 - Onboarding progress is server-validated in onboarding_state; access-policy centralizes destination/release rules and revoked-session restrictive RLS guards direct private data reads; why: local state and account age cannot establish eligibility.
 - One-time hosted Stripe checkout omits subscription-only upsells and artificial zero tax rates; native promotion codes are enabled only without preset discounts and verified at fulfillment; why: supported Checkout behavior without imitations or incompatible parameters.
-- Admin promotions (percent_off, amount_off, first_payment) lower the displayed pass price and the Stripe charge with the same whole-unit rounding (promoAmount in pro-offers.ts, promoOn in tt-plans.js); why: page and Stripe must match.
+- Promo price = promoAmount (pro-offers.ts) = promoOn (tt-plans.js); why: page = Stripe.
 - Friend referral = 10% off the first payment of a 1-month pack, applied server-side as a Stripe coupon when the code checksum is valid and the buyer has no paid/refunded order; why: the page discount must match Stripe.
 - Workspace address is /<lang>/<uuid> for every language (en included); the uuid is profiles.workspace_id and is also the default workspace slug (new workspaces use their own uuid); why: owner rule, per-account id at no cost.
 - Admin "coming soon" switch = public.site_gate (one row), the only source of the customer block (no hardcoded release flag); public/tt-gate.js on workspace and onboarding pages asks /api/gate and sends non-admins to /coming-soon; why: owner can close the app after sign-in without touching pages.
@@ -78,7 +78,7 @@ use the editor.
 - Editor tables are rewritten by blogTables() into the blog's data-table markup on save; why: identical look to native blog tables.
 - No PayPal in Stripe checkout; why: can't control its order.
 - External admin API lives at /api/v1/* (articles, publish/unpublish, media, quickstart, openapi.json), authenticated by one hashed full-access key (admin_api_keys, managed via /api/admin/api-key) and exempted from the session boundary in src/start.ts; it writes through editorial.server saveArticle like the admin editor; scope is strictly the blog (articles + media), never prices, notifications or other admin data; why: owner rule; agents and humans share one source of truth.
-- Workspace big images/CSS/scripts are hashed files in public/tt-img; why: smaller cached document.
+- Workspace big assets hashed in public/tt-img; why: smaller doc.
 - Completed scans of the same address are reused for 120 h (reusableRun in scan.server); why: brief anti-abuse, no duplicate paid scans.
 - Scan batches atomically claim queued runs by status and attempts, release only after persistence, and fail closed on storage errors; why: concurrent polls must not duplicate provider spend. A running batch silent for 5 min is released back to queued and resumes (stored prompts never re-run); why: killed requests left onboarding loading forever.
 - Scans query one provider model per pack engine (ENGINE_MODEL in scan.server, PACK_ENGINES/PACK_QUESTIONS in entitlements); why: owner rule, pack AIs only, free 15 / paid 20 questions.
