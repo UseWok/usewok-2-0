@@ -1,5 +1,5 @@
 import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
-import { offerFor, referralDiscount, type ProPriceId } from '@/utils/pro-offers';
+import { offerFor, referralDiscount, promoAmount, planOfPrice, PLAN_DESCRIPTIONS, type ActivePromo, type ProPriceId } from '@/utils/pro-offers';
 import type { Currency } from '@/lib/currency';
 import { isValidReferralCode } from '@/lib/referral-code';
 import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS, checkoutDiscountOptions } from '@/utils/checkout-settings';
@@ -83,10 +83,22 @@ export async function startProCheckout({ priceId, currency, environment, returnU
       const customerId = await resolveOrCreateCustomer(stripe, { email, userId: userId });
       const purchaseRef = crypto.randomUUID();
       // Show the reference price struck through with the saving, so the buyer sees list − discount = total.
-      const discount = offer.listAmount - offer.amount;
+      // The admin promotion shown on the pricing cards is charged identically, named after the event.
+      let promo: ActivePromo | null = null;
+      try {
+        const { publicConfig } = await import('@/v2/admin-preview/public-config.mjs');
+        const { data: draft } = await supabaseAdmin.from('usewok_v2_admin_draft').select('payload').eq('id', 1).single();
+        promo = draft ? ((publicConfig(draft.payload) as { promo?: ActivePromo | null }).promo ?? null) : null;
+      } catch { promo = null; }
+      const promoCharged = promoAmount(offer.amount, offer.days, promo);
+      const promoLive = promoCharged < offer.amount;
+      const desc = PLAN_DESCRIPTIONS[planOfPrice(data.priceId)];
+      if (stripeProduct.description !== desc) await stripe.products.update(productId, { description: desc }).catch(() => undefined);
+      const discount = offer.listAmount - promoCharged;
       let couponId: string | undefined;
       if (discount > 0) {
-        couponId = `usewok_${offer.stripePriceId}_save_${discount}`;
+        const pct = Math.round((discount / offer.listAmount) * 100);
+        couponId = promoLive ? `usewok_${offer.stripePriceId}_${String(promo?.id).replace(/[^\w-]/g, '').slice(0, 40)}_${discount}` : `usewok_${offer.stripePriceId}_save_${discount}`;
         try {
           await stripe.coupons.retrieve(couponId);
         } catch {
@@ -95,7 +107,7 @@ export async function startProCheckout({ priceId, currency, environment, returnU
             amount_off: discount,
             currency: offer.currency,
             duration: 'once',
-            name: `Save ${Math.round((discount / offer.listAmount) * 100)}%`,
+            name: promoLive ? `${promo?.name || 'Promotion'} -${pct}%` : `Save ${pct}%`,
           });
         }
       }
@@ -116,7 +128,7 @@ export async function startProCheckout({ priceId, currency, environment, returnU
           }
         }
       }
-      const chargedAmount = offer.amount - refOff;
+      const chargedAmount = promoCharged - refOff;
 
       const session = await stripe.checkout.sessions.create({
         // Name only, no description; the struck-through reference price only on discounted packs.

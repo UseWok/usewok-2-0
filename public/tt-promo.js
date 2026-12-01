@@ -72,7 +72,7 @@ else if(P.event&&P.event!=='black_friday'){var tc=theme();
     'html .announce_fire,html .announce_highlight,html .deal_tab__text{color:'+tc[0]+'}html [style*="--bf-led-glow"]{--bf-led-glow:rgb('+tc[1]+'/0.55)!important}'+
     (tc[2]?'html .bf-fire{filter:hue-rotate('+tc[2]+'deg) saturate(1.1)}':'');}
 // the workspace "Choose plan" button: drawn in the event colour (violet with no event), never the fixed orange
-st.textContent+='html button[class*="#fe7320_55%"],html button[class*="#fe7320_55%"]:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--q4) 78%,#fff) 0%,var(--q4) 55%,color-mix(in srgb,var(--q4) 86%,#000) 100%)!important;box-shadow:0 8px 24px -8px color-mix(in srgb,var(--q4) 55%,transparent)!important;color:#fff!important}';
+st.textContent+='html button[class*="#fe7320_55%"],html button[class*="#fe7320_55%"]:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--q4) 78%,#fff) 0%,var(--q4) 55%,color-mix(in srgb,var(--q4) 86%,#000) 100%)!important;box-shadow:none!important;color:#fff!important}';
 // the footer language list on light pages (legal): a white panel with dark names, as the reference draws it
 st.textContent+='[data-theme-section=invert] [data-locale-popover=group] [data-locale-popover=panel]{border:none;background-color:var(--neutral--white,#fff);box-shadow:var(--sh-base);color:var(--neutral--dark,#0f0f10)}'+
   '[data-theme-section=invert] [data-locale-popover=panel] a[hreflang]{color:inherit}';

@@ -19,11 +19,11 @@ function qa(s,r){return [].slice.call((r||d).querySelectorAll(s));}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
 // ---------- plan data (shared by the pricing page and the workspace) ----------
-var FEAT=['Articles & SEO/AEO','Social brand mentions','Hosted blog','Multi-platform sync','UseWok blog article','Priority support'];
+var FEAT=['Articles & SEO/AEO','Social brand mentions','Strengths & Sources','Multi-platform sync','UseWok blog article','Priority support'];
 var QN=['Articles','Brand Mentions','Directory Backlinks','Prompts','AI Agent Credits','Competitors'];
 var PLANS={
-  starter:{price:[89,189,499],save:[0,29,53],was:[0,267,1068],feat:[1,1,1,1,1,0],q:['18/mo','18/mo','30','15/mo','200/mo','1']},
-  pro:{price:[169,349,999],save:[0,31,51],was:[0,507,2028],feat:[1,1,1,1,1,0],q:['36/mo','36/mo','45','40/mo','450/mo','5']},
+  starter:{price:[89,189,499],save:[0,30,50],was:[0,267,1068],feat:[1,1,0,1,1,0],q:['18/mo','18/mo','30','15/mo','200/mo','1']},
+  pro:{price:[169,349,999],save:[0,30,50],was:[0,507,2028],feat:[1,1,1,1,1,0],q:['36/mo','36/mo','45','40/mo','450/mo','5']},
   business:{price:[299,629,1799],save:[0,30,50],was:[0,897,3588],feat:[1,1,1,1,1,1],q:['60/mo','60/mo','60','60/mo','1000/mo','10']}
 };
 var PER=['/ one time','/ one time','/ one time'];
@@ -31,6 +31,13 @@ var PER=['/ one time','/ one time','/ one time'];
 (function(){var c=window.ttConfig&&ttConfig.plans;if(!c)return;Object.keys(PLANS).forEach(function(k){var v=c[k];if(!v)return;var p=PLANS[k];
   p.price=[v.monthly,v.quarterly,v.yearly].map(Math.round);p.was=[0,p.price[0]*3,p.price[0]*12];
   p.save=[0,Math.max(0,Math.round((1-p.price[1]/p.was[1])*100)),Math.max(0,Math.round((1-p.price[2]/p.was[2])*100))];});})();
+// a running promotion lowers the price of the periods it covers; the checkout charges exactly the same
+var PRM=window.ttConfig&&ttConfig.promo;
+function promoOn(i){var p=PRM;if(!p||!(Date.parse(p.ends_at)>Date.now()))return false;if(p.kind==='first_payment')return true;
+  if(p.kind!=='percent_off'&&p.kind!=='amount_off')return false;return p.applies_to==='all'||p.applies_to===['monthly','quarterly','yearly'][i];}
+Object.keys(PLANS).forEach(function(k){var p=PLANS[k],v=PRM?+PRM.value||0:0,m=p.price[0],on=v&&[0,1,2].some(promoOn);
+  p.price=p.price.map(function(x,i){if(!promoOn(i)||!v)return x;return Math.max(1,PRM.kind==='amount_off'?Math.round(x-v):Math.round(x*(1-Math.min(v,95)/100)));});
+  p.save=on?p.price.map(function(x,i){return Math.max(0,Math.round((1-x/(m*[1,3,12][i]))*100));}):[0,30,50];});
 window.ttPlans=PLANS;
 // monthly quotas become the period total on 3-month and annual passes
 function QV(v,idx){var m=/^(\d+)\/mo$/.exec(String(v));if(!m||!idx)return String(v).replace('/mo',' / mo').replace('1000','1,000');return (m[1]*[1,3,12][idx]).toLocaleString('en-US')+' total';}
@@ -74,7 +81,7 @@ if(cards.length){
       ['Content & SEO',[
         ['SEO & AEO articles','Long-form articles researched, written and optimized to rank on Google and to be quoted by AI assistants.',Q(0)],
         ['Answer-first optimization','Every article ships with keyword research, FAQ and schema markup, and an answer-ready structure AI models can cite.',F(0)],
-        ['Hosted blog','A fast, SEO-ready blog on your own domain, hosted and maintained for you. No setup, no developer needed.',F(2)],
+        ['Strengths & Sources','See the strengths AI assistants credit you with and the exact sources they cite, for every tracked prompt.',F(2)],
         ['Directory backlinks','Submissions to curated, high-authority directories that build trust signals for Google and AI search.',Q(2)],
         ['Featured article on the UseWok blog','A dedicated article about your brand, published on the UseWok blog and read by founders and marketers.',F(4)]]],
       ['AI visibility',[
@@ -132,16 +139,25 @@ if(secs.length){
     qa('p',s).forEach(function(x){var t=x.textContent.trim();
       if(/users? included/.test(t)){var n=[].slice.call(x.childNodes).filter(function(c){return c.nodeType===3&&c.nodeValue.trim();}).pop();if(n)n.nodeValue='1 user included';}});
   });
+  // workspace look: landing descriptions on one line, no subtitle, Most chosen as a tag, period tabs, event wind
+  var DESC={starter:'Unlock new opportunities and build your visibility across AI.',pro:'Accelerate your AI visibility with intelligent, automated growth strategies.',business:'Lead your market and build unrivaled authority across AI.'};
+  function wsLook(){var ev=window.ttPromoKit&&ttPromoKit.promo,col=ev?ttPromoKit.theme()[0]:'';
+    secs.forEach(function(s){var k=WS[s.getAttribute('data-testid').replace('billing plan ','')],dp=q('p.min-h-10',s);if(dp&&DESC[k]&&dp.textContent!==DESC[k]){dp.textContent=DESC[k];dp.setAttribute('data-tt-notr','');}
+      qa('span',s).forEach(function(x){if(x.textContent.trim()==='Most chosen'&&!x.hasAttribute('data-tt-mc')){x.setAttribute('data-tt-mc','');x.className='rounded-md px-1.5 py-0.5 text-caption leading-4 shrink-0';}});});
+    qa('p').forEach(function(x){if(x.textContent.trim()==='You can switch plans at any time.')x.style.display='none';});
+    qa('[data-testid="billing-period-tabs"]').forEach(function(t){t.setAttribute('data-tt-tabs','');var bs=qa('[role="tab"]',t);
+      [null,'-30%','-50%'].forEach(function(v,i){var b=bs[i],sp=b&&b.children[1];if(sp&&v){sp.textContent=v;sp.setAttribute('data-tt-pb',i);sp.style.background=ev?col:'';sp.style.color=ev?'#0b0b0b':'';}});
+      var h=t.closest('[role="dialog"]')||t.parentNode&&t.parentNode.parentNode;
+      if(h){var w=q(':scope>.tt-wind',h);if(ev&&!w){h.classList.add('tt-windhost');h.insertAdjacentHTML('afterbegin','<div class=tt-wind aria-hidden=true><i></i><i></i><i></i></div>');w=q(':scope>.tt-wind',h);}if(w){w.style.setProperty('--tt-wc',col);if(!ev)w.remove();}}});}
   // next to each price: the reference price struck through and the discount of the chosen period, as on the pricing page
   var pidx=0;
   window.ttPlansPer=function(i){per(i);};
-  function per(idx){pidx=idx;setQ(idx);qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(save,0);}
+  function per(idx){if(idx!==pidx)qa('[data-testid^="billing plan "] [class*="@container/price"]').forEach(function(b){if(b.animate)b.animate([{opacity:.35,filter:'blur(3px)',transform:'translateY(4px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});});pidx=idx;wsLook();setQ(idx);qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(save,0);}
   addEventListener('load',function(){setTimeout(save,0);});
   // the event colour while a promotion runs, the brand violet otherwise
   function sc(){var k=window.ttPromoKit;return k&&k.promo?k.theme()[0]:'#7d68f2';}
   function save(){var idx=pidx;
     qa('[data-tt-save]').forEach(function(x){var p=x._p,box=x.parentNode;qa('[data-tt-sv]',box).forEach(function(n){n.remove();});if(!p||!p.save[idx])return;
-      q(':scope > p',box).insertAdjacentHTML('afterbegin','<s data-tt-sv class="text-muted-foreground" style="font-size:18px;font-weight:600;line-height:1.5">'+CS+p.was[idx]+'</s>');
       x.insertAdjacentHTML('beforeend','<span data-tt-sv class="rounded-md px-1.5 py-0.5 text-caption leading-4" style="background:color-mix(in srgb,'+sc()+' 10%,transparent);color:'+sc()+'">Save '+p.save[idx]+'%</span>');});}
   new MutationObserver(function(){per(pidx);}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role="tab"]');if(b)per(qa('[role="tab"]',b.parentNode).indexOf(b));},true);
@@ -156,6 +172,18 @@ if(secs.length){
 
 // ---------- contact sales modal ----------
 var CSS='[data-tt-save]{display:flex;flex-wrap:wrap;align-items:center;gap:8px}'+
+'[data-testid^="billing plan "] p.min-h-10{min-height:0;white-space:nowrap}'+
+'[data-tt-mc]{border-radius:6px!important;background:color-mix(in srgb,#fe7320 14%,transparent)!important;color:#f26a10!important;font-weight:500}'+
+'[data-tt-tabs]{border:0!important;background:color-mix(in srgb,currentColor 7%,transparent)!important;padding:4px!important;gap:2px!important}'+
+'[data-tt-tabs] [role=tab]{font-size:15px!important;font-weight:500}[data-tt-tabs] [role=tab][aria-selected=true]{box-shadow:none!important}'+
+'[data-tt-pb]{border-radius:999px!important;padding:2px 8px!important;font-weight:600!important;font-size:13px!important;line-height:18px!important;font-variant-numeric:tabular-nums;background:#7d68f2;color:#fff!important}'+
+'[data-tt-pb="2"]{background:#0b0b0b;color:#b9abff!important}'+
+'.tt-windhost{isolation:isolate;overflow:hidden}.tt-wind{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#050505;overflow:hidden}'+
+'.tt-wind i{position:absolute;width:70%;height:60%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tt-wc) 34%,transparent),transparent);filter:blur(40px);opacity:.75;animation:ttWind 18s ease-in-out infinite alternate}'+
+'.tt-wind i:nth-child(1){left:-15%;top:-20%}.tt-wind i:nth-child(2){right:-20%;top:20%;animation-duration:24s;animation-delay:-6s}.tt-wind i:nth-child(3){left:20%;bottom:-30%;animation-duration:30s;animation-delay:-12s;opacity:.5}'+
+'@keyframes ttWind{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(12%,6%,0) scale(1.12)}100%{transform:translate3d(-8%,-4%,0) scale(.95)}}'+
+'@media (prefers-reduced-motion:reduce){.tt-wind i{animation:none}}'+
+'html:not(.w-mod-js) .tt-cs{font-family:Inter Variable,Inter,ui-sans-serif,system-ui,sans-serif}html:not(.w-mod-js) .tt-cs__panel{border-radius:1.25em;padding:2em}html:not(.w-mod-js) .tt-cs .flex-col{display:flex;flex-direction:column;gap:.5em;margin-bottom:1.5em}html:not(.w-mod-js) .tt-cs__t{font-size:1.375em;font-weight:500;padding-right:2.5em}html:not(.w-mod-js) .tt-cs__d{font-size:.9375em;opacity:.55}html:not(.w-mod-js) .tt-cs__b{height:3em;border-radius:999px;background:#fff!important;color:#0b1010!important;font-weight:500;display:flex!important;align-items:center;justify-content:center}html:not(.w-mod-js) .tt-cs__b .btn_bg{display:none}'+
 // phones: each line of the comparison keeps its title on top and the three plans side by side under it
 '@media screen and (max-width:767px){'+
 '.plan_title{padding:2em 1em .75em!important;border-bottom:0!important}'+
@@ -196,7 +224,7 @@ function form(){return '<button type=button class=tt-cs__x aria-label=Close><svg
     var inp=f[5]==='area'?'<textarea name='+f[0]+' maxlength=3000 placeholder="'+f[2]+'"'+(f[3]?' required':'')+'></textarea>':'<input name='+f[0]+' type='+(f[4]||'text')+' maxlength='+(f[0]==='email'?200:120)+' placeholder="'+f[2]+'"'+(f[3]?' required':'')+'>';
     return '<div class="tt-cs__f'+(f[0]==='message'?' cc-full':'')+'"><label>'+f[1]+(f[3]?'':' <span style=opacity:.6>(optional)</span>')+'</label>'+inp+'</div>';}).join('')+
   '<div class="tt-cs__err cc-full" style=grid-column:1/-1></div><div style=grid-column:1/-1><button type=submit class="btn_wrap w-inline-block tt-cs__b" data-wf--interactive-button--settings-variant=white><div class=btn_inner><div class=btn_text><span class=btn_text_span>Send message</span></div></div><div class=btn_bg></div></button></div></form>';}
-var WSM=!cards.length,prevOv='',prevMo=false;
+var WSM=false,prevOv='',prevMo=false;
 qa('a[href*="iclosed.io"]').forEach(function(a){a.setAttribute('data-tt-contact','');a.removeAttribute('target');});
 function close(){if(!modal)return;var m=modal;modal=null;m.removeAttribute('data-on');d.documentElement.style.overflow=prevOv;if(!prevMo)d.documentElement.removeAttribute('data-modal-open');clearTimeout(ct);ct=setTimeout(function(){m.remove();},260);}
 function open(){if(modal)return;prevOv=d.documentElement.style.overflow;prevMo=d.documentElement.hasAttribute('data-modal-open');modal=d.createElement('div');modal.className='tt-cs'+(WSM?' tt-cs--ws':'');modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Contact sales');

@@ -53,3 +53,28 @@ export function referralDiscount(priceId: ProPriceId): number {
   if (offer.days !== 30) return 0;
   return offer.amount - Math.round((offer.amount / 100) * (1 - REFERRAL_RATE)) * 100;
 }
+
+// Admin promotion (percent_off, amount_off, first_payment) applied to the charged amount, rounded to the
+// whole euro/dollar exactly like the pricing cards (public/tt-plans.js promoOn) so page and Stripe always match.
+export type ActivePromo = { id: string; name: string; kind: string; value: number | string; applies_to: string; ends_at: string };
+const PERIOD_BY_DAYS: Record<number, string> = { 30: 'monthly', 90: 'quarterly', 365: 'yearly' };
+export function promoAmount(amount: number, days: number, promo: ActivePromo | null | undefined, now = Date.now()): number {
+  if (!promo || !(Date.parse(promo.ends_at) > now)) return amount;
+  const v = Number(promo.value) || 0;
+  if (v <= 0) return amount;
+  const covers = promo.kind === 'first_payment' || ((promo.kind === 'percent_off' || promo.kind === 'amount_off') && (promo.applies_to === 'all' || promo.applies_to === PERIOD_BY_DAYS[days]));
+  if (!covers) return amount;
+  const units = amount / 100;
+  const next = promo.kind === 'amount_off' ? Math.round(units - v) : Math.round(units * (1 - Math.min(v, 95) / 100));
+  return Math.max(1, next) * 100;
+}
+
+// Same one-line descriptions as the pricing page cards; also written on the Stripe products.
+export const PLAN_DESCRIPTIONS = {
+  starter: 'Unlock new opportunities and build your visibility across AI.',
+  pro: 'Accelerate your AI visibility with intelligent, automated growth strategies.',
+  business: 'Lead your market and build unrivaled authority across AI.',
+} as const;
+export function planOfPrice(priceId: ProPriceId): PassPlan {
+  return priceId.startsWith('pass_growth') ? 'pro' : priceId.startsWith('pass_starter') ? 'starter' : 'business';
+}
