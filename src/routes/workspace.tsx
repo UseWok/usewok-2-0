@@ -27,8 +27,7 @@ const WORKSPACE_SNIPPET =
   '[data-testid="logout-button"]:hover,[data-testid="logout-button"][data-highlighted]{background-color:color-mix(in oklch,#ef4444 7%,transparent)!important}' +
   '.tt-choose-pack{border-radius:20px!important}' +
   '#tt-portal-account [data-testid="account menu"]{padding-top:10px!important;padding-bottom:11px!important}' +
-  '[data-testid="billing-period-tabs"]{box-shadow:inset 0 0 0 999px rgba(120,120,120,.06)!important;padding-top:3px!important;padding-bottom:3px!important}' +
-  '[data-testid="billing-period-tabs"] [role="tab"] span.rounded-md:not([data-testid]){background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 12%,transparent)!important;color:var(--color-brand,#6d5dfc)!important}' +
+  '[data-testid="billing-period-tabs"]{box-shadow:none!important}' +
   "</style>";
 
 // Runs before the saved page paints: real accounts only (no demo access), the account's own identity
@@ -55,7 +54,7 @@ export { workspaceHtml };
 export const Route = createFileRoute("/workspace")({
   server: {
     handlers: {
-      GET: ({ request }) => accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w24" }),
+      GET: ({ request }) => accountPage(request, "/_snapshots/workspace.html", 'workspace', { html: workspaceHtml, snippet: WORKSPACE_SNIPPET, headSnippet: WORKSPACE_HEAD, version: "w25" }),
     },
   },
 });

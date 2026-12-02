@@ -9,6 +9,9 @@ export const CHECKOUT_PAYMENT_METHODS = [
 // Owner rule: softly rounded corners, not the most rounded (pill) style.
 export const CHECKOUT_BORDER_STYLE = 'rounded' as const;
 
+// Owner-selected hosted Checkout action colour.
+export const CHECKOUT_BUTTON_COLOR = '#0074d4' as const;
+
 // Checkout does not accept an entered promotion code alongside a preset discount.
 export function checkoutDiscountOptions(couponId?: string) {
   return couponId ? { discounts: [{ coupon: couponId }] } : { allow_promotion_codes: true as const };

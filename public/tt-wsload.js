@@ -22,7 +22,7 @@ var el=null,t1,t2;
 // no fixed duration: the overlay stays until the page under it is really finished (translations, pictures, layout),
 // then fades. hold: an extra promise to wait for. A short floor only keeps a very fast switch from flashing.
 function frames(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});}
-function pics(){var imgs=[].slice.call(d.images).filter(function(i){return !i.complete&&i.offsetParent!==null;});
+function pics(){var imgs=[].slice.call(d.images).filter(function(i){if(i.complete||i.offsetParent===null)return false;var r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=-200&&r.top<=innerHeight+200;});
   return Promise.all(imgs.map(function(i){return new Promise(function(r){i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});});}));}
 function settle(hold){return frames().then(function(){return Promise.all([hold,d.fonts&&d.fonts.ready,window.ttAutoTrIdle?ttAutoTrIdle():null,pics()]);}).then(frames);}
 window.ttWsLoad=function(hold){clearTimeout(t1);clearTimeout(t2);if(el)el.remove();

@@ -20,6 +20,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 
 // ---------- plan data (shared by the pricing page and the workspace) ----------
 var FEAT=['Articles & SEO/AEO','Social brand mentions','Strengths & Sources','Multi-platform sync','UseWok blog article','Priority support'];
+// Pack cards place Strengths & Sources immediately above Priority support; comparison rows keep their own order.
+var FEATURE_ORDER=[0,1,3,4,2,5];
 var QN=['Articles','Brand Mentions','Directory Backlinks','Prompts','AI Agent Credits','Competitors'];
 var PLANS={
   starter:{price:[89,189,499],save:[0,30,50],was:[0,267,1068],feat:[1,1,0,1,1,0],q:['18/mo','18/mo','30','15/mo','200/mo','1']},
@@ -59,7 +61,7 @@ if(cards.length){
     var fl=label(card,'Features'),ql=label(card,'Quotas'),fb=fl&&fl.nextElementSibling,qb=ql&&ql.nextElementSibling;if(!fb||!qb)return;
     var fi=icons(fb),qi=icons(qb).concat(fi).slice(0,6);
     qb.innerHTML=QN.map(function(n,i){return row('base',qi[i],n,'<div class="text-fade text-s" data-tt-q="'+p.q[i]+'">'+p.q[i]+'</div>');}).join('');
-    fb.innerHTML=FEAT.map(function(n,i){var ok=p.feat[i];return row(ok?'available':'not-available',fi[i],n,'<div><div class=pricing_boolean>'+(ok?CHECK:CROSS)+'</div></div>');}).join('');
+    fb.innerHTML=FEATURE_ORDER.map(function(f){var n=FEAT[f],ok=p.feat[f];return row(ok?'available':'not-available',fi[f]||fi[0],n,'<div><div class=pricing_boolean>'+(ok?CHECK:CROSS)+'</div></div>');}).join('');
   });
   // "instead of" reference price follows the selected period
   function setWas(idx){cards.forEach(function(card){var p=PLANS[(card.getAttribute('data-pricing-name')||'').toLowerCase()],s=q('.deal_was__price',card);if(!p||!s)return;
@@ -130,7 +132,7 @@ if(secs.length){
   secs.forEach(function(s){
     var p=PLANS[WS[s.getAttribute('data-testid').replace('billing plan ','')]],uls=qa('ul',s);if(!p||uls.length<2||!avail||!miss)return;
     var qIcons=qa('li',uls[0]),fIcons=qa('li',uls[1]),all=qIcons.concat(fIcons);
-    var nq=QN.map(function(n,i){return li(avail,all[i%all.length],n,p.q[i]);}),nf=FEAT.map(function(n,i){return p.feat[i]?li(avail,fIcons[i%fIcons.length],n,'Included'):li(miss,fIcons[i%fIcons.length],n,null);});
+    var nq=QN.map(function(n,i){return li(avail,all[i%all.length],n,p.q[i]);}),nf=FEATURE_ORDER.map(function(f){var n=FEAT[f];return p.feat[f]?li(avail,fIcons[f%fIcons.length],n,'Included'):li(miss,fIcons[f%fIcons.length],n,null);});
     uls[0].innerHTML='';nq.forEach(function(x){uls[0].appendChild(x);});uls[1].innerHTML='';nf.forEach(function(x){uls[1].appendChild(x);});
     var pw=q('.sr-only',s);pw=pw&&pw.parentNode;var sp=pw&&pw.nextElementSibling,bp=sp&&sp.nextElementSibling;
     if(sp&&sp.tagName==='SPAN')sp.setAttribute('data-tt-per','');
@@ -139,26 +141,44 @@ if(secs.length){
     qa('p',s).forEach(function(x){var t=x.textContent.trim();
       if(/users? included/.test(t)){var n=[].slice.call(x.childNodes).filter(function(c){return c.nodeType===3&&c.nodeValue.trim();}).pop();if(n)n.nodeValue='1 user included';}});
   });
-  // workspace look: landing descriptions on one line, no subtitle, Most chosen as a tag, period tabs, event wind
-  var DESC={starter:'Unlock new opportunities and build your visibility across AI.',pro:'Accelerate your AI visibility with intelligent, automated growth strategies.',business:'Lead your market and build unrivaled authority across AI.'};
-  function wsLook(){var ev=window.ttPromoKit&&ttPromoKit.promo,col=ev?ttPromoKit.theme()[0]:'';
-    secs.forEach(function(s){var k=WS[s.getAttribute('data-testid').replace('billing plan ','')],dp=q('p.min-h-10',s);if(dp&&DESC[k]&&dp.textContent!==DESC[k]){dp.textContent=DESC[k];dp.setAttribute('data-tt-notr','');}
+  // Workspace-only copy, translated explicitly so automatic translation cannot restore removed wording.
+  var DESC={
+    en:{starter:'Make AI your next source of customers',pro:'Get shortlisted before buyers talk to sales',business:'Turn AI discovery into qualified leads'},
+    fr:{starter:'Faites de l’IA votre prochaine source de clients',pro:'Soyez présélectionné avant tout échange commercial',business:'Transformez la découverte par l’IA en prospects qualifiés'},
+    es:{starter:'Convierte la IA en tu próxima fuente de clientes',pro:'Entra en la preselección antes de hablar con ventas',business:'Convierte el descubrimiento por IA en clientes potenciales'},
+    de:{starter:'Mach KI zu deiner nächsten Kundenquelle',pro:'Komm auf die Shortlist, bevor Käufer mit Vertrieb sprechen',business:'Verwandle KI-Entdeckung in qualifizierte Leads'},
+    it:{starter:'Fai dell’IA la tua prossima fonte di clienti',pro:'Entra nella rosa prima che i clienti parlino con le vendite',business:'Trasforma la scoperta tramite IA in lead qualificati'},
+    pt:{starter:'Faz da IA a tua próxima fonte de clientes',pro:'Entra na seleção antes de os compradores falarem com vendas',business:'Transforma a descoberta por IA em leads qualificados'},
+    nl:{starter:'Maak van AI je volgende bron van klanten',pro:'Kom op de shortlist voordat kopers met sales praten',business:'Zet AI-ontdekking om in gekwalificeerde leads'},
+    zh:{starter:'让 AI 成为你的下一个客户来源',pro:'在买家联系销售之前进入候选名单',business:'将 AI 发现转化为合格潜在客户'}
+  },SAVE={en:'Save',fr:'Économisez',es:'Ahorra',de:'Spare',it:'Risparmia',pt:'Poupe',nl:'Bespaar',zh:'节省'};
+  function lang(){var l=(window.ttLangCode||d.documentElement.lang||'en').slice(0,2);return DESC[l]?l:'en';}
+  function wsLook(){var ev=window.ttPromoKit&&ttPromoKit.promo,col=ev?ttPromoKit.theme()[0]:'',L=DESC[lang()];
+    secs.forEach(function(s){var k=WS[s.getAttribute('data-testid').replace('billing plan ','')],dp=q('p.min-h-10',s);if(dp&&L[k]&&dp.textContent!==L[k])dp.textContent=L[k];if(dp)dp.setAttribute('data-tt-notr','');
       qa('span',s).forEach(function(x){if(x.textContent.trim()==='Most chosen'&&!x.hasAttribute('data-tt-mc')){x.setAttribute('data-tt-mc','');x.className='rounded-md px-1.5 py-0.5 text-caption leading-4 shrink-0';}});});
-    qa('p').forEach(function(x){if(x.textContent.trim()==='You can switch plans at any time.')x.style.display='none';});
-    qa('[data-testid="billing-period-tabs"]').forEach(function(t){t.setAttribute('data-tt-tabs','');var bs=qa('[role="tab"]',t);
-      [null,'-30%','-50%'].forEach(function(v,i){var b=bs[i],sp=b&&b.children[1];if(sp&&v){sp.textContent=v;sp.setAttribute('data-tt-pb',i);sp.style.background=ev?col:'';sp.style.color=ev?'#0b0b0b':'';}});
+    qa('p').forEach(function(x){if(x.textContent.trim()==='You can switch plans at any time.')x.remove();});
+    qa('[data-testid="billing-period-tabs"]').forEach(function(t){t.setAttribute('data-tt-tabs','');t.style.setProperty('--tt-ev',col||'#7d68f2');
+      var heading=t.parentElement&&t.parentElement.firstElementChild;if(heading)qa('p',heading).forEach(function(x){x.remove();});
+      if(t.parentElement)t.parentElement.setAttribute('data-tt-tabs-wrap','');
+      var bs=qa('[role="tab"]',t);[null,'-30%','-50%'].forEach(function(v,i){var b=bs[i],sp=b&&b.children[1];if(sp&&v){sp.textContent=v;sp.setAttribute('data-tt-pb',i);}});
       var h=t.closest('[role="dialog"]')||t.parentNode&&t.parentNode.parentNode;
       if(h){var w=q(':scope>.tt-wind',h);if(ev&&!w){h.classList.add('tt-windhost');h.insertAdjacentHTML('afterbegin','<div class=tt-wind aria-hidden=true><i></i><i></i><i></i></div>');w=q(':scope>.tt-wind',h);}if(w){w.style.setProperty('--tt-wc',col);if(!ev)w.remove();}}});}
-  // next to each price: the reference price struck through and the discount of the chosen period, as on the pricing page
+  // Only the native price digits roll. "/ one time", subscription copy and event labels stay perfectly still.
   var pidx=0;
   window.ttPlansPer=function(i){per(i);};
-  function per(idx){if(idx!==pidx)qa('[data-testid^="billing plan "] [class*="@container/price"]').forEach(function(b){if(b.animate)b.animate([{opacity:.35,filter:'blur(3px)',transform:'translateY(4px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});});pidx=idx;wsLook();setQ(idx);qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(save,0);}
-  addEventListener('load',function(){setTimeout(save,0);});
+  function per(idx){var changed=idx!==pidx;pidx=idx;wsLook();setQ(idx);qa('[data-tt-per]').forEach(function(x){x.textContent=PER[idx]||PER[0];});setTimeout(function(){save(changed);},0);}
+  addEventListener('load',function(){setTimeout(function(){save(false);},0);});
   // the event colour while a promotion runs, the brand violet otherwise
   function sc(){var k=window.ttPromoKit;return k&&k.promo?k.theme()[0]:'#7d68f2';}
-  function save(){var idx=pidx;
-    qa('[data-tt-save]').forEach(function(x){var p=x._p,box=x.parentNode;qa('[data-tt-sv]',box).forEach(function(n){n.remove();});if(!p||!p.save[idx])return;
-      x.insertAdjacentHTML('beforeend','<span data-tt-sv class="rounded-md px-1.5 py-0.5 text-caption leading-4" style="background:color-mix(in srgb,'+sc()+' 10%,transparent);color:'+sc()+'">Save '+p.save[idx]+'%</span>');});}
+  function roll(n,v,animate){v=String(v);if(n._v===v)return;var old=n._v||n.textContent;n._v=v;if(n._a)n._a.cancel();
+    if(!animate||!old||matchMedia('(prefers-reduced-motion: reduce)').matches){n.textContent=v;return;}
+    var track=d.createElement('span');track.className='tt-slot-track';track.innerHTML='<span>'+esc(old)+'</span><span>'+esc(v)+'</span>';n.textContent='';n.appendChild(track);
+    n._a=track.animate([{transform:'translateY(0)'},{transform:'translateY(-50%)'}],{duration:180,easing:'cubic-bezier(.22,1,.36,1)'});
+    n._a.onfinish=function(){if(n._v===v)n.textContent=v;};n._a.oncancel=function(){if(n._v===v)n.textContent=v;};}
+  function save(animate){var idx=pidx,label=SAVE[lang()]||SAVE.en;
+    qa('[data-tt-save]').forEach(function(x){var p=x._p,box=x.parentNode,n=q('[data-tt-sv]',box),v=p&&p.save[idx];if(!v){if(n)n.remove();return;}
+      if(!n){x.insertAdjacentHTML('beforeend','<span data-tt-sv class="rounded-md px-1.5 py-0.5 text-caption leading-4"><span data-tt-sv-l></span> <span data-tt-sv-n class=tt-slot></span>%</span>');n=q('[data-tt-sv]',box);}
+      n.style.background='color-mix(in srgb,'+sc()+' 10%,transparent)';n.style.color=sc();q('[data-tt-sv-l]',n).textContent=label;roll(q('[data-tt-sv-n]',n),v,animate);});}
   new MutationObserver(function(){per(pidx);}).observe(d.documentElement,{attributes:true,attributeFilter:['lang']});
   d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-testid="billing-period-tabs"] [role="tab"]');if(b)per(qa('[role="tab"]',b.parentNode).indexOf(b));},true);
   var sv=0;try{sv=+localStorage.getItem('tt-period')||0;}catch(e){}per(sv);
@@ -173,11 +193,15 @@ if(secs.length){
 // ---------- contact sales modal ----------
 var CSS='[data-tt-save]{display:flex;flex-wrap:wrap;align-items:center;gap:8px}'+
 '[data-testid^="billing plan "] p.min-h-10{min-height:0;white-space:nowrap}'+
-'[data-tt-mc]{border-radius:6px!important;background:color-mix(in srgb,#fe7320 14%,transparent)!important;color:#f26a10!important;font-weight:500}'+
-'[data-tt-tabs]{border:0!important;background:color-mix(in srgb,currentColor 7%,transparent)!important;padding:4px!important;gap:2px!important}'+
-'[data-tt-tabs] [role=tab]{font-size:15px!important;font-weight:500}[data-tt-tabs] [role=tab][aria-selected=true]{box-shadow:none!important}'+
-'[data-tt-pb]{border-radius:999px!important;padding:2px 8px!important;font-weight:600!important;font-size:13px!important;line-height:18px!important;font-variant-numeric:tabular-nums;background:#7d68f2;color:#fff!important}'+
-'[data-tt-pb="2"]{background:#0b0b0b;color:#b9abff!important}'+
+'[data-tt-mc]{border-radius:6px!important;background:color-mix(in srgb,#7d68f2 15%,transparent)!important;color:#a594ff!important;font-weight:500}'+
+'[data-tt-tabs-wrap]{flex-direction:column!important;align-items:flex-start!important;gap:10px!important}'+
+'[data-tt-tabs]{border:0!important;background:transparent!important;padding:0!important;gap:4px!important;display:inline-flex!important;width:auto!important;max-width:100%!important}'+
+'[data-tt-tabs] [role=tab]{font-size:12px!important;font-weight:500!important;height:32px!important;min-height:32px!important;padding:0 10px!important;gap:6px!important;flex-direction:row!important;background:color-mix(in srgb,var(--tt-ev,#7d68f2) 11%,#fff)!important;color:#6c55d9!important;box-shadow:none!important;transition:background-color .16s,color .16s!important}'+
+'[data-tt-tabs] [role=tab][aria-selected=true]{background:#0b0b0b!important;color:#fff!important;box-shadow:none!important}'+
+'[data-tt-pb]{border-radius:999px!important;padding:1px 6px!important;font-weight:600!important;font-size:10px!important;line-height:16px!important;font-variant-numeric:tabular-nums;background:transparent!important;color:inherit!important}'+
+'[data-tt-tabs] [role=tab][aria-selected=true] [data-tt-pb]{background:color-mix(in srgb,var(--tt-ev,#7d68f2) 20%,#171717)!important;color:var(--tt-ev,#a594ff)!important}'+
+'[data-testid^="billing plan "] [class*="@container/price"] .text-hero [aria-hidden=true]>span{transition-duration:360ms!important;transition-timing-function:cubic-bezier(.22,1,.36,1)!important}'+
+'.tt-slot{display:inline-block;height:1em;overflow:hidden;vertical-align:-.1em;line-height:inherit}.tt-slot-track{display:flex;flex-direction:column}.tt-slot-track>span{display:block;height:1em;line-height:inherit}'+
 '.tt-windhost{isolation:isolate;overflow:hidden}.tt-wind{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#050505;overflow:hidden}'+
 '.tt-wind i{position:absolute;width:70%;height:60%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tt-wc) 34%,transparent),transparent);filter:blur(40px);opacity:.75;animation:ttWind 18s ease-in-out infinite alternate}'+
 '.tt-wind i:nth-child(1){left:-15%;top:-20%}.tt-wind i:nth-child(2){right:-20%;top:20%;animation-duration:24s;animation-delay:-6s}.tt-wind i:nth-child(3){left:20%;bottom:-30%;animation-duration:30s;animation-delay:-12s;opacity:.5}'+

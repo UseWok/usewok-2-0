@@ -195,3 +195,14 @@
 .uwav .uwav-login {position:relative;}
 .uwav .uwav-login>.uwav-note {position:absolute;left:0;right:0;top:calc(100% + 12px);}
 .uwav .uwav-note[data-error] {color:#f87171;}
+
+/* Short desktop screens: keep the complete welcome panel and every stat card inside the viewport. */
+@media (min-width:1024px) and (max-height:620px) {
+  .uwav:has(.uwav-shell) {padding:48px 24px 20px;}
+  .uwav .uwav-grid {height:calc(100dvh - 68px);min-height:22rem;}
+  .uwav .uwav-ambient-inner {padding:16px 24px;gap:14px;}
+  .uwav .uwav-ambient h2 {font-size:clamp(26px,7.2vh,32px);line-height:1.08;}
+  .uwav .uwav-stats {gap:6px 10px;}
+  .uwav .uwav-stat {padding:8px 12px;gap:3px;border-radius:12px;}
+  .uwav .uwav-stat-icon {width:16px;height:16px;}
+}

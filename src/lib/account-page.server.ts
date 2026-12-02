@@ -13,7 +13,7 @@ export async function accountPage(request: Request, file: string, kind: 'workspa
   const c = await accountCaller(request);
   if (!c) {
     const target = new URL(request.url).pathname + new URL(request.url).search;
-    return new Response(`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>UseWok — Signing in</title></head><body>${browserAuthConfig()}<script>window.ttBootstrapTarget=${JSON.stringify(target).replace(/</g, '\\u003c')};</script><script src="/usewok-session.js?v=2"></script></body></html>`, { headers: { ...PRIVATE_HEADERS, 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex, noimageindex' } });
+    return new Response(`<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>UseWok — Signing in</title></head><body>${browserAuthConfig()}<script>window.ttBootstrapTarget=${JSON.stringify(target).replace(/</g, '\\u003c')};</script><script src="/usewok-session.js?v=3"></script></body></html>`, { headers: { ...PRIVATE_HEADERS, 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex, noimageindex' } });
   }
   const path = new URL(request.url).pathname;
   // Every access check runs at once (one round trip instead of three in a row).

@@ -12,6 +12,7 @@ declare global {
     ttSignOut: () => Promise<void>;
     ttAccountDeleted: () => Promise<void>;
     ttAccess?: Access;
+    ttInitialAccess?: Access;
     ttBootstrapTarget?: string;
   }
 }
@@ -75,13 +76,20 @@ supabase.auth.onAuthStateChange((event, session) => {
 window.ttAuthReady = (async () => {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) { if (window.ttBootstrapTarget) location.replace('/login'); return null; }
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) { if (window.ttBootstrapTarget) location.replace('/login'); return null; }
-  const { data: refreshed } = await supabase.auth.getSession();
-  current = refreshed.session;
-  if (!current) return null;
+  current = session;
+  // The protected document was already authenticated and authorized on the server. Reuse that result
+  // instead of repeating the same auth/profile/role/access requests in the browser on every refresh.
+  const initial = window.ttInitialAccess;
+  if (initial) {
+    window.ttAccess = initial;
+    localStorage.setItem('tt-lang', initial.language);
+    return initial;
+  }
+  // /api/access performs the server-side user validation; a second browser getUser/getSession was redundant.
   const response = await fetch('/api/access', { method: 'POST', headers: { authorization: `Bearer ${current.access_token}` }, cache: 'no-store' });
-  if (!response.ok) { await supabase.auth.signOut({ scope: 'local' }); clearPrivateData(); if (window.ttBootstrapTarget) location.replace('/login'); return null; }
+  // Only an explicit authentication rejection ends the local session. A network/Cloud error must not sign anyone out.
+  if (response.status === 401) { await supabase.auth.signOut({ scope: 'local' }); clearPrivateData(); if (window.ttBootstrapTarget) location.replace('/login'); return null; }
+  if (!response.ok) throw new Error('Account access is temporarily unavailable');
   const access = await response.json() as Access;
   window.ttAccess = access;
   // Cloud language is authoritative for an account. A first-time account defaults to English.

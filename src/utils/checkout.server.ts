@@ -2,7 +2,7 @@ import { type StripeEnv, createStripeClient } from '@/lib/stripe.server';
 import { offerFor, referralDiscount, promoAmount, planOfPrice, PLAN_DESCRIPTIONS, type ActivePromo, type ProPriceId } from '@/utils/pro-offers';
 import type { Currency } from '@/lib/currency';
 import { isValidReferralCode } from '@/lib/referral-code';
-import { CHECKOUT_BORDER_STYLE, CHECKOUT_PAYMENT_METHODS, checkoutDiscountOptions } from '@/utils/checkout-settings';
+import { CHECKOUT_BORDER_STYLE, CHECKOUT_BUTTON_COLOR, CHECKOUT_PAYMENT_METHODS, checkoutDiscountOptions } from '@/utils/checkout-settings';
 
 export type ProCheckoutInput = {
   priceId: ProPriceId;
@@ -148,7 +148,7 @@ export async function startProCheckout({ priceId, currency, environment, returnU
         branding_settings: {
           display_name: 'UseWok',
           background_color: '#ffffff',
-          button_color: '#1502cf',
+          button_color: CHECKOUT_BUTTON_COLOR,
           font_family: 'default',
           border_style: CHECKOUT_BORDER_STYLE,
           icon: { type: 'url', url: 'https://usewok.com/logo.png' },

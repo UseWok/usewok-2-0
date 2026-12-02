@@ -1,4 +1,10 @@
 # Roadmap
+## Pricing, session and login polish (2 Dec)
+- [ ] Place Strengths & Sources directly above Priority support on landing and workspace cards
+- [ ] Restrict workspace animation to price digits and quick saving-number roll; move/shrink period tabs and fix selected colours
+- [ ] Apply workspace-only pack descriptions, violet Most chosen, stable translations and Stripe #0074d4
+- [ ] Remove duplicate session checks, preserve sessions on transient failures, avoid offscreen-image loader delays
+- [ ] Fix the short-screen login clipping and verify the pricing and login flows in-browser
 ## Article links and violet pulses (30 Nov)
 - [x] Restore native new-tab navigation for links inside Blog/Advertise article bodies; real article click verified on desktop/tablet/mobile
 - [x] Lighten only existing violet pulse colours; unchanged geometry and animation timing verified in browser

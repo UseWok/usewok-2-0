@@ -18,7 +18,12 @@ export async function accountCaller(request: Request) {
   if (!token) return null;
   const { supabaseAdmin: admin } = await import('@/integrations/supabase/client.server');
   const { data, error } = await admin.auth.getUser(token);
-  if (error || !data.user) return null;
+  if (error) {
+    const status = (error as { status?: number }).status;
+    if (status === 401 || status === 403) return null;
+    throw error;
+  }
+  if (!data.user) return null;
   let claims: { session_id?: string; exp?: number };
   try { claims = JSON.parse(atob((token.split('.')[1] ?? '').replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; }
   if (!claims.session_id || !claims.exp) return null;
@@ -27,7 +32,10 @@ export async function accountCaller(request: Request) {
     admin.from('profiles').select('id, active, preferences, workspace_id, display_name').eq('id', data.user.id).maybeSingle(),
     admin.from('user_roles').select('role').eq('user_id', data.user.id).eq('role', 'admin').maybeSingle(),
   ]);
-  if (rErr || pErr || roleErr || revoked || !profile?.active) return null;
+  if (rErr) throw rErr;
+  if (pErr) throw pErr;
+  if (roleErr) throw roleErr;
+  if (revoked || !profile?.active) return null;
   return { user: data.user, admin, profile, isAdmin: !!role, token, sessionId: claims.session_id, expiresAt: new Date(claims.exp * 1000).toISOString() };
 }
 export async function accountAccess(c: NonNullable<Awaited<ReturnType<typeof accountCaller>>>, workspace = true) {
