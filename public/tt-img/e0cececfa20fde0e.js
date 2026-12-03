@@ -3,7 +3,7 @@
   // ---------- billing period tabs + rolling prices ----------
   var PRICES={starter:[89,189,499],professional:[169,349,999],business:[299,629,1799]};
   var PER={en:'/ one time',fr:'/ paiement unique',es:'/ pago único',pt:'/ pagamento único',de:'/ einmalig',nl:'/ eenmalig',it:'/ pagamento unico',zh:'/ 一次性付款'};
-  var NOTES={en:'No subscription',fr:'Sans abonnement',es:'Pago único',pt:'Pagamento único',de:'Einmalzahlung',nl:'Eenmalige betaling',it:'Pagamento unico',zh:'一次性付款'};
+  var NOTES={en:'No subscription',fr:'Sans abonnement',es:'Sin suscripción',pt:'Sem assinatura',de:'Ohne Abo',nl:'Geen abonnement',it:'Nessun abbonamento',zh:'无订阅'};
   function lang(){var l='';try{l=localStorage.getItem('tt-lang')||'';}catch(e){}
     l=(l||document.documentElement.lang||'en')+'';l=l.slice(0,2).toLowerCase();return PER[l]?l:'en';}
   function note(){return NOTES[lang()];}

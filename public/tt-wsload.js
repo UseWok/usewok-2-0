@@ -24,13 +24,13 @@ var el=null,t1,t2;
 function frames(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});}
 function pics(){var imgs=[].slice.call(d.images).filter(function(i){if(i.complete||i.offsetParent===null)return false;var r=i.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>=-200&&r.top<=innerHeight+200;});
   return Promise.all(imgs.map(function(i){return new Promise(function(r){i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});});}));}
-function settle(hold){return frames().then(function(){return Promise.all([hold,d.fonts&&d.fonts.ready,window.ttAutoTrIdle?ttAutoTrIdle():null,pics()]);}).then(frames);}
+function settle(hold){return frames().then(function(){return Promise.all([hold,d.fonts&&d.fonts.ready]);}).then(frames);}
 window.ttWsLoad=function(hold){clearTimeout(t1);clearTimeout(t2);if(el)el.remove();
   el=d.createElement('div');el.id='tt-wsl';el.setAttribute('aria-hidden','true');
   el.innerHTML='<div class=tt-wsl__c><span class=tt-wsl__glow></span><span class=tt-wsl__ring></span><img src="'+LOGO+'" alt=""></div>';
   d.documentElement.appendChild(el);var me=el,t0=Date.now();
   var out=function(){if(el!==me)return;t1=setTimeout(function(){me.setAttribute('data-out','');t2=setTimeout(function(){me.remove();if(el===me)el=null;},200);},Math.max(0,320-(Date.now()-t0)));};
-  Promise.race([settle(hold),new Promise(function(r){setTimeout(r,10000);})]).then(out,out);};
+  Promise.race([settle(hold),new Promise(function(r){setTimeout(r,1500);})]).then(out,out);};
 // arriving from onboarding plays the same transition, and waits until the page, its fonts and its images are ready
 // DOM readiness means every workspace script has run. Hidden support frames must not delay the workspace;
 // settle() still waits for visible pictures, fonts, translation and the workspace's own readiness curtain.

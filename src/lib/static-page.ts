@@ -84,7 +84,7 @@ export async function serveStaticPage(request: Request, file: string, options: S
   if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
   const headSnippet = browserAuthConfig() + currencyHead +
-    '<link rel="stylesheet" href="/tt-dot-visibility.css?v=2"><script src="/tt-article-links.js?v=1"></script>' +
+    '<link rel="stylesheet" href="/tt-dot-visibility.css?v=3"><script src="/tt-article-links.js?v=1"></script>' +
     AUTH_SNIPPET + (options.headSnippet ?? "");
   const opening = /<html[^>]*>/i.exec(html);
   if (opening) {

@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded',function(){h.removeAttribute('data-
    Only the loading logo shows meanwhile; then the real workspace fades in. */
 h.setAttribute('data-tt-loading','');
 function reveal(){h.removeAttribute('data-tt-loading');}
-setTimeout(reveal,12000);
+setTimeout(reveal,1500);
 document.addEventListener('DOMContentLoaded',function(){
   function fr(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});}
-  Promise.race([new Promise(function(r){setTimeout(r,6000);}),
-    fr().then(function(){return Promise.all([document.fonts&&document.fonts.ready,window.ttAutoTrIdle?ttAutoTrIdle():0]);}).then(fr)]).then(reveal,reveal);});
+  Promise.race([new Promise(function(r){setTimeout(r,600);}),
+    fr().then(function(){return document.fonts&&document.fonts.ready;}).then(fr)]).then(reveal,reveal);});
 })();
 </script><style>html[data-tt-boot] #tt-view-home{display:none!important}
 html[data-tt-loading] body{visibility:hidden!important}

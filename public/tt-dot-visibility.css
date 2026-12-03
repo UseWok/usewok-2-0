@@ -6,4 +6,6 @@
 .error-ambient.access-ambient {
   --pulse-violet-visible: color-mix(in oklab, var(--brand) 68%, var(--surface-dark-foreground));
   --error-px-lit: color-mix(in oklab, var(--pulse-violet-visible) 70%, transparent);
-}
+}/* Hero and final-CTA auroras: same artwork, only brighter. */
+.main_hero__bg{filter:hue-rotate(135deg) brightness(2.1) saturate(1.1)}
+.cta_bg__wrap{filter:brightness(2.1) saturate(1.1)}
