@@ -1,4 +1,9 @@
 # Roadmap
+## Transfert Base44 (4 décembre)
+- [x] Préparer le code et les médias locaux avec inventaire et guide de transfert, sans modifier l'application
+- [ ] Données et comptes : attend l'export officiel du propriétaire (More → Database → Manage → Settings → Export data)
+- [ ] Médias stockés : attend les téléchargements du propriétaire depuis More → Storage
+- [ ] Import et validation Base44 : attend les exports et les accès de destination ; aucune gratuité ni conversion intégrale garantie
 ## Pricing, session and login polish (2 Dec)
 - [ ] Place Strengths & Sources directly above Priority support on landing and workspace cards
 - [ ] Restrict workspace animation to price digits and quick saving-number roll; move/shrink period tabs and fix selected colours
