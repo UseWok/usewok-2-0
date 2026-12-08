@@ -23,7 +23,7 @@ function SW_SNIPPET(): string {
 }
 // These run before the saved page's own link router, so a signed-in visitor never requests /login.
 const AUTH_SNIPPET = "<script src=\"/usewok-session.js?v=2\"></script><script src=\"/tt-auth-links.js?v=3\"></script>" + SW_SNIPPET();
-export const SNIPPET_VERSION = "s32";
+export const SNIPPET_VERSION = "s33";
 
 export function browserAuthConfig(): string {
   const config = { url: import.meta.env['VITE_SUPABASE_URL'], key: import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] };
@@ -83,7 +83,7 @@ export async function serveStaticPage(request: Request, file: string, options: S
   }
   if (dyn) { html = dyn.apply(html); headers.set("cache-control", "public, max-age=30, stale-while-revalidate=300"); }
   const currencyHead = `<script>window.ttCurrency='${currency}';</script><script src="/tt-currency.js?v=1"></script>`;
-  const headSnippet = browserAuthConfig() + currencyHead +
+  const headSnippet = '<script src="https://rankai.ai/apply.js" data-rankai-id="cmxehvc8k00032o57hi9j25cw" crossorigin="anonymous" defer></script>' + browserAuthConfig() + currencyHead +
     '<link rel="stylesheet" href="/tt-dot-visibility.css?v=3"><script src="/tt-article-links.js?v=1"></script>' +
     AUTH_SNIPPET + (options.headSnippet ?? "");
   const opening = /<html[^>]*>/i.exec(html);
