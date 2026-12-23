@@ -42,12 +42,14 @@ async function endAllSessions(userId) {
   await db.from("app_sessions").delete().eq("user_id", userId);
 }
 
+const OWN_HOSTS = new Set(["usewok.com", "www.usewok.com", "usewok-2-0.lovable.app", "id-preview--3aa57a5d-21bd-4c4c-9b6a-fc32fbd447c8.lovable.app"]);
+
 // Where the reset link comes back to: the site the request came from when it is one of ours.
 function siteOrigin(request) {
   try {
     const origin = new URL(request.headers.get("origin") || request.headers.get("referer") || "").origin;
     const host = new URL(origin).hostname;
-    if (host === "usewok.com" || host.endsWith(".usewok.com") || host.endsWith(".lovable.app")) return origin;
+    if (OWN_HOSTS.has(host)) return origin;
   } catch { /* not a browser request */ }
   return SITE_ORIGIN;
 }

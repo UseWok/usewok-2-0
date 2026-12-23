@@ -41,6 +41,13 @@ export function maskIp(ip) {
   return p.length === 4 ? ip : "";
 }
 
+// The fingerprint of the caller's sign-in, as kept in app_sessions: revoking a device deletes that sign-in itself.
+async function signInHash(request) {
+  const { bearerOf, tokenHash } = await import("@/cloud/server-client");
+  const token = bearerOf(request);
+  return token ? tokenHash(token) : "";
+}
+
 const db = (context) => context.getBase44().asServiceRole.entities.AccountSession;
 
 async function find(context, user, sid) {
@@ -60,7 +67,9 @@ export async function touchSession(context, user, request) {
   const city = String(request.headers.get("cf-ipcity") || "").slice(0, 80);
   const prints = await networkPrints(request);
   const now = new Date().toISOString();
-  if (!row) return (await db(context).create({ user_id: user.id, sid, device, kind, ip, city, ...prints, last_active: now, revoked: false })).id;
+  const token_hash = await signInHash(request);
+  if (!row) return (await db(context).create({ user_id: user.id, sid, token_hash, device, kind, ip, city, ...prints, last_active: now, revoked: false })).id;
+  if (!row.token_hash && token_hash) await db(context).update(row.id, { token_hash });
   const moved = row.ip !== ip || row.device !== device || (city && row.city !== city) || (prints.ip_hash && row.ip_hash !== prints.ip_hash) || (prints.device_hash && row.device_hash !== prints.device_hash);
   if (Date.now() - Date.parse(row.last_active || 0) > TOUCH_MS || moved) {
     await db(context).update(row.id, { device, kind, ip, ...(city ? { city } : {}), ...(prints.ip_hash ? { ip_hash: prints.ip_hash } : {}), ...(prints.device_hash ? { device_hash: prints.device_hash } : {}), last_active: now });
@@ -103,6 +112,13 @@ export async function revokeSessions(context, user, request, target) {
 async function revokeSignIn(context, user, sid) {
   if (!sid) return;
   const sessions = db(context);
+  // the revoked sign-ins stop working everywhere at once, not only where the revoked flag is read
+  const hashes = (await sessions.filter({ user_id: user.id, sid, revoked: false }, "-created_date", 500)).map((row) => row.token_hash).filter(Boolean);
+  if (hashes.length) {
+    const { cloudAdmin } = await import("@/cloud/server-client");
+    const { error } = await (await cloudAdmin()).from("app_sessions").delete().eq("user_id", user.id).in("token_hash", hashes);
+    if (error) throw new Error("The session could not be revoked.");
+  }
   let more;
   do {
     const result = await sessions.updateMany({ user_id: user.id, sid, revoked: false }, { $set: { revoked: true }, $unset: { ip: '', city: '' } });
