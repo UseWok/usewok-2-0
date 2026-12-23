@@ -1,0 +1,27 @@
+/* Strategist › Calendar day panel: the provided rules the workspace stylesheet does not have (taken from the provided page) */
+:root{--tabs-bar-bg:oklch(92% 0 0);--tabs-bar-ring:transparent;--tabs-pill-bg:var(--background);--tabs-pill-text:var(--foreground)}
+@layer utilities{.\@container\/gallery{container:gallery/inline-size}}
+@layer utilities{.min-h-16{min-height:calc(var(--spacing)*16)}}
+@layer utilities{.w-\[min\(720px\,calc\(var\(--app-vw\)-1rem\)\)\]{width:min(720px,calc(var(--app-vw) - 1rem))}}
+@layer utilities{.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}}
+@layer utilities{.bg-tabs-bar{background-color:var(--tabs-bar-bg)}}
+@layer utilities{.bg-tabs-pill{background-color:var(--tabs-pill-bg)}}
+@layer utilities{.bg-clip-border{background-clip:border-box}}
+@layer utilities{.py-4{padding-block:calc(var(--spacing)*4)}}
+@layer utilities{.ring-tabs-bar-ring{--tw-ring-color:var(--tabs-bar-ring)}}
+@layer utilities{.transition-bg-color-scale{transition-property:background-color,color,scale}}
+@layer utilities{.ease-press{--tw-ease:var(--press-ease);transition-timing-function:var(--press-ease)}}
+@layer utilities{.ring-inset{--tw-ring-inset:inset}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:block:is(:where(.group\/tabs-list)[data-variant=inline] *){display:block}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:h-full:is(:where(.group\/tabs-list)[data-variant=inline] *){height:100%}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:rounded-full:is(:where(.group\/tabs-list)[data-variant=inline] *){border-radius:2147483647px}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:px-3:is(:where(.group\/tabs-list)[data-variant=inline] *){padding-inline:calc(var(--spacing)*3)}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:text-muted-foreground:is(:where(.group\/tabs-list)[data-variant=inline] *){color:var(--muted-foreground)}}
+@layer utilities{.group-data-horizontal\/tabs\:touch-pan-y:is(:where(.group\/tabs):where([data-orientation=horizontal]) *){--tw-pan-y:pan-y;touch-action:var(--tw-pan-x,) var(--tw-pan-y,) var(--tw-pinch-zoom,)}}
+@layer utilities{@media (hover:hover){.group-data-\[variant\=inline\]\/tabs-list\:hover\:text-foreground:is(:where(.group\/tabs-list)[data-variant=inline] *):hover{color:var(--foreground)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-data-\[variant\=inline\]\/tabs-list\:\[transition\:color_var\(--dur-quick\)_var\(--ease-smooth\)\,background-color_var\(--dur-quick\)_var\(--ease-smooth\)\,scale_var\(--press-dur\)_var\(--press-ease\)\]:is(:where(.group\/tabs-list)[data-variant=inline] *){transition:color var(--dur-quick) var(--ease-smooth),background-color var(--dur-quick) var(--ease-smooth),scale var(--press-dur) var(--press-ease)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-press:active{--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (width>=40rem){.sm\:gallery-tracks-fixed{grid-template-columns:repeat(var(--gallery-cols),minmax(0,var(--gallery-max)))}}}
+@layer utilities{.group-data-\[variant\=inline\]\/tabs-list\:data-active\:text-tabs-pill-text:is(:where(.group\/tabs-list)[data-variant=inline] *):where([data-active]:not([data-active=false])){color:var(--tabs-pill-text)}}
+@layer utilities{.\[\&\>\*\]\:max-w-\[var\(--gallery-max\)\]>*{max-width:var(--gallery-max)}}
+.tt-day .ui-button{border-radius:9999px}

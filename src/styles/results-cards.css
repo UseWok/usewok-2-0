@@ -1,0 +1,61 @@
+/* DataFast's dashboard cards: 24rem body, rows with rounded fills, hovered figure sliding left to show its share. */
+.df-card .rs-rank-hd { gap: 8px; }
+.df-body { position: relative; height: 24rem; min-height: 0; overflow-y: auto; scrollbar-width: thin; animation: mk-fade 0.2s linear both; }
+.df-body > .mk-empty { display: grid; place-items: center; height: 100%; margin: 0; padding: 0 24px; text-align: center; }
+.df-body > .rs-map { height: 100%; }
+
+.mk-card .rs-rank-list li::before, .mk-card .rs-rank-list li { border-radius: 6px; }
+.rs-rank-list li[data-open] { cursor: pointer; }
+.rs-rank-list li[data-open]:focus-visible { outline: 2px solid #a594ff; outline-offset: -2px; }
+.mk-card .df-rows { margin: 8px 0 0; }
+.mk-card .rs-lines-list button, .mk-card .rs-lines-bar { border-radius: 8px; }
+.mk-card .rs-lines-list { padding: 12px 8px; }
+.rs-lines-list button > .df-v { position: relative; }
+.df-ic { flex: none; width: 18px; height: 18px; border-radius: 4px; object-fit: contain; }
+.df-flag { width: 18px; height: 13px; margin: 2.5px 0; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12); }
+.dark .df-flag { box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.16); }
+.df-ic-l { padding: 1px; color: var(--df-sec, currentColor); opacity: 0.8; }
+.df-v { position: relative; display: inline-flex; align-items: baseline; justify-content: flex-end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.df-v b { font-size: 14px; font-weight: 500; }
+.df-v small { display: inline-block; max-width: 0; overflow: hidden; margin-right: 0; opacity: 0; font-size: 12px; font-weight: 400; color: var(--df-sec, currentColor);
+  transition: max-width 0.2s cubic-bezier(0.22, 1, 0.36, 1), margin-right 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s linear; }
+li:hover > .df-v small, li:focus-within > .df-v small, button:hover > .df-v small { max-width: 5rem; margin-right: 10px; opacity: 0.8; }
+
+/* Channel ring */
+.df-donut { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; height: 100%; padding: 8px 16px 16px; }
+.df-donut-ring { position: relative; aspect-ratio: 1; width: 100%; max-width: 15rem; justify-self: center; }
+.df-donut-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.df-donut-track { fill: none; stroke: color-mix(in srgb, currentColor 4%, transparent); stroke-width: 26; }
+.df-donut-seg { fill: none; stroke-width: 26; stroke-linecap: round; cursor: pointer; transition: opacity 0.15s ease-in-out, stroke-width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: df-sweep 0.9s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.df-donut-seg[data-dim] { opacity: 0.3; }
+.df-donut-seg[data-on] { stroke-width: 30; }
+@keyframes df-sweep { from { stroke-dasharray: 0 var(--C); } }
+.df-donut-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; pointer-events: none; text-align: center; }
+.df-donut-c b { font-family: "DM Sans", Geist, sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.df-donut-c span { max-width: 8rem; overflow: hidden; font-size: 12px; color: var(--df-sec, currentColor); opacity: 0.7; text-overflow: ellipsis; white-space: nowrap; }
+.df-donut-lg { display: flex; flex-direction: column; gap: 3.5px; margin: 0; padding: 0; list-style: none; }
+.df-donut-lg li { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border-radius: 6px; font-size: 14px; cursor: default; transition: opacity 0.15s ease-in-out, background-color 0.15s; }
+.df-donut-lg li:hover { background: color-mix(in srgb, currentColor 4%, transparent); }
+.df-donut-lg li[data-dim] { opacity: 0.4; }
+.df-donut-lg i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.df-donut-lg li > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .df-donut { grid-template-columns: minmax(0, 1fr); overflow-y: auto; } .df-donut-ring { max-width: 11rem; } }
+
+/* goals: name, count, conversion; the funnel's steps keep their order */
+.df-goal-ic { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 5px; color: #7c5cff; background: color-mix(in srgb, #a594ff 18%, transparent); }
+.df-goal-ic svg { width: 12px; height: 12px; }
+/* you vs your strongest rival on the same prompt: one line, your violet band then the rival's coral band right after it */
+.rs-rank-list li[data-vs]::before { border-radius: 6px 0 0 6px; }
+.rs-rival { position: absolute; top: 0; bottom: 0; left: calc(max(var(--w), 3px) + 2px); z-index: 0; width: max(var(--r), 3px); border-radius: 0 6px 6px 0; background: color-mix(in srgb, #ff8a65 24%, transparent); transform-origin: left; animation: mk-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--k) * 40ms + 120ms); transition: background-color 0.15s linear; }
+.rs-rival:hover { background: color-mix(in srgb, #ff8a65 42%, transparent); }
+.rs-rank-list li[data-vs] > span { position: relative; z-index: 1; pointer-events: none; }
+.rs-rtip { position: fixed; z-index: 1000; display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; background: #111; color: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); transform: translate(-50%, calc(-100% - 8px)); pointer-events: none; white-space: nowrap; animation: mk-fade 0.12s linear both; }
+.rs-rtip img { width: 14px; height: 14px; border-radius: 3px; object-fit: contain; }
+.rs-rtip span { display: flex; flex-direction: column; gap: 3px; }
+.rs-rtip b { font-size: 12px; font-weight: 500; line-height: 1; }
+.rs-rtip small { font-size: 11px; line-height: 1; color: rgba(255, 255, 255, 0.6); }
+.rs-rtip em { margin-left: 6px; font: 600 13px/1 "DM Sans", Arial, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: #ff9a78; }
+.rs-rank-hint { margin: 0 0 8px; font-size: 12px; line-height: 1.45; color: var(--mk-mute); }
+.rs-rank-hint b { font-weight: 500; color: var(--mk-ink, currentColor); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .df-donut-seg, .df-body { animation: none; } }

@@ -1,0 +1,18 @@
+/* Activity: one list. The work the team is running or about to run first, then everything it completed. */
+.tm-feed-hd { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.tm-feed-hd h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.tm-feed-hd p { margin: 0; font-size: 14px; color: var(--tm-mute); }
+
+.tm-feed { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.tm-feed > li { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 4px; box-shadow: inset 0 -1px 0 var(--tm-line); animation: tm-feed-in .42s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(min(var(--k), 12) * 30ms); }
+.tm-feed > li:last-child { box-shadow: none; }
+.tm-feed-bd { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; }
+button.tm-feed-bd { cursor: pointer; border-radius: 8px; }
+.tm-feed-bd b { overflow: hidden; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; text-overflow: ellipsis; }
+.tm-feed-bd small { overflow: hidden; font-size: 12.5px; line-height: 18px; color: var(--tm-mute); white-space: nowrap; text-overflow: ellipsis; }
+button.tm-feed-bd:hover b { text-decoration: underline; text-decoration-color: var(--tm-line); text-underline-offset: 3px; }
+.tm-feed time { flex: none; font: 400 11.5px/1 "Geist Mono", ui-monospace, monospace; color: var(--tm-mute); font-variant-numeric: tabular-nums; }
+
+@keyframes tm-feed-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .tm-feed time { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tm-feed > li { animation: none; } }

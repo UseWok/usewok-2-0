@@ -1,0 +1,46 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "daily_agent_work",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "work": {
+          "call": "invoke_server_route",
+          "with": {
+            "path": "/api/agents/daily",
+            "method": "POST",
+            "body": {}
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Run the agents' tasks",
+            "description": "Plan, then work"
+          }
+        }
+      }
+    ]
+  },
+  "description": "Plans the day of the five AI agents and moves their tasks forward, for every website that turned the daily work on",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 6-20/2 * * *",
+      "one_time_date": null,
+      "timezone": "Europe/Paris",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Daily agent work"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Publication",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "content_id": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "description": "blog, medium, substack, linkedin, reddit, devto\u2026"
+    },
+    "url": {
+      "type": "string"
+    },
+    "canonical": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "live",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "scheduled"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "workspace_id",
+    "content_id",
+    "platform"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

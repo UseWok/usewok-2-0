@@ -1,0 +1,35 @@
+/* Measurements from the two sectioned dialog captures. */
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog'])[data-sectioned]{--ds-text-sm:.75rem;--ds-text-base:.8125rem;--ds-text-md:.875rem;--ds-text-lg:1rem;--ds-text-xl:1.25rem;--ds-text-4xl:2.25rem;--ds-leading-body:1.25rem;--ds-leading-small:1rem;--control-h-lg:2.25rem;--control-h-md:2rem;--spacing:.25rem;--brand:inherit;--brand-foreground:inherit;--brand-hover:inherit;--brand-solid:var(--brand);--brand-solid-foreground:var(--brand-foreground);--ring:var(--brand);width:calc(100% - 2rem)!important;max-height:calc(var(--app-dvh,100dvh) - 2rem)!important}
+[data-testid='create workspace dialog'][data-sectioned]{max-width:25rem!important;border:0!important;gap:0!important;padding:0!important;border-radius:28px!important;background:var(--popover)!important;box-shadow:0 0 0 1px color-mix(in oklch,var(--foreground) 7%,transparent),0 1px 2px 0 #0000000a,0 12px 24px -8px #00000014,0 32px 64px -16px #0000002e!important}
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog']) [data-slot=dialog-surface]{padding:20px 20px 24px!important;gap:20px!important;border:none!important;min-height:0}
+[data-testid='create workspace dialog']>[data-slot=dialog-surface]{background:transparent!important;box-shadow:none!important;border-radius:28px 28px 0 0!important}
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog']) [data-slot=dialog-header]{gap:6px!important}
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog']) [data-slot=dialog-title]{font-size:1.25rem!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.025em!important;margin:0!important}
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog'])>[data-slot=dialog-close-button]{border-radius:9999px!important;width:32px!important;height:32px!important;right:20px!important;top:16px!important;z-index:20;background:color-mix(in oklch,var(--foreground) 8%,transparent)!important}
+:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog'])>[data-slot=dialog-close-button]:hover{background:color-mix(in oklch,var(--foreground) 12%,transparent)!important}
+[data-testid='create workspace dialog'] [data-slot=dialog-frame]{flex-shrink:0}
+[data-testid='create workspace dialog'] [data-slot=dialog-footer]{padding:0 20px 20px!important;gap:8px!important;display:flex;flex-direction:column-reverse}
+@media(min-width:40rem){[data-testid='create workspace dialog'] [data-slot=dialog-footer]{flex-direction:row;align-items:center;justify-content:flex-end}}
+[data-testid='create workspace dialog'] [data-slot=dialog-body]{flex:none;overflow:visible}
+[data-testid='create workspace dialog'] [data-slot=dialog-description],#create-workspace-name,[data-testid='workspace upgrade dialog'] .text-body{font-size:var(--ds-text-base)!important;line-height:var(--ds-leading-body)!important}
+#create-workspace-form{gap:8px!important}#create-workspace-name{height:36px!important;border-radius:8px!important;padding:4px 10px!important}#create-workspace-name:focus-visible{border-color:var(--brand)!important;box-shadow:none!important}
+[data-testid='create workspace submit']{background:var(--brand)!important;color:var(--brand-foreground)!important}[data-testid='create workspace submit']:enabled:hover{background:var(--brand-hover)!important}
+[data-testid='create workspace dialog'] .text-caption,[data-testid='workspace upgrade dialog'] .text-caption{font-size:var(--ds-text-sm)!important;line-height:var(--ds-leading-small)!important}
+[data-testid='create workspace submit'],[data-testid='workspace upgrade dialog'] .plan-card button[data-size=default]{height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:9999px!important;font-weight:500!important}
+[data-testid='workspace upgrade dialog'] [data-testid=billing-period-tabs]{padding:4px!important;height:32px!important;gap:2px!important;box-sizing:border-box;justify-content:safe center}
+[data-testid='workspace upgrade dialog'] [role=radio]{display:inline-flex;height:100%!important;padding:0 12px!important;gap:6px!important;font-weight:500!important;cursor:pointer;flex:none}
+[data-testid='workspace upgrade dialog'] [data-period-discount]{padding:2px 6px!important;font-weight:600!important;line-height:16px!important}
+[data-testid='workspace upgrade dialog'] [data-testid='workspace upgrade'],[data-testid='workspace upgrade dialog'] [data-testid='workspace upgrade']>div,[data-testid='workspace upgrade dialog'] [data-testid=billing-plan-catalog]{gap:20px!important}
+[data-testid='workspace upgrade dialog'] [data-testid='workspace upgrade']>div{container-type:inline-size}
+[data-testid='workspace upgrade dialog'] [data-testid=billing-plan-catalog]{display:grid;grid-template-columns:minmax(0,1fr)}
+@container(min-width:32rem){[data-testid='workspace upgrade dialog'] [data-testid=billing-plan-catalog]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container(min-width:56rem){[data-testid='workspace upgrade dialog'] [data-testid=billing-plan-catalog]{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+[data-testid='workspace upgrade dialog'] .plan-card{padding:24px!important;gap:16px!important}
+[data-testid='workspace upgrade dialog'] .plan-card h3{font-size:var(--ds-text-lg)!important;font-weight:600!important;line-height:1.4!important}
+[data-testid='workspace upgrade dialog'] .plan-card .text-hero{font-size:2.25rem!important;letter-spacing:-.025em!important;font-weight:600!important}
+[data-testid='workspace upgrade dialog'] .plan-card .leading-none{line-height:1!important}
+[data-testid='workspace upgrade dialog'] .plan-card .min-h-10{min-height:40px!important}
+[data-testid='workspace upgrade dialog'] .plan-card .min-h-5{min-height:20px!important}
+[data-testid='workspace upgrade dialog'] .plan-card .gap-1{gap:4px!important}[data-testid='workspace upgrade dialog'] .plan-card .gap-2{gap:8px!important}[data-testid='workspace upgrade dialog'] .plan-card .gap-3{gap:12px!important}
+@media(pointer:coarse){#create-workspace-name{font-size:var(--ds-text-lg)!important;line-height:24px!important}}
+@media(max-width:767px) and (pointer:coarse){:is([data-testid='create workspace dialog'],[data-testid='workspace upgrade dialog'])[data-sectioned]{--ds-text-sm:.8125rem;--ds-text-base:.9375rem;--ds-text-md:.9375rem;--ds-text-lg:1.0625rem;--ds-leading-body:1.375rem;--ds-leading-small:1.125rem}}

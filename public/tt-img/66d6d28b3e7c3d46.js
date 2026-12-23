@@ -3,7 +3,7 @@
   function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
   function en(el){return (window.ttEn?window.ttEn(el):el.textContent).trim();}
   function go(p){if(window.ttGo)window.ttGo(p);}
-  function toast(title,desc){var tv=document.getElementById('tt-toasts'),tp=document.getElementById('tt-tpl-toast');if(!tv||!tp)return;
+  function toast(title,desc){if(window.ttToast)return ttToast(title);var tv=document.getElementById('tt-toasts'),tp=document.getElementById('tt-tpl-toast');if(!tv||!tp)return;
     var t=tp.content.firstElementChild.cloneNode(true);var a=q('[data-slot="toast-title"]',t),b=q('[data-slot="toast-description"]',t);if(a)a.textContent=title;if(b)b.textContent=desc;
     t.style.opacity='0';t.style.transform='translateY(10px) scale(.98)';tv.appendChild(t);
     requestAnimationFrame(function(){requestAnimationFrame(function(){t.style.opacity='';t.style.transform='';});});
@@ -67,42 +67,5 @@
     });
   }
 
-  // ---------- Security dialogs ----------
-  var secP=document.getElementById('tt-portal-settings-security');
-  var pwP=document.getElementById('tt-portal-settings-password'),raP=document.getElementById('tt-portal-settings-revoke-all'),roP=document.getElementById('tt-portal-settings-revoke-one');
-  if(secP&&pwP&&raP&&roP){
-    var DLG=[pwP,raP,roP],secDlg=q('[role="dialog"]',secP),target=null;
-    var open=function(p){DLG.forEach(function(d){d.style.display=d===p?'contents':'none';});if(secDlg)secDlg.setAttribute('data-nested-dialog-open','');};
-    var close=function(){DLG.forEach(function(d){d.style.display='none';});if(secDlg)secDlg.removeAttribute('data-nested-dialog-open');target=null;};
-    var isOpen=function(){return DLG.some(function(d){return d.style.display!=='none';});};
-    var fade=function(tr){tr.style.transition='opacity .2s';tr.style.opacity='0';setTimeout(function(){tr.remove();},200);};
-    // password
-    var np=q('#settings-security-new-password',pwP),cp=q('#settings-security-confirm-password',pwP),mm=q('#settings-security-confirm-password-mismatch',pwP),ps=q('[data-testid="settings security password submit"]',pwP);
-    var cField=cp.closest('[data-slot="field"]');
-    var pwCheck=function(){var a=np.value,b=cp.value,bad=b.length>0&&a!==b;mm.style.display=bad?'block':'none';
-      if(bad){cp.setAttribute('aria-invalid','true');if(cField)cField.setAttribute('data-invalid','true');}else{cp.removeAttribute('aria-invalid');if(cField)cField.removeAttribute('data-invalid');}
-      ps.disabled=!(a.length>=8&&a===b);};
-    np.addEventListener('input',pwCheck);cp.addEventListener('input',pwCheck);
-    var pwSubmit=function(){if(ps.disabled)return;close();toast('Password set','You can now sign in with your email and password.');};
-    [np,cp].forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();pwSubmit();}});});
-    var roDesc=q('[data-slot="dialog-description"]',roP);
-    window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;
-      var inNested=t.closest('#tt-portal-settings-password,#tt-portal-settings-revoke-all,#tt-portal-settings-revoke-one');
-      if(inNested){
-        if(t.closest('[data-slot="dialog-close"],[data-slot="dialog-close-button"]')||t.getAttribute('data-slot')==='dialog-backdrop'){e.preventDefault();e.stopPropagation();close();return;}
-        if(t.closest('[data-testid="settings security password submit"]')){e.preventDefault();e.stopPropagation();pwSubmit();return;}
-        var rb=t.closest('[data-variant="destructive"]');
-        if(rb&&raP.contains(rb)){e.preventDefault();e.stopPropagation();qa('tbody tr',secP).forEach(function(tr){if(!/Current/.test(tr.textContent))fade(tr);});close();return;}
-        if(rb&&roP.contains(rb)){e.preventDefault();e.stopPropagation();if(target)fade(target);close();return;}
-        e.stopPropagation();return;}
-      if(!secP.contains(t))return;var b=t.closest('button');if(!b)return;var tx=en(b);
-      if(tx==='Set password'){e.preventDefault();e.stopPropagation();np.value='';cp.value='';pwCheck();open(pwP);setTimeout(function(){np.focus();},30);return;}
-      if(tx==='Revoke others'){e.preventDefault();e.stopPropagation();open(raP);return;}
-      if(tx==='Revoke'){e.preventDefault();e.stopPropagation();target=b.closest('tr');var dev=target?en(target.querySelector('td')||target):'this device';
-        roDesc.textContent='This will sign '+dev+' out of this UseWok app.';var keep=target;open(roP);target=keep;return;}
-    },true);
-    window.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){e.stopPropagation();e.preventDefault();close();}},true);
-    new MutationObserver(function(){if(secP.style.display==='none')close();}).observe(secP,{attributes:true,attributeFilter:['style']});
-    pwCheck();
-  }
+  // Account security actions are handled by the signed-in settings controller.
 })();

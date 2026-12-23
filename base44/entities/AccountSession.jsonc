@@ -1,0 +1,86 @@
+{
+  "name": "AccountSession",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "sid": {
+      "type": "string",
+      "description": "Server-derived fingerprint of one sign-in"
+    },
+    "device": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "mobile",
+        "tablet"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "default": "desktop"
+    },
+    "ip": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string",
+      "description": "Approximate city from the network location"
+    },
+    "ip_hash": {
+      "type": "string",
+      "description": "One-way hash of the full IP, used only for referral abuse checks"
+    },
+    "device_hash": {
+      "type": "string",
+      "description": "One-way hash of the browser's device id, used only for referral abuse checks"
+    },
+    "last_active": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "sid"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

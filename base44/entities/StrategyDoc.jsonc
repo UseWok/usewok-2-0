@@ -1,0 +1,44 @@
+{
+  "name": "StrategyDoc",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Title, lede, headline figures and sections with their visuals, as written by the agents"
+    },
+    "edited_by": {
+      "type": "string",
+      "description": "Agent who made the latest change"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

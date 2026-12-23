@@ -1,0 +1,242 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <div>
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+              <div data-testid="tracker compare live data">
+                <section data-testid="tracker compare board">
+                  <header>
+                    <div role="radiogroup" data-slot="segmented-control" aria-label="Compare">
+                      <span role="radio" data-slot="segmented-control-item" aria-checked="true">
+                        "Ranking"
+                      <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                      <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                        "Head to head"
+                      <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                    <div data-slot="scroll-fade">
+                      <div role="radiogroup" data-slot="segmented-control" aria-label="Comparison metric">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Visits/mo"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Active ads"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Reach"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="true">
+                          <svg>
+                          "Spend"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Launches"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Active ads"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                        <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                          <svg>
+                          "Posts"
+                        <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                  <div>
+                    <div data-slot="chart-line">
+                      <svg>
+                  <ol>
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:100%">
+                      <span>
+                        "1"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span style="background:var(--viz-1)">
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="Loop Earplugs">
+                            "Loop Earplugs"
+                        <span>
+                          <span>
+                            "100%"
+                          <span>
+                            "$2.3M"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:39.2794%">
+                      <span>
+                        "2"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span style="background:var(--viz-2)">
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="momcozy">
+                            "momcozy"
+                        <span>
+                          <span>
+                            "39%"
+                          <span>
+                            "$931K"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:35.1968%">
+                      <span>
+                        "3"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span style="background:var(--viz-3)">
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="The Oodie">
+                            "The Oodie"
+                        <span>
+                          <span>
+                            "35%"
+                          <span>
+                            "$834K"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:22.7624%">
+                      <span>
+                        "4"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span style="background:var(--viz-4)">
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="Ridge">
+                            "Ridge"
+                        <span>
+                          <span>
+                            "23%"
+                          <span>
+                            "$539K"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:6.34752%">
+                      <span>
+                        "5"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span style="background:var(--viz-5)">
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="Dr. Squatch">
+                            "Dr. Squatch"
+                        <span>
+                          <span>
+                            "6%"
+                          <span>
+                            "$150K"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:3.54967%">
+                      <span>
+                        "6"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span>
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="Glov Beauty">
+                            "Glov Beauty"
+                        <span>
+                          <span>
+                            "4%"
+                          <span>
+                            "$84K"
+                          <span>
+                            "—"
+                    <li>
+                      <span data-slot="ratio-bar-fill" style="width:0.0383693%">
+                      <span>
+                        "7"
+                      <button aria-label="Show or hide the series" type="button">
+                        <span>
+                      <button type="button">
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span title="Blissy">
+                            "Blissy"
+                        <span>
+                          <span>
+                            "0%"
+                          <span>
+                            "$910"
+                          <span>
+                            "—"
+            <div role="tabpanel" data-slot="tabs-content">

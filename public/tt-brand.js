@@ -59,7 +59,8 @@ function rows(){if(!G||q('[data-tt-br-row]',G))return;var slug=q('#settings-gene
     var b=btn.cloneNode(false);b.removeAttribute('data-testid');b.removeAttribute('id');b.type='button';b.textContent=act;r.lastElementChild.appendChild(b);return [r,b];};
   var c=row('Customize','Logo, name, slogan, description and keywords of your brand.',outl,'Customize');
   c[1].className=c[1].className.replace('h-control-sm','h-control-lg').replace('rounded-md','rounded-lg');c[1].addEventListener('click',customize);slug.parentNode.appendChild(c[0]);}
-if(G){rows();new MutationObserver(rows).observe(G,{attributes:true,attributeFilter:['style']});}
+// "Customize" now has its own Customization section in the settings (tt-custom.js)
+window.ttBrandCustomize=customize;
 // the page's own "Remove this workspace" row does the deletion, after typing the workspace's name
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#settings-general-remove-workspace button');if(!b)return;e.preventDefault();e.stopPropagation();delWs();},true);
 // the password and session windows open over Security, never behind it

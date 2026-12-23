@@ -1,0 +1,98 @@
+{
+  "name": "IdeaSubmission",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user id of the author"
+    },
+    "email": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "page": {
+      "type": "string",
+      "description": "Page or general feature the idea is about, e.g. Explorer"
+    },
+    "section": {
+      "type": "string",
+      "description": "Section of that page, e.g. Verbatim"
+    },
+    "impact": {
+      "type": "string",
+      "enum": [
+        "nice_to_have",
+        "important",
+        "critical"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "important"
+    },
+    "notify": {
+      "type": "boolean",
+      "default": true,
+      "description": "Email the author when the status changes"
+    },
+    "screenshots": {
+      "type": "integer",
+      "default": 0,
+      "description": "Number of screenshots attached in the window"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_review",
+        "planned",
+        "shipped",
+        "declined"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "in_review"
+    }
+  },
+  "required": [
+    "user_id",
+    "title",
+    "description",
+    "page"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

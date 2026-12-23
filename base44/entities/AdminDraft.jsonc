@@ -1,0 +1,49 @@
+{
+  "name": "AdminDraft",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string",
+      "description": "Always 'site': the single record holding the admin's site settings"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Plans, promotions, announcements and notifications edited in the admin",
+      "additionalProperties": true
+    },
+    "revision": {
+      "type": "integer",
+      "default": 0
+    },
+    "coming_soon": {
+      "type": "boolean",
+      "default": false,
+      "description": "When on, signed-in non-admin accounts see the Coming soon page"
+    }
+  },
+  "required": [
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

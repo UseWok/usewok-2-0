@@ -1,0 +1,142 @@
+{
+  "name": "SiteAudit",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Site that was crawled"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "unreachable"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "ok"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "health": {
+      "type": "number",
+      "description": "Technical SEO health score, 0-100 (severity-weighted share of checks passed)"
+    },
+    "ai_health": {
+      "type": "number",
+      "description": "Health score for AI search, 0-100 (same method, AI search checks only)"
+    },
+    "pages_found": {
+      "type": "integer",
+      "description": "Addresses discovered in the sitemap and the home page links"
+    },
+    "pages_crawled": {
+      "type": "integer"
+    },
+    "pages_blocked_ai": {
+      "type": "integer",
+      "description": "Crawled pages closed to AI search (robots.txt, noindex, nosnippet)"
+    },
+    "errors": {
+      "type": "integer"
+    },
+    "warnings": {
+      "type": "integer"
+    },
+    "notices": {
+      "type": "integer"
+    },
+    "facts": {
+      "type": "object",
+      "description": "Site-level facts: https, robots.txt, sitemap, llms.txt, home response",
+      "additionalProperties": true
+    },
+    "bots": {
+      "type": "array",
+      "description": "Access of each AI crawler",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "issues": {
+      "type": "array",
+      "description": "Findings: key, severity, count, affected addresses",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "pages": {
+      "type": "array",
+      "description": "One entry per crawled page",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "description": "Agent readiness: level reached, progress into the next level and every check result",
+      "additionalProperties": true
+    },
+    "crawl": {
+      "type": "array",
+      "description": "The 54 AI crawlers and how robots.txt treats each one",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "rivals": {
+      "type": "array",
+      "description": "Competitors' readiness level and the checks they pass",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "rivals_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the competitors were last audited"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "domain",
+    "checked_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

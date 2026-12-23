@@ -1,0 +1,3054 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <div>
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+              <section data-testid="tracker folder library">
+                <header>
+                  <div data-slot="scroll-fade">
+                    <div data-slot="view-switcher">
+                      <div role="tablist" data-slot="tabs-list" data-variant="view-switcher">
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "All"
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "Meta"
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "TikTok"
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "Google"
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "Emails"
+                        <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                          <span data-slot="tabs-indicator">
+                          <span>
+                            <svg>
+                          "Products"
+                  <button data-testid="tracker library search" data-slot="button" aria-label="Search this folder" data-variant="ghost" data-size="icon-sm">
+                    <svg>
+                <div data-testid="tracker library controls">
+                  <section aria-label="Google ad filters">
+                    <div>
+                      <div>
+                        <div data-testid="shop google ad filters column ads">
+                          <div data-testid="explorer filter column resize" role="separator" aria-label="Resize column">
+                            <span>
+                          <div>
+                            <div>
+                              <svg>
+                              "Google Ads"
+                          <div>
+                            <span>
+                              <span data-testid="shop filter slot status">
+                                <div data-slot="popover-anchor">
+                                  <div data-slot="filter-button" data-state="available">
+                                    <button data-testid="shop ad filter pill Status" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                      <span data-slot="filter-button-content">
+                                        <span>
+                                          <span>
+                                            <svg>
+                                          <span data-slot="filter-button-grip">
+                                            <svg>
+                                        <span>
+                                          "Status"
+                                      <svg>
+                            <span>
+                              <span data-testid="shop filter slot publicationDate">
+                                <div data-slot="popover-anchor">
+                                  <div data-slot="filter-button" data-state="available">
+                                    <button data-testid="shop ad filter pill Publication date" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                      <span data-slot="filter-button-content">
+                                        <span>
+                                          <span>
+                                            <svg>
+                                          <span data-slot="filter-button-grip">
+                                            <svg>
+                                        <span>
+                                          "Publication date"
+                                      <svg>
+                            <span>
+                              <span data-testid="shop filter slot daysRunning">
+                                <div data-slot="popover-anchor">
+                                  <div data-slot="filter-button" data-state="available">
+                                    <button data-testid="shop ad filter pill Days Running" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                      <span data-slot="filter-button-content">
+                                        <span>
+                                          <span>
+                                            <svg>
+                                          <span data-slot="filter-button-grip">
+                                            <svg>
+                                        <span>
+                                          "Days Running"
+                                      <svg>
+                            <span>
+                              <span data-testid="shop filter slot platform">
+                                <span>
+                                  <div data-slot="popover-anchor">
+                                    <div data-slot="filter-button" data-state="available">
+                                      <button data-testid="shop ad filter pill Platform" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                        <span data-slot="filter-button-content">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span data-slot="filter-button-grip">
+                                              <svg>
+                                          <span>
+                                            "Platform"
+                                        <svg>
+                            <span>
+                              <span data-testid="shop filter slot format">
+                                <span>
+                                  <div data-slot="popover-anchor">
+                                    <div data-slot="filter-button" data-state="available">
+                                      <button data-testid="shop ad filter pill Media Type" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                        <span data-slot="filter-button-content">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span data-slot="filter-button-grip">
+                                              <svg>
+                                          <span>
+                                            "Media Type"
+                                        <svg>
+                            <span>
+                              <span data-testid="shop filter slot country">
+                                <span>
+                                  <div data-slot="popover-anchor">
+                                    <div data-slot="filter-button" data-state="available">
+                                      <button data-testid="shop ad filter pill Countries" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                        <span data-slot="filter-button-content">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span data-slot="filter-button-grip">
+                                              <svg>
+                                          <span>
+                                            "Countries"
+                                        <svg>
+                          <div>
+                        <div data-testid="shop google ad filters column euuk">
+                          <div data-testid="explorer filter column resize" role="separator" aria-label="Resize column">
+                          <div>
+                            <div>
+                              <button aria-label="About the EU and UK figures" type="button">
+                                <span>
+                                  <svg>
+                              "EU/UK"
+                          <div>
+                            <span>
+                              <span data-testid="shop filter slot adReach">
+                                <div data-slot="popover-anchor">
+                                  <div data-slot="filter-button" data-state="available">
+                                    <button data-testid="shop ad filter pill Reach" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                      <span data-slot="filter-button-content">
+                                        <span>
+                                          <span>
+                                            <svg>
+                                          <span data-slot="filter-button-grip">
+                                            <svg>
+                                        <span>
+                                          "Reach"
+                                      <svg>
+                            <span>
+                              <span data-testid="shop filter slot pageReach">
+                                <div data-slot="popover-anchor">
+                                  <div data-slot="filter-button" data-state="available">
+                                    <button data-testid="shop ad filter pill Reach" data-slot="button" data-variant="ghost" data-size="sm" type="button">
+                                      <span data-slot="filter-button-content">
+                                        <span>
+                                          <span>
+                                            <svg>
+                                          <span data-slot="filter-button-grip">
+                                            <svg>
+                                        <span>
+                                          "Reach"
+                                      <svg>
+                          <div>
+                  <div style="display:none">
+                    "To pick up a draggable item, press the space bar.
+ While dragging, use the arrow keys to m"
+                  <div role="status" style="position:fixed;top:0px;left:0px;width:1px;height:1px;margin:-1px;borde">
+                  <div>
+                    <button data-slot="popover-trigger" aria-label="Sort by: First seen — Descending" type="button">
+                      <span>
+                        "Sort by:"
+                      <span>
+                        <span>
+                          "First seen"
+                        <svg>
+                      <svg>
+                <div data-testid="tracker library cards">
+                  <section data-testid="unified card grid">
+                    <div style="--gallery-min:260px;--gallery-max:560px;--gallery-track-item:calc((100">
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 8 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "2d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "2d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:2">
+                                        <svg>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="Australia, New Zealand">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Glov Beauty" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Glov Beauty" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="DATAIMG">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Glov Beauty"
+                                  <span>
+                                    "GLOV BEAUTY LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "164"
+                                        <span>
+                                          "/ 750"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Glov Beauty" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Glov Beauty" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Loop Earplugs" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Loop Earplugs" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="DATAIMG">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Loop Earplugs"
+                                  <span>
+                                    "Loop bvba"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 12K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Loop Earplugs" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Loop Earplugs" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "2d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "2d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="United Kingdom">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "Connect Profit (Hong Kong) Limited"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "2d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "2d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="United Kingdom">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 7 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Youtube"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Blissy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Blissy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Blissy"
+                                  <span>
+                                    "Blissy, LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "705"
+                                        <span>
+                                          "/ 1.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Blissy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "深圳市路特创新科技有限公司"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "0d"
+                                  "·"
+                                  <span>
+                                    "Dec 6 → now"
+                                <strong>
+                                  "0d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Image"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "深圳市路特创新科技有限公司"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open The Oodie" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select The Oodie" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "2d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "2d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="DATAIMG">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "The Oodie"
+                                  <span>
+                                    "GLOBAL INTEGRATED MARKETING COMMUNICATION GROUP HOLDINGS LIMITED"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "488"
+                                        <span>
+                                          "/ 2.2K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for The Oodie" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for The Oodie" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="United Kingdom">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="United Kingdom">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open Ridge" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select Ridge" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "3d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "3d"
+                            <div data-testid="unified card google ad stat bar">
+                              <button data-testid="unified card google ad targeting segment" data-slot="targeting-bar" aria-label="Target country" type="button">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    <span>
+                                      "Target country"
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span style="z-index:1">
+                                        <svg>
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Other"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Video"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="160"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "Ridge"
+                                  <span>
+                                    "THE RIDGE WALLET LLC"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "2.3K"
+                                        <span>
+                                          "/ 8.3K"
+                                        <span>
+                                          "Active ads"
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            <span role="img" aria-label="United Kingdom">
+                                              <span>
+                                                <span>
+                                                  <svg>
+                                        <span>
+                                          "Countries"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for Ridge" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div>
+                        <article data-testid="unified card" data-slot="card" data-state="default">
+                          <button data-slot="button" aria-label="Open momcozy" data-variant="ghost" data-size="default">
+                          <button data-slot="select-action" aria-label="Select momcozy" type="button">
+                            <span>
+                            <span>
+                          <header>
+                            <div data-testid="unified card top meta" data-slot="chip-row">
+                              <span data-testid="unified card status" data-slot="chip">
+                                <span>
+                                  <span>
+                                  <span>
+                                    "Active"
+                                <span>
+                                  <strong>
+                                    "1d"
+                                  "·"
+                                  <span>
+                                    "Dec 5 → now"
+                                <strong>
+                                  "1d"
+                            <div data-testid="unified card google ad stat bar">
+                              <div data-testid="unified card google ad targeting empty" data-slot="targeting-bar">
+                                <span>
+                                  <svg>
+                                  <span>
+                                    "No targeting data"
+                            <div data-testid="unified card metrics" data-slot="kpi-bar">
+                              <div>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Main Platform"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Search"
+                                <span>
+                                <button data-slot="tooltip-trigger" type="button">
+                                  <span>
+                                    <span>
+                                      "Format"
+                                    <span data-slot="kpi-glyph">
+                                      <svg>
+                                    <span>
+                                      "Text"
+                          <section data-testid="unified card preview">
+                            <div>
+                              <div>
+                                <img data-testid="unified card media">
+                          <div data-slot="entity-footer">
+                            <div role="button" data-slot="popover-trigger">
+                              <span>
+                                <span data-slot="entity-avatar">
+                                  <img data-testid="unified card avatar" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="128"" style="background-blend-mode:normal!important;background-clip:content-box!imp">
+                                <span>
+                                  <svg>
+                              <span>
+                                <span>
+                                  <span>
+                                    <span>
+                                      "momcozy"
+                                  <span>
+                                    "ROOT INNOVATION TECHNOLOGY CO.,LTD"
+                                <span>
+                                  <span>
+                                    <div data-testid="unified card google ad footer stats">
+                                      <span>
+                                        <span>
+                                          <span>
+                                          <span>
+                                            "5.3K"
+                                        <span>
+                                          "/ 23K"
+                                        <span>
+                                          "Active ads"
+                              <span>
+                            <span>
+                              <div data-testid="unified card actions">
+                                <button data-testid="unified card action" data-slot="button" aria-label="Save to folder for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                                <button data-testid="unified card action" data-slot="menu-trigger" aria-label="More for momcozy" data-variant="secondary" data-size="icon-sm" type="button">
+                                  <svg>
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                      <div style="height:485.719px">
+                <div data-testid="tracker library infinite scroll sentinel">
+                  <button data-slot="button" data-variant="secondary" data-size="sm">
+                    "Load more"
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">

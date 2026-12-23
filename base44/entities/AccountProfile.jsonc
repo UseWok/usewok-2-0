@@ -1,0 +1,128 @@
+{
+  "name": "AccountProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user id of the account owner"
+    },
+    "email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "avatar": {
+      "type": "string",
+      "description": "Small square profile picture (data URL, capped server-side)"
+    },
+    "billing_email": {
+      "type": "string",
+      "description": "Address receipts and invoices are sent to"
+    },
+    "billing_name": {
+      "type": "string",
+      "description": "Name printed on invoices and used for tax calculation"
+    },
+    "billing_details": {
+      "type": "object",
+      "description": "Invoice address, country and tax identifiers",
+      "additionalProperties": true
+    },
+    "notifs_read": {
+      "type": "array",
+      "description": "Notification ids already read by this account",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answers": {
+      "type": "object",
+      "description": "Onboarding questionnaire answers",
+      "additionalProperties": true
+    },
+    "step": {
+      "type": "integer",
+      "default": 0
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    },
+    "language": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "light",
+        "dark",
+        "system"
+      ],
+      "enumColors": [
+        "yellow",
+        "purple",
+        "gray"
+      ],
+      "description": "Interface theme chosen by the account, the same on every device"
+    },
+    "ai_day": {
+      "type": "string",
+      "description": "UTC day of the AI question counter"
+    },
+    "ai_count": {
+      "type": "integer",
+      "default": 0
+    },
+    "referral_code": {
+      "type": "string",
+      "description": "Verified referral code applied to this account"
+    },
+    "referral_used": {
+      "type": "boolean",
+      "default": false,
+      "description": "True once the 10% referee discount was paid on a Monthly checkout"
+    },
+    "referral_session": {
+      "type": "string",
+      "description": "Stripe checkout session that consumed the referee discount"
+    },
+    "referrer_credits": {
+      "type": "integer",
+      "default": 0,
+      "description": "Unused 10% Monthly discounts earned by referring paying accounts"
+    },
+    "last_credit_session": {
+      "type": "string",
+      "description": "Last Stripe checkout session that consumed a referrer credit"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

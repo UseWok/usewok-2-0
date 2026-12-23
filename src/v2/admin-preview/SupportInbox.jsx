@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { getAccessToken } from "@base44/sdk";
 import { SUPPORT_IDENTITIES } from "@/lib/support-identities";
 
 async function token() {
-  const { data } = await supabase.auth.getSession();
-  const value = data.session?.access_token;
+  const value = getAccessToken();
   if (!value) throw new Error("Session expirée, reconnectez-vous.");
   return value;
 }

@@ -1,0 +1,84 @@
+{
+  "name": "LiveScan",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user id of the account the scan was started for"
+    },
+    "url": {
+      "type": "string",
+      "description": "Website entered during onboarding"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string",
+      "description": "Language of the site, used for the prompts"
+    },
+    "prompts": {
+      "type": "array",
+      "description": "Ten buyer questions written from the site's own words",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runs": {
+      "type": "object",
+      "description": "Per assistant (aimode, chatgpt, gemini): the Bright Data snapshot and its state",
+      "additionalProperties": true
+    },
+    "answers": {
+      "type": "array",
+      "description": "One entry per prompt and assistant: answer text, whether the brand is named, cited sources",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "done",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "running"
+    }
+  },
+  "required": [
+    "user_id",
+    "url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

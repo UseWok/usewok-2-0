@@ -10,6 +10,8 @@ d.head.appendChild(st);
 function upd(){if(!nx)return;nx.toggleAttribute('data-end',rail.scrollWidth<=rail.clientWidth+4||rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4);}
 rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
 if(window.ResizeObserver)new ResizeObserver(upd).observe(rail);upd();
+rail.addEventListener('keydown',function(e){if(e.target!==rail||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();rail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*((rail.querySelector('[data-hc]')?.offsetWidth||240)+12),behavior:'smooth'});});
+addEventListener('pointercancel',function(){down=false;rail.removeAttribute('data-drag');moved=false;});
 addEventListener('click',function(e){var b=e.target.closest&&e.target.closest(N);if(!b)return;e.preventDefault();e.stopPropagation();
   rail.scrollBy({left:Math.max(240,rail.clientWidth*.8),behavior:'smooth'});},true);
 var down=false,moved=false,sx=0,sl=0;

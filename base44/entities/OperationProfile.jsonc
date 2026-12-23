@@ -1,0 +1,57 @@
+{
+  "name": "OperationProfile",
+  "type": "object",
+  "properties": {
+    "slot": {
+      "type": "string"
+    },
+    "connection_id": {
+      "type": "string",
+      "description": "AiConnection this agent runs on; empty for the built-in provider"
+    },
+    "model": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string"
+    },
+    "memory": {
+      "type": "string"
+    },
+    "instructions": {
+      "type": "string"
+    },
+    "search_context": {
+      "type": "string"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "slot"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "OperationEvent",
+  "type": "object",
+  "properties": {
+    "actor": {
+      "type": "string"
+    },
+    "workspace_id": {
+      "type": "string"
+    },
+    "slot": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "effort": {
+      "type": "string"
+    },
+    "result_model": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "running",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    "detail": {
+      "type": "string"
+    },
+    "source_count": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "slot",
+    "actor",
+    "state"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

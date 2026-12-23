@@ -2,7 +2,7 @@
 // What's new: every update set in the admin (Help menu > What's new). The list and the update page use the
 // workspace's own markup and classes, as in the original design; tt-changelog.css adds the few utilities missing.
 var d=document,ex=d.getElementById('tt-view-explorer');if(!ex||!window.ttState)return;
-var NEWS=(window.ttConfig&&ttConfig.news)||[],CUR='tt-news-cur',PAGES={home:1,explorer:1,strategist:1,defense:1,folders:1};
+var NEWS=[],CUR='tt-news-cur',PAGES={home:'home',explorer:'explorer',strategist:'strategist',defense:'defense',folders:'boards',changelog:'changelog'};
 var V=ex.cloneNode(false),mc=ex.querySelector('.app-main-content').cloneNode(false),root=d.createElement('div');
 V.id='tt-view-changelog';V.style.display=ttState.view==='changelog'?'':'none';mc.removeAttribute('data-scroll-restoration-id');
 root.className='page-transition-frame';mc.appendChild(root);V.appendChild(mc);ex.parentNode.insertBefore(V,ex.nextSibling);
@@ -19,7 +19,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function ok(u){return /^(https:\/\/|\/)/.test(u||'');}
 var LOC={en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',pt:'pt-PT',nl:'nl-NL',zh:'zh-CN'};
 function day(s){var l=(d.documentElement.lang||'en').slice(0,2),t=Date.parse(/Z|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z');return isNaN(t)?'':new Date(t).toLocaleDateString(LOC[l]||'en-US',{day:'numeric',month:'short',year:'numeric'});}
-function link(i){return '/workspace?view=changelog'+(i<0?'':'#'+encodeURIComponent(NEWS[i].id));}
+function link(i){return (location.pathname.endsWith('/changelog')?location.pathname:'/workspace?view=changelog')+(i<0?'':'#'+encodeURIComponent(NEWS[i].id));}
 // the workspace badge (New = brand-solid, Improved = eu)
 var BADGE='group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-3xl border border-transparent font-medium whitespace-nowrap transition-[background-color,border-color,color] duration-instant ease-smooth focus-visible:border-ring [&>svg]:pointer-events-none [&>svg]:size-3! px-1.5 text-micro ';
 function badge(t){if(t==='none')return '';var imp=t==='improved';
@@ -43,7 +43,7 @@ function list(){
     '<p data-slot=page-header-description class="mt-1.5 max-w-xl text-lead text-muted-foreground">Every update, shipped every week. Follow how UseWok evolves.</p></div></div>'+
     (NEWS.length?'<ul class="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-12 @min-[46rem]/changelog:grid-cols-2 @min-[70rem]/changelog:grid-cols-3">'+NEWS.map(function(a,i){
       return '<li><a class="group block focus-visible:outline-none" data-testid="changelog entry" data-cl-open='+i+' href="'+link(i)+'">'+
-        '<div class="overflow-hidden rounded-card ring-1 ring-border ring-inset transition-[translate,box-shadow] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-floating group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-inset">'+thumb(a)+'</div>'+
+        '<div class="overflow-hidden rounded-card ring-1 ring-border ring-inset group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-inset">'+thumb(a)+'</div>'+
         '<h2 class="mt-4 text-title text-balance transition-colors group-hover:text-brand-ink" data-tt-notr>'+esc(a.title)+'</h2>'+
         (a.description?'<p class="mt-2 line-clamp-3 text-body text-muted-foreground" data-tt-notr>'+esc(a.description)+'</p>':'')+
         '<div class="mt-3 flex flex-wrap items-center gap-2.5">'+time(a)+badge(a.tag)+'</div></a></li>';}).join('')+'</ul>'
@@ -73,19 +73,22 @@ function entry(i){var a=NEWS[i],m=media(a);
     '</article></div></div></div></main>';}
 
 var cur=-1;
-function show(i,scroll){cur=i;try{if(i<0)sessionStorage.removeItem(CUR);else sessionStorage.setItem(CUR,NEWS[i].id);}catch(e){}
+function show(i,scroll){if(!NEWS[i])i=-1;cur=i;try{if(i<0)sessionStorage.removeItem(CUR);else sessionStorage.setItem(CUR,NEWS[i].id);}catch(e){}
   [].forEach.call(root.querySelectorAll('video'),function(v){v.pause();});
   root.innerHTML=i<0?list():entry(i);if(scroll!==false)mc.scrollTo({top:0});
   var t=root.querySelector('[data-testid="changelog timeline"] [aria-current]');if(t&&t.scrollIntoView&&innerWidth<960)t.scrollIntoView({block:'nearest',inline:'center'});}
 function idx(id){for(var j=0;j<NEWS.length;j++)if(NEWS[j].id===id)return j;return -1;}
 // the menu opens the list; an announcement can open its own update; a refresh reopens the one being read
 window.ttChangelog={open:function(id){show(id?idx(id):-1);ttGo({view:'changelog',modal:null});}};
-(function(){var id=decodeURIComponent(location.hash.slice(1))||null;if(!id||idx(id)<0)try{id=sessionStorage.getItem(CUR);}catch(e){}show(idx(id),false);})();
-root.addEventListener('click',function(e){var b=e.target.closest('[data-cl-open],[data-ce]');if(!b)return;
-  if(b.hasAttribute('data-cl-open')){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();return show(+b.getAttribute('data-cl-open'));}
+root.textContent='Loading updates…';
+Promise.resolve(window.uwConfigReady).then(function(){NEWS=window.ttConfig?.news||[];var id;try{id=decodeURIComponent(location.hash.slice(1))||sessionStorage.getItem(CUR);}catch(e){}show(idx(id),false);});
+window.addEventListener('popstate',function(){if(ttState.view==='changelog')show(NEWS.findIndex(function(a){return '#'+encodeURIComponent(a.id)===location.hash;}));});
+window.addEventListener('click',function(e){if(!root.contains(e.target))return;var b=e.target.closest('[data-cl-open],[data-ce]');if(!b)return;
+  e.stopImmediatePropagation();
+  if(b.hasAttribute('data-cl-open')){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var index=Number(b.dataset.clOpen);if(index!==cur)history.pushState(history.state,'',link(index));return show(index);}
   var k=b.getAttribute('data-ce');
   if(k==='play'){var v=b.parentNode.querySelector('video');b.remove();v.controls=true;v.play();return;}
-  if(k==='go'){var t=NEWS[cur].cta_target;if(PAGES[t])ttGo({view:t,modal:null});else window.open(t,'_blank','noopener');}});
+  if(k==='go'){var t=NEWS[cur].cta_target;if(t==='changelog'){history.pushState(history.state,'',link(-1));show(-1);}else if(PAGES[t])ttGo({view:PAGES[t],modal:null});else window.open(t,'_blank','noopener');}},true);
 // leaving the page stops any video playing
 new MutationObserver(function(){if(V.style.display==='none')[].forEach.call(root.querySelectorAll('video'),function(v){v.pause();});}).observe(V,{attributes:true,attributeFilter:['style']});
 })();

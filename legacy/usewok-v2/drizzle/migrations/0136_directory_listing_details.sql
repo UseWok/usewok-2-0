@@ -1,1 +1,0 @@
-ALTER TABLE public.client_directory_listings ADD COLUMN IF NOT EXISTS details jsonb;

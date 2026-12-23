@@ -33,7 +33,7 @@ var css='#tt-exs{position:fixed;z-index:2147481000;transform:translateX(-50%);di
 '.tt-exs-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.tt-exs-l>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
 '.tt-exs-l>span:first-child{font-size:var(--ds-text-base,14px)}.tt-exs-l>span+span{display:flex;align-items:center;gap:6px;font-size:var(--ds-text-xs,11px);color:var(--muted-foreground)}'+
 '.tt-exs-l .dim{opacity:.6}.tt-exs-l b{font-weight:600}.tt-exs-l>span+span b{color:var(--surface-dark-foreground,#fafafa)}'+
-'.tt-exs-fl{flex:none;width:14px;height:14px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgb(255 255 255/.12)}'+
+'.tt-exs-fl{flex:none;width:14px;height:14px;border-radius:50%;object-fit:contain;box-shadow:none;border:0}'+
 '.tt-exs-m{flex:none;display:flex;align-items:center;gap:6px;font-size:var(--ds-text-xs,11px);color:var(--muted-foreground);font-variant-numeric:tabular-nums}'+
 '.tt-exs-m svg{width:12px;height:12px;opacity:0;translate:-3px 3px;transition:opacity .12s,translate .15s}.tt-exs-o[aria-selected=true] .tt-exs-m svg{opacity:1;translate:0 0}'+
 '.tt-exs-v{flex:none;width:6px;height:6px;border-radius:50%;background:rgb(255 255 255/.22)}.tt-exs-v[data-v=c]{background:var(--brand,#a594ff)}.tt-exs-v[data-v=r]{background:#e5a23a}'+
@@ -41,7 +41,9 @@ var css='#tt-exs{position:fixed;z-index:2147481000;transform:translateX(-50%);di
 '.tt-exs-f button{display:flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--muted-foreground);font:inherit;font-size:var(--ds-text-sm,12px);font-weight:500;cursor:pointer;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08);transition:background-color .1s,color .1s,scale .1s}'+
 '.tt-exs-f button svg{width:13px;height:13px}.tt-exs-f button:hover{color:var(--surface-dark-foreground,#fafafa)}.tt-exs-f button:active{scale:.97}'+
 '.tt-exs-f button[aria-pressed=true]{background:rgb(255 255 255/.14);color:var(--surface-dark-foreground,#fafafa);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12)}'+
-'.tt-exs-e{padding:18px 8px 14px;text-align:center;font-size:var(--ds-text-sm,12px);color:var(--muted-foreground)}'+
+'.tt-exs-e{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 8px 14px;text-align:center;font-size:var(--ds-text-sm,12px);color:var(--muted-foreground)}'+
+'.tt-exs-e__im{display:flex}.tt-exs-e__im img{width:28px;height:28px;margin-left:-6px;box-sizing:border-box;padding:4px;border-radius:8px;background:#fff;box-shadow:0 0 0 1.5px #2b2b2f;object-fit:contain}.tt-exs-e__im img:first-child{margin-left:0}'+
+'.tt-exs-sc>.tt-exs-g:last-child{flex:1;display:flex;flex-direction:column}'+
 '.tt-exs-ft{display:flex;justify-content:flex-end;margin-top:8px}'+
 '.tt-exs-go{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:12px;font:inherit;font-size:var(--ds-text-base,14px);font-weight:500;cursor:pointer;transition:filter .1s,scale .1s;animation:ttExsIn .32s cubic-bezier(.25,1,.5,1) both}'+
 '.tt-exs-go:hover{filter:brightness(1.25)}.tt-exs-go:active{scale:.97}.tt-exs-go kbd{font:inherit;font-size:11px;opacity:.55}'+
@@ -51,22 +53,30 @@ var css='#tt-exs{position:fixed;z-index:2147481000;transform:translateX(-50%);di
 var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 
 function mName(D,k){return D.models.filter(function(m){return m.k===k;})[0].n;}
-function k1(v){return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
-function ans(D,p,k){var id=p.id+':'+k;if(!ansCache[id]){var A=D.answer(p,k);ansCache[id]=A.open+' '+A.list.map(function(x){return x.n+', '+x.d;}).join('. ')+' '+A.close;}return ansCache[id];}
-// what one prompt matches for one assistant (or all of them): the field and a short excerpt
-function match(D,p,k,q,fields){q=(q||'').trim().toLowerCase();var ks=k?[k]:D.models.map(function(m){return m.k;});
-  if(!q)return {f:'none'};
-  if(fields.prompts&&p.t.toLowerCase().indexOf(q)>=0)return {f:'prompts'};
-  if(fields.sources){var s=p.srcs.filter(function(x){return x[1].indexOf(q)>=0;})[0];if(s)return {f:'sources',s:s};}
-  if(fields.answers)for(var i=0;i<ks.length;i++){var a=ans(D,p,ks[i]),j=a.toLowerCase().indexOf(q);if(j>=0)return {f:'answers',k:ks[i],a:a,j:j};}
-  return null;}
-function hlq(t,q){var i=t.toLowerCase().indexOf(q.toLowerCase());if(!q||i<0)return '<span class=dim>'+esc(t)+'</span>';
+function k1(v){if(v==null)return '—';return v>=1e3?(Math.round(v/100)/10+'').replace('.0','')+'K':String(v);}
+function ans(D,p,k){var id=p.id+':'+k;if(!ansCache[id]){var r=p.res&&p.res[k];if(!r){ansCache[id]='';return '';}var A=D.answer(p,k);ansCache[id]=((A.open||'')+' '+(A.list||[]).map(function(x){return x.n+', '+x.d;}).join('. ')+' '+(A.close||'')).trim();}return ansCache[id];}
+// case and accent blind, same length as the source so positions still point at the right letters
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');}
+function fold(s){return String(s||'').split('').map(function(c){var f=norm(c);return f.length===1?f:c.toLowerCase();}).join('');}
+// what one prompt matches for one assistant (or all of them): every word typed must be found, in any searched field
+function match(D,p,k,q,fields){var ks=k?[k]:D.models.map(function(m){return m.k;}),words=norm(q).trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return {f:'none'};
+  var pt=fold(p.t),srcs=(p.srcs||[]).map(function(x){return fold(x[0]+' '+x[1]+' '+(x[2]||''));}),A=ks.map(function(kk){return fold(ans(D,p,kk));});
+  var ok=words.every(function(w){return (fields.prompts&&pt.indexOf(w)>=0)||(fields.sources&&srcs.some(function(s){return s.indexOf(w)>=0;}))||(fields.answers&&A.some(function(a){return a.indexOf(w)>=0;}));});
+  if(!ok)return null;var w0=words[0];
+  if(fields.prompts&&pt.indexOf(w0)>=0)return {f:'prompts'};
+  if(fields.sources){var si=srcs.map(function(s){return s.indexOf(w0)>=0;}).indexOf(true);if(si>=0)return {f:'sources',s:p.srcs[si]};}
+  for(var i=0;i<ks.length;i++){var j=A[i].indexOf(w0);if(j>=0)return {f:'answers',k:ks[i],a:ans(D,p,ks[i]),j:j};}
+  return {f:'prompts'};}
+function hlq(t,q){q=norm(q).trim().split(/\s+/)[0]||'';var i=fold(t).indexOf(q);if(!q||i<0)return '<span class=dim>'+esc(t)+'</span>';
   return '<span class=dim>'+esc(t.slice(0,i))+'</span><b>'+esc(t.slice(i,i+q.length))+'</b><span class=dim>'+esc(t.slice(i+q.length))+'</span>';}
 function snip(a,j,n){var s=Math.max(0,j-24);return (s?'…':'')+a.slice(s,j+n+40).trim()+'…';}
+function cites(p,k){var r=p.res&&p.res[k];return !!r&&(r.v==='c'||r.v==='r');}
 function results(){var D=S.D,k=S.k,q=S.q.trim(),out=[];
-  D.prompts.forEach(function(p){if(k&&S.only&&p.res[k].v==='n'&&!q)return;var m=match(D,p,k,q,S.fields);if(m)out.push({p:p,m:m});});
-  out.sort(function(a,b){return b.p.vol-a.p.vol;});return out;}
-function countFor(k){var D=S.D,q=S.q.trim();if(!q)return D.prompts.filter(function(p){return p.res[k].v!=='n';}).length;
+  D.prompts.forEach(function(p){if(k&&!(p.res&&p.res[k]))return;var m=match(D,p,k,q,S.fields);if(m)out.push({p:p,m:m});});
+  // the prompts the assistant cites you on come first, then the most asked
+  out.sort(function(a,b){return (k?(cites(b.p,k)-cites(a.p,k)):((b.p.cited||0)-(a.p.cited||0)))||((b.p.vol||0)-(a.p.vol||0));});return out;}
+function countFor(k){var D=S.D,q=S.q.trim();if(!q)return D.prompts.filter(function(p){return cites(p,k);}).length;
   return D.prompts.filter(function(p){return match(D,p,k,q,S.fields);}).length;}
 
 // ---------- views ----------
@@ -82,21 +92,23 @@ function destination(){var D=S.D,k=S.k,q=S.q.trim(),r=results().slice(0,7),name=
   var f='<div class=tt-exs-g><span class=tt-exs-h><span>Search in…</span></span><div class=tt-exs-f role=group aria-label="Search fields">'+
     FIELDS.map(function(x){return '<button type=button data-fd='+x[0]+' aria-pressed='+!!S.fields[x[0]]+' title="'+x[3]+'">'+x[2]+x[1]+'</button>';}).join('')+'</div></div>';
   var h='<div class=tt-exs-g><span class=tt-exs-h><span>'+(q?esc(name):(k?'Most asked on '+esc(name):'Most asked prompts'))+'</span><span>'+(q?results().length+' results':'')+'</span></span>';
-  if(!r.length)return f+h+'<div class=tt-exs-e>Nothing in '+esc(name)+' matches “'+esc(q)+'”. Try another word or another field.</div></div>';
-  return f+h+'<div role=listbox aria-label="Results">'+r.map(function(x,i){var p=x.p,m=x.m,kk=k||m.k||(p.best?p.best.k:'chatgpt'),res=p.res[kk],
-      top=res.pos===1&&res.v!=='n'?{n:D.brand,img:S.logo}:{n:p.rivals[0].n,img:'/brands/'+p.rivals[0].k+'.png'},sub;
+  if(!r.length)return f+h+'<div class=tt-exs-e><span class=tt-exs-e__im>'+(k?[k]:D.models.slice(0,4).map(function(m){return m.k;})).map(function(x){return '<img src="/models/'+x+'.png" data-m="'+x+'" alt="">';}).join('')+'</span>'+
+    '<span>'+(q?'Nothing in '+esc(name)+' matches “'+esc(q)+'”. Try another word or another field.':'No prompts tracked on '+esc(name)+' yet.')+'</span></div></div>';
+  return f+h+'<div role=listbox aria-label="Results">'+r.map(function(x,i){      var p=x.p,m=x.m,kk=k||m.k||(p.best?p.best.k:D.models[0].k),res=p.res[kk]||{v:'u'},
+      rv=p.rivals&&p.rivals[0],top=res.pos===1&&res.v!=='n'?{n:D.brand,img:S.logo}:rv?{n:rv.n,img:rv.logo||'/api/logo?domain='+encodeURIComponent(rv.k)}:{n:mName(D,kk),img:'/models/'+kk+'.png'},sub;
       if(m.f==='answers')sub='<span class=dim>'+esc(mName(D,m.k))+':</span> '+hlq(snip(m.a,m.j,q.length),q);
       else if(m.f==='sources')sub='Reads '+hlq(m.s[1],q);
-      else sub='<i class=tt-exs-v data-v='+res.v+'></i>'+(res.v==='n'?'Not cited':'You #'+res.pos)+' · '+esc(D.intent[p.intent])+' · '+esc(top.n)+' first';
+      else sub='<i class=tt-exs-v data-v='+res.v+'></i>'+(res.v==='n'||res.v==='u'?'Not cited':res.pos?'You #'+res.pos:'Cited')+' · '+esc(D.intent[p.intent]||'')+(rv?' · '+esc(rv.n)+' first':'');
       return '<button type=button role=option class=tt-exs-o data-r data-i='+i+' aria-selected='+(i===S.sel)+'><span class=tt-exs-t><img src="'+esc(top.img)+'" alt=""></span>'+
-        '<span class=tt-exs-l><span>'+hlq(p.t,m.f==='prompts'?q:'')+'</span><span><img class=tt-exs-fl src="/flags/'+p.mk[0]+'.png" alt="">'+sub+'</span></span>'+
-        '<span class=tt-exs-m>'+k1(p.vol)+' asks/mo'+IC.exit+'</span></button>';}).join('')+'</div></div>';}
+        '<span class=tt-exs-l><span>'+hlq(p.t,m.f==='prompts'?q:'')+'</span><span><img class=tt-exs-fl src="'+(p.mk&&p.mk[0]?'/flags/'+p.mk[0]+'.png':'/models/'+kk+'.png')+'" alt="">'+sub+'</span></span>'+
+        '<span class=tt-exs-m>'+(p.vol==null?(p.cited||0)+'/'+D.models.length+' cite you':k1(p.vol)+' asks/mo')+IC.exit+'</span></button>';}).join('')+'</div></div>';}
 function render(keepFocus){if(!box)return;var dest=S.view==='dest',k=S.k;
   var lead=dest?'<button type=button class=tt-exs-ib data-back aria-label="Back to assistants">'+(k?'<img src="/models/'+k+'.png" data-m="'+k+'" alt="">':IC.all)+'<svg class=bk viewBox="0 0 18 18" fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round><path d="M11 4L6 9l5 5"/></svg></button>':'<span class=tt-exs-ib aria-hidden=true style=cursor:default>'+IC.search+'</span>';
   var bar=box.querySelector('[data-keyword-bar]');bar.firstChild.outerHTML=lead;
   box.querySelector('[data-clear]').style.display=S.q?'':'none';
   box.querySelector('.tt-exs-hint').textContent=dest?'Enter to open the selected prompt · Esc to go back':'Pick where to dig, or press Enter to search every assistant';
-  box.querySelector('.tt-exs-sc').innerHTML=dest?destination():launcher();
+  // the panel keeps the size it opened with: typing never makes it jump, even when nothing matches
+  var sc=box.querySelector('.tt-exs-sc');sc.style.minHeight=S.h?S.h+'px':'';sc.innerHTML=dest?destination():launcher();S.h=Math.max(S.h||0,Math.min(sc.offsetHeight,420));
   box.querySelector('.tt-exs-ft').innerHTML=dest?'<button type=button class="tt-exs-go '+GLASS+' text-surface-dark-foreground" data-go>Start search<kbd>⌘↵</kbd></button>':'';
   if(!keepFocus)S.inp.focus();}
 function selMove(n){var len=S.opts.length;if(!len)return;S.sel=(S.sel+n+len)%len;
@@ -108,12 +120,12 @@ function apply(){var cb=S.onApply,v={q:S.q.trim(),k:S.k||null,fields:S.fields};c
 
 // phones: a sheet along the bottom, the full width of the screen. tablets: a wide, centred panel under the tabs.
 var PH=matchMedia('(max-width:767px)'),TB=matchMedia('(max-width:1180px),(pointer:coarse) and (max-width:1366px)');
-function place(){var b=S.anchor.getBoundingClientRect(),vw=innerWidth;box.toggleAttribute('data-sheet',PH.matches);
-  if(PH.matches){box.style.top='auto';box.style.bottom='8px';box.style.left='8px';box.style.width='auto';box.style.maxHeight='min(62dvh,600px)';return;}
-  box.style.bottom='auto';box.style.top=Math.max(8,b.top-10)+'px';box.style.left=(vw/2)+'px';
-  box.style.width=(TB.matches?Math.min(vw-192,840):Math.min(b.width+96,vw-16,640))+'px';
-  if(!TB.matches)box.style.left=(b.left+b.width/2)+'px';
-  box.style.maxHeight='calc(100dvh - '+Math.max(8,b.top-10)+'px - 8px)';}
+// every screen: the panel opens right over the search bar, centred on it and kept inside the screen
+function place(){var b=S.anchor.getBoundingClientRect(),vw=innerWidth,top=Math.max(8,b.top-10);box.removeAttribute('data-sheet');
+  var w=PH.matches?vw-16:TB.matches?Math.min(vw-32,Math.max(b.width+32,600)):Math.min(b.width+96,vw-16,640),c=b.left+b.width/2;
+  c=Math.min(Math.max(c,8+w/2),vw-8-w/2);
+  box.style.bottom='auto';box.style.top=top+'px';box.style.left=c+'px';box.style.width=w+'px';
+  box.style.maxHeight='calc(100dvh - '+top+'px - 8px)';}
 function open(o){if(box)close(true);S={D:o.D,q:o.q||'',k:o.k||'',view:o.k?'dest':'launcher',sel:0,fields:o.fields||{prompts:1,answers:1,sources:1},
     anchor:o.anchor,onApply:o.onApply,onPick:o.onPick,logo:o.logo||'/logo.png',opts:[]};
   var bd=d.createElement('div');bd.id='tt-exs-bd';d.body.appendChild(bd);

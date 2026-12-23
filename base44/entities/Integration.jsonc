@@ -1,0 +1,60 @@
+{
+  "name": "Integration",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Catalog id, e.g. wordpress, bluesky, builders"
+    },
+    "account": {
+      "type": "string",
+      "description": "What the connection points to, shown on the tile: a domain, a handle, a repository"
+    },
+    "config": {
+      "type": "object",
+      "description": "Non-secret connection details (site address, username, folder)",
+      "additionalProperties": true
+    },
+    "secret": {
+      "type": "string",
+      "description": "Credential used by the server only; never sent to the browser"
+    },
+    "connected_by": {
+      "type": "string",
+      "description": "User id of the member who connected it"
+    },
+    "connected_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "provider"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

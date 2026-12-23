@@ -1,1 +1,0 @@
-ALTER TABLE public.agent_workspace_state ADD COLUMN IF NOT EXISTS directory_email_alias text, ADD COLUMN IF NOT EXISTS alias_status text, ADD COLUMN IF NOT EXISTS alias_session text, ADD COLUMN IF NOT EXISTS alias_attempts integer NOT NULL DEFAULT 0;

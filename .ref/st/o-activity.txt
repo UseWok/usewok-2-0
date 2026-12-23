@@ -1,0 +1,721 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <div>
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+              <div>
+                <div>
+                  <button role="combobox" data-slot="select-trigger" aria-label="Activity type" data-size="sm" type="button">
+                    <span data-slot="select-value">
+                      "All activity"
+                    <svg>
+                  <input style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                  <button data-slot="popover-trigger" aria-label="Tracker" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                    "All trackers"
+                  <button data-slot="popover-trigger" aria-label="Date range" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                    "Nov 11 → Dec 10"
+                <div data-slot="timeline">
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 300px">
+                    <div data-slot="timeline-day">
+                      <span>
+                      "Dec 9, 2026"
+                      <span>
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="TikTok ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Dr. Squatch"
+                            <span>
+                              "launched 2 TikTok ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "I'm not shy. I'm the GOAT #drsquatch #goat #glaze"
+                            <time>
+                              "Dec 9, 2026, 10:05 PM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "can u pls watch James for us? @James Schrader @Mike Langsdale Shop the collection: @Walmar"
+                            <time>
+                              "Dec 9, 2026, 9:05 PM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 252px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="TikTok ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Blissy"
+                            <span>
+                              "launched 2 TikTok ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Once you go silk, you never go back✨ Consider this your sign to upgrade your beauty sleep "
+                            <time>
+                              "Dec 9, 2026, 6:00 PM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Every night is girls' night with our Barbie x Blissy Collection!💖   The collection is offi"
+                            <time>
+                              "Dec 9, 2026, 3:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Glov Beauty"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "If you start today, here's spring 🌷"
+                            <time>
+                              "Dec 9, 2026, 4:39 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Ridge"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "For the person who has everything"
+                            <time>
+                              "Dec 9, 2026, 4:07 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Loop Earplugs"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Meet your next Switch: SUGA x Loop"
+                            <time>
+                              "Dec 9, 2026, 11:30 AM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 356px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Glov Beauty"
+                            <span>
+                              "launched 3 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "🎃 Looking for natural support for your hair?
+If you've been wanting to:
+💧 Stop the sheddin"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "🎃 Looking for natural support for your hair?
+If you've been wanting to:
+💧 Stop the sheddin"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "🎃 Looking for natural support for your hair?
+If you've been wanting to:
+💧 Stop the sheddin"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "The Oodie"
+                            <span>
+                              "launched 1 Meta ad"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Hot sleeper? Keep your cool... 😎​
+​
+NEW Cooling PJs are made for lightweight comfort when "
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 356px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Blissy"
+                            <span>
+                              "launched 15 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Love beanies but hate what they do to your hair? 🥶 We finally solved the ultimate winter h"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Good hair days shouldn’t end just because it’s cold outside! ❄️ Introducing the all-new Bl"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Tired of taking off your winter hat only to reveal a frizzy, tangled mess? 😩 Regular beani"
+                            <time>
+                              "Dec 9, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <button data-slot="button" data-variant="ghost" data-size="sm">
+                          "Load more (12)"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Dr. Squatch"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "The countdown is ON"
+                            <time>
+                              "Dec 9, 2026, 12:47 AM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 300px">
+                    <div data-slot="timeline-day">
+                      <span>
+                      "Dec 8, 2026"
+                      <span>
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="TikTok ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Dr. Squatch"
+                            <span>
+                              "launched 2 TikTok ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Brutal. Just be natural. #drsquatch #soap #bodywash #natural #hygiene"
+                            <time>
+                              "Dec 8, 2026, 9:09 PM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "DOOMSDAY BUNKER TOUR with James and Mike 😎 @James Schrader @Mike Langsdale Available onlin"
+                            <time>
+                              "Dec 8, 2026, 7:57 PM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Blissy"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "RE: psst.. look inside our new beanie 👀"
+                            <time>
+                              "Dec 8, 2026, 7:20 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 356px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Ridge"
+                            <span>
+                              "sent 3 emails"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Gifts are up to 49% off"
+                            <time>
+                              "Dec 8, 2026, 6:01 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Your gift comes fully charged"
+                            <time>
+                              "Dec 8, 2026, 5:07 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "The Holiday Sale is here"
+                            <time>
+                              "Dec 8, 2026, 10:01 AM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Glov Beauty"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Winter is doing THAT to my skin again 🥶"
+                            <time>
+                              "Dec 8, 2026, 4:39 PM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Emails">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Loop Earplugs"
+                            <span>
+                              "sent 1 email"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Something big is coming"
+                            <time>
+                              "Dec 8, 2026, 11:01 AM UTC"
+                            <dl aria-label="Evidence">
+                              <div>
+                                <dt>
+                                  "Campaign type:"
+                                  <dd>
+                                    "Marketing"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 252px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Loop Earplugs"
+                            <span>
+                              "launched 2 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Paris doesn't do background noise, and now neither do you. Paris Hilton x Loop Engage™ ear"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Who's on your list this year? 🎁 We've got them covered:
+🌙 The light sleeper: Loop Dream™ +"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Glov Beauty"
+                            <span>
+                              "launched 1 Meta ad"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "NEW YEAR RESET: MY TOP PICKS FOR A LIGHTER 2027 ✨✅"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 148px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "momcozy"
+                            <span>
+                              "launched 1 Meta ad"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Tập thể dục chưa mấy chị em bầu?
+Bạn bè gia đình có bầu mà Christmas chưa biết tặng gì thì"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 252px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Dr. Squatch"
+                            <span>
+                              "launched 2 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "3 FREE GIFTS | Squatch Stack Bundle
+⭐⭐⭐⭐⭐ Tens of thousands of 5 star reviews
+🤑 Offer ends"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "FREE TOILETRY BAG | 9-Pack Soap Bundle
+⭐⭐⭐⭐⭐ Tens of thousands of 5 star reviews
+🤑 Offer e"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 356px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Ridge"
+                            <span>
+                              "launched 33 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Black Friday Sale: up to 50% off. The last carry-on you'll ever need. A polycarbonate shel"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Shop our Cyber Week Sale on Ridge chains. The chain he won't take off: solid construction,"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "For every guy on the list. The Ridge Wallet is a gift he'll still be carrying next Decembe"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <button data-slot="button" data-variant="ghost" data-size="sm">
+                          "Load more (30)"
+                  <section style="content-visibility:auto;contain-intrinsic-size:auto 252px">
+                    <article data-slot="timeline-item">
+                      <span role="img" data-slot="timeline-node" aria-label="Meta ads">
+                        <svg>
+                      <div>
+                        <div>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <p>
+                            <span>
+                              "Blissy"
+                            <span>
+                              "launched 2 Meta ads"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Did you know traditional winter hats actually pull moisture from your hair and cause sever"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                        <article>
+                          <img>
+                          <div>
+                            <p>
+                              "Stop letting winter weather ruin your good hair days! Our brand new Blissy Silk-Lined Bean"
+                            <time>
+                              "Dec 8, 2026, 8:00 AM UTC"
+                          <button data-slot="button" data-variant="secondary" data-size="sm">
+                            "Open"
+                <div>
+                  <button data-slot="button" data-variant="secondary" data-size="sm">
+                    "Load more"
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">

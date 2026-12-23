@@ -2,10 +2,12 @@
 // Skeleton loading: the real shell of a page or dialog shows at once, with soft placeholder bars where
 // content is still loading. Placeholders keep the final size, so nothing jumps when the content arrives.
 var d=document;
-var css='.tt-sk{display:block;position:relative;overflow:hidden;flex:none;height:12px;border-radius:999px;background:color-mix(in oklab,var(--foreground) 7%,transparent)}'+
-'.tt-sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--foreground) 5%,transparent),transparent);animation:ttSk 1.5s ease-in-out infinite}'+
+// the reference loading surface: a var(--muted) base crossed by the --skeleton-sweep band (foreground 18%,
+// fading in and out across the band), travelling from -100% to 100% like its "chart-socle-sweep"
+var css='.tt-sk{display:block;position:relative;overflow:hidden;flex:none;height:12px;border-radius:999px;background:var(--muted)}'+
+'.tt-sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--skeleton-sweep,color-mix(in oklch,var(--foreground) 18%,transparent)),transparent);animation:ttSk 1.6s cubic-bezier(.4,0,.6,1) infinite}'+
 '.tt-sk.s{border-radius:10px}.tt-sk.b{border-radius:16px}'+
-'@keyframes ttSk{to{transform:translateX(100%)}}'+
+'@keyframes ttSk{0%{transform:translateX(-100%)}to{transform:translateX(100%)}}'+
 '.tt-sk-wrap{pointer-events:none;user-select:none}'+
 '#tt-skel-modal{position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.32)}'+
 'html.dark #tt-skel-modal{background:rgba(0,0,0,.55)}'+
@@ -63,4 +65,8 @@ window.ttSkel=function(s){
   else clearModal();};
 d.addEventListener('click',function(e){if(!mEl||!e.target.closest)return;if(e.target===mEl||e.target.closest('[data-sk-close]')){e.preventDefault();e.stopPropagation();if(window.ttGo)ttGo({modal:null});}},true);
 d.addEventListener('tt-parts',function(){if(window.ttState)ttSkel(ttState);});
+// every navigation (a window or a page opened by a click) shows its skeleton until its real content is ready
+function hook(){var g=window.ttGo;if(!g||g.ttSk)return;window.ttGo=function(p){g(p);if(!window.ttPartsReady&&window.ttState)ttSkel(ttState);};window.ttGo.ttSk=1;
+  if(!window.ttPartsReady&&window.ttState)ttSkel(ttState);}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',hook);else hook();
 })();

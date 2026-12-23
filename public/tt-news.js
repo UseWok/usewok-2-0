@@ -1,4 +1,5 @@
-(function(){
+(async function(){
+await window.uwConfigReady;
 // Help > What's new: first the "What's new" window, with the original markup and classes (the latest update
 // highlighted on top, the others listed under it), then its bottom button opens the full What's new page.
 // Every update comes from the admin (window.ttConfig.news).
@@ -30,21 +31,26 @@ function top(a){return '<article class="mb-5 overflow-hidden rounded-card bg-bra
 function row(a){return '<article class="flex gap-3"><div class=mt-0.5>'+badge(a.tag)+'</div><div class="min-w-0 flex-1"><div class="flex items-baseline justify-between gap-3">'+
   '<h3 class="text-pretty text-body font-medium" data-tt-notr>'+esc(a.title)+'</h3><time class="shrink-0 text-micro tabular-nums text-muted-foreground" data-tt-notr>'+esc(day(a.date))+'</time></div>'+
   (a.description?'<p class="mt-1 text-pretty text-caption text-muted-foreground" data-tt-notr>'+esc(a.description)+'</p>':'')+'</div></article>';}
+function entry(a,render){var body=render(a);return a.id?'<a class="tt-wn-entry block text-inherit" data-wn="entry" data-news-id="'+esc(a.id)+'" href="#">'+body+'</a>':body;}
 function html(){return '<header class="flex shrink-0 items-start gap-3 border-b border-border/60 p-5 pr-4">'+MEGA+'<div class="min-w-0 flex-1"><h2 id=tt-wn-t data-slot=dialog-title class="text-body font-medium">What\'s new</h2>'+
   '<p id=tt-wn-d data-slot=dialog-description class="text-muted-foreground text-caption">The latest from UseWok, shipped every week.</p></div>'+
   '<button type=button data-slot=dialog-close-button data-wn=x aria-label="Close what\'s new" class="'+X_BTN+'">'+XI+'<span class=sr-only>Close</span></button></header>'+
   '<div data-slot=scroll-fade data-axis=y class="min-h-0 min-w-0 t-scroll-fade-y overflow-y-auto overscroll-y-contain [scrollbar-gutter:stable] [scrollbar-width:thin] flex-1 p-5">'+
-  (NEWS.length?top(NEWS[0])+'<div class="flex flex-col gap-5">'+NEWS.slice(1).map(row).join('')+'</div>':'<p class="py-10 text-center text-body text-muted-foreground">Nothing new for now</p>')+'</div>'+
+  (NEWS.length?entry(NEWS[0],top)+'<div class="flex flex-col gap-5">'+NEWS.slice(1).map(function(a){return entry(a,row);}).join('')+'</div>':'<p class="py-10 text-center text-body text-muted-foreground">Nothing new for now</p>')+'</div>'+
   '<footer class="border-t border-border/60 p-3"><button type=button data-slot=button data-variant=ghost data-size=default data-wn=all class="'+ALL+'">See all updates'+OUT+'</button></footer>';}
 var st=d.createElement('style');st.textContent=
   '.tt-wn{opacity:0;scale:.95;transition:opacity .15s ease,scale .15s ease}.tt-wn[data-open]{opacity:1;scale:1}'+
   '.tt-wn-bd{opacity:0;transition:opacity .15s ease}.tt-wn-bd[data-open]{opacity:1}'+
+  '.tt-wn header,.tt-wn [data-wn=x]{position:relative;z-index:1}.tt-wn-entry{text-decoration:none;border-radius:var(--radius-card,14px)}.tt-wn-entry:hover,.tt-wn-entry:hover article{box-shadow:none}.tt-wn-entry:hover h3{text-decoration:underline;text-underline-offset:3px}'+
   '@media (prefers-reduced-motion:reduce){.tt-wn{scale:1}.tt-wn,.tt-wn-bd{transition-duration:.01s}}';
 d.head.appendChild(st);
 var dl=null,bd=null,back=null;
 function close(then){if(!dl)return;var a=dl,b=bd;dl=bd=null;a.removeAttribute('data-open');b.removeAttribute('data-open');de.removeAttribute('data-modal-open');
-  removeEventListener('keydown',key,true);setTimeout(function(){a.remove();b.remove();},160);
+  removeEventListener('keydown',key,true);removeEventListener('click',click,true);a.style.pointerEvents='none';b.style.pointerEvents='none';setTimeout(function(){a.remove();b.remove();},160);
   if(then)then();else if(back&&back.focus&&d.contains(back))back.focus({preventScroll:true});}
+function click(e){if(!dl)return;var t=e.target,b=t.closest&&t.closest('[data-wn]'),inside=dl.contains(t);if(inside&&!b)return;
+  e.preventDefault();e.stopPropagation();if(!inside){close();return;}var key=b.dataset.wn;if(key==='x'){close();return;}
+  close(function(){if(window.ttChangelog)ttChangelog.open(key==='entry'?b.dataset.newsId:null);});}
 function key(e){if(!dl)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();close();return;}
   if(e.key==='Tab'){var f=[].slice.call(dl.querySelectorAll('button,[href],[tabindex]:not([tabindex="-1"])'));if(!f.length)return;
     var i=f.indexOf(d.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}}
@@ -53,10 +59,8 @@ function open(){if(dl)return;back=d.activeElement;
   dl=d.createElement('div');dl.setAttribute('role','dialog');dl.tabIndex=-1;dl.setAttribute('data-slot','dialog-content');dl.setAttribute('aria-modal','true');dl.setAttribute('data-testid','whats new dialog');
   dl.setAttribute('aria-labelledby','tt-wn-t');dl.setAttribute('aria-describedby','tt-wn-d');dl.className=DLG;dl.innerHTML=html();
   d.body.appendChild(bd);d.body.appendChild(dl);de.setAttribute('data-modal-open','');
-  bd.addEventListener('click',function(){close();});
-  dl.addEventListener('click',function(e){var b=e.target.closest('[data-wn]');if(!b)return;
-    if(b.getAttribute('data-wn')==='all')close(function(){if(window.ttChangelog)ttChangelog.open(null);});else close();});
+  addEventListener('click',click,true);
   addEventListener('keydown',key,true);
-  requestAnimationFrame(function(){if(!dl)return;bd.setAttribute('data-open','');dl.setAttribute('data-open','');dl.focus({preventScroll:true});});}
+  requestAnimationFrame(function(){if(!dl)return;bd.setAttribute('data-open','');dl.setAttribute('data-open','');    dl.focus({preventScroll:true});});}
 window.ttNews={open:open,close:close};
 })();

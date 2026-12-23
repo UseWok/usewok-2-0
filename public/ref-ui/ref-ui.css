@@ -1,0 +1,21 @@
+/* Reference UI container.
+   The captured design only ever renders inside .ref-ui, in its own document, so none of the
+   reference CSS can reach the app. This file styles the container itself and nothing else. */
+
+.ref-ui {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: hsl(var(--background));
+  contain: layout paint;
+}
+
+.ref-ui > iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  color-scheme: dark;
+  background: transparent;
+}

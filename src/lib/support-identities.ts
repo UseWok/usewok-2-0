@@ -1,10 +1,8 @@
-import founderAvatar from "@/assets/antoine-valton-founder.png.asset.json";
-
 export const SUPPORT_IDENTITIES = {
   founder: {
     label: "Antoine Valton — Founder",
     author: "Antoine Valton",
-    avatar: founderAvatar.url,
+    avatar: "/ic/antoine.jpg",
   },
   team: {
     label: "UseWok Team",

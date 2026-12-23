@@ -1,0 +1,128 @@
+/* DataFast parity layer for Results, measured on datafa.st/demo (saved 21 Dec 2026). Loaded last.
+   Every figure is set in DataFast's own face (DM Sans, tabular, bold for the head figures); the words keep the workspace face. */
+.rs { --df-num: "DM Sans", "DM Sans Fallback", Arial, sans-serif; --df-sec: #595451; --df-up: #12a26b; --df-down: #e84d61; --df-bar: color-mix(in srgb, #a594ff 17%, transparent); }
+.dark .rs { --df-sec: #a3a3a3; --df-up: #3ccf8e; --df-down: #ff6b7a; --df-bar: color-mix(in srgb, #a594ff 15%, transparent); }
+
+.rs .nf, .rs-stat strong, .rs-stat-d, .rs-trend, .rs-htip b, .rs-htip p, .rs-rank-v, .rs-rank-v small, .rs-geo-p, .rs-lines-v > span,
+.rs-hc-t text, .rs-ln-t text, .rs-rank-tabs small, .df-tab small, .rs .mk-seg button, .rs .mk-delta, .rs .wr-s, .rs .rs-geo-v, .rs .rs-dev-v {
+  font-family: var(--df-num); font-variant-numeric: tabular-nums; letter-spacing: normal;
+}
+
+/* ---------- number-flow: rolling digits ---------- */
+.nf { display: inline-flex; align-items: center; vertical-align: top; white-space: nowrap; }
+.nf-in { display: inline-flex; align-items: center; white-space: pre; }
+.nf-d { position: relative; display: inline-block; height: 1.5em; margin: -0.18em 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 0.24em, #000 calc(100% - 0.24em), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 0.24em, #000 calc(100% - 0.24em), transparent 100%); }
+.nf-sz { display: inline-block; height: 1.5em; line-height: 1.5em; visibility: hidden; }
+.nf-col { position: absolute; left: 50%; top: 0; display: flex; flex-direction: column; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.nf-col > span { display: block; height: 1.5em; line-height: 1.5em; text-align: center; }
+.nf-s { display: inline-block; animation: nf-s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes nf-s { from { opacity: 0; transform: translateY(0.25em); } }
+
+/* ---------- head figures (custom-card ul: p-4 lg:pb-2, items mr-6 pr-6 border-r 5%) ---------- */
+.rs .mk-card { border-radius: 1.3rem; }
+.rs-strip { padding: 16px 16px 8px; gap: 0; }
+.rs-hero[data-solo] .rs-strip { padding-bottom: 16px; }
+.rs-stat { gap: 4px; min-width: 0; margin-right: 24px; padding: 0 24px 0 0; border-radius: 8px; border-right: 1px solid color-mix(in srgb, currentColor 5%, transparent);
+  transition: opacity 0.15s ease-out, filter 0.15s ease-out, transform 0.15s ease-out; }
+.rs-stat:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
+.rs-stat + .rs-stat::before, button.rs-stat::after { display: none; }
+button.rs-stat:hover { background: none; }
+button.rs-stat:active { transform: scale(0.96); }
+.rs-stat-l { position: relative; display: inline-flex; font-size: 14px; color: var(--df-sec); transition: color 0.15s; }
+.rs-stat-l > i { position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; border-radius: 999px; background: #a594ff; opacity: 0; transition: all 0.2s; }
+button.rs-stat:hover .rs-stat-l, button.rs-stat:focus-visible .rs-stat-l, button.rs-stat[aria-pressed=true] .rs-stat-l { color: inherit; }
+button.rs-stat:hover .rs-stat-l > i, button.rs-stat:focus-visible .rs-stat-l > i { width: 100%; opacity: 0.7; }
+button.rs-stat[aria-pressed=true] .rs-stat-l > i { width: 100%; opacity: 1; }
+.rs-stat strong { font-size: 1.65rem; font-weight: 700; line-height: 36px; letter-spacing: normal; }
+.rs-stat-d { display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1; color: var(--df-sec); }
+.rs-trend { gap: 4px; }
+.rs-trend > span { opacity: 0.8; }
+.rs-trend svg { width: 12px; height: 12px; }
+.rs-trend.is-up svg { color: var(--df-up); }
+.rs-trend.is-down svg { color: var(--df-down); }
+
+/* ---------- head chart (h-[26rem] pb-4, chart-mixed) ---------- */
+.rs-hc { padding: 0 0 16px; }
+.rs-hc-t text { font-size: 12px; fill: var(--df-sec); opacity: 0.6; }
+.dark .rs-hc-t text { fill: var(--df-sec); opacity: 0.6; }
+.rs-hc-grid { opacity: 0.3; transition: opacity 0.15s; }
+.rs-hc-grid line { stroke: #e5e5e5; }
+.dark .rs-hc-grid line { stroke: rgba(82, 82, 82, 0.5); }
+.rs-hc-axis { stroke: #e5e5e5; }
+.dark .rs-hc-axis { stroke: #525252; }
+.dark .rs-hc-t line.rs-hc-axis { stroke: #525252; }
+.rs-hc-guide { stroke: #8f959e; stroke-width: 1; stroke-dasharray: 5 8; opacity: 0.42; }
+.rs-hc-rest { fill: none; stroke: #70757f; stroke-opacity: 0.36; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.rs-hc-bar { transition: opacity 0.15s ease-in-out; }
+
+/* ---------- dashboard tabs (rounded-[.875rem] p-1 gap-0.5, tab h-7 rounded-[.625rem] px-2.5 text-xs 500) ---------- */
+.rs-rank-tabs, .df-tabs { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px;
+  background: color-mix(in srgb, #f8f7f6 70%, transparent); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.03); }
+.dark .rs-rank-tabs, .dark .df-tabs { background: color-mix(in srgb, currentColor 4.5%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04); }
+.rs-rank-tabs button, .df-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; min-width: 36px; padding: 0 10px;
+  border-radius: 10px; font-size: 12px; font-weight: 500; line-height: 1; color: var(--df-sec); opacity: 0.6; transition: color 0.15s, opacity 0.15s, transform 0.15s; }
+.rs-rank-tabs button:hover, .df-tab:hover { color: inherit; opacity: 1; }
+.rs-rank-tabs button:active, .df-tab:active { transform: scale(0.96); }
+.rs-rank-tabs button[aria-selected=true] { color: inherit; opacity: 1; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04); }
+.dark .rs-rank-tabs button[aria-selected=true] { background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.df-tab[aria-selected=true] { color: inherit; opacity: 1; }
+.df-tab > :not(.df-tab-ind) { position: relative; z-index: 1; }
+.df-tab-ind { position: absolute; inset: 0; z-index: 0; border-radius: 10px; background: #fff; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04); animation: df-ind 0.2s ease-out both; }
+.dark .df-tab-ind { background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08); }
+@keyframes df-ind { from { opacity: 0; transform: scale(0.92); } }
+.df-tab svg { width: 14px; height: 14px; flex: none; opacity: 0.6; }
+.rs-rank-tabs small, .df-tab small { font-size: 11px; font-weight: 500; line-height: 1; opacity: 0.45; }
+.df-tab[aria-selected=true] small { opacity: 0.45; }
+.df-pill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 10px; font-size: 12px; font-weight: 500; color: var(--df-sec);
+  background: color-mix(in srgb, currentColor 4%, transparent); }
+.df-pill svg { width: 14px; height: 14px; opacity: 0.7; }
+
+/* ---------- ranked rows (chart-bar-container: full-bleed 32px rows, 3.5px apart, right corners 5px, others at 30% on hover) ---------- */
+.rs-rank-list { gap: 3.5px; margin: 8px -8px 0; }
+.rs-rank-list li { min-height: 32px; padding: 0 12px 0 16px; border-radius: 0; font-size: 14px; }
+.rs-rank-list li::before { border-radius: 0 5px 5px 0; background: var(--df-bar); transition: opacity 0.15s ease-in-out, background-color 0.15s; }
+.rs-rank-list:hover li::before { opacity: 0.3; }
+.rs-rank-list li:hover::before { opacity: 1; background: var(--df-bar); }
+.rs-rank-n { gap: 8px; }
+.rs-rank-v { gap: 10px; font-size: 14px; font-weight: 500; }
+.rs-rank-v small { font-size: 12px; font-weight: 400; color: var(--df-sec); opacity: 0.8; }
+
+/* ---------- crawlers card (#ai-crawls: lines 2fr, list 1fr, 24rem) ---------- */
+.rs-lines .rs-rank-hd { padding: 0; }
+.rs-ln { margin: 16px 12px 12px 4px; }
+.rs-ln-t text { font-size: 11px; fill: var(--df-sec); opacity: 0.6; }
+.rs-ln-t line { stroke: #e5e5e5; }
+.dark .rs-ln-t line { stroke: rgba(82, 82, 82, 0.5); }
+.rs-ln-l { stroke-width: 1.5; stroke-opacity: 0.95; }
+.rs-ln-l[data-dim] { stroke-opacity: 0.18; }
+.rs-ln-l[data-on] { stroke-width: 2; }
+.rs-lines-list { gap: 3.5px; margin: 0; padding: 12px 0; border: 0; border-left: 1px solid color-mix(in srgb, currentColor 5%, transparent); border-radius: 0; background: none; }
+.rs-lines-list button { height: 32px; padding: 0 12px 0 14px; border-radius: 0 5px 5px 0; }
+.rs-lines-list button:hover, .rs-lines-list button[aria-pressed=true] { background: none; }
+.rs-lines-list button[data-dim] { opacity: 1; }
+.rs-lines-list button[data-dim] .rs-lines-bar { opacity: 0.3; }
+.rs-lines-bar { border-radius: 0 5px 5px 0; transition: opacity 0.15s ease-in-out; }
+.rs-lines-n { gap: 8px; font-size: 14px; font-weight: 500; }
+.rs-lines-ic { width: 16px; height: 16px; border-radius: 4px; background: none; }
+.rs-lines-ic img { width: 16px; height: 16px; border-radius: 4px; }
+.rs-lines-v { font-size: 14px; font-weight: 500; }
+.rs-lines-v small { font-size: 11px; color: var(--df-sec); opacity: 0.8; }
+
+/* ---------- results nav: Revenue is coming ---------- */
+.rs-tab.is-soon { gap: 6px; cursor: default; opacity: 0.55; }
+.rs-tab.is-soon:hover { color: var(--mk-mute); background: none; }
+.rs-tab.is-soon em { padding: 2px 6px; border-radius: 6px; font: 500 10px/1.2 var(--df-num); font-style: normal; letter-spacing: 0.02em; text-transform: uppercase; color: #7c5cff; background: color-mix(in srgb, #a594ff 16%, transparent); }
+.dark .rs-tab.is-soon em { color: #b8a9ff; }
+
+@media (max-width: 900px) {
+  .rs-strip { padding: 12px 12px 8px; }
+  .rs-stat { margin-right: 16px; padding-right: 16px; }
+  .rs-stat strong { font-size: 1.25rem; line-height: 28px; }
+  .rs-stat-l { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-col { transition: none; }
+  .nf-s { animation: none; }
+}

@@ -26,6 +26,8 @@ var st=d.createElement('style');st.textContent=
 '.tt-rf-inv .e{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--foreground)}'+
 '.tt-rf-inv .dt{font-size:var(--ds-text-xs,12px);color:var(--muted-foreground);font-variant-numeric:tabular-nums}'+
 '.tt-rf-inv .bd{padding:1px 7px;border-radius:999px;font-size:11px;line-height:16px;font-weight:500;border:1px solid var(--border);color:var(--muted-foreground)}'+
+'.tt-rf-soon{display:inline-flex;align-items:center;height:18px;margin-left:6px;padding:0 7px;border-radius:999px;font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.01em;background:color-mix(in oklab,var(--foreground) 8%,transparent);color:var(--muted-foreground);vertical-align:middle}'+
+'[data-testid="friend referral apply"]>.tt-rf-soon{margin:0 0 10px}'+
 '.tt-rf-in{animation:ttRfIn .26s cubic-bezier(.22,1,.36,1)}@keyframes ttRfIn{from{opacity:0;transform:translateY(-4px)}}'+
 '#tt-view-affiliate{--slider-track:color-mix(in oklab,var(--foreground) 8%,transparent)}html.dark #tt-view-affiliate{--slider-track:color-mix(in oklab,var(--foreground) 12%,transparent)}'+
 '#tt-view-affiliate [data-slot=slider-control]{touch-action:none}'+
@@ -54,14 +56,17 @@ function initReferral(){var P=d.getElementById('tt-portal-referral');if(!P||P._t
     var rec=mine(),have={};rec.inv.forEach(function(x){have[x.e]=1;});var fresh=l.filter(function(e,i){return !have[e]&&l.indexOf(e)===i;});
     if(!fresh.length){say(im,'err',l.length===1?'This friend is already invited.':'These friends are already invited.');return;}
     var now=Date.now();fresh.forEach(function(e){rec.inv.unshift({e:e,ts:now});});put(rec);
-    ii.value='';sb.disabled=true;setText(sb,'Sent');clearTimeout(sb._t);sb._t=setTimeout(function(){setText(sb,'Send');},1600);
-    say(im,'ok',fresh.length===1?'Invite sent to '+fresh[0]+'.':fresh.length+' invites sent.');clearTimeout(im._t);im._t=setTimeout(function(){say(im,'','');},4200);
+    ii.value='';sb.disabled=true;say(im,'','');
+    // the small black notification, the window stays open
+    var t=fresh.length===1?'Invite saved for '+fresh[0]:fresh.length+' invites saved';if(window.ttToast)ttToast(t);else say(im,'ok',t+'.');
     renderInv(true);}
   if(sb)sb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();sendInv();},true);
 
   // ----- your referrals -----
   var rp=q('[data-tt-panel=rewards]',P);
-  function renderInv(anim){if(!rp)return;var old=q('.tt-rf-inv',rp);if(old)old.remove();var rec=mine();if(!rec.inv.length)return;
+  // "Your referrals" lists only real referrals: invites sent stay out of it
+  function renderInv(){if(!rp)return;var old=q('.tt-rf-inv',rp);if(old)old.remove();}
+  function unusedRenderInv(anim){var rec=mine();if(!rec.inv.length)return;
     var s=d.createElement('section');s.className='tt-rf-inv';
     s.innerHTML='<div class=tt-rf-inv__h><span>Invites sent</span><span>'+rec.inv.length+'</span></div><ul>'+rec.inv.slice(0,8).map(function(x,i){
       return '<li'+(anim&&i===0?' class=tt-rf-in':'')+'><span class=av data-tt-notr>'+esc(x.e.charAt(0))+'</span><span class=e data-tt-notr>'+esc(x.e)+'</span><span class=dt data-tt-notr>'+new Date(x.ts).toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</span><span class=bd>Pending</span></li>';}).join('')+'</ul>';
@@ -69,20 +74,25 @@ function initReferral(){var P=d.getElementById('tt-portal-referral');if(!P||P._t
 
   // ----- apply a code -----
   var ap=q('[data-testid="friend referral apply"]',P);
-  if(ap){var badge=q('[data-slot=badge]',ap);if(badge)badge.remove();
+  // Apply a code is not open yet: the tab shows it as Coming soon, field and button stay disabled
+  if(ap){var ci0=q('input',ap),cb0=q('[data-testid="friend referral apply action"]',ap),bd=q('[data-slot=badge]',ap);
+    if(bd)setText(bd,'Coming soon');else if(cb0){var nb=d.createElement('span');nb.className='tt-rf-soon';nb.textContent='Coming soon';ap.insertBefore(nb,ap.firstChild);}
+    if(ci0){ci0.disabled=true;ci0.setAttribute('disabled','');ci0.value='';}if(cb0){cb0.disabled=true;cb0.setAttribute('aria-disabled','true');}
+    }
+  if(false){var badge=q('[data-slot=badge]',ap);if(badge)badge.remove();
     var ci=q('input',ap),cb=q('[data-testid="friend referral apply action"]',ap),crow=ci.closest('.flex'),cm=msg(crow,'tt-rf-cm');
     ci.disabled=false;ci.removeAttribute('disabled');ci.placeholder='e.g. UW7K92MX';ci.setAttribute('autocomplete','off');ci.setAttribute('spellcheck','false');ci.maxLength=12;
-    var lock=function(){var c=mine().code;if(c){ci.value=c.c;ci.disabled=true;cb.disabled=true;setText(cb,'Applied');say(cm,'ok','Code '+c.c+' is applied to this workspace.');}
+    var lock=function(){var c=window.ttInvite&&ttInvite.get();if(c){ci.value=c.code;ci.disabled=true;cb.disabled=true;setText(cb,'Applied');say(cm,'ok','Code '+c.code+' is applied to your account.');}
       else{ci.disabled=false;setText(cb,'Apply');cb.disabled=!ci.value.trim();}};
     ci.addEventListener('input',function(){var p=ci.selectionStart;ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');try{ci.setSelectionRange(p,p);}catch(e){}cb.disabled=!ci.value;ci.removeAttribute('aria-invalid');if(cm.getAttribute('data-tone')==='err')say(cm,'','');});
     ci.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply();}});
     cb.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();apply();},true);
-    var apply=function(){if(mine().code)return;var c=ci.value.trim().toUpperCase();if(!c)return;
-      var err=!/^UW/.test(c)||c.length!==8?'Referral codes start with UW and have 8 characters.':!ttRefValid(c)?'This code doesn’t exist. Check it and try again.':ownCodes().indexOf(c)>-1?'You can’t use your own code.':'';
+    var apply=function(){if(!window.ttInvite||ttInvite.get())return;var c=ci.value.trim().toUpperCase();if(!c)return;
+      var err=!ttRefValid(c)?'Enter a valid referral code.':ownCodes().indexOf(c)>-1?'You can’t use your own code.':'';
       if(err){ci.setAttribute('aria-invalid','true');say(cm,'err',err);return;}
       setText(cb,'Checking…');cb.disabled=true;ci.disabled=true;
-      setTimeout(function(){var rec=mine();rec.code={c:c,ts:Date.now()};put(rec);lock();},650);};
-    P._lock=lock;lock();}
+      ttInvite.apply(c).then(lock,function(error){lock();ci.setAttribute('aria-invalid','true');say(cm,'err',error.message);});};
+    P._lock=lock;d.addEventListener('tt-referral',lock);lock();}
   P._render=function(){if(window.ttRefPersonalize)ttRefPersonalize();renderInv();if(P._lock)P._lock();};
   new MutationObserver(function(){if(P.style.display!=='none'&&!P.hasAttribute('data-tt-out'))P._render();}).observe(P,{attributes:true,attributeFilter:['style']});
   P._render();}

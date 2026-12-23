@@ -6,6 +6,10 @@ import AuthVisualPreview from "./AuthVisualPreview";
 import GateSwitch from "./admin-preview/GateSwitch";
 import SupportInbox from "./admin-preview/SupportInbox";
 import Articles from "./admin-preview/Articles";
+import GuideEditor from '@/v2/admin-preview/GuideEditor';
+import Operations from '@/v2/admin-preview/Operations';
+import ApiKeys from '@/v2/admin-preview/ApiKeys';
+import ToolLeads from '@/v2/admin-preview/ToolLeads';
 import Notifications from "./admin-preview/Notifications";
 import Directories from "./admin-preview/Directories";
 import Customers from "./admin-preview/Customers";
@@ -28,6 +32,11 @@ export default function ReactPreview() {
     pricing: "Tarifs des plans",
     support: "Discussions",
     articles: "Articles",
+    documentation: 'Documentation',
+    integrations: 'Integrations',
+    operations: 'AI operations',
+    'api-keys': 'API keys',
+    leads: 'Email leads',
     directory: "Annuaire et réseaux sociaux",
     customers: "Clients"
   };
@@ -41,7 +50,7 @@ export default function ReactPreview() {
 
   return (
     <AdminShell>
-      {section === "support" ? <SupportInbox /> : section === "articles" ? <Articles /> : section === "directory" ? <Directories /> : section === "customers" ? <Customers /> : <DraftSection section={section} />}
+      {section === 'operations' ? <Operations/> : section === 'api-keys' ? <ApiKeys/> : section === 'leads' ? <ToolLeads/> : section === 'integrations' ? <GuideEditor integrations/> : section === 'documentation' ? <GuideEditor /> : section === "support" ? <SupportInbox /> : section === "articles" ? <Articles /> : section === "directory" ? <Directories /> : section === "customers" ? <Customers /> : <DraftSection section={section} />}
     </AdminShell>
   );
 }

@@ -1,1 +1,0 @@
-ALTER TABLE public.delivery_resources ADD COLUMN IF NOT EXISTS ops_config jsonb NOT NULL DEFAULT '{}'::jsonb;

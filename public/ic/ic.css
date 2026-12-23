@@ -91,7 +91,20 @@ img[alt="Profile image for Antoine Valton"]{object-fit:cover}
 [data-testid=conversation-parts-inner-wrapper]{padding-bottom:14px!important}
 .ekd1qb46{margin-top:6px!important}
 
-.ic-files{margin:0}.ic-imgm{line-height:0}.ic-imgm img[src*="giphy.com"],.ic-imgm img[src*="klipy.com"]{width:220px;max-height:220px;object-fit:cover}
+.ic-files{margin:0}.ic-imgm{line-height:0}.ic-imgm img[src*="giphy.com"],.ic-imgm img[src*="klipy.com"]{width:220px;max-width:100%;max-height:220px;object-fit:cover}
+/* a GIF or photo sent alone: its "Seen" line sits under it with the same air as under a text bubble */
+.ic-fmeta{clear:both;float:right;text-align:right;padding-top:2px}.ic-fmeta>*{position:static!important;margin-top:4px!important}
+.ic-them .ic-files{align-items:flex-start;margin-bottom:6px}.ic-them .ic-files:last-child{margin-bottom:0}
 .ic-them+.ic-them,.ic-me .ic-files+div{margin-top:0}
 
 html,body{-webkit-tap-highlight-color:transparent;background:#fff}:focus:not(:focus-visible){outline:none!important;box-shadow:none}
+
+/* no conversation search; on touch phones no "more" menu (expand only makes sense on a computer) and no emoji button */
+li:has(> #conversation-search){display:none!important}
+@media (hover:none) and (pointer:coarse){
+  [data-testid=more-menu-trigger],[data-testid=more-menu-body]{display:none!important}
+}
+/* phones: no emoji button, and its slot goes with it, so GIF and the microphone move left with no gap */
+@media (hover:none) and (pointer:coarse){
+  div:has(>button[aria-label="Emoji picker"]),button[aria-label="Emoji picker"]{display:none!important}
+}

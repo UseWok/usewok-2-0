@@ -1,1 +1,0 @@
-ALTER TABLE public.agent_workspace_state ADD COLUMN IF NOT EXISTS company_profile jsonb;

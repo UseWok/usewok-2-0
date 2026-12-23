@@ -1,0 +1,58 @@
+{
+  "name": "SitePage",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "description": "Readable text of the page from the daily crawl (capped)"
+    },
+    "hash": {
+      "type": "string",
+      "description": "Fingerprint of the text, used to see when the page changed"
+    },
+    "crawled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "changed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last crawl where the text was different"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "AiChatArchive",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "chats": {
+      "type": "string",
+      "description": "The account's AI conversations as JSON (trimmed server-side)"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

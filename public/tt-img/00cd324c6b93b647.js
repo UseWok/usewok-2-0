@@ -73,7 +73,7 @@
 
   // ---------- Security ----------
   var secP=document.getElementById('tt-portal-settings-security'),emP=document.getElementById('tt-portal-settings-email');
-  function toast(title,desc){var tv=document.getElementById('tt-toasts');var tp=document.getElementById('tt-tpl-toast');if(!tv||!tp)return;
+  function toast(title,desc){if(window.ttToast)return ttToast(title);var tv=document.getElementById('tt-toasts');var tp=document.getElementById('tt-tpl-toast');if(!tv||!tp)return;
     var t=tp.content.firstElementChild.cloneNode(true);var a=q('[data-slot="toast-title"]',t),b=q('[data-slot="toast-description"]',t);if(a)a.textContent=title;if(b)b.textContent=desc;
     t.style.opacity='0';t.style.transform='translateY(10px) scale(.98)';tv.appendChild(t);
     requestAnimationFrame(function(){requestAnimationFrame(function(){t.style.opacity='';t.style.transform='';});});

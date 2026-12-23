@@ -1,0 +1,40 @@
+/* Small hover labels of the workspace: flat (no shadow), instant (no motion), a little squarer and bigger */
+.tt-st2-tip,.tt-soon-tip,.tt-tip,.tt-ex-tct,.tt-st-tip,.tt-ch-tip{box-shadow:none!important;animation:none!important;transition:none!important;border-radius:5px!important;font-size:13.5px!important}
+.tt-st2-tip,.tt-st2-tip[data-open]{transform:none!important;padding:7px 11px!important}
+.tt-st2-tip[data-below]::after{bottom:auto;top:-5px;transform:rotate(225deg)}
+/* Strategist: "Submit an idea" shows a single tip (the toolbar one, placed below); the page-wide one stays hidden there */
+/* "Submit an idea" (lightbulb) on every page: the Strategist tip, placed under the button */
+#tt-tip2{background:#2a2a2e!important;border:1px solid #ffffff1f;box-shadow:none!important;border-radius:5px!important;padding:7px 11px!important;font:500 13.5px/1.25 var(--default-font-family,Inter,system-ui,sans-serif)!important;transition:none!important}
+#tt-tip2:after{width:8px!important;height:8px!important;background:#2a2a2e!important;border-radius:0!important;border-left:1px solid #ffffff1f;border-top:1px solid #ffffff1f}
+#tt-tip2[data-side=top]:after{transform:translateX(-50%) rotate(225deg)!important}
+#tt-tip2[data-side=bottom]:after{top:-5px!important;transform:translateX(-50%) rotate(45deg)!important}
+.tt-tip{padding:7px 11px!important;outline:1px solid var(--border);outline-offset:-1px}
+.tt-tip::after{box-shadow:none!important}
+.tt-soon-tip{height:32px!important;padding:0 11px!important}
+.tt-ex-tct{padding:7px 11px!important}
+
+/* Activity › "All activity" select: a clear hover on every line, rounder corners */
+.tt-st2-pop [data-slot=select-content]{border-radius:18px!important}
+.tt-st2-pop [data-slot=select-item]{border-radius:11px!important;outline:none!important;transition:background-color .12s ease}
+.tt-st2-pop [data-slot=select-item]:hover,.tt-st2-pop [data-slot=select-item][data-highlighted]{background-color:rgb(255 255 255/.09)!important}
+.tt-st2-pop [data-slot=select-item]:focus-visible{box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
+
+/* Explorer: Hidden (eye) and Submit an idea (bulb), exactly like the reference: white pill, hairline ring, 28px high, 12px label */
+[data-testid="explorer hidden button"],[data-testid="page idea button"]{height:1.75rem!important;border-radius:9999px!important;border:1px solid transparent!important;background:var(--background)!important;color:var(--foreground)!important;
+  box-shadow:0 0 0 1px #0000000f,0 1px 2px -1px #00000014!important;font-size:.75rem!important;line-height:1rem!important;font-weight:400!important;gap:4px!important;transition:background-color .12s,color .12s,box-shadow .12s,scale .1s!important}
+[data-testid="explorer hidden button"]{padding:0 10px 0 6px!important}
+[data-testid="page idea button"]{width:1.75rem!important;min-width:1.75rem!important;padding:0!important}
+[data-testid="explorer hidden button"] svg{width:14px!important;height:14px!important}[data-testid="page idea button"] svg{width:16px!important;height:16px!important}
+[data-testid="explorer hidden button"]:hover,[data-testid="page idea button"]:hover,[data-testid="explorer hidden button"][aria-expanded=true],[data-testid="page idea button"][aria-expanded=true]{background:var(--secondary)!important;color:var(--secondary-foreground)!important;box-shadow:0 0 0 1px #00000017,0 2px 4px -2px #0000001f!important}
+[data-testid="explorer hidden button"]:active,[data-testid="page idea button"]:active{box-shadow:0 0 0 1px #00000017,0 1px 1px #0000000d!important}
+html.dark [data-testid="explorer hidden button"],html.dark [data-testid="page idea button"]{background:var(--secondary)!important;box-shadow:0 0 0 1px #ffffff14,0 1px 2px -1px #00000052!important}
+html.dark [data-testid="explorer hidden button"]:hover,html.dark [data-testid="page idea button"]:hover,html.dark [data-testid="explorer hidden button"][aria-expanded=true]{background:color-mix(in oklch,var(--secondary),var(--foreground) 6%)!important}
+[data-testid="explorer hidden button"] .tt-ex-hn{all:unset;font-family:var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:.6875rem;line-height:1rem;color:var(--muted-foreground);font-variant-numeric:tabular-nums}
+/* Sources cited: smaller logo tiles, and the "+N" chip always shows its number */
+.tt-ex-src [data-slot=cell-media]{width:48px!important;height:48px!important;border-radius:8px!important}
+.tt-ex-src [data-slot=cell-media] .tt-ex-lt img,.tt-ex-src [data-slot=cell-media] img{max-width:26px;max-height:26px}
+.tt-ex-src>span:first-child>span.tt-ex-more{flex:none!important;width:22px!important;height:22px!important;padding:0;border-radius:999px;box-sizing:border-box;overflow:visible}
+@media (min-width:768px){
+  [data-testid="explorer hidden button"][data-tt-compact]{font-size:0!important;gap:0!important;padding:0!important;aspect-ratio:1/1;justify-content:center}
+  [data-testid="explorer hidden button"][data-tt-compact]>:not(svg){display:none!important}
+}

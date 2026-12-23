@@ -1,0 +1,116 @@
+/* Defense: the reference TV page's own rules for the classes its rail and panel use that the workspace stylesheet lacks
+   (copied verbatim from the reference: rail buttons, line tabs, panel padding), plus the reference's dark tokens. */
+.tt-dftv,.tt-dfm{--ds-leading-body:1.25rem}
+.dark .tt-dftv,.dark .tt-dfm{--muted:oklch(26.9% 0 0);--accent:oklch(26.9% 0 0)}
+@layer utilities{.\[container-type\:size\]{container-type:size}}
+@layer utilities{.col-span-full{grid-column:1/-1}}
+@layer utilities{.mt-1\.5{margin-top:calc(var(--spacing)*1.5)}}
+@layer utilities{.size-1\.25{width:calc(var(--spacing)*1.25);height:calc(var(--spacing)*1.25)}}
+@layer utilities{.min-h-7{min-height:calc(var(--spacing)*7)}}
+@layer utilities{.w-16{width:calc(var(--spacing)*16)}}
+@layer utilities{.touch-pan-y{--tw-pan-y:pan-y;touch-action:var(--tw-pan-x,) var(--tw-pan-y,) var(--tw-pinch-zoom,)}}
+@layer utilities{.bg-tabs-pill{background-color:var(--tabs-pill-bg)}}
+@layer utilities{.bg-clip-border{background-clip:border-box}}
+@layer utilities{.object-contain{object-fit:contain}}
+@layer utilities{.object-top{object-position:top}}
+@layer utilities{.p-px{padding:1px}}
+@layer utilities{.py-4{padding-block:calc(var(--spacing)*4)}}
+@layer utilities{.ring-2{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}
+@layer utilities{.ring-background{--tw-ring-color:var(--background)}}
+@layer utilities{.ring-border\/70{--tw-ring-color:var(--border)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.ring-border\/70{--tw-ring-color:color-mix(in oklab,var(--border) 70%,transparent)}}}
+@layer utilities{.ease-press{--tw-ease:var(--press-ease);transition-timing-function:var(--press-ease)}}
+@layer utilities{@media (hover:hover){.group-hover\:bg-accent:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){background-color:var(--accent)}}}
+@layer utilities{.group-focus-visible\:outline-2:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-style:var(--tw-outline-style);outline-width:2px}}
+@layer utilities{.group-focus-visible\:outline-offset-2:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-offset:2px}}
+@layer utilities{.group-focus-visible\:outline-brand:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-color:var(--brand)}}
+@layer utilities{.group-focus-visible\:outline-solid:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){--tw-outline-style:solid;outline-style:solid}}
+@layer utilities{.group-active\:scale-95:is(:where(.group):active *){--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:h-\[calc\(100\%-1px\)\]:is(:where(.group\/tabs-list)[data-variant=line] *){height:calc(100% - 1px)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:py-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *){padding-block:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:text-body:is(:where(.group\/tabs-list)[data-variant=line] *){font-size:var(--ds-text-base);line-height:var(--ds-leading-body)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:font-medium:is(:where(.group\/tabs-list)[data-variant=line] *){--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.group-data-\[variant\=line\]\/tabs-list\:text-foreground\/60:is(:where(.group\/tabs-list)[data-variant=line] *){color:color-mix(in oklab,var(--foreground) 60%,transparent)}}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:absolute:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);position:absolute}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:inset-x-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);inset-inline:0}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:h-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);height:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:bg-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);background-color:var(--foreground)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:opacity-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);opacity:0}}
+@layer utilities{@media (hover:hover){.group-data-\[variant\=line\]\/tabs-list\:hover\:text-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):hover:where(:not(html[data-floating-surface-open] .app-shell *)){color:var(--foreground)}}}
+@layer utilities{.disabled\:opacity-60:disabled{opacity:.6}}
+@layer utilities{.aria-disabled\:pointer-events-none[aria-disabled=true]{pointer-events:none}}
+@layer utilities{.aria-disabled\:opacity-50[aria-disabled=true]{opacity:.5}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\:scale-\[0\.94\]:is(:where(.group):active *){scale:.94}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-press:active{--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{.dark\:group-data-\[variant\=line\]\/tabs-list\:text-muted-foreground:is(.dark *):is(:where(.group\/tabs-list)[data-variant=line] *){color:var(--muted-foreground)}}
+@layer utilities{@media (hover:hover){.dark\:group-data-\[variant\=line\]\/tabs-list\:hover\:text-foreground:is(.dark *):is(:where(.group\/tabs-list)[data-variant=line] *):hover:where(:not(html[data-floating-surface-open] .app-shell *)){color:var(--foreground)}}}
+@layer utilities{:is(.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-state=active]),.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-active]:not([data-active=false]))):after{content:var(--tw-content);opacity:1}}
+@layer utilities{.dark\:group-data-\[variant\=line\]\/tabs-list\:data-active\:text-foreground:is(.dark *):is(:where(.group\/tabs-list)[data-variant=line] *):where([data-active]:not([data-active=false])){color:var(--foreground)}}
+.ui-button{border-radius:9999px}
+
+/* ---------- team: plan tag (same pill as "Soon"), wide room open by default ---------- */
+.tt-dfn-pl{flex:none;display:inline-flex;align-items:center;height:1.125rem;margin-left:auto;padding:0 .375rem;border-radius:999px;background:color-mix(in oklch,var(--foreground) 8%,transparent);font-size:10.5px;font-weight:600;line-height:1;letter-spacing:.01em;color:var(--muted-foreground);white-space:nowrap}
+.tt-dfn-tx{flex:0 1 auto}
+.tt-dftv[data-rail] .tt-dfn-pl{opacity:0;transition:opacity .25s var(--df-e)}
+.tt-dftv[data-rail][data-nav-open] .tt-dfn-pl{opacity:1}
+.tt-dftv[data-w=s] .tt-dfn-pl{display:none}
+.tt-dftv[data-w=l] .tt-dfn-sub>div>button{padding-left:1.75rem!important}
+
+/* ---------- agent work: buttons of the delivery block and of the opened reasoning ---------- */
+.tt-dfs-bi{flex-wrap:nowrap}.tt-dfs-bi>div{min-width:0}
+.tt-dfs-go{height:1.75rem;gap:.375rem;padding:0 .625rem 0 .5rem;border-radius:999px;font-size:12px;font-weight:500}
+.tt-dfs-go svg{width:14px;height:14px}
+.tt-dfs-go-s{background:transparent;box-shadow:inset 0 0 0 1px var(--border)}
+.tt-dfs-go-s:hover{background:color-mix(in oklch,var(--foreground) 6%,transparent)!important}
+.tt-dfs .tt-dfs-go:not([data-df-approve]){flex:none;width:1.75rem;min-width:1.75rem}
+.tt-dfs-cn{gap:.25rem}
+.tt-dfs-cn>span{height:1.5rem;gap:.375rem;padding:0 .5rem 0 .375rem;font-size:12px;box-shadow:none}
+.tt-dfs-cn img{width:13px;height:13px}.tt-dfs-cn small{display:none}
+.tt-dfs-lk{padding:.375rem .625rem;border-radius:10px;box-shadow:none}
+.tt-dfs-lk:hover{background:color-mix(in oklch,var(--foreground) 6%,var(--card))!important}
+.tt-dfs-sxi{gap:.5rem;padding:.625rem .75rem;border-radius:12px}
+.tt-dfn-pl[hidden]{display:none!important}
+
+/* the work frame: no outline or shadow around the chat */
+.tt-dftv .tt-dfc{box-shadow:none!important;border:0!important;outline:0!important}
+
+/* the briefing under the work: every row stays inside the frame, long lines end with an ellipsis */
+.tt-dfs-brief{min-width:0;max-width:100%;gap:10px;padding:12px;border-radius:16px;overflow:hidden}
+.tt-dfs-bh{padding:2px 4px 0}
+.tt-dfs-brief>.tt-dfs-lead{padding:0 4px;font-size:13px;line-height:1.5;color:var(--muted-foreground)}
+.tt-dfs-bl{min-width:0;gap:4px}
+.tt-dfs-bl>*{min-width:0;max-width:100%;box-sizing:border-box}
+.tt-dfs-bi{gap:.625rem;padding:.5rem .5rem .5rem .625rem;border-radius:12px;transition:background-color .15s}
+.tt-dfs-bi>div{flex:1 1 0;min-width:0}
+.tt-dfs-bi b,.tt-dfs-bi small{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tt-dfs-bi b{font-weight:500}
+.tt-dfs-bi:has(.tt-dfs-go):hover{background:color-mix(in oklch,var(--foreground) 4%,var(--card))}
+.tt-dfs-bi-ic{width:30px;height:30px}
+.tt-dfs-bi-ic[data-g]{background:color-mix(in oklch,#4285f4 14%,transparent);color:#4285f4}
+.tt-dfs-bl .tt-dfs-card{flex-wrap:wrap;background:var(--card)}
+.tt-dfs-bl .tt-dfs-card .tt-dfk-th[data-img]{width:4.5rem;height:2.8125rem}
+
+/* the agent's profile: the same window as the workflow, scrolling inside */
+.tt-dfm[data-mode=profile] [role=dialog]{width:min(1500px,calc(100vw - 3rem))!important;height:min(940px,calc(100dvh - 3rem))!important;max-height:none!important;border-radius:20px!important}
+.tt-dfm[data-mode=profile] [role=dialog] .overflow-y-auto{flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+.tt-dfm-skw[data-mode=profile] .tt-dfm-sk{width:min(1500px,calc(100vw - 3rem));height:min(940px,calc(100dvh - 3rem));border-radius:20px}
+@media (max-width:760px){.tt-dfm[data-mode=profile] [role=dialog],.tt-dfm-skw[data-mode=profile] .tt-dfm-sk{width:100vw!important;height:100dvh!important;border-radius:0!important}}
+/* its sections: open, no outline, the same inner margins as the identity above them; Activity always last */
+.tt-dfm-psec{margin:1.75rem 2rem 0}
+.tt-dfm-psec>header{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.625rem}
+.tt-dfm-psec>header b{font-size:15px;font-weight:600;color:var(--foreground)}
+.tt-dfm-psec>header small{margin-left:auto;font-size:12px;color:var(--muted-foreground)}
+.tt-dfm-lw{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:8px}
+.tt-dfm-lw button{all:unset;box-sizing:border-box;display:flex;min-width:0;flex-direction:column;gap:.5rem;padding:.75rem .875rem;border-radius:14px;background:var(--muted);cursor:pointer;transition:background-color .15s,transform .15s}
+.tt-dfm-lw button:hover{background:color-mix(in oklch,var(--muted),var(--foreground) 6%)}.tt-dfm-lw button:active{transform:scale(.985)}
+.tt-dfm-lw button:focus-visible{box-shadow:0 0 0 2px var(--ring)}
+.tt-dfm-lw b{overflow:hidden;font-size:13px;font-weight:550;color:var(--foreground);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tt-dfm-lw small{font-size:12px;color:var(--muted-foreground)}
+.tt-dfm-lw-f{display:flex;align-items:center;gap:.5rem;margin-top:auto}.tt-dfm-lw-f .tt-dfk-lg{margin-left:auto}
+.tt-dfm[data-mode=profile] .tt-dfact{margin:1.75rem 2rem 2rem!important;padding:0!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:none!important}
+.tt-dfm[data-mode=profile] .tt-dfact-sc{direction:ltr}
+.tt-dfm[data-mode=profile] .tt-dfact-g{display:flex;width:100%}
+.tt-dfm[data-mode=profile] .tt-dfact-m,.tt-dfm[data-mode=profile] .tt-dfact-c{grid-template-columns:repeat(53,minmax(0,1fr))}
+.tt-dfm[data-mode=profile] .tt-dfact-c span{grid-template-rows:none;grid-auto-rows:auto}
+.tt-dfm[data-mode=profile] .tt-dfact-c i{width:100%;height:auto;aspect-ratio:1}
+@media (max-width:760px){.tt-dfm-psec,.tt-dfm[data-mode=profile] .tt-dfact{margin-inline:1rem!important}.tt-dfm[data-mode=profile] .tt-dfact-sc{overflow-x:auto}.tt-dfm[data-mode=profile] .tt-dfact-g{width:auto}.tt-dfm[data-mode=profile] .tt-dfact-m,.tt-dfm[data-mode=profile] .tt-dfact-c{grid-template-columns:repeat(53,12px)}.tt-dfm[data-mode=profile] .tt-dfact-c i{width:12px}}

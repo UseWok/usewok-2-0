@@ -1,0 +1,644 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <div>
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+              <div>
+                <section data-testid="tracker calendar live data">
+                  <header>
+                    <h2>
+                      "Marketing calendar"
+                    <span>
+                      "≥4.2K events"
+                    <div>
+                      <button data-slot="button" aria-label="Previous month" data-variant="ghost" data-size="icon-sm">
+                        <svg>
+                      <span>
+                        "December 2026"
+                      <button data-slot="button" aria-label="Next month" data-variant="ghost" data-size="icon-sm">
+                        <svg>
+                      <button data-slot="button" data-variant="ghost" data-size="sm">
+                        "Back to today"
+                    <div>
+                      <button role="combobox" data-slot="select-trigger" aria-label="Filter by shop" data-size="default" type="button">
+                        "All shops"
+                        <svg>
+                      <input style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                  <div>
+                    <span>
+                      "Mon"
+                    <span>
+                      "Tue"
+                    <span>
+                      "Wed"
+                    <span>
+                      "Thu"
+                    <span>
+                      "Fri"
+                    <span>
+                      "Sat"
+                    <span>
+                      "Sun"
+                  <div>
+                    <button aria-label="30, 0 events" type="button">
+                      <span>
+                        <time>
+                          "30"
+                      <span>
+                    <button aria-label="1, 1809 events" type="button">
+                      <span>
+                        <time>
+                          "1"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Blissy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Loop Earplugs"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="2, 414 events" type="button">
+                      <span>
+                        <time>
+                          "2"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Blissy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="3, 391 events" type="button">
+                      <span>
+                        <time>
+                          "3"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Loop Earplugs"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="4, 492 events" type="button">
+                      <span>
+                        <time>
+                          "4"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "momcozy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="5, 237 events" type="button">
+                      <span>
+                        <time>
+                          "5"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "momcozy"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="6, 102 events" type="button">
+                      <span>
+                        <time>
+                          "6"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Blissy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+2 more"
+                    <button aria-label="7, 400 events" type="button">
+                      <span>
+                        <time>
+                          "7"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "momcozy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+3 more"
+                    <button aria-label="8, 378 events" type="button">
+                      <span>
+                        <time>
+                          "8"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Ridge"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Blissy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "momcozy"
+                          <span>
+                            <span>
+                              <svg>
+                            <span>
+                              <svg>
+                        <span>
+                          "+2 more"
+                    <button aria-label="9, 20 events" type="button">
+                      <span>
+                        <time>
+                          "9"
+                      <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Glov Beauty"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Dr. Squatch"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "Blissy"
+                          <span>
+                            <span>
+                              <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            "The Oodie"
+                          <span>
+                            <span>
+                              <svg>
+                    <button aria-label="10, 0 events" type="button">
+                      <span>
+                        <time>
+                          "10"
+                        <span>
+                      <span>
+                    <button aria-label="11, 0 events" type="button">
+                      <span>
+                        <time>
+                          "11"
+                      <span>
+                    <button aria-label="12, 0 events" type="button">
+                      <span>
+                        <time>
+                          "12"
+                      <span>
+                    <button aria-label="13, 0 events" type="button">
+                      <span>
+                        <time>
+                          "13"
+                      <span>
+                    <button aria-label="14, 0 events" type="button">
+                      <span>
+                        <time>
+                          "14"
+                      <span>
+                    <button aria-label="15, 0 events" type="button">
+                      <span>
+                        <time>
+                          "15"
+                      <span>
+                    <button aria-label="16, 0 events" type="button">
+                      <span>
+                        <time>
+                          "16"
+                      <span>
+                    <button aria-label="17, 0 events" type="button">
+                      <span>
+                        <time>
+                          "17"
+                      <span>
+                    <button aria-label="18, 0 events" type="button">
+                      <span>
+                        <time>
+                          "18"
+                      <span>
+                    <button aria-label="19, 0 events" type="button">
+                      <span>
+                        <time>
+                          "19"
+                      <span>
+                    <button aria-label="20, 0 events" type="button">
+                      <span>
+                        <time>
+                          "20"
+                      <span>
+                    <button aria-label="21, 0 events" type="button">
+                      <span>
+                        <time>
+                          "21"
+                      <span>
+                    <button aria-label="22, 0 events" type="button">
+                      <span>
+                        <time>
+                          "22"
+                      <span>
+                    <button aria-label="23, 0 events" type="button">
+                      <span>
+                        <time>
+                          "23"
+                      <span>
+                    <button aria-label="24, 0 events" type="button">
+                      <span>
+                        <time>
+                          "24"
+                      <span>
+                    <button aria-label="25, 0 events" type="button">
+                      <span>
+                        <time>
+                          "25"
+                      <span>
+                    <button aria-label="26, 0 events" type="button">
+                      <span>
+                        <time>
+                          "26"
+                      <span>
+                    <button aria-label="27, 0 events" type="button">
+                      <span>
+                        <time>
+                          "27"
+                      <span>
+                    <button aria-label="28, 0 events" type="button">
+                      <span>
+                        <time>
+                          "28"
+                      <span>
+                    <button aria-label="29, 0 events" type="button">
+                      <span>
+                        <time>
+                          "29"
+                      <span>
+                    <button aria-label="30, 0 events" type="button">
+                      <span>
+                        <time>
+                          "30"
+                      <span>
+                    <button aria-label="31, 0 events" type="button">
+                      <span>
+                        <time>
+                          "31"
+                      <span>
+                    <button aria-label="1, 0 events" type="button">
+                      <span>
+                        <time>
+                          "1"
+                      <span>
+                    <button aria-label="2, 0 events" type="button">
+                      <span>
+                        <time>
+                          "2"
+                      <span>
+                    <button aria-label="3, 0 events" type="button">
+                      <span>
+                        <time>
+                          "3"
+                      <span>
+                    <button aria-label="4, 0 events" type="button">
+                      <span>
+                        <time>
+                          "4"
+                      <span>
+                    <button aria-label="5, 0 events" type="button">
+                      <span>
+                        <time>
+                          "5"
+                      <span>
+                    <button aria-label="6, 0 events" type="button">
+                      <span>
+                        <time>
+                          "6"
+                      <span>
+                    <button aria-label="7, 0 events" type="button">
+                      <span>
+                        <time>
+                          "7"
+                      <span>
+                    <button aria-label="8, 0 events" type="button">
+                      <span>
+                        <time>
+                          "8"
+                      <span>
+                    <button aria-label="9, 0 events" type="button">
+                      <span>
+                        <time>
+                          "9"
+                      <span>
+                    <button aria-label="10, 0 events" type="button">
+                      <span>
+                        <time>
+                          "10"
+                      <span>

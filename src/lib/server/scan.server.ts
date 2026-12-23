@@ -7,10 +7,13 @@ export const SCAN_PROMPT_COUNT = PACK_QUESTIONS.free * PACK_ENGINES.free.length;
 /** Provider model per engine (owner's own inference key). Perplexity searches the web natively. */
 export const ENGINE_MODEL: Record<Engine, string> = {
   chatgpt: 'gpt-5-mini', gemini: 'gemini-3.8-flash', claude: 'claude-haiku-5.5',
-  perplexity: 'sonar', deepseek: 'deepseek-v3.2', grok: 'grok-4.1-fast-non-reasoning',
+  perplexity: 'sonar', grok: 'grok-4.1-fast-non-reasoning', copilot: 'copilot', google: 'google-ai-mode',
 };
+/** Google AI Mode and Copilot have no model API on the inference provider: they are never queried through it,
+ *  so no answer is ever invented for them. They need a dedicated data source before they can be scanned. */
+const PROVIDER_ENGINES = new Set<Engine>(['chatgpt', 'gemini', 'claude', 'perplexity', 'grok']);
 export function scanPlan(pack: Pack): { questions: number; models: string[] } {
-  return { questions: PACK_QUESTIONS[pack], models: PACK_ENGINES[pack].map((e) => ENGINE_MODEL[e]) };
+  return { questions: PACK_QUESTIONS[pack], models: PACK_ENGINES[pack].filter((e) => PROVIDER_ENGINES.has(e)).map((e) => ENGINE_MODEL[e]) };
 }
 /** A running batch silent for this long was killed mid-flight and may be resumed. */
 export const SCAN_STALE_MS = 5 * 60_000;

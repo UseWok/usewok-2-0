@@ -1,4 +1,5 @@
-import { aggregateWorkspaceMetrics, hourlyMentions, type SampledAnswer } from '@/lib/workspace-metrics';
+import { aggregateWorkspaceMetrics, brandCitation, hourlyMentions, type SampledAnswer } from '@/lib/workspace-metrics';
+import { assistantOf } from '@/lib/server/scan-analytics';
 import { PACK_COMPETITORS, type Pack } from '@/lib/entitlements';
 
 const DAY = 86_400_000;
@@ -26,12 +27,22 @@ export function buildHomeMetrics(
     to: new Date(midnight - 29 * DAY - 1).toISOString(),
   });
 
-  const daily: { date: string; mentions: number | null; available: boolean }[] = [];
+  const daily = [];
+  const assistants = new Map<string, {name:string; total:number; mentions:number}>();
   for (let i = 29; i >= 0; i--) {
     const day = new Date(now.getTime() - i * DAY).toISOString().slice(0, 10);
     const dayRows = rows.filter((r) => r.workspaceId === input.workspaceId && dayKey(r.observedAt) === day);
     const observed = dayRows.some((r) => r.status === 'completed');
+    for (const r of dayRows) {
+      if (r.status !== 'completed') continue;
+      const name = assistantOf(r.modelId)?.n || r.modelId;
+      const group = assistants.get(name) || {name, total:0, mentions:0};
+      group.total++;
+      if (r.mentions.includes(input.brandId)) group.mentions++;
+      assistants.set(name, group);
+    }
     daily.push({
+      citations: observed ? dayRows.reduce((count, r) => count + (r.status === 'completed' ? r.citations.filter(c => c.verified && brandCitation(c.url, input.brandDomain)).length : 0), 0) : null,
       date: day,
       available: observed,
       mentions: observed ? dayRows.filter((r) => r.status === 'completed' && r.mentions.includes(input.brandId)).length : null,
@@ -99,6 +110,7 @@ export function buildHomeMetrics(
       lastPrompt: { value: current.lastPrompt ? current.lastPrompt.prompt.split('\n')[0] : null, available: !!current.lastPrompt },
     },
     daily,
+    assistants: Array.from(assistants.values()).sort((a,b) => b.mentions/b.total - a.mentions/a.total),
     hourly: { today: hour(today), yesterday: hour(yesterday), rolling },
     competitors: visible,
     models: [...new Set(rows.map((r) => r.modelId))],

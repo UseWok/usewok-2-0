@@ -1,2 +1,0 @@
-ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS workspace_id uuid NOT NULL DEFAULT gen_random_uuid();
-CREATE UNIQUE INDEX IF NOT EXISTS profiles_workspace_id_key ON public.profiles (workspace_id);

@@ -1,0 +1,60 @@
+{
+  "name": "Translation",
+  "type": "object",
+  "properties": {
+    "lang": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "es",
+        "pt",
+        "de",
+        "nl",
+        "it",
+        "zh"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "gray",
+        "purple",
+        "pink",
+        "red"
+      ]
+    },
+    "source": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "lang",
+    "source",
+    "text"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

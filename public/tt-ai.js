@@ -46,26 +46,26 @@ var TK=['Ask UseWok AI anything…','Press Enter to ask UseWok AI','Recent chats
 if(window.ttI18n){var X={};Object.keys(TR).forEach(function(l){X[l]={};TK.forEach(function(k,i){X[l][k]=TR[l][i];});});window.ttI18n(X);}
 
 // ---------- storage ----------
-var KEY='tt-ai-chats',chats=[],cur=null,busy=null;
-try{chats=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(chats))chats=[];}catch(e){chats=[];}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(chats.filter(function(c){return c.msgs.length;}).slice(0,60).map(function(c){
-  return {id:c.id,title:c.title,ts:c.ts,logo:lg(c),msgs:c.msgs.map(function(m){var o={r:m.r,t:m.t||''};if(m.imgs&&m.imgs.length)o.imgs=m.imgs.filter(function(u){return /^data:/.test(u);});if(m.steps&&m.steps.length)o.steps=m.steps;if(m.secs)o.secs=m.secs;if(m.err)o.err=m.err;return o;})};})));}catch(e){}wsHist();homePills();}
+var chats=[],cur=null,busy=null;
+function wsKey(){return String(window.ttWS?.cur?.()?.id||'');}
+function mine(c){var k=wsKey();return !!k&&c.ws===k;}
+function save(){wsHist();homePills();}
 // automatic logo per discussion (picked locally from the first message)
-function lg(c){if(!c.logo&&window.ttLogo){var u=c.msgs.filter(function(m){return m.r==='u'&&m.t;})[0];c.logo=ttLogo.pick(u?(u.t==='..'?'AI visibility audit':u.t):c.title);}return c.logo;}
+function lg(c){if(!c.logo&&window.ttLogo){var u=c.msgs.filter(function(m){return m.r==='u'&&m.t;})[0];c.logo=ttLogo.pick(u?u.t:c.title);}return c.logo;}
 function logo(c,size,rad){return window.ttLogo?ttLogo.html(lg(c),size,rad):'';}
 
 // ---------- Home: latest chats as pills under the AI bar ----------
 var pillRow=d.querySelector('#tt-view-home [data-testid="workspace home recent shops data"]'),pillTpl=null;
-function homePills(){if(!pillRow||!window.ttLogo)return;
+function homePills(){if(!pillRow||!window.ttLogo||pillRow.hasAttribute('data-tt-ideas'))return;
   if(!pillTpl){var b0=pillRow.querySelector(':scope>button:not([data-tt-chatpill])');if(!b0)return;pillTpl=b0.cloneNode(true);}
   qa('[data-tt-chatpill]',pillRow).forEach(function(p){p.remove();});
-  var list=chats.filter(function(c){return c.msgs.length;}).slice(0,2),em=q('[data-tt-shops-empty]',pillRow);
+  var list=chats.filter(function(c){return c.msgs.length&&mine(c);}).slice(0,2),em=q('[data-tt-shops-empty]',pillRow);
   if(!list.length){
     qa(':scope>button:not([data-tt-chatpill])',pillRow).forEach(function(p){p.style.display='none';});
     // no chat yet: a Folders pill, drawn exactly like the History pill next to it
     if(!em){var hp=q('#tt-view-home [data-testid="workspace home history pill"]');if(!hp)return;em=hp.cloneNode(false);em.setAttribute('data-tt-shops-empty','');em.setAttribute('data-testid','workspace home folders pill');
       em.innerHTML='<svg viewBox="0 0 18 18" class=size-3.5 aria-hidden=true fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round><path d="M1.75 4.75c0-1.1.9-2 2-2h2.6c.5 0 .97.23 1.28.63l.92 1.12h5.7c1.1 0 2 .9 2 2v6.75c0 1.1-.9 2-2 2H3.75c-1.1 0-2-.9-2-2z"/><path d="M1.75 7.25h14.5"/></svg>Folders';
-      em.addEventListener('click',function(){if(window.ttGo)ttGo({view:'folders',modal:null});});pillRow.appendChild(em);}
+      em.addEventListener('click',function(){if(window.ttGo)ttGo({view:'boards',modal:null});});pillRow.appendChild(em);}
     em.style.display='';return;}
   if(em)em.style.display='none';
   list.slice().reverse().forEach(function(c){var p=pillTpl.cloneNode(true);p.setAttribute('data-tt-chatpill',c.id);p.removeAttribute('data-tt-query');p.setAttribute('data-tt-notr','');p.setAttribute('aria-label',c.title||'New chat');
@@ -75,19 +75,27 @@ function homePills(){if(!pillRow||!window.ttLogo)return;
 
 // ---------- cloud: each account's discussions are private and follow it on every device ----------
 function tok(){try{return window.ttToken?ttToken():'';}catch(e){return '';}}
-var pushT=null,_save=save;
-save=function(){_save();clearTimeout(pushT);pushT=setTimeout(function(){var t=tok();if(!t)return;
-  fetch('/api/ai-chats',{method:'PUT',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({chats:JSON.parse(localStorage.getItem(KEY)||'[]')}),keepalive:true}).catch(function(){});},800);};
-(function(){var t=tok();if(!t)return;fetch('/api/ai-chats',{headers:{authorization:'Bearer '+t},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-  if(!j||!Array.isArray(j.chats))return;var local=chats.filter(function(c){return c.msgs&&c.msgs.length;});
-  if(!j.chats.length&&local.length){save();return;}
-  chats=j.chats;try{localStorage.setItem(KEY,JSON.stringify(chats));}catch(e){}if(cur&&!cur.msgs.length)cur=cur;wsHist();homePills();}).catch(function(){});})();
+var pushT=null,_save=save,ownerToken='',ready=false,dirty=false,queue=Promise.resolve();
+function sync(){
+  if(!ready||!dirty||tok()!==ownerToken)return;
+  dirty=false;
+  var body=JSON.stringify({chats:chats.filter(function(c){return c.ws&&c.msgs.length;}).slice(0,40).map(function(c){return {id:c.id,ws:c.ws,agent:c.agent||'chat',title:c.title,ts:c.ts,logo:lg(c),msgs:c.msgs.slice(-60).map(function(m){return {r:m.r,t:m.t,steps:m.steps,secs:m.secs,err:m.err};})};})});
+  queue=queue.then(async function(){if(tok()!==ownerToken)return;var response=await fetch('/api/ai-chats',{method:'PUT',headers:{authorization:'Bearer '+ownerToken,'content-type':'application/json'},body:body,keepalive:body.length<16000});if(!response.ok)throw Error();}).catch(function(){dirty=true;window.ttToast?.('Chat history could not be saved.',{kind:'error'});});
+}
+save=function(){_save();dirty=true;clearTimeout(pushT);pushT=setTimeout(sync,500);};
+window.addEventListener('pagehide',sync);
+Promise.resolve(window.ttAuthReady).then(async function(){
+  ownerToken=tok();if(!ownerToken)return;
+  var r=await fetch('/api/ai-chats',{headers:{authorization:'Bearer '+ownerToken},cache:'no-store'});
+  if(!r.ok)throw Error();var j=await r.json();if(tok()!==ownerToken||!Array.isArray(j.chats))return;
+  chats=chats.concat(j.chats.filter(function(c){return !chats.some(function(x){return c.id===x.id;});}));ready=true;_save();sync();
+}).catch(function(){window.ttToast?.('Chat history is unavailable.',{kind:'error'});});
 // ---------- workspace History window: list AI chats too ----------
 function plain(t){return String(t||'').replace(/[#*`>|_]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90);}
 function wsHist(){var box=d.querySelector('#tt-portal-history [data-slot=scroll-fade]');if(!box)return;var old=q('[data-tt-ai-hist]',box);if(old)old.remove();
   // the saved page's demo history is not this account's: only its own discussions are listed
   [].forEach.call(box.children,function(ch){if(!ch.hasAttribute('data-tt-ai-hist'))ch.style.display='none';});
-  var list=chats.filter(function(c){return c.msgs.length;});if(!list.length)return;
+  var list=chats.filter(function(c){return c.msgs.length&&mine(c);});if(!list.length)return;
   var sec=d.createElement('section');sec.setAttribute('data-tt-ai-hist','');
   sec.innerHTML='<p class="px-2 pb-1 pt-3 text-caption font-semibold uppercase tracking-wide text-muted-foreground">UseWok AI</p><div>'+list.map(function(c){
     var lm=c.msgs.filter(function(m){return m.r==='a'&&m.t&&!m.err;}).pop(),dt=new Date(c.ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
@@ -148,16 +156,16 @@ var isOpen=false,EASE='cubic-bezier(.22,1,.36,1)';
 function show(from){if(isOpen)return;ensureCss();var v=homeV();if(v&&v.style.display==='none'){var n=q('[data-testid="workspace nav home"]');if(n)n.click();}
   if(window.ttPal)ttPal.close();
   isOpen=true;window.scrollTo(0,0);place();L.setAttribute('data-on','');de.setAttribute('data-tt-ai','');
-  L.animate([{opacity:0},{opacity:1}],{duration:260,easing:EASE});
+  L.animate([{opacity:0,transform:'scale(.985)',filter:'blur(2px)'},{opacity:1,transform:'none',filter:'none'}],{duration:340,easing:EASE});
   qa('.tt-ai__top>*:not(.tt-ai__hist)',L).forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:420,delay:90+i*40,easing:EASE,fill:'backwards'});});
   var to=bar.getBoundingClientRect();
   if(from&&to.width){bar.animate([{transform:'translate('+(from.left-to.left)+'px,'+(from.top-to.top)+'px) scale('+(from.width/to.width)+','+(from.height/to.height)+')'},{transform:'none'}],{duration:640,easing:EASE});}
   else bar.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:480,delay:60,easing:EASE,fill:'backwards'});
   q('.tt-ai__note',L).animate([{opacity:0},{opacity:1}],{duration:400,delay:380,fill:'backwards'});
   if(matchMedia('(pointer:fine)').matches)setTimeout(function(){ta.focus();},420);}
-function hide(instant){if(!isOpen)return;isOpen=false;histClose(true);stopMic();de.removeAttribute('data-tt-ai');
+function hide(instant){if(!isOpen)return;isOpen=false;histClose(true);cancelMic();de.removeAttribute('data-tt-ai');
   if(instant){L.removeAttribute('data-on');return;}
-  L.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.985)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)'}).onfinish=function(){if(!isOpen)L.removeAttribute('data-on');};}
+  L.animate([{opacity:1,transform:'none',filter:'none'},{opacity:0,transform:'scale(.985) translateY(6px)',filter:'blur(2px)'}],{duration:240,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=function(){if(!isOpen)L.removeAttribute('data-on');};}
 addEventListener('resize',function(){if(isOpen)place();});
 if(window.visualViewport)visualViewport.addEventListener('resize',function(){if(isOpen)place();});
 new MutationObserver(function(){if(isOpen)requestAnimationFrame(place);}).observe(de,{attributes:true,attributeFilter:['class','style','data-theme']});
@@ -189,6 +197,10 @@ function pin(force){if(force||pinned)sc.scrollTop=sc.scrollHeight;}
 function worked(s){s=Math.max(1,s||1);return 'Worked for '+(s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s');}
 function stepEl(s,live){var e;
   if(s.k==='note'){e=d.createElement('p');e.className='tt-ai-note';e.textContent=s.t;}
+  // a page of the Explorer it inspected, with the real rows it read there
+  else if(s.k==='inspect'){e=d.createElement('div');e.className='tt-ai-ins';var LG=window.ttDfModel&&ttDfModel.logos||{};
+    e.innerHTML='<div class=tt-ai-ins__h>'+(I.list||I.spark)+'<b>'+esc(s.t)+'</b></div>'+(s.rows||[]).map(function(r){var src=r.logo||(r.m&&LG[r.m])||'';
+      return '<div class=tt-ai-ins__r>'+(src?'<img src="'+esc(src)+'" alt="" loading=lazy>':'')+'<span>'+esc(r.t)+'</span>'+(r.sub?'<small>'+esc(r.sub)+'</small>':'')+(r.v?'<em>'+esc(r.v)+'</em>':'')+'</div>';}).join('');}
   else{e=d.createElement('div');e.className='tt-ai-step'+(s.k==='head'?' h':'');e.innerHTML=(s.k==='head'?'':(I[s.i]||I.spark))+'<span'+(live?' class=tt-ai-shim':'')+'>'+esc(s.t)+'</span>';}
   if(live)e.classList.add('tt-ai-item');return e;}
 function userEl(m){var e=d.createElement('div');e.className='tt-ai-u';
@@ -237,77 +249,43 @@ function playSteps(j,steps,done,fast){var i=0;(function next(){if(j.stopped)retu
   if(i>=steps.length){j.timers.push(setTimeout(done,fast?280:700));return;}
   var s=steps[i++];j.am.steps.push(s);qa('.tt-ai-shim',j.el.st).forEach(function(x){x.classList.remove('tt-ai-shim');});j.el.st.appendChild(stepEl(s,s.k!=='note'));pin();
   j.timers.push(setTimeout(next,fast?R(260,440):(s.k==='note'?R(1500,2300):R(800,1400))));})();}
-var ERR={free_limit:'**You’ve used your 3 free questions for today.**\n\nChoose a pack to keep chatting with UseWok AI without limits. [Choose a pack](?modal=upgrade)',credits:'**UseWok AI is out of credits right now.**\n\nThis workspace has used all of its AI credits, so I can’t write a real answer at the moment. Credits refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.\n\nWant to see what an answer looks like? Send `..` to preview a sample response.',
+var ERR={free_limit:'**You’ve used your 3 free questions for today.**\n\nChoose a plan to keep chatting with UseWok AI without limits. [Choose a plan](?modal=upgrade)',credits:'**UseWok AI is out of credits right now.**\n\nThis workspace has used all of its AI credits, so I can’t write a real answer at the moment. Credits refill automatically at the start of the next cycle, or you can upgrade your plan to keep going.\n\nWant to see what an answer looks like? Send `..` to preview a sample response.',
   other:'**I couldn’t reach UseWok AI.**\n\nSomething went wrong on our side. Please try again in a moment, or send `..` to preview a sample response.'};
 function run(chat){var am={r:'a',t:'',steps:[],secs:0},el=aiEl(am,true),t0=Date.now(),j={chat:chat,am:am,el:el,timers:[]};
   el.root.classList.add('tt-ai-in');log.appendChild(el.root);busy=j;setSend();pin(true);
-  var last=chat.msgs[chat.msgs.length-1].t.trim();
+
   var hist=chat.msgs.filter(function(m){return !m.err&&(m.t||(m.imgs&&m.imgs.length));}).slice(-12).map(function(m){return {role:m.r==='u'?'user':'assistant',content:String(m.t||'').slice(0,4000)||'[The user attached an image]'};});
   chat.msgs.push(am);
-  if(last==='..'){var plan=fakePlan();j.timers.push(setTimeout(function(){playSteps(j,plan.steps,function(){finish(j,plan.answer,t0);});},900));return;}
+
   while(hist.length&&hist[0].role!=='user')hist.shift();
   j.ctl=window.AbortController?new AbortController():null;
-   fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json',...(window.ttToken?{Authorization:'Bearer '+(window.ttToken()||'')}:{})},body:JSON.stringify({messages:hist}),signal:j.ctl&&j.ctl.signal})
+   fetch('/api/ai-chat',{method:'POST',headers:{'Content-Type':'application/json',...(window.ttToken?{Authorization:'Bearer '+(window.ttToken()||'')}:{})},body:JSON.stringify({messages:hist,agent:chat.agent||'chat',webQuery:chat.web?hist.at(-1).content.slice(0,1500):'',ws:(function(){try{var w=window.ttWS&&ttWS.cur&&ttWS.cur();return w?w.id:undefined;}catch(e){return undefined;}})()}),signal:j.ctl&&j.ctl.signal})
     .then(function(r){return r.json().catch(function(){return {};}).then(function(x){return {ok:r.ok,j:x};});})
     .then(function(res){if(j.stopped)return;
-      if(res.ok&&res.j.answer){var st=(res.j.reasoning||[]).map(function(x){return {k:x.kind==='step'?'step':'note',t:String(x.text||'').slice(0,400),i:pick(['globe','doc','chart','spark','list'])};}).filter(function(x){return x.t;});
+      if(res.ok&&res.j.answer){var st=(res.j.reasoning||[]).map(function(x){if(x.kind==='inspect')return {k:'inspect',t:String(x.text||'').slice(0,120),rows:(x.rows||[]).slice(0,6)};return {k:x.kind==='step'?'step':'note',t:String(x.text||'').slice(0,400),i:pick(['globe','doc','chart','spark','list'])};}).filter(function(x){return x.t;});
         playSteps(j,st,function(){finish(j,String(res.j.answer),t0);},true);}
       else fail(j,res.j&&res.j.error,t0);})
     .catch(function(){if(!j.stopped)fail(j,'other',t0);});}
-function fail(j,err,t0){if(err==='free_limit'){j.am.err='credits';finish(j,ERR.free_limit,t0);return;}var c=err==='credits';j.am.err=c?'credits':'other';
+function fail(j,err,t0){if(err==='search_unverified'){j.am.err='other';finish(j,'A web search could not be verified. No answer was generated.',t0);return;}if(err==='free_limit'){j.am.err='credits';finish(j,ERR.free_limit,t0);return;}var c=err==='credits';j.am.err=c?'credits':'other';
   playSteps(j,[{k:'step',i:'bolt',t:c?'Checking AI credits':'Connecting to UseWok AI'}],function(){finish(j,c?ERR.credits:ERR.other,t0);},true);}
-function newChat(){if(busy)stop();cur={id:uid(),title:'',ts:Date.now(),msgs:[]};renderAll();}
-function openChat(id){var c=chats.filter(function(x){return x.id===id;})[0];if(!c)return;if(busy)stop();cur=c;renderAll();}
-function ask(text,o){o=o||{};text=String(text||'').trim();if(!text&&!(o.imgs&&o.imgs.length))return;if(!cur||!isOpen||o.fresh)newChat();if(busy)stop();
-  if(!cur.msgs.length){log.innerHTML='';cur.title=text==='..'?'Sample AI visibility audit':(text.replace(/\s+/g,' ').slice(0,72)||'Image');
-    if(window.ttLogo)cur.logo=ttLogo.pick(text==='..'?'AI visibility audit':text||'image');}
+function newChat(){if(busy)stop();cur={id:uid(),ws:wsKey(),title:'',ts:Date.now(),msgs:[]};renderAll();}
+function openChat(id){var c=chats.filter(function(x){return x.id===id&&mine(x);})[0];if(!c)return;if(busy)stop();cur=c;renderAll();}
+function ask(text,o){o=o||{};text=String(text||'').trim();if(!text&&!(o.imgs&&o.imgs.length))return;if(!cur||!mine(cur)||!isOpen||o.fresh)newChat();if(busy)stop();
+  if(!cur.msgs.length){log.innerHTML='';cur.title=(text.replace(/\s+/g,' ').slice(0,72)||'Image');
+    if(window.ttLogo)cur.logo=ttLogo.pick(text||'image');}
   var ix=chats.indexOf(cur);if(ix>-1)chats.splice(ix,1);chats.unshift(cur);cur.ts=Date.now();titleEl.textContent=cur.title;
+  if(o.agent)cur.agent=o.agent;cur.web=o.web===true;
   var um={r:'u',t:text};if(o.imgs&&o.imgs.length){um.imgs=o.imgs.slice();
     if(um.imgs.some(function(u){return !/^data:/.test(u);}))Promise.all(um.imgs.map(toData)).then(function(r){um.imgs=r;save();});}
   cur.msgs.push(um);
   var ue=userEl(um);ue.classList.add('tt-ai-in');if(o.from)ue.style.animationDelay='180ms';log.appendChild(ue);show(o.from);save();run(cur);}
 
-// ---------- sample answer for ".." ----------
-function fakePlan(){
-  var comp=R(3,6),src=R(18,46),pr=R(24,60),pages=R(9,23),names=shuf(['Lumora','Brightpath','Nordly','Kaizo','Fernhill','Oakline']);
-  var N1=['First pass is in. ChatGPT and Perplexity mention you, but mostly inside comparison lists rather than as a direct recommendation. Checking which sources they cite, since that usually explains the gap.',
-    'Early signal: you show up for branded prompts, but almost never for the problem-led ones people actually type, like “best tool to…”. That is where most of the traffic sits.',
-    'Gemini behaves differently from the others here. It leans on structured data and recent pages much more than on third-party reviews.'];
-  var N2=['The citations lean heavily on two older review pages and one Reddit thread. Your own blog is barely referenced, which suggests the articles are not structured in a way models can quote.',
-    'Most of the pages the models quote were updated in the last 90 days. Several of your strongest pages are older than that, so they are quietly losing weight.',
-    names[0]+' wins most of the head-to-head prompts. Their pages are shorter, answer-first, and every one of them ends with a clear comparison and an FAQ block.'];
-  var N3=['I have enough signal now. Ranking actions by how fast they should move AI mentions in the next 30 days, not by effort.',
-    'Cross-checking the plan against your quotas so every action fits what is already included in your workspace.'];
-  var mid=shuf([{k:'step',i:'globe',t:'Searched the web and checked '+src+' sources'},{k:'step',i:'doc',t:'Read '+pages+' pages cited in AI answers'},{k:'step',i:'chart',t:'Compared share of voice across '+comp+' competitors'},
-    {k:'step',i:'code',t:'Checked schema markup on '+R(6,14)+' of your pages'},{k:'step',i:'search',t:'Scanned Reddit and niche forums for brand mentions'}]).slice(0,R(3,5));
-  var steps=[{k:'note',t:'I’ll map how the main AI assistants describe your brand today, compare that with your closest competitors, then turn the gaps into a short action plan.'},
-    {k:'head',t:pick(['Planning AI visibility audit','Mapping brand presence in AI answers','Auditing citations and sources'])},
-    {k:'step',i:'spark',t:'Asked ChatGPT, Perplexity and Gemini '+pr+' tracked prompts'},{k:'note',t:pick(N1)}].concat(mid.slice(0,2),[{k:'note',t:pick(N2)}],mid.slice(2),[{k:'note',t:pick(N3)},{k:'step',i:'list',t:'Ranking actions by expected impact'}]);
-  var M=['ChatGPT','Perplexity','Gemini','Claude'].map(function(n){var m=R(22,74);return [n,m,R(4,Math.max(6,Math.round(m/2.4))),pick(['Reddit thread','G2 review page','Comparison listicle','Your pricing page','Product Hunt page','YouTube review'])];});
-  var avg=Math.round(M.reduce(function(a,x){return a+x[1];},0)/M.length),gap=R(9,24);
-  var why=shuf(['**Your pages are hard to quote.** Answers are buried under long intros. Models pick pages that state the answer in the first two sentences, then back it up.',
-    '**Thin third-party coverage.** You are mentioned on '+R(4,11)+' external pages versus '+R(18,40)+' for '+names[0]+'. AI assistants trust what others say about you more than what you say about yourself.',
-    '**Freshness.** '+R(40,70)+'% of your cited pages are older than six months. Recently updated pages are cited about twice as often in this category.',
-    '**Missing structured data.** No FAQ or Product schema on your key pages, so Gemini and Perplexity struggle to extract clean facts about you.',
-    '**No comparison content.** People ask “'+names[0]+' vs you” every day, and right now the only answers come from your competitors’ own pages.']).slice(0,3);
-  var plan=['**Week 1:** Rewrite your 3 most visited pages answer-first, add FAQ and Product schema, and refresh their dates.',
-    '**Week 2:** Publish 2 comparison articles (you vs '+names[0]+', you vs '+names[1]+') with an honest table and clear “best for” verdicts.',
-    '**Week 3:** Use '+R(6,12)+' brand mentions on Reddit threads and roundups the models already cite.',
-    '**Week 4:** Syndicate the new articles to Medium, Substack and Hashnode, then re-run the tracked prompts to measure the lift.'];
-  var a=pick(['Here is where your brand stands in AI answers right now, and what will move the needle fastest.','Short version: you are visible, but rarely recommended first. The good news is that the gap is mostly structural and quick to fix.','I ran a full pass across the main assistants. Below is the snapshot, what is holding you back, and a 30-day plan that fits your current plan.'])+'\n\n'+
-    '### Snapshot\n\n| Assistant | Mentioned | Recommended first | Most cited source |\n|---|---|---|---|\n'+M.map(function(x){return '| '+x[0]+' | '+x[1]+'% | '+x[2]+'% | '+x[3]+' |';}).join('\n')+'\n\n'+
-    'On average you appear in **'+avg+'%** of tracked answers, '+gap+' points behind **'+names[0]+'**, the brand that wins most head-to-head prompts in your category.\n\n'+
-    '### What is holding you back\n\n'+why.map(function(w,i){return (i+1)+'. '+w;}).join('\n')+'\n\n'+
-    '### Your 30-day plan\n\n'+plan.map(function(p){return '- '+p;}).join('\n')+'\n\n'+
-    '> **Quick win:** '+pick(['add a two-sentence summary at the top of your best page that answers “what is it and who is it for”. It is the single change most likely to get you quoted this week.','turn your pricing page FAQ into real FAQ schema. Perplexity often pulls pricing answers straight from it.','reply to the '+R(2,5)+' Reddit threads already cited by ChatGPT for your main keyword, with a genuinely useful answer.'])+'\n\n'+
-    '### Expected impact\n\n- Mentions in AI answers: **+'+R(12,28)+'%** within 30 days\n- Recommended first: **+'+R(5,14)+' points** on problem-led prompts\n- Organic clicks from Google: **+'+R(8,22)+'%** as a side effect of the rewrites\n\n---\n\n'+
-    pick(['Want me to draft the first comparison article now?','Should I start with the page rewrites, or with the brand mentions?','I can turn week 1 into a ready-to-publish brief. Want that?']);
-  return {steps:steps,answer:a};}
+
 
 // ---------- history ----------
 function rel(ts){var m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<60?m+'m':m<1440?Math.round(m/60)+'h':Math.round(m/1440)+'d';}
 function grp(ts){var a=new Date();a.setHours(0,0,0,0);var t=a.getTime();return ts>=t?'Today':ts>=t-864e5?'Yesterday':ts>=t-6*864e5?'Previous 7 days':'Older';}
-function renderHist(){var v=hs.value.trim().toLowerCase(),all=chats.filter(function(c){return c.msgs.length;}),list=all.filter(function(c){return !v||(c.title+' '+c.msgs.map(function(m){return m.t;}).join(' ')).toLowerCase().indexOf(v)>=0;});
+function renderHist(){var v=hs.value.trim().toLowerCase(),all=chats.filter(function(c){return c.msgs.length&&mine(c);}),list=all.filter(function(c){return !v||(c.title+' '+c.msgs.map(function(m){return m.t;}).join(' ')).toLowerCase().indexOf(v)>=0;});
   q('.tt-ai-h__foot',hp).hidden=!all.length;
   if(!list.length){hl.innerHTML='<div class=tt-ai-h__empty>'+(v?'No chats found':'No chats yet')+'</div>';return;}
   var g='',h='';list.forEach(function(c){var x=grp(c.ts);if(x!==g){g=x;h+='<div class=tt-ai-h__g>'+g+'</div>';}
@@ -331,7 +309,7 @@ L.addEventListener('click',function(e){var t=e.target;
   if(k==='close'){hide();return;}
   if(k==='new'){histClose();newChat();if(matchMedia('(pointer:fine)').matches)ta.focus();return;}
   if(k==='hist'){hp.hidden?histOpen():histClose();return;}
-  if(k==='mic'){rec?stopMic():startMic();return;}
+  if(k==='mic'){micOn()?stopMic():startMic();return;}
   if(k==='attach')return;
   if(k==='copy'){var m=a.closest('.tt-ai-a').__m;if(navigator.clipboard)navigator.clipboard.writeText(m&&m.t||'');a.innerHTML=I.check;clearTimeout(a._t);a._t=setTimeout(function(){a.innerHTML=I.copy;},1400);return;}
   if(k==='regen'){if(busy||!cur)return;var row=a.closest('.tt-ai-a'),m2=row.__m,ix=cur.msgs.indexOf(m2);if(ix<0)return;cur.msgs.splice(ix,1);row.remove();run(cur);return;}
@@ -342,25 +320,38 @@ L.addEventListener('click',function(e){var t=e.target;
 });
 function grow(){ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,200)+'px';}
 ta.addEventListener('input',function(){grow();setSend();});
+ta.enterKeyHint='send';
 ta.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
+ta.addEventListener('beforeinput',function(e){if(!e.isComposing&&['insertLineBreak','insertParagraph'].includes(e.inputType)&&matchMedia('(pointer:coarse)').matches){e.preventDefault();submit();}});
 bar.addEventListener('submit',function(e){e.preventDefault();if(busy){stop();return;}submit();});
 bar.addEventListener('click',function(e){if(!e.target.closest('button'))ta.focus();});
-function submit(){if(busy)return;var v=ta.value.trim();if(!v&&!att.length)return;stopMic();var ims=att.slice();att=[];renderAtt();ta.value='';grow();setSend();ask(v,{imgs:ims});}
+function submit(){if(busy)return;if(vs){stopMic().then(submit);return;}var v=ta.value.trim();if(!v&&!att.length)return;stopMic();var ims=att.slice();att=[];renderAtt();ta.value='';grow();setSend();ask(v,{imgs:ims});}
 
 // dictation
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
-function startMic(){if(!SR||rec)return;var before=ta.value,fin='';rec=new SR();rec.lang=window.ttLangTag||navigator.language||'en-US';rec.continuous=true;rec.interimResults=true;
-  rec.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t;}ta.value=((before?before+' ':'')+fin+(it?' '+it:'')).replace(/\s+/g,' ').trim();grow();setSend();};
-  rec.onend=function(){rec=null;micB.removeAttribute('data-on');};try{rec.start();micB.setAttribute('data-on','');}catch(e){rec=null;}}
-function stopMic(){if(rec){try{rec.stop();}catch(e){}rec=null;micB.removeAttribute('data-on');}}
-if(!SR)micB.style.display='none';
+// The browser's recognition only gives a live preview; the recording itself is transcribed by Whisper
+// (tt-voice.js), which detects the spoken language, so any language is written down precisely.
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,vs=null,vbefore='',vlive='',VOICE=!!(window.ttVoice&&ttVoice.supported);
+function micOn(){return !!(rec||vs);}
+function startMic(){if(micOn()||(!SR&&!VOICE))return;var before=ta.value,fin='';vbefore=before;
+  if(VOICE)vs=ttVoice.start();micB.setAttribute('data-on','');
+  vlive='';if(!SR)return;rec=new SR();rec.lang=window.ttVoice?ttVoice.lang():(window.ttLangTag||navigator.language||'en-US');rec.continuous=true;rec.interimResults=true;
+  rec.onresult=function(e){var it='';for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=(fin?' ':'')+t.trim();else it+=t;}vlive=(fin+' '+it).trim();ta.value=((before?before+' ':'')+fin+(it?' '+it:'')).replace(/\s+/g,' ').trim();grow();setSend();};
+  rec.onend=function(){rec=null;if(!vs)micB.removeAttribute('data-on');};try{rec.start();}catch(e){rec=null;}}
+function stopMic(){var s=vs;vs=null;if(rec){try{rec.stop();}catch(e){}rec=null;}
+  if(!s){micB.removeAttribute('data-on');return Promise.resolve();}
+  micB.setAttribute('data-busy','');ta.disabled=true;
+  return s.finish(vlive).then(function(t){micB.removeAttribute('data-busy');micB.removeAttribute('data-on');ta.disabled=false;
+    if(t){ta.value=((vbefore?vbefore+' ':'')+t).replace(/\s+/g,' ').trim();grow();setSend();}ta.focus();});}
+function cancelMic(){if(vs){vs.cancel();vs=null;}if(rec){try{rec.abort();}catch(e){}rec=null;}micB.removeAttribute('data-on');micB.removeAttribute('data-busy');ta.disabled=false;}
+if(!SR&&!VOICE)micB.style.display='none';
+var vcss=d.createElement('style');vcss.textContent='[data-ai=mic][data-busy]{opacity:.55;pointer-events:none;animation:ttVoiceBusy 1s ease-in-out infinite}@keyframes ttVoiceBusy{50%{opacity:.3}}';d.head.appendChild(vcss);
 
 // leaving Home closes the chat
 addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
   if(isOpen&&t.closest('[data-testid^="workspace nav "]'))hide(true);
   var rc=t.closest('#explorer-search-palette [data-tt-chat]');
   if(rc){e.preventDefault();e.stopPropagation();var kb=q('#explorer-search-palette [data-keyword-bar]'),from=kb&&kb.getBoundingClientRect();if(window.ttPal)ttPal.close();openChat(rc.getAttribute('data-tt-chat'));show(from);}},true);
-addEventListener('keydown',function(e){if(e.key!=='Escape'||!isOpen||de.hasAttribute('data-modal-open'))return;e.stopPropagation();if(!hp.hidden)histClose();else if(rec)stopMic();else hide();},true);
+addEventListener('keydown',function(e){if(e.key!=='Escape'||!isOpen||de.hasAttribute('data-modal-open'))return;e.stopPropagation();if(!hp.hidden)histClose();else if(micOn())cancelMic();else hide();},true);
 
 // Home search bar: AI icon
 var hs0=q('#tt-view-home [data-slot=search-bar-search]');if(hs0)hs0.innerHTML=I.spark.replace('width="18" height="18"','width="16" height="16"');
@@ -375,8 +366,10 @@ wsHist();
 
 window.ttAI={ask:ask,md:md,icons:I,worked:worked,open:function(){if(!cur||cur.msgs.length)newChat();show();},
   palette:function(pal,ai){var lead=q('[data-keyword-bar]>span[aria-hidden]',pal);if(lead){if(lead.__o==null)lead.__o=lead.innerHTML;lead.innerHTML=ai?I.spark:lead.__o;}
-    var old=q('[data-tt-recent-chats]',pal);if(old)old.remove();if(!ai)return;
-    var list=chats.filter(function(c){return c.msgs.length;}).slice(0,3),sg=q('[data-tt-suggest]',pal),box=sg&&sg.parentNode,g=box&&box.parentNode;if(!list.length||!g)return;
+    var old=q('[data-tt-recent-chats]',pal);if(old)old.remove();
+    // no chat history here any more: the palette offers "Attach a prompt" instead
+    if(window.ttPalPrompt)ttPalPrompt.render(ai);return;
+    var list=chats.filter(function(c){return c.msgs.length&&mine(c);}).slice(0,3),sg=q('[data-tt-suggest]',pal),box=sg&&sg.parentNode,g=box&&box.parentNode;if(!list.length||!g)return;
     var ng=g.cloneNode(false),lab=q('span',g).cloneNode(true),nb=box.cloneNode(false);ng.setAttribute('data-tt-recent-chats','');lab.textContent='Recent chats';
     list.forEach(function(c){var b=sg.cloneNode(true);b.removeAttribute('data-tt-suggest');b.setAttribute('data-tt-chat',c.id);b.setAttribute('data-tt-notr','');var sp=qa(':scope>span',b);if(sp[0]){if(window.ttLogo)sp[0].outerHTML=logo(c,24,6);else sp[0].innerHTML=I.chat;}sp=qa(':scope>span',b);if(sp[1])sp[1].textContent=c.title||'New chat';nb.appendChild(b);});
     ng.appendChild(lab);ng.appendChild(nb);g.parentNode.insertBefore(ng,g);}};

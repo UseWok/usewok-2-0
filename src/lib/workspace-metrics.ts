@@ -23,7 +23,7 @@ export interface MetricsFilter {
   modelIds?: string[];
 }
 
-function brandCitation(url: string, domain: string): boolean {
+export function brandCitation(url: string, domain: string): boolean {
   try {
     const u = new URL(url);
     const host = domain.toLowerCase().replace(/^www\./, '');

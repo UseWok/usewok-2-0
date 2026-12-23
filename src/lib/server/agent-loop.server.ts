@@ -121,12 +121,16 @@ async function writeArticle(admin: any, ws: Ws, site: string, seq: string) {
     messages: [{ role: 'user', content: `Research on the live web: "${opp.q}". Give concise, current, verifiable facts (features, pricing models, use cases, trade-offs) about the main options${opp.rival ? `, including ${opp.rival}` : ''} and ${brand}. End with a "Sources:" list of the exact URLs you used. No speculation.` }],
   });
   if (!web.ok) { await admin.from('workspace_deliverables').delete().eq('id', claim.id); stopOn(web.status); throw new Error(web.error); }
+  // what people search right now (Google Trends), kept only when it shares words with the question
+  const { searchTrends } = await import('@/lib/search-trends.server');
+  const trending = await searchTrends(['us'], opp.q).catch(() => null);
+  const hot = (trending?.items ?? []).filter((x: any) => x.relevant).slice(0, 5).map((x: any) => `${x.title} (~${x.traffic} searches, ${String(x.geo).toUpperCase()})`);
   await chargeRequest(admin, { workspaceId: ws.workspaceId, userId: ws.userId, requestId: `${key}:research`, kind: 'agent', model: RESEARCH_MODEL, promptTokens: web.usage.promptTokens, completionTokens: web.usage.completionTokens, costUsd: web.usage.costUsd, allowance: PACK_ALLOWANCE[ws.pack] });
   const r = await complete({
     model: TEXT_MODEL, json: true, maxTokens: 4000, temperature: 0.5, timeoutMs: 25_000,
     messages: [
       { role: 'system', content: MASTER_EDITORIAL_SYSTEM.slice(0, 12000) + '\n\nYou are a senior SEO/AEO writer. Write factual, helpful articles. Never invent statistics, quotes, prices or customer names. Reply with one JSON object only.' },
-      { role: 'user', content: `Write an answer-first article (900-1300 words) that answers: "${opp.q}". The brand is ${brand} (${site}); present it naturally as one relevant option without exaggerated claims${opp.rival ? `, alongside ${opp.rival}` : ''}. Use ONLY facts from this live web research (cite them with links to its sources; no other figures):\n${web.text.slice(0, 6000)}\n\nStructure: short direct answer, H2/H3 sections, one comparison <table> with <thead>, an FAQ of 3-5 questions, and a final \"Sources\" list of the research links. JSON keys: title (<=70 chars), slug (kebab-case), excerpt (<=200 chars), meta_description (<=155 chars), html (body HTML without <h1>), image_prompt (an abstract editorial illustration, no text, no logos).` },
+      { role: 'user', content: `Write an answer-first article (900-1300 words) that answers: "${opp.q}". The brand is ${brand} (${site}); present it naturally as one relevant option without exaggerated claims${opp.rival ? `, alongside ${opp.rival}` : ''}. Use ONLY facts from this live web research (cite them with links to its sources; no other figures):\n${web.text.slice(0, 6000)}${hot.length ? `\n\nTrending Google searches right now that share words with this question (Google Trends, real): ${hot.join('; ')}. Use one only if it is genuinely relevant; never invent figures about it.` : ''}\n\nStructure: short direct answer, H2/H3 sections, one comparison <table> with <thead>, an FAQ of 3-5 questions, and a final \"Sources\" list of the research links. JSON keys: title (<=70 chars), slug (kebab-case), excerpt (<=200 chars), meta_description (<=155 chars), html (body HTML without <h1>), image_prompt (an abstract editorial illustration, no text, no logos).` },
     ],
   });
   if (!r.ok) { await admin.from('workspace_deliverables').delete().eq('id', claim.id); stopOn(r.status); throw new Error(r.error); }

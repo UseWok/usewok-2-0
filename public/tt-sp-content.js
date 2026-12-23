@@ -45,7 +45,7 @@ function figure(f,c,it){var m=M(),rows=[[m.RIV[it.rival],f.rs,'r'],['Other tools
 
 // ---------- copy, download, the single white notification ----------
 var toastT;
-function toast(t){var e=d.getElementById('tt-sp-toast');if(!e){e=d.createElement('div');e.id='tt-sp-toast';e.setAttribute('role','status');d.body.appendChild(e);}
+function toast(t){if(window.ttToast)return ttToast(t);var e=d.getElementById('tt-sp-toast');if(!e){e=d.createElement('div');e.id='tt-sp-toast';e.setAttribute('role','status');d.body.appendChild(e);}
   e.innerHTML='<svg viewBox="0 0 16 16" fill=none stroke=currentColor stroke-width=1.8 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M3.5 8.5l3 3 6-7"/></svg><span>'+esc(t)+'</span>';
   e.removeAttribute('data-on');void e.offsetWidth;e.setAttribute('data-on','');clearTimeout(toastT);toastT=setTimeout(function(){e.removeAttribute('data-on');},2400);}
 function copy(t,msg){var done=function(){toast(msg||'Copied');};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){fb();});else fb();

@@ -1,4 +1,5 @@
 import React from "react";
+import DirectoryLibrary from '@/v2/admin-preview/DirectoryLibrary';
 import { Trash2 } from "lucide-react";
 import { AdminDenied, useAdminGuard } from "@/components/admin/AdminChrome";
 import { supabase } from "@/integrations/supabase/client";
@@ -39,6 +40,7 @@ export default function AdminDirectories() {
   const [orders, setOrders] = React.useState([]);
   const [assign, setAssign] = React.useState({ order: "", count: 10, picked: [] });
   const [msg, setMsg] = React.useState("");
+  const [edit, setEdit] = React.useState(null);
 
   const load = React.useCallback(async () => {
     const [{ data }, { data: o }] = await Promise.all([
@@ -88,14 +90,14 @@ export default function AdminDirectories() {
     setAssign({ ...assign, picked: [] });
   };
 
-  const [edit, setEdit] = React.useState(null);
   const update = async (id, patch) => { await supabase.from("delivery_resources").update(patch).eq("id", id); load(); };
   const F = (k, label, props = {}) => <label className="uw-ed-field"><span>{label}</span><input value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} {...props} /></label>;
 
   return (
     <div className="uw-admin">
-      <header className="uw-ad-bar"><div><p className="uw-ad-eyebrow">Internal</p><h1>Annuaire et réseaux sociaux</h1></div></header>
+      <header className="uw-ad-bar"><div><p className="uw-ad-eyebrow">Internal</p><h1>Directories and social channels</h1></div></header>
       <main className="uw-ad-main uw-dir">
+        <DirectoryLibrary/>
         {msg ? <p className="uw-ad-state">{msg}</p> : null}
         <section><h2>Add a directory</h2>
           <form className="uw-dir-grid" onSubmit={addOne}>

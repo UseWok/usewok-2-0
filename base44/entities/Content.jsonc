@@ -1,0 +1,128 @@
+{
+  "name": "Content",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string",
+      "description": "Workspace the content belongs to"
+    },
+    "title": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "article",
+        "post"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "article"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "in_review",
+        "scheduled",
+        "published",
+        "pending_live"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "default": "planned"
+    },
+    "cms_provider": {
+      "type": "string"
+    },
+    "cms_url": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "slice": {
+      "type": "string",
+      "description": "Audience slice the content targets, e.g. B2B SaaS \u00b7 France"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Cover image; empty while the image is pending"
+    },
+    "body": {
+      "type": "string",
+      "description": "Text of the article or post, in Markdown (headings, lists, tables, images)"
+    },
+    "primary_platform": {
+      "type": "string",
+      "description": "Platform of the canonical version (blog, medium, substack, linkedin\u2026)"
+    },
+    "scheduled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "presence_before": {
+      "type": "number",
+      "description": "Share of tracked prompts citing the brand before publication (%)"
+    },
+    "presence_after": {
+      "type": "number",
+      "description": "Share of tracked prompts citing the brand now (%)"
+    },
+    "presence_series": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Weekly prompt presence since publication (%)"
+    },
+    "first_cited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "workspace_id",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

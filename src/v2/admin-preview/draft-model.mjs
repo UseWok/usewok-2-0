@@ -1,6 +1,6 @@
 const plansKeys=['starter','pro','business'];
 const periods=['monthly','quarterly','yearly'];
-export const initialDraft=defaults=>({plans:{value:structuredClone(defaults)},promotions:[],announcements:[],notifications:[]});
+export const initialDraft=defaults=>({plans:{value:structuredClone(defaults)},promotions:[],announcements:[],notifications:[],maintenance:{active:false,date:'',start_time:'08:00',end_time:'08:30',timezone:'UTC'}});
 const ensure=(ok,msg)=>{if(!ok)throw Error(msg)};
 const str=(x,max,min=0)=>typeof x==='string'&&x.trim().length>=min&&x.length<=max;
 const member=(x,values)=>values.includes(x);
@@ -23,16 +23,26 @@ export function validateDraft(d){
  ensure(url(a.media_url)&&url(a.poster_url)&&(member(a.cta_target,['changelog','home','explorer','strategist','defense','folders'])||url(a.cta_target)),'Adresse invalide');
  }
  for(const n of d.notifications){
+ ensure(url(n.image_url??''),'Invalid notification image URL');
  ensure(str(n.title,120,1)&&str(n.body||'',300)&&member(n.category,['account','ai','product'])&&bool(n.active),'Notification invalide');
  ensure(!n.target||member(n.target,['changelog','home','explorer','strategist','defense','folders','ai'])||url(n.target),'Lien de notification invalide');
  }
  ensure(d.announcements.filter(a=>a.active).length<=1,'Une seule annonce active');
+ if(d.maintenance&&typeof d.maintenance==='object'){
+  ensure(bool(d.maintenance.active),'État maintenance invalide');
+  ensure(str(d.maintenance.date||'',40),'Date maintenance invalide');
+  ensure(str(d.maintenance.start_time||'',20),'Heure début invalide');
+  ensure(str(d.maintenance.end_time||'',20),'Heure fin invalide');
+  ensure(str(d.maintenance.timezone||'',20),'Fuseau horaire invalide');
+ }
  return d;
 }
 export function changeDraft(state,op,key,data,makeId=()=>crypto.randomUUID()){
  let next=structuredClone(state);
  if(op==='plans')next.plans={value:structuredClone(data)};
+ else if(op==='maintenance'){next.maintenance={...(next.maintenance||{active:false,date:'',start_time:'08:00',end_time:'08:30',timezone:'UTC'}),...data};return validateDraft(next);}
  else if(op==='save'){
+  if(key==='maintenance'){next.maintenance={...(next.maintenance||{active:false,date:'',start_time:'08:00',end_time:'08:30',timezone:'UTC'}),...data};return validateDraft(next);}
   ensure(member(key,['promotions','announcements','notifications']),'Section inconnue');
   const id=data.id||makeId();const idx=next[key].findIndex(r=>r.id===id);
   ensure(!data.id||idx!==-1,'Entrée supprimée ou inconnue');

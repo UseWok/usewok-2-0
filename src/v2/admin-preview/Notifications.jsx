@@ -1,4 +1,5 @@
 import { useState } from "react";
+import {MediaPicker} from '@/v2/lib/admin-media';
 import { Bell, Pencil, Plus, Send, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/v2/components/ui/button";
@@ -55,20 +56,22 @@ function Editor({ item, onClose, onSave }) {
   const set = (p) => setF((x) => ({ ...x, ...p }));
   const submit = async (ev) => {
     ev.preventDefault();
-    const target = mode === "url" ? f.target.trim() : mode;
+    if(ev.currentTarget.querySelector('[data-media-picker][aria-busy=true]'))return toast.error('Wait for the image to finish loading.');
+    const target = mode === "url" ? (f.target||'').trim() : mode;
     if (!f.title.trim()) return toast.error("Ajoutez un titre.");
     if (mode === "url" && target && !/^https:\/\/\S+$|^\/(?!\/)\S*$/.test(target)) return toast.error("Adresse invalide (https://… ou /chemin).");
     setBusy(true);
     const { id, title, body, category, active } = f;
-    await onSave({ ...(id ? { id } : {}), title: title.trim(), body: (body || "").trim(), category, target, active });
+    await onSave({ ...(id ? { id } : {}), title: title.trim(), body: (body || "").trim(), category, target, active, image_url:f.image_url||'' });
     setBusy(false);
   };
   return (
     <div role="dialog" aria-modal="true" aria-label="Notification" className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <form onSubmit={submit} className="flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border bg-background p-5 shadow-xl">
+      <form onSubmit={submit} className="flex max-h-[92dvh] overflow-auto w-full max-w-md flex-col gap-3 rounded-2xl border border-border bg-background p-5 shadow-xl">
         <h2 className="text-base font-semibold">{f.id ? "Modifier la notification" : "Nouvelle notification"}</h2>
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Titre<input autoFocus maxLength={120} className={inp} value={f.title} onChange={(e) => set({ title: e.target.value })} placeholder="4 nouveaux outils gratuits sont disponibles" /></label>
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Détail (optionnel)<textarea rows={2} maxLength={300} className={inp} value={f.body} onChange={(e) => set({ body: e.target.value })} /></label>
+        <MediaPicker value={f.image_url||''} onChange={image_url=>set({image_url})}/>
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Catégorie<select className={inp} value={f.category} onChange={(e) => set({ category: e.target.value })}>{CATS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label className="grid gap-1 text-xs font-medium text-muted-foreground">Au clic, ouvrir<select className={inp} value={mode} onChange={(e) => { setMode(e.target.value); if (e.target.value !== "url") set({ target: e.target.value }); else set({ target: "" }); }}>{TARGETS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         {mode === "url" && <input className={inp} value={f.target} onChange={(e) => set({ target: e.target.value })} placeholder="https://usewok.com/blog/… ou /pricing" />}

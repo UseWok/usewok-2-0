@@ -1,0 +1,118 @@
+{
+  "name": "AgentTask",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "agent": {
+      "type": "string",
+      "enum": [
+        "aura",
+        "atlas",
+        "nova",
+        "orbit",
+        "pulse"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "red",
+        "green",
+        "yellow"
+      ]
+    },
+    "day": {
+      "type": "string",
+      "description": "UTC day the task belongs to, YYYY-MM-DD"
+    },
+    "position": {
+      "type": "integer",
+      "default": 0
+    },
+    "title": {
+      "type": "string"
+    },
+    "why": {
+      "type": "string"
+    },
+    "brief": {
+      "type": "string",
+      "description": "Instructions the agent follows"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "running",
+        "done",
+        "waiting",
+        "failed"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "planned"
+    },
+    "kind": {
+      "type": "string",
+      "description": "What the task produced: article, post, publish, strategy, audit, memory, research"
+    },
+    "first": {
+      "type": "boolean",
+      "default": false,
+      "description": "First time this kind of work was completed for the website"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "description": "Every tool call with its result"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "agent",
+    "day",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

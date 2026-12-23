@@ -14,10 +14,11 @@ export default function AnnouncementDialog({ open, item, onClose, onSave }) {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (open) { setF(item ? { ...EMPTY, ...item } : EMPTY); setErrors({}); } }, [open, item]);
-  const set = (k, v) => setF((x) => ({ ...x, [k]: v }));
+  const set = (k, v) => setF((x) => ({ ...x, ...(k==='media_type'&&x.media_type!==v?{media_url:'',poster_url:''}:{}), [k]: v }));
 
   const submit = async (ev) => {
     ev.preventDefault();
+    if(document.querySelector('[data-media-picker][aria-busy=true]'))return setErrors({form:'Wait for the media to finish loading.'});
     const e = {};
     if (!f.title.trim()) e.title = "Donnez un titre";
     if (!okUrl(f.media_url.trim())) e.media_url = "Adresse en https:// ou /fichier";
@@ -29,8 +30,8 @@ export default function AnnouncementDialog({ open, item, onClose, onSave }) {
       const { title, description, body, tag, format, show_in_news, media_type, media_url, poster_url, cta_label, cta_target, active } = f;
       await onSave({ ...(item ? { id: item.id } : {}), title, description, body, tag, format, show_in_news, media_type, media_url: media_url.trim(), poster_url: poster_url.trim(), cta_label, cta_target: cta_target === "https://" ? "" : cta_target, active });
       onClose();
-    } catch {
-      setErrors({ form: "L’enregistrement a échoué. Vérifiez les champs et réessayez." });
+    } catch (error) {
+      setErrors({ form: error.message || 'Publication failed.' });
     } finally {
       setBusy(false);
     }

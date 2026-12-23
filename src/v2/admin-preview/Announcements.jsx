@@ -8,6 +8,7 @@ import SettingsGroup from "@/v2/components/admin/SettingsGroup";
 import AnnouncementRow from "@/v2/components/admin/AnnouncementRow";
 import AnnouncementDialog from "@/v2/components/admin/AnnouncementDialog";
 import { deleteAnnouncement, saveAnnouncement } from "./preview-store";
+import MaintenanceSettings from "@/v2/components/admin/MaintenanceSettings";
 
 import { useAdminPreviewData } from "./preview-store";
 const pick = ({ id, title, description, body, tag, format, show_in_news, media_type, media_url, poster_url, cta_label, cta_target }) =>
@@ -51,6 +52,7 @@ export default function Announcements() {
           <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">Aucune annonce pour l’instant.</p>
         )}
       </SettingsGroup>
+      <MaintenanceSettings />
       <AnnouncementDialog
         open={edit !== undefined}
         item={edit ? { ...edit, active: announcements.find((a) => a.id === edit.id)?.active ?? true } : null}

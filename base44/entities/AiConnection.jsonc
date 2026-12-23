@@ -1,0 +1,83 @@
+{
+  "name": "AiConnection",
+  "type": "object",
+  "properties": {
+    "provider": {
+      "type": "string",
+      "description": "Provider id, e.g. openai, anthropic, gemini, brightdata, custom"
+    },
+    "label": {
+      "type": "string",
+      "description": "Name shown in the administration"
+    },
+    "base_url": {
+      "type": "string",
+      "description": "Address of a compatible API (custom provider only)"
+    },
+    "secret": {
+      "type": "string",
+      "description": "API key, encrypted; only the server can open it"
+    },
+    "hint": {
+      "type": "string",
+      "description": "Last four characters of the key"
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "description": "Result of the latest check"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Models this key can use"
+    }
+  },
+  "required": [
+    "provider",
+    "label",
+    "secret"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

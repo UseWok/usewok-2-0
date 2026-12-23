@@ -1,0 +1,536 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <div>
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+              <div data-testid="tracker compare live data">
+                <section data-testid="tracker compare board">
+                  <header>
+                    <div role="radiogroup" data-slot="segmented-control" aria-label="Compare">
+                      <span role="radio" data-slot="segmented-control-item" aria-checked="false">
+                        "Ranking"
+                      <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                      <span role="radio" data-slot="segmented-control-item" aria-checked="true">
+                        "Head to head"
+                      <input type="radio" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                  <div>
+                    <button role="combobox" data-slot="select-trigger" aria-label="Add a shop" data-size="default" type="button">
+                      <svg>
+                      "Add a shop"
+                      <svg>
+                    <input style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                    <label>
+                      <span role="switch" data-slot="switch" data-size="default" aria-checked="false">
+                        <span data-slot="switch-track">
+                          <span data-slot="switch-thumb">
+                      <input type="checkbox" style="clip-path:inset(50%);overflow:hidden;white-space:nowrap;border:0px;pad">
+                      "Highlight best"
+                  <div>
+                    <div>
+                      <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                        <span>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/1" title="Ridge">
+                              "Ridge"
+                            <span title="ridge.com">
+                              "ridge.com"
+                          <button data-slot="button" aria-label="Remove from comparison" data-variant="ghost" data-size="icon-sm">
+                            <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/e" title="Loop Earplugs">
+                              "Loop Earplugs"
+                            <span title="loopearplugs.com">
+                              "loopearplugs.com"
+                          <button data-slot="button" aria-label="Remove from comparison" data-variant="ghost" data-size="icon-sm">
+                            <svg>
+                        <span>
+                          <img data-testid="tracker shop avatar" src="DATAIMG">
+                          <span>
+                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/9" title="momcozy">
+                              "momcozy"
+                            <span title="momcozy.com">
+                              "momcozy.com"
+                          <button data-slot="button" aria-label="Remove from comparison" data-variant="ghost" data-size="icon-sm">
+                            <svg>
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Identity"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Main market"
+                          <span>
+                            <span>
+                              "US"
+                          <span>
+                            <span>
+                              "US"
+                          <span>
+                            <span>
+                              "US"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Category"
+                          <span>
+                            <span title="women knitwear">
+                              "women knitwear"
+                          <span>
+                            <span title="women knitwear">
+                              "women knitwear"
+                          <span>
+                            <span title="women casual dresses">
+                              "women casual dresses"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Theme"
+                          <span>
+                            <span title="Shiro">
+                              "Shiro"
+                          <span>
+                            <span title="Loop">
+                              "Loop"
+                          <span>
+                            <span title="Ww">
+                              "Ww"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Platforms"
+                          <span>
+                            <span>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                          <span>
+                            <span>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                          <span>
+                            <span>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                              <span>
+                                <svg>
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Traffic"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Visits/mo"
+                          <span>
+                            <span>
+                              "6.5M"
+                          <span>
+                            <span>
+                              "3.9M"
+                          <span>
+                            <span>
+                              "2.9M"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "30d growth"
+                          <span>
+                            <span>
+                              "+73.5%"
+                          <span>
+                            <span>
+                              "-6%"
+                          <span>
+                            <span>
+                              "+49.3%"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Top country"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Products"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Products in catalog"
+                          <span>
+                            <span>
+                              "1.3K"
+                          <span>
+                            <span>
+                              "49"
+                          <span>
+                            <span>
+                              "433"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Best seller price"
+                          <span>
+                            <span>
+                              "$0.00"
+                          <span>
+                            <span>
+                              "€44.95"
+                          <span>
+                            <span>
+                              "$29.99"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Price range"
+                          <span>
+                            <span>
+                              <span>
+                                "$0.00"
+                              <span>
+                                "–"
+                              <span>
+                                "$495"
+                          <span>
+                            <span>
+                              <span>
+                                "€6.00"
+                              <span>
+                                "–"
+                              <span>
+                                "€155"
+                          <span>
+                            <span>
+                              <span>
+                                "$9.99"
+                              <span>
+                                "–"
+                              <span>
+                                "$300"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Median price"
+                          <span>
+                            <span>
+                              "$125"
+                          <span>
+                            <span>
+                              "€34.95"
+                          <span>
+                            <span>
+                              "$40.79"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Latest release"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                          <span>
+                            <span role="img" data-slot="missing-value" aria-label="Data not available">
+                              "—"
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Audience"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Followers"
+                          <span>
+                            <span>
+                              "1.1M"
+                          <span>
+                            <span>
+                              "1.2M"
+                          <span>
+                            <span>
+                              "2.3M"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Trustpilot rating"
+                          <span>
+                            <span>
+                              "2.9"
+                          <span>
+                            <span>
+                              "3.5"
+                          <span>
+                            <span>
+                              "4.3"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Reviews"
+                          <span>
+                            <span>
+                              "2"
+                          <span>
+                            <span>
+                              "8.5K"
+                          <span>
+                            <span>
+                              "3.6K"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Tracked by"
+                          <span>
+                            <span>
+                              "0"
+                            <span>
+                              "workspaces"
+                          <span>
+                            <span>
+                              "0"
+                            <span>
+                              "workspaces"
+                          <span>
+                            <span>
+                              "0"
+                            <span>
+                              "workspaces"
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Meta"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Active ads"
+                          <span>
+                            <span>
+                              "1.6K"
+                          <span>
+                            <span>
+                              "8.4K"
+                          <span>
+                            <span>
+                              "396"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Reach"
+                          <span>
+                            <span>
+                              "53M"
+                          <span>
+                            <span>
+                              "237M"
+                          <span>
+                            <span>
+                              "93M"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Spend"
+                          <span>
+                            <span>
+                              "$539K"
+                          <span>
+                            <span>
+                              "$2.3M"
+                          <span>
+                            <span>
+                              "$931K"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Launches"
+                          <span>
+                            <span>
+                              "0"
+                          <span>
+                            <span>
+                              "0"
+                          <span>
+                            <span>
+                              "0"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Pages"
+                          <span>
+                            <span>
+                              "19"
+                          <span>
+                            <span>
+                              "34"
+                          <span>
+                            <span>
+                              "66"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Indexed ads"
+                          <span>
+                            <span>
+                              "249K"
+                          <span>
+                            <span>
+                              "183K"
+                          <span>
+                            <span>
+                              "87K"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Top target country"
+                          <span>
+                            <span>
+                              "US"
+                            <span>
+                              "71%"
+                          <span>
+                            <span>
+                              "FR"
+                            <span>
+                              "4%"
+                          <span>
+                            <span>
+                              "FR"
+                            <span>
+                              "31%"
+                      <section>
+                        <h3 data-slot="section-title">
+                          "TikTok"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Posts"
+                          <span>
+                            <span>
+                              "492"
+                          <span>
+                            <span>
+                              "2K"
+                          <span>
+                            <span>
+                              "798"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "30d growth"
+                          <span>
+                            <span>
+                              "+1.4%"
+                          <span>
+                            <span>
+                              "+0.3%"
+                          <span>
+                            <span>
+                              "+2.7%"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Accounts"
+                          <span>
+                            <span>
+                              "1"
+                          <span>
+                            <span>
+                              "1"
+                          <span>
+                            <span>
+                              "1"
+                      <section>
+                        <h3 data-slot="section-title">
+                          "Google"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Active ads"
+                          <span>
+                            <span>
+                              "2.1K"
+                          <span>
+                            <span>
+                              "5.5K"
+                          <span>
+                            <span>
+                              "5.3K"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Reach"
+                          <span>
+                            <span>
+                              "5M"
+                          <span>
+                            <span>
+                              "14M"
+                          <span>
+                            <span>
+                              "14M"
+                        <div style="grid-template-columns:minmax(7rem,11rem) repeat(3,minmax(0px,1fr))">
+                          <span>
+                            "Indexed ads"
+                          <span>
+                            <span>
+                              "8.5K"
+                          <span>
+                            <span>
+                              "13K"
+                          <span>
+                            <span>
+                              "23K"
+            <div role="tabpanel" data-slot="tabs-content">

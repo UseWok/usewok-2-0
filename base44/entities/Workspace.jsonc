@@ -1,0 +1,183 @@
+{
+  "name": "Workspace",
+  "type": "object",
+  "properties": {
+    "owner_id": {
+      "type": "string",
+      "description": "Base44 user id of the workspace owner"
+    },
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Unique URL slug"
+    },
+    "referral_code": {
+      "type": "string",
+      "description": "Stable code issued for the workspace invitation link"
+    },
+    "human_review": {
+      "type": "boolean",
+      "default": true,
+      "description": "When on, new content waits for approval before it is scheduled; when off the team is on autopilot"
+    },
+    "review_hours": {
+      "type": "integer",
+      "enum": [
+        0,
+        24,
+        48,
+        72
+      ],
+      "default": 48,
+      "description": "Review window: a content still waiting for approval after this many hours is scheduled automatically; 0 means never, it waits with no time limit"
+    },
+    "tracked_competitors": {
+      "type": "array",
+      "description": "Competitors explicitly tracked by this workspace",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Audience the workspace wants AI assistants to recommend it to (160 characters at most)"
+    },
+    "priority_countries": {
+      "type": "array",
+      "description": "Countries to prioritise, in order (ISO codes, 5 at most)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scan_prompts": {
+      "type": "array",
+      "description": "Buyer questions requested for the next workspace scan",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prompt_edits": {
+      "type": "array",
+      "description": "Tracked prompts reworded or removed by the team, applied from the next scan",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Prompt as it is tracked today"
+          },
+          "to": {
+            "type": "string",
+            "description": "New wording; empty when the prompt is removed"
+          },
+          "removed": {
+            "type": "boolean",
+            "default": false
+          },
+          "by": {
+            "type": "string",
+            "description": "User id of the member who made the change"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "agent_settings": {
+      "type": "object",
+      "description": "Per agent (research, strategy, writer, promoter, techseo, visibility, community, authority): the team's memory note (250 characters at most), tone and language the agent follows on every mission",
+      "additionalProperties": true
+    },
+    "knowledge": {
+      "type": "object",
+      "description": "Shared memory of the AI team, per category (company, products, audience, positioning, competitors, voice, content, performance, guidelines, pricing, integrations): { text, by, at }, written or corrected by the team",
+      "additionalProperties": true
+    },
+    "autopilot_paused": {
+      "type": "boolean",
+      "default": false,
+      "description": "When on, the AI team's autonomy is suspended"
+    },
+    "capabilities_off": {
+      "type": "array",
+      "description": "Team capabilities the workspace suspended (research, monitoring, articles, website, technical, social)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_folders": {
+      "type": "array",
+      "description": "Strategist folders: each groups the contents moved into it plus those whose title, keywords, slice or prompts contain its query",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "description": "Icon key chosen in the folder icon picker"
+          },
+          "query": {
+            "type": "string"
+          },
+          "content_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parent": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "edited": {
+            "type": "string"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "owner_id",
+    "name",
+    "slug"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

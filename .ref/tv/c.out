@@ -1,0 +1,1301 @@
+<html style="color-scheme:light">
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <link href="data:image/x-icon;base64,AAABAAMAEBAAAAEAIABWBAAANgAAACAgAAABACAAxBAAA" type="image/x-icon">
+  <title>
+    "TV | Trendtrack"
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <link href="https://app.trendtrack.io/fr/jdd/tv?mode=followed">
+  <meta>
+  <body>
+    <script>
+    <script>
+    <script>
+    <script>
+    <div style="position:fixed;top:-1px;left:-1px;width:1px;height:1px">
+      <div>
+        <div role="region" data-slot="toast-viewport" aria-label="Notifications" style="--toast-gap:0.5rem">
+    <ck-widget>
+      <div>
+    <ck-pause-wall>
+    <ck-failed-payment-wall>
+    <ck-annual-upsell>
+    <ck-pulse>
+    <ck-managed-flow>
+    <div data-testid="app-shell" data-slot="sidebar-wrapper" data-state="collapsed" style="--sidebar-width:16rem;--sidebar-width-icon:3rem">
+      <span data-testid="app shell">
+      <label data-testid="workspace switcher">
+        <span>
+          "Espace de travail"
+        <select>
+          <option>
+            "Jdd's Workspace"
+      <aside data-testid="sidebar" data-slot="sidebar" aria-label="Navigation de l’espace de travail" data-state="collapsed">
+        <div data-slot="sidebar-header">
+          <a aria-label="Accueil" href="https://app.trendtrack.io/fr/jdd">
+            <img src="DATA">
+        <div data-slot="sidebar-content">
+          <div data-slot="sidebar-group">
+            <div data-slot="sidebar-group-content">
+              <ul data-slot="sidebar-menu" aria-label="Sections de l’espace de travail">
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav home" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "Accueil"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav explorer" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd/explorer">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "Explorer"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav scroll" data-slot="sidebar-menu-button" data-size="lg" data-active="true" href="https://app.trendtrack.io/fr/jdd/tv">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "TV"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav brandtracker" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd/brandtracker">
+                    <span>
+                      <span>
+                        <svg>
+                      <span data-slot="text">
+                        "Brandtracker"
+                <li data-slot="sidebar-menu-item">
+                  <button data-testid="workspace nav more" data-slot="menu-trigger" data-size="lg" data-active="false" type="button">
+                    <span>
+                      <span>
+                        <svg>
+                      <span data-slot="text">
+                        "Plus"
+        <div data-slot="sidebar-footer">
+          <div>
+            <a data-testid="sidebar chrome extension" data-slot="hover-card-trigger" aria-label="Installer notre extension Chrome" href="https://chromewebstore.google.com/detail/trendtrack-ecommerce-anal/cnc">
+              <span>
+                <svg>
+                <span data-slot="text">
+                  "Extension"
+            <span data-slot="separator">
+          <button data-testid="sidebar notifications trigger" data-slot="popover-trigger" aria-label="Notifications, 1 notification non lue" type="button">
+            <span>
+              <svg>
+              <svg>
+            <span>
+              "1"
+          <button data-testid="sidebar account trigger" data-slot="menu-trigger" aria-label="jdd763109@gmail.com" type="button">
+            <span data-slot="avatar" data-size="default">
+              <img data-slot="avatar-image" src="DATA">
+      <main data-testid="workspace-shell" data-slot="sidebar-inset" aria-label="Contenu de l’espace de travail">
+        <div>
+          <div>
+            <div data-testid="workspace scroll page">
+              <div>
+                <div>
+                  <nav data-testid="scroll views" aria-label="Choisir le fil">
+                    <div>
+                      <button data-testid="scroll action search" aria-label="Rechercher" type="button">
+                        <svg>
+                        <span>
+                          "Rechercher"
+                        <span>
+                          <kbd data-slot="kbd">
+                            "/"
+                      <div data-testid="scroll modes" role="group" aria-label="Choisir le fil">
+                        <span style="transform:translateY(4.75rem)">
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Pour toi"
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Tendances"
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Marques suivies"
+                      <div>
+                        <div>
+                          <button data-testid="scroll shortcuts help" data-slot="popover-trigger" type="button">
+                            <svg>
+                            <span>
+                              "Raccourcis clavier"
+                <div>
+                  <div>
+                    <div data-testid="scroll loading" role="status" aria-label="Chargement des pubs">
+                      <div>
+                        <div data-slot="skeleton">
+                        <div>
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                        <div data-slot="skeleton">
+                        <div>
+                          <div data-slot="skeleton">
+                          <div>
+                            <div data-slot="skeleton">
+                          <div>
+                            <div>
+                              <div data-slot="skeleton">
+                            <div>
+                              <div data-slot="skeleton">
+                      <div>
+                        <div data-testid="scroll ad arrows">
+                          <button aria-label="Pub précédente" type="button">
+                            <svg>
+                          <button aria-label="Pub suivante" type="button">
+                            <svg>
+                        <div>
+                          <div>
+                            <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                      <div>
+                        <div data-testid="scroll analysis placeholder">
+                          <div data-slot="tabs">
+                            <div>
+                              <header>
+                                <span data-slot="avatar" data-size="xl">
+                                  <div data-slot="skeleton">
+                                <div data-testid="scroll analysis advertiser">
+                                  <div>
+                                    <div data-slot="skeleton">
+                                  <div>
+                                    <div>
+                                      <div data-slot="skeleton">
+                              <div role="tablist" data-slot="tabs-list" aria-label="Sections de la pub" data-variant="line">
+                                <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                                  <span data-slot="tabs-indicator">
+                                  <span>
+                                <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                  <span data-slot="tabs-indicator">
+                                  <span>
+                                <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                  <span data-slot="tabs-indicator">
+                                  <span>
+                                <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                  <span data-slot="tabs-indicator">
+                                  <span>
+                          <div>
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                <div>
+                                  <div data-slot="skeleton">
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis metrics placeholder">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Rang">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Doublons">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                      <div title="Estimée depuis la portée UE à un CPM de 9 $">
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Dépenses pub est.">
+                                          <svg>
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                            <dd>
+                                              <div data-slot="skeleton">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Spectateurs">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                <div>
+                                  <div data-slot="skeleton">
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <div data-testid="scroll analysis landing placeholder">
+                                      <div>
+                                        <div data-slot="skeleton">
+                                      <div>
+                                        <div data-slot="skeleton">
+                                      <div>
+                                        <a data-slot="button" data-variant="secondary" data-size="sm">
+                                          <svg>
+                                    <div data-slot="skeleton">
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                              <div>
+                                <div data-slot="card-shell">
+                                  <button aria-label="Analyse de la boutique" type="button">
+                                    <div data-slot="skeleton">
+                                    <div data-testid="scroll analysis shop identity placeholder">
+                                      <div>
+                                        <div data-slot="skeleton">
+                                      <div>
+                                        <div data-slot="skeleton">
+                                    <svg>
+                                  <div>
+                                    <dl data-testid="scroll analysis shop metrics">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Visites/mois">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="CA">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Ads Meta actives">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Dépenses pub est.">
+                                          <svg>
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                            <dd>
+                                              <div data-slot="skeleton">
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis advertiser metrics placeholder">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Pubs actives de la page">
+                                          <dd>
+                                            <div>
+                                              <div data-slot="skeleton">
+                                <div data-slot="card-shell">
+                                  <span>
+                                    <svg>
+                  <div data-testid="scroll view for-you">
+                    <section aria-label="TV">
+                      <div data-testid="scroll feed" role="feed" aria-label="Fil de pubs vidéo">
+                        <div>
+                          <article data-testid="scroll card" aria-label="Pub de True Classic" data-active="true">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame" style="height:100%">
+                                <a href="https://s3.eu-central-003.backblazeb2.com/trendtrack-medias/facebook/v" style="z-index:2147483647!important;position:absolute!important;margin:8px -8">
+                                  <img src="DATA" style="width:16px!important;height:16px!important;min-width:16px!important;mi">
+                                <video aria-label="Pub de True Classic">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div>
+                              <svg>
+                            <span>
+                              "En pause"
+                            <button data-testid="scroll pause toggle" type="button">
+                              "Lire"
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                                <button data-testid="scroll speed" aria-label="Vitesse · 1×" type="button">
+                                  "1×"
+                              <div>
+                                <button data-testid="scroll video more" data-slot="menu-trigger" aria-label="Plus d'actions" type="button">
+                                  <svg>
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 28 j · Rang 15/548, +16 places en 7 " type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                        "17 nov. · 28 j"
+                                      <span>
+                                        "28 j"
+                                    <span>
+                                      <svg>
+                                      "15/548"
+                                      <span>
+                                        <svg>
+                                        "16"
+                                  <svg>
+                                <h2 title="True Classic">
+                                  <button type="button">
+                                    "True Classic"
+                                <div>
+                                  <p>
+                                    "This is why I love @trueclassic. #trueclassic #fittedtee"
+                                  <p data-testid="scroll text">
+                                    "This is why I love @trueclassic. #trueclassic #fittedtee"
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span style="transform:scaleX(0)">
+                              <span style="left:0%">
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Stoov - heated cushions" data-active="false">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame" style="height:100%">
+                                <a href="https://s3.eu-central-003.backblazeb2.com/trendtrack-medias/facebook/v" style="z-index:2147483647!important;position:absolute!important;margin:8px -8">
+                                  <img src="DATA" style="width:16px!important;height:16px!important;min-width:16px!important;mi">
+                                <video aria-label="Pub de Stoov - heated cushions">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 13 j · Rang 15/559, +6 places en 7 j" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                        "2 déc. · 13 j"
+                                      <span>
+                                        "13 j"
+                                    <span>
+                                      <svg>
+                                      "15/559"
+                                      <span>
+                                        <svg>
+                                        "6"
+                                  <svg>
+                                <h2 title="Stoov - heated cushions">
+                                  <button type="button">
+                                    "Stoov - heated cushions"
+                                <div>
+                                  <p>
+                                    "For the person who says, “Feel how cold my hands are” and then makes you…"
+                                    <span>
+                                      "plus"
+                                  <button data-testid="scroll text" type="button">
+                                    "For the person who says, “Feel how cold my hands are” and then makes yo…"
+                                    <strong data-testid="scroll text more">
+                                      "plus"
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span style="transform:scaleX(0)">
+                              <span style="left:0%">
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Gibbon" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame">
+                                <video aria-label="Pub de Gibbon">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 29 j · Rang 3/76" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                      <span>
+                                    <span>
+                                      <svg>
+                                  <svg>
+                                <h2 title="Gibbon">
+                                  <button type="button">
+                                <div>
+                                  <p>
+                                  <p data-testid="scroll text">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span>
+                              <span>
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de ARNT REAL" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame">
+                                <video aria-label="Pub de ARNT REAL">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 11 j · Rang 25/4,3 k, +1485 places e" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                      <span>
+                                    <span>
+                                      <svg>
+                                      <span>
+                                        <svg>
+                                  <svg>
+                                <h2 title="ARNT REAL">
+                                  <button type="button">
+                                <div>
+                                  <p>
+                                  <p data-testid="scroll text">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span>
+                              <span>
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Pet Printed" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Funpunch ORG" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Sculpd" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de The Diamond Store" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Mini Me" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de ICON" data-active="false" style="display:none">
+                    <div data-testid="scroll desktop rail">
+                      <div data-testid="scroll ad arrows">
+                        <button aria-label="Pub précédente" type="button">
+                          <svg>
+                        <button aria-label="Pub suivante" type="button">
+                          <svg>
+                      <div data-testid="scroll actions">
+                        <div>
+                          <button data-testid="scroll action advertiser" aria-label="Ouvrir l'annonceur True Classic" type="button">
+                            <span data-slot="avatar" data-size="lg">
+                              <img data-slot="avatar-image" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="148"" style="content:var(--sf-img-6)!important">
+                          <button data-testid="scroll action track" aria-label="Suivre True Classic dans Brandtracker" type="button">
+                            <span>
+                              <svg>
+                        <button data-testid="scroll action like" aria-label="J’aime" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action save" aria-label="Enregistrer dans un dossier" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action download" aria-label="Télécharger" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action share" aria-label="Copier le lien" type="button">
+                          <span>
+                            <svg>
+                    <aside data-testid="scroll analysis panel" aria-label="Analyse">
+                      <div data-testid="scroll analysis">
+                        <div data-slot="tabs">
+                          <div>
+                            <header>
+                              <span data-slot="avatar" data-size="xl">
+                                <img data-slot="avatar-image" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="148"" style="content:var(--sf-img-6)!important">
+                              <div data-testid="scroll analysis advertiser">
+                                <button aria-label="True Classic · Annonceur" type="button">
+                                  "True Classic"
+                                <div>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                      "274 k"
+                                    <span>
+                                      <img src="DATA">
+                                      "804 k"
+                            <div role="tablist" data-slot="tabs-list" aria-label="Sections de la pub" data-variant="line">
+                              <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Détail"
+                              <button data-testid="scroll analysis copy tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Texte"
+                              <button data-testid="scroll analysis landing tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Landing page"
+                              <button data-testid="scroll analysis transcript tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Transcription"
+                          <div role="tabpanel" data-slot="tabs-content">
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                  "Ad"
+                                <span data-testid="drawer status line" data-slot="text">
+                                  <span>
+                                  <span>
+                                    "Active"
+                                  <span>
+                                    "28 jours"
+                                  <span>
+                                    "· 17 nov. 2026"
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis metrics">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Rang">
+                                            "Rang"
+                                          <dd>
+                                            "15/548"
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Doublons">
+                                            "Doublons"
+                                          <dd>
+                                            "20"
+                                      <div title="Estimée depuis la portée UE à un CPM de 9 $">
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Dépenses pub est.">
+                                            "Dépenses pub est."
+                                          <svg>
+                                          <dd>
+                                            <button data-testid="locked eu metric" type="button">
+                                              <svg>
+                                              <span>
+                                                "Pro"
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Spectateurs">
+                                            "Spectateurs"
+                                          <dd>
+                                            "—"
+                                  <div data-testid="scroll analysis countries">
+                                    <span>
+                                      "Pays ciblé"
+                                    <button data-slot="tooltip-trigger" aria-label="Émirats arabes unis, Autriche, Australie, Belgique, Bahreïn, Canada, S" type="button">
+                                      <span role="img" aria-label="Émirats arabes unis, Autriche, Australie, Belgique, Bahreïn, Canada, S">
+                                        <span>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                        <span>
+                                          "+30"
+                            <div role="group" aria-label="Sections de la pub">
+                              <section>
+                                <div>
+                                  <h3 data-slot="section-title">
+                                    "Landing page"
+                                  <button data-testid="locked eu metric" type="button">
+                                    <svg>
+                                    <span>
+                                      "Pro"
+                                <div>
+                                  <div data-slot="card-shell">
+                                    <div>
+                                      <div>
+                                        <span>
+                                          "trueclassictees.com"
+                                        <span>
+                                          <svg>
+                                          <span>
+                                            "Page produit"
+                                          <span>
+                                            "·"
+                                          <span>
+                                            "/products/the-staple-6-pack"
+                                        <div>
+                                          <a data-slot="button" data-variant="secondary" data-size="sm" href="https://trueclassictees.com/products/the-staple-6-pack">
+                                            "Ouvrir"
+                                            <span>
+                                              "· trueclassictees.com/products/the-staple-6-pack"
+                                            <svg>
+                                      <img src="DATA">
+                              <section>
+                                <div>
+                                  <h3 data-slot="section-title">
+                                    "Boutique"
+                                <div>
+                                  <div data-slot="card-shell">
+                                    <a aria-label="True Classic · trueclassictees.com · Visiter la boutique" href="https://trueclassictees.com/">
+                                      <img data-testid="website avatar" src="DATA">
+                                      <div>
+                                        <span>
+                                          "True Classic"
+                                        <span>
+                                          "trueclassictees.com"
+                                      <svg>
+                                    <div>
+                                      <dl data-testid="scroll analysis shop metrics">
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Visites/mois">
+                                              "Visites/mois"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="CA">
+                                              "CA"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Ads Meta actives">
+                                              "Ads Meta actives"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Dépenses pub est.">
+                                              "Dépenses pub est."
+                                            <svg>
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                              <dd>
+                                                <span>
+                                                  "Toute la période"
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                  "Annonceur"
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis advertiser metrics">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Pubs actives de la page">
+                                            "Pubs actives de la page"
+                                          <dd>
+                                            <span>
+                                              <span>
+                                              "548 / 40 k"
+                                <div data-slot="card-shell">
+                                  <a data-testid="scroll more ads show" href="https://app.trendtrack.io/fr/jdd/advertiser/661315797647911?tab=ad-lib">
+                                    "Voir les publicités de cet annonceur"
+                                    <svg>
+                  <div data-testid="scroll view trending">
+                    <section aria-label="TV">
+                      <div data-testid="scroll feed" role="feed" aria-label="Fil de pubs vidéo">
+                        <div>
+                          <article data-testid="scroll card" aria-label="Pub de Gadget Insider" data-active="true">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame" style="height:100%">
+                                <a href="https://s3.eu-central-003.backblazeb2.com/trendtrack-medias/facebook/v" style="z-index:2147483647!important;position:absolute!important;margin:8px -8">
+                                  <img src="DATA" style="width:16px!important;height:16px!important;min-width:16px!important;mi">
+                                <video aria-label="Pub de Gadget Insider">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div>
+                              <svg>
+                            <span>
+                              "En pause"
+                            <button data-testid="scroll pause toggle" type="button">
+                              "Lire"
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                                <button data-testid="scroll speed" aria-label="Vitesse · 1×" type="button">
+                                  "1×"
+                              <div>
+                                <button data-testid="scroll video more" data-slot="menu-trigger" aria-label="Plus d'actions" type="button">
+                                  <svg>
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 6 j · Rang 13/353, +40 places en 7 j" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                        "9 déc. · 6 j"
+                                      <span>
+                                        "6 j"
+                                    <span>
+                                      <svg>
+                                      "13/353"
+                                      <span>
+                                        <svg>
+                                        "40"
+                                  <svg>
+                                <h2 title="Gadget Insider">
+                                  <button type="button">
+                                    "Gadget Insider"
+                                <div>
+                                  <p>
+                                    "🖤 Black Friday at Spotminders: Buy 3, Get 2 Free. Five cards, $117 instea…"
+                                    <span>
+                                      "plus"
+                                  <button data-testid="scroll text" type="button">
+                                    "🖤 Black Friday at Spotminders: Buy 3, Get 2 Free. Five cards, $117 instea…"
+                                    <strong data-testid="scroll text more">
+                                      "plus"
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span style="transform:scaleX(0)">
+                              <span style="left:0%">
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Coellyo Beauty" data-active="false">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame" style="height:100%">
+                                <a href="https://s3.eu-central-003.backblazeb2.com/trendtrack-medias/facebook/v" style="z-index:2147483647!important;position:absolute!important;margin:8px -8">
+                                  <img src="DATA" style="width:16px!important;height:16px!important;min-width:16px!important;mi">
+                                <video aria-label="Pub de Coellyo Beauty">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 8 j · Rang 6/141, +32 places en 7 jo" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                        "7 déc. · 8 j"
+                                      <span>
+                                        "8 j"
+                                    <span>
+                                      <svg>
+                                      "6/141"
+                                      <span>
+                                        <svg>
+                                        "32"
+                                  <svg>
+                                <h2 title="Coellyo Beauty">
+                                  <button type="button">
+                                    "Coellyo Beauty"
+                                <div>
+                                  <p>
+                                    "Traditional lipsticks fail mature lips 💄🔬 After 50, women experience decre…"
+                                    <span>
+                                      "plus"
+                                  <button data-testid="scroll text" type="button">
+                                    "Traditional lipsticks fail mature lips 💄🔬 After 50, women experience decre…"
+                                    <strong data-testid="scroll text more">
+                                      "plus"
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span style="transform:scaleX(0)">
+                              <span style="left:0%">
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Herbies" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame">
+                                <video aria-label="Pub de Herbies">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 11 j · Rang 7/255, +125 places en 7 " type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                      <span>
+                                    <span>
+                                      <svg>
+                                      <span>
+                                        <svg>
+                                  <svg>
+                                <h2 title="Herbies">
+                                  <button type="button">
+                                <div>
+                                  <p>
+                                  <p data-testid="scroll text">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span>
+                              <span>
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Meno Insider" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                              <div data-testid="scroll video frame">
+                                <video aria-label="Pub de Meno Insider">
+                                <div data-testid="scroll media cover">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                              <div>
+                                <div>
+                                  <button data-testid="scroll action sound" aria-label="Couper le son" type="button">
+                                    <svg>
+                                  <div>
+                                    <div>
+                                      <input aria-label="Volume" type="range">
+                              <div data-testid="scroll caption">
+                                <button data-testid="scroll info" aria-label="Voir le détail de la pub · Active 13 j · Rang 2/41, +1 places en 7 jou" type="button">
+                                  <span data-testid="scroll info kpis">
+                                    <span>
+                                      <span>
+                                      <span>
+                                      <span>
+                                    <span>
+                                      <svg>
+                                      <span>
+                                        <svg>
+                                  <svg>
+                                <h2 title="Meno Insider">
+                                  <button type="button">
+                                <div>
+                                  <p>
+                                  <p data-testid="scroll text">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                              <div>
+                                <span>
+                              <span>
+                              <span data-testid="scroll progress time">
+                          <article data-testid="scroll card" aria-label="Pub de Craftstory.co" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Gadget Insider" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Coellyo Beauty" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Vitalkompass" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de South Bay Diabetes Clinic" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Timeless Glow Magazine" data-active="false" style="display:none">
+                    <div data-testid="scroll desktop rail">
+                      <div data-testid="scroll ad arrows">
+                        <button aria-label="Pub précédente" type="button">
+                          <svg>
+                        <button aria-label="Pub suivante" type="button">
+                          <svg>
+                      <div data-testid="scroll actions">
+                        <div>
+                          <button data-testid="scroll action advertiser" aria-label="Ouvrir l'annonceur Gadget Insider" type="button">
+                            <span data-slot="avatar" data-size="lg">
+                              <img data-slot="avatar-image" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="159"" style="content:var(--sf-img-10)!important">
+                          <button data-testid="scroll action track" aria-label="Suivre Spotminders. dans Brandtracker" type="button">
+                            <span>
+                              <svg>
+                        <button data-testid="scroll action like" aria-label="J’aime" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action save" aria-label="Enregistrer dans un dossier" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action download" aria-label="Télécharger" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action share" aria-label="Copier le lien" type="button">
+                          <span>
+                            <svg>
+                    <aside data-testid="scroll analysis panel" aria-label="Analyse">
+                      <div data-testid="scroll analysis">
+                        <div data-slot="tabs">
+                          <div>
+                            <header>
+                              <span data-slot="avatar" data-size="xl">
+                                <img data-slot="avatar-image" src="data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="159"" style="content:var(--sf-img-10)!important">
+                              <div data-testid="scroll analysis advertiser">
+                                <button aria-label="Gadget Insider · Annonceur" type="button">
+                                  "Gadget Insider"
+                                <div>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                      "823"
+                            <div role="tablist" data-slot="tabs-list" aria-label="Sections de la pub" data-variant="line">
+                              <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Détail"
+                              <button data-testid="scroll analysis copy tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Texte"
+                              <button data-testid="scroll analysis landing tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Landing page"
+                              <button data-testid="scroll analysis transcript tab" role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                                <span data-slot="tabs-indicator">
+                                <span>
+                                  "Transcription"
+                          <div role="tabpanel" data-slot="tabs-content">
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                  "Ad"
+                                <span data-testid="drawer status line" data-slot="text">
+                                  <span>
+                                  <span>
+                                    "Active"
+                                  <span>
+                                    "6 jours"
+                                  <span>
+                                    "· 9 déc. 2026"
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis metrics">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Rang">
+                                            "Rang"
+                                          <dd>
+                                            "13/353"
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Doublons">
+                                            "Doublons"
+                                          <dd>
+                                            "1"
+                                      <div title="Estimée depuis la portée UE à un CPM de 9 $">
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Dépenses pub est.">
+                                            "Dépenses pub est."
+                                          <svg>
+                                          <dd>
+                                            <button data-testid="locked eu metric" type="button">
+                                              <svg>
+                                              <span>
+                                                "Pro"
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Spectateurs">
+                                            "Spectateurs"
+                                          <dd>
+                                            "—"
+                                  <div data-testid="scroll analysis countries">
+                                    <span>
+                                      "Pays ciblé"
+                                    <button data-slot="tooltip-trigger" aria-label="Émirats arabes unis, Australie, Belgique, Bahreïn, Saint-Barthélemy, C" type="button">
+                                      <span role="img" aria-label="Émirats arabes unis, Australie, Belgique, Bahreïn, Saint-Barthélemy, C">
+                                        <span>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                          <span data-slot="flag">
+                                            <svg>
+                                        <span>
+                                          "+32"
+                            <div role="group" aria-label="Sections de la pub">
+                              <div data-testid="scroll analysis product">
+                                <section>
+                                  <div>
+                                    <h3 data-slot="section-title">
+                                      "Détails du produit"
+                                    <button data-slot="button" data-variant="secondary" data-size="xs">
+                                      "Voir l’analyse"
+                                  <div>
+                                    <div data-slot="card-shell">
+                                      <div>
+                                        <button type="button">
+                                          <img src="DATA">
+                                          <span>
+                                            "Spotminders Tracking Card"
+                                      <div>
+                                        <dl data-testid="product detail kpis">
+                                          <div>
+                                            <dt>
+                                              <span>
+                                                <svg>
+                                              <span title="CA">
+                                                "CA"
+                                              <dd>
+                                                <button data-testid="locked eu metric" type="button">
+                                                  <svg>
+                                                  <span>
+                                                    "Pro"
+                                          <div>
+                                            <dt>
+                                              <span>
+                                                <svg>
+                                              <span title="Dépenses pub est.">
+                                                "Dépenses pub est."
+                                              <svg>
+                                              <dd>
+                                                <button data-testid="locked eu metric" type="button">
+                                                  <svg>
+                                                  <span>
+                                                    "Pro"
+                                          <div>
+                                            <dt>
+                                              <span>
+                                                <svg>
+                                              <span title="Prix">
+                                                "Prix"
+                                              <dd>
+                                                <button data-testid="locked eu metric" type="button">
+                                                  <svg>
+                                                  <span>
+                                                    "Pro"
+                                          <div>
+                                            <dt>
+                                              <span>
+                                                <svg>
+                                              <span title="Unités vendues">
+                                                "Unités vendues"
+                                              <dd>
+                                                <button data-testid="locked eu metric" type="button">
+                                                  <svg>
+                                                  <span>
+                                                    "Pro"
+                              <section>
+                                <div>
+                                  <h3 data-slot="section-title">
+                                    "Landing page"
+                                  <button data-testid="locked eu metric" type="button">
+                                    <svg>
+                                    <span>
+                                      "Pro"
+                                <div>
+                                  <div data-slot="card-shell">
+                                    <div>
+                                      <div>
+                                        <span>
+                                          "spotminders.com"
+                                        <span>
+                                          <svg>
+                                          <span>
+                                            "Page produit"
+                                          <span>
+                                            "·"
+                                          <span>
+                                            "/products/spotminders-tracking-cards"
+                                        <div>
+                                          <a data-slot="button" data-variant="secondary" data-size="sm" href="https://spotminders.com/products/spotminders-tracking-cards">
+                                            "Ouvrir"
+                                            <span>
+                                              "· spotminders.com/products/spotminders-tracking-cards"
+                                            <svg>
+                                      <img src="DATA">
+                              <section>
+                                <div>
+                                  <h3 data-slot="section-title">
+                                    "Boutique"
+                                <div>
+                                  <div data-slot="card-shell">
+                                    <a aria-label="Spotminders. · spotminders.com · Visiter la boutique" href="https://spotminders.com/">
+                                      <img data-testid="website avatar" src="DATA">
+                                      <div>
+                                        <span>
+                                          "Spotminders."
+                                        <span>
+                                          "spotminders.com"
+                                      <svg>
+                                    <div>
+                                      <dl data-testid="scroll analysis shop metrics">
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Visites/mois">
+                                              "Visites/mois"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="CA">
+                                              "CA"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Ads Meta actives">
+                                              "Ads Meta actives"
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                        <div>
+                                          <dt>
+                                            <span>
+                                              <svg>
+                                            <span title="Dépenses pub est.">
+                                              "Dépenses pub est."
+                                            <svg>
+                                            <dd>
+                                              <button data-testid="locked eu metric" type="button">
+                                                <svg>
+                                                <span>
+                                                  "Pro"
+                                              <dd>
+                                                <span>
+                                                  "Toute la période"
+                            <section>
+                              <div>
+                                <h3 data-slot="section-title">
+                                  "Annonceur"
+                              <div>
+                                <div data-slot="card-shell">
+                                  <div>
+                                    <dl data-testid="scroll analysis advertiser metrics">
+                                      <div>
+                                        <dt>
+                                          <span>
+                                            <svg>
+                                          <span title="Pubs actives de la page">
+                                            "Pubs actives de la page"
+                                          <dd>
+                                            <span>
+                                              <span>
+                                              "353 / 2,6 k"
+                                <div data-slot="card-shell">
+                                  <a data-testid="scroll more ads show" href="https://app.trendtrack.io/fr/jdd/advertiser/1146312488561336?tab=ad-li">
+                                    "Voir les publicités de cet annonceur"
+                                    <svg>
+                  <div data-testid="scroll view followed">
+                    <div data-testid="scroll followed empty" data-slot="empty" data-variant="bare">
+                      <div data-slot="empty-header">
+                        <div data-slot="empty-media" data-variant="default">
+                          <svg>
+                        <h2 data-slot="empty-title">
+                          "Suis une marque pour la voir ici"
+                      <div data-slot="empty-content">
+                        <button data-slot="button" data-variant="primary" data-size="sm" type="button">
+                          "Ouvrir Brandtracker"
+              <div>
+          <div>
+      <div data-testid="mobile top bar">
+        <button data-testid="mobile settings trigger" aria-label="jdd763109@gmail.com" type="button">
+          <span data-slot="avatar" data-size="36">
+            <img data-slot="avatar-image">
+        <div>
+          <div>
+          <div>
+    <iframe title="Intercom" style="position:absolute!important;opacity:0!important;width:1px!important;he">
+    <div>
+      <div role="button" aria-label="Open Intercom Messenger">
+        <div>
+          <svg>
+        <div>
+          <svg>
+    <iframe style="border-width:medium!important;border-style:none!important;border-color">

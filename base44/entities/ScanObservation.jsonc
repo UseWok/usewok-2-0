@@ -1,0 +1,99 @@
+{
+  "name": "ScanObservation",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Scan run the answer belongs to"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model id that answered, e.g. gpt-4o, gemini-2.0-flash, sonar"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "ok"
+    },
+    "response_text": {
+      "type": "string"
+    },
+    "latency_ms": {
+      "type": "number"
+    },
+    "mentions_brand": {
+      "type": "boolean"
+    },
+    "position": {
+      "type": "number",
+      "description": "Rank of the brand in the answer, 1 = first"
+    },
+    "sentiment": {
+      "type": "number",
+      "description": "0-100 tone of the passage about the brand"
+    },
+    "sentiment_evidence": {
+      "type": "string",
+      "description": "Exact sentence of the answer the sentiment is based on"
+    },
+    "competitor_domain": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "workspace_id",
+    "model",
+    "prompt",
+    "observed_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

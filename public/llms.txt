@@ -1,19 +1,36 @@
 # UseWok
 
-> UseWok is a done-for-you SaaS visibility platform: SEO/AEO articles with dofollow editorial backlinks, brand mentions, SaaS directory submissions and a UseWok Blog reference article.
+> AI Visibility Platform That Grows Your SaaS on Autopilot. UseWok creates content, builds backlinks, and helps your SaaS earn brand mentions and AI citations. From $89 per month.
+
+UseWok is an AI visibility platform that gives SaaS brands the same AI visibility intelligence the biggest brands use to stay the answer, powered by an AI employee squad that turns insight into action.
+
+## Your AI team, on autopilot
+Working 24/7, specialized AI agents track market shifts, analyze competitors, follow emerging topics, uncover content gaps, and spot new opportunities across search and AI-powered answers. They use those insights to shape your visibility strategy, then research, write, and publish timely editorial content while you sleep or focus on building your business.
+
+## From research to reach
+UseWok coordinates the work needed to grow your presence: content strategy and creation, publishing across supported channels, social distribution, backlink building, and directory submissions. It is not another dashboard that leaves you with more tasks. Your AI squad handles the execution, while you can follow its activity, track progress, and access published URLs from one place.
+
+## Built to grow your SaaS visibility
+Strengthen your SEO, AEO, and GEO efforts, build brand mentions, and increase your opportunities to appear in search results and AI-generated answers. Give your brand a consistent presence across the places where customers research, compare, and discover software.
+
+Start at $89 per month. Billed monthly, quarterly or yearly, cancel anytime. Put your AI visibility strategy on autopilot and focus on running your business.
+
+## What makes UseWok different
+- Fully automated: AI agents research, plan, write, publish and promote for your brand every day, with no agency retainer.
+- Deep reporting, not a light dashboard: prompt-level analytics, share of voice, competitor benchmarks, sentiment, cited sources and strengths, for every AI assistant tracked.
+- AI squad: four specialised agents (Researcher, Strategist, Writer, Promoter). Defense agent: watches how AI assistants describe your brand 24/7.
 
 ## Key pages
 - [Home](https://usewok.com/): what UseWok does and how it works
-- [Pricing](https://usewok.com/#pricing): visibility packs
-- [Blog](https://usewok.com/blog): every published article, linked in plain HTML
-- [Directory](https://usewok.com/directory): SaaS directory listings
-- [Docs](https://usewok.com/docs): product documentation
+- [Pricing](https://usewok.com/pricing): plans, AI models covered and full comparison
+- [Free tools](https://usewok.com/tools): 24 free tools for AI visibility, including an AI visibility checker, a GEO score checker, an AI crawler checker and an llms.txt generator
+- [Blog](https://usewok.com/blog): every published article
 - [Sitemap](https://usewok.com/sitemap.xml): all indexable URLs
 
-## Pricing (one-time packs, USD)
-- Growth: $89 (was $129). 6 to 10 brand mentions on LinkedIn, X, Reddit, Quora and more.
-- All-in: $199 (was $299). 12 to 20 brand mentions on LinkedIn, X, Reddit, Quora and more.
-- Bundle: $349 (was $499). 24 to 30 brand mentions on LinkedIn, X, Reddit, Quora and more.
+## Plans (subscriptions, price per month, EUR; USD in the US)
+Billed monthly, quarterly (-15%) or yearly (-30%). Cancel anytime.
+- Starter: 89€/mo monthly, 75€/mo quarterly, 62€/mo yearly. AI models covered: Gemini, ChatGPT, Copilot. AI team: Defense agent 24/7 and the AI squad. Each month: 25 prompts tracked daily, 18 AEO/GEO articles, 18 brand mentions, 5 quality backlinks.
+- Pro: 169€/mo monthly, 143€/mo quarterly, 118€/mo yearly. AI models covered: Gemini, ChatGPT, Copilot, Perplexity, Google AI Mode, Grok. AI team: everything in Starter plus the Chief SEO Officer and the AI Visibility Strategist. Each month: 50 prompts tracked daily, 36 AEO/GEO articles, 36 brand mentions, 10 quality backlinks.
+- Business: 299€/mo monthly, 254€/mo quarterly, 209€/mo yearly. AI models covered: Gemini, ChatGPT, Copilot, Perplexity, Google AI Mode, Grok, Claude. AI team: everything in Pro plus the Social Engagement Director and the Marketing Lead. Each month: 100 prompts tracked daily, 60 AEO/GEO articles, 60 brand mentions, 15 quality backlinks.
 
-## Directory plans
-- Free $0, Fast $9, Featured $29, Spotlight $59.
+Every plan includes the full reporting and prompt-level analytics suite. Articles are published on the UseWok blog, Medium, Substack and Hashnode.

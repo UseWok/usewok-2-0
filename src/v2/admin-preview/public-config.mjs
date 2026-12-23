@@ -13,10 +13,12 @@ export function publicConfig(draft,now=Date.now()){
  // Stable fallback version for existing drafts without timestamps.
  const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16);};
  const pub=x=>pick(x,noteFields);
+ const m=d.maintenance;
  return {plans,promo:p?pick(p,['id','event','name','kind','value','applies_to','ends_at','show_banner']):null,
+ maintenance:m&&m.active&&m.date?{active:true,date:m.date,start_time:m.start_time||'08:00',end_time:m.end_time||'08:30',timezone:m.timezone||'UTC'}:null,
  announcement:a?{id:a.id+':'+hash(JSON.stringify([pub(a),a.tag,a.format,date(a.updated_date)])),format:a.format,tag:a.tag,...pub(a)}:null,
  news:d.announcements.filter(a=>a.show_in_news).slice().reverse().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,40).map(a=>({id:a.id,date:date(a.created_date),tag:a.tag,body:a.body,...pub(a)})),
- notifications:d.notifications.filter(n=>n.active).slice().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,50).map(n=>({id:n.id,date:date(n.created_date),title:n.title,body:n.body||'',category:n.category,target:n.target||''}))};
+ notifications:d.notifications.filter(n=>n.active).slice().sort((a,b)=>(Date.parse(date(b.created_date))||0)-(Date.parse(date(a.created_date))||0)).slice(0,50).map(n=>({id:n.id,date:date(n.created_date),title:n.title,body:n.body||'',category:n.category,image_url:n.image_url||'',target:n.target||''}))};
 }
 export function readPublicConfig(storage,now=Date.now()){
  const raw=storage.getItem(DRAFT_KEY);

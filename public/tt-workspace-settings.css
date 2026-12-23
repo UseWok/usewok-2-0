@@ -1,0 +1,45 @@
+#tt-portal-account [data-testid="account menu"]{width:280px!important;max-width:calc(100vw - 16px);box-sizing:border-box;padding:8px!important;border-radius:16px!important;max-height:min(var(--available-height,calc(100dvh - 16px)),calc(100dvh - 16px));overflow-y:auto}
+#tt-portal-account #tt-lang-sub [role=menu]{width:176px!important;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)!important;overflow:auto;border-radius:16px!important;padding:8px!important;box-sizing:border-box}
+nav[aria-label="Settings navigation"]{padding-right:12px!important}
+#tt-portal-account [role=menuitem]{min-height:34px;gap:12px;padding:7px 8px;border-radius:8px;font-size:13px;line-height:20px}
+#tt-portal-account [role=menuitem]:not([data-tt-lang]) svg{width:14px;height:14px;flex:0 0 14px}
+#tt-portal-account [data-tt-lang]>span:first-child{width:14px;height:14px;flex:0 0 14px;display:grid;place-items:center}
+#tt-portal-account [data-tt-lang] span[aria-hidden=true]{position:relative;width:14px;height:14px;display:block;overflow:hidden;border-radius:50%}
+#tt-portal-account [data-tt-lang] svg{width:14px;height:14px}
+#tt-portal-account .tt-sub > [role=menu]{box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;border-radius:16px;padding:8px}
+#tt-portal-account .tt-sub:not([data-on]){visibility:hidden}
+#tt-lang-sub [data-tt-lang]:focus-visible{background:rgb(255 255 255 / 8%)}
+#tt-lang-sub [data-tt-lang]>[data-tt-check]{display:none;margin-left:auto}
+#tt-lang-sub [aria-current=true]>[data-tt-check]{display:block}
+#tt-portal-account [role=menuitem] .motion-icon-outline{display:block;opacity:1}
+#tt-portal-account [role=menuitem] .motion-icon-fill{display:none}
+#tt-portal-account [role=separator]{height:1px;margin:4px 0}
+[data-testid="account menu upgrade plan"]:is(:hover,[data-highlighted]){background-color:color-mix(in oklch,var(--color-brand,#6d5dfc) 7%,transparent)!important}
+[data-testid=logout-button]:is(:hover,[data-highlighted]){background-color:rgb(239 68 68 / 7%)!important}
+[data-testid="billing-period-tabs"]{box-shadow:none!important}
+/* General keeps its original square buttons */
+[id^=tt-portal-settings-]:not(#tt-portal-settings-profile):not(#tt-portal-settings-general) [data-testid="workspace settings dialog"] [data-slot=settings-pane] button:not([data-slot=dialog-close]):not([data-slot=dialog-close-button]){border-radius:999px!important}
+.tt-cu-controls [hidden]{display:none!important}
+/* Plans: Starter and Business stay still on hover; Choose plan buttons are pills */
+.plan-card:not([data-recommended]),.plan-card:not([data-recommended]):hover{box-shadow:inset 0 1px #ffffff0d,inset 0 0 70px #ffffff06,inset 0 0 12px #ffffff0a!important;transition:none!important}
+.tt-choose-pack{border-radius:999px!important}
+/* Billing shows only its own pane, never the old plans first */
+#tt-portal-settings-billing [data-slot=settings-pane]:not([data-ttb]){visibility:hidden}
+/* Round idea button (hover and press included), steady while windows open; rounder Invite a friend */
+[data-testid="page idea button"],[data-testid="page idea button"]::before,[data-testid="page idea button"]::after{border-radius:9999px!important}
+[data-testid="page idea button"]{aspect-ratio:1/1;transition:background-color .15s,color .15s!important}
+[data-testid="home referral button"],[data-testid="home referral button"]:hover{border-radius:.75rem!important}
+/* Profile pictures always fill their circle */
+[data-testid="sidebar account trigger"] [data-slot=avatar],[data-testid="mobile account trigger"] [data-slot=avatar]{border-radius:9999px;overflow:hidden;background:#31294c}
+[data-testid="sidebar account trigger"] [data-slot=avatar] img,[data-testid="mobile account trigger"] [data-slot=avatar] img,img[data-slot=avatar-image]{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.tt-cu-logo{width:56px;height:56px;display:grid;place-items:center;overflow:hidden;flex:none}
+.tt-cu-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.tt-cu-controls,.tt-cu-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tt-cu-add{display:flex;gap:8px;width:100%}
+.tt-cu-add input{min-width:0;flex:1}
+.tt-cu-tag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:var(--secondary);color:var(--foreground);padding:3px 8px;font-size:12px;overflow-wrap:anywhere}
+.tt-cu-tag button{background:transparent;border:0;padding:0 3px;cursor:pointer;color:inherit}
+.tt-cu-intro{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--muted)}
+.tt-cu-intro svg{margin-top:3px}.tt-cu-intro h3{margin:0 0 4px;font-size:15px;font-weight:600}.tt-cu-intro p{margin:0;font-size:13px;color:var(--muted-foreground)}
+[data-testid="settings customization"] [data-slot=settings-rows]{border:1px solid var(--border);border-radius:16px;padding-inline:14px}
+[data-testid="settings customization"] [data-slot=input],.tt-cu-add button{border-radius:10px}.tt-cu-tags:empty{display:none}

@@ -1,0 +1,75 @@
+{
+  "name": "FreeToolUse",
+  "type": "object",
+  "properties": {
+    "tool": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string",
+      "description": "Fingerprint of the request; the same request is answered from here for a day"
+    },
+    "input": {
+      "type": "string"
+    },
+    "device": {
+      "type": "string"
+    },
+    "ip_hash": {
+      "type": "string",
+      "description": "One-way hash, used only against abuse"
+    },
+    "email": {
+      "type": "string",
+      "default": ""
+    },
+    "user_id": {
+      "type": "string",
+      "default": ""
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "running",
+        "done",
+        "failed"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "running"
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "tool",
+    "key"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

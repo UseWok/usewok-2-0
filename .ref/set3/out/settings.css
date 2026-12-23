@@ -1,0 +1,28 @@
+:root{--tabs-pill-text:var(--foreground);--tabs-bar-ring:transparent}
+@layer theme{:root,:host{--radius-sheet:28px}}
+@layer utilities{.max-h-dialog-wide{max-height:calc(var(--app-dvh) - 4rem)}}
+@layer utilities{.rounded-\(--radius-sheet\){border-radius:var(--radius-sheet)}}
+@layer utilities{.bg-clip-border{background-clip:border-box}}
+@layer utilities{.transition-bg-color{transition-property:background-color,color}}
+@layer utilities{.transition-bg-color-scale{transition-property:background-color,color,scale}}
+@layer utilities{.ease-press{--tw-ease:var(--press-ease);transition-timing-function:var(--press-ease)}}
+@layer utilities{.group-data-sectioned\/dialog\:text-stat:is(:where(.group\/dialog)[data-sectioned] *){font-size:var(--ds-text-xl);font-weight:600}}
+@layer utilities{.group-data-sectioned\/dialog\:leading-tight:is(:where(.group\/dialog)[data-sectioned] *){--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}}
+@layer utilities{.group-data-sectioned\/dialog\:tracking-tight:is(:where(.group\/dialog)[data-sectioned] *){--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}}
+@layer utilities{.group-data-sheet-look\/dialog\:text-stat:is(:where(.group\/dialog)[data-sheet-look] *){font-size:var(--ds-text-xl);font-weight:600}}
+@layer utilities{.group-data-sheet-look\/dialog\:leading-tight:is(:where(.group\/dialog)[data-sheet-look] *){--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}}
+@layer utilities{.group-data-sheet-look\/dialog\:tracking-tight:is(:where(.group\/dialog)[data-sheet-look] *){--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}}
+@layer utilities{.data-placeholder\:text-muted-foreground[data-placeholder]{color:var(--muted-foreground)}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-96:active{--tw-scale-x:96%;--tw-scale-y:96%;--tw-scale-z:96%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-press:active{--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+.ui-button{border-radius:9999px}
+@layer utilities{.h-1\.5{height:calc(var(--spacing)*1.5)}}
+@layer utilities{.w-52{width:calc(var(--spacing)*52)}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:transition-\[transform\,background-color\]{transition-property:transform,background-color}}}
+@layer utilities{@container not (width>=36rem){.\@max-xl\:text-left{text-align:left}}}
+@layer utilities{.ring-\[color\:var\(--tabs-bar-ring\)\]{--tw-ring-color:var(--tabs-bar-ring)}}
+@layer utilities{.ring-inset{--tw-ring-inset:inset}}
+@layer utilities{.data-checked\:text-\[var\(--tabs-pill-text\)\]:where([data-checked]:not([data-checked=false])){color:var(--tabs-pill-text)}}
+@layer utilities{.bg-destructive\/10{background-color:var(--destructive)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.bg-destructive\/10{background-color:color-mix(in oklab,var(--destructive) 10%,transparent)}}}
+@layer utilities{.\[\&_tr\>\*\:last-child\:not\(\[colspan\]\)\]\:bg-table-surface tr>:last-child:not([colspan]){background-color:var(--table-surface)}}

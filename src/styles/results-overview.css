@@ -1,0 +1,39 @@
+/* Overview: the four cards share one size, DataFast's 24rem body under the tabs. */
+.rs-grid, .rs-grid.rs-half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rs-grid > .mk-card { display: flex; flex-direction: column; height: calc(24rem + 72px); min-height: 0; overflow: hidden; }
+.rs-grid > .mk-card > :last-child { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.rs-grid .ov-card .df-body { height: auto; }
+@media (max-width: 860px) { .rs-grid, .rs-grid.rs-half { grid-template-columns: minmax(0, 1fr); } }
+
+.ov-sum { font-size: 12px; color: var(--df-sec, var(--mk-mute)); white-space: nowrap; }
+.ov-sum b { margin-right: 3px; font: 600 14px/1 var(--df-num, "DM Sans"), sans-serif; font-variant-numeric: tabular-nums; color: var(--mk-ink, currentColor); }
+
+/* a topic's four platforms: bright where strong, faded where weak */
+.ov-card .df-rows li { gap: 10px; }
+.ov-card .df-rows .rs-rank-n { flex: 1; min-width: 0; }
+.ov-card .df-rows li[data-none]::before { display: none; }
+.ov-lv { position: relative; display: inline-flex; gap: 5px; flex: none; }
+.ov-lv img { width: 14px; height: 14px; border-radius: 3px; object-fit: contain; opacity: 0.18; filter: grayscale(1); transition: opacity 0.15s linear; }
+.ov-lv img[data-level=strong] { opacity: 1; filter: none; }
+.ov-lv img[data-level=regular] { opacity: 0.6; filter: none; }
+.ov-lv img[data-level=weak] { opacity: 0.32; }
+
+/* interventions: the agent leads, its platform as a badge */
+.ov-card .rs-iv-list { margin: 4px -8px 0; }
+.ov-ag { position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; color: var(--mk-ink, currentColor);
+  background: color-mix(in srgb, #a594ff 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, #a594ff 22%, transparent); }
+.ov-ag > svg { width: 20px; height: 20px; overflow: visible; }
+.ov-pf { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; background: var(--s-bg, #fff); box-shadow: 0 0 0 1.5px var(--s-bg, #fff), 0 1px 2px rgba(0, 0, 0, 0.12); }
+.dark .ov-pf { background: #1a1a1a; box-shadow: 0 0 0 1.5px #121212; }
+.ov-pf img, .ov-pf svg { width: 11px; height: 11px; border-radius: 2px; object-fit: contain; }
+.ov-card .rs-iv-list { gap: 2px; }
+.ov-card .rs-iv-list li + li::before { display: none; }
+/* one tile size for every platform: the logo sits inside at the same optical size, full-bleed logos included */
+.ov-tile { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, currentColor 4%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 7%, transparent); }
+.ov-tile img { width: 16px; height: 16px; border-radius: 4px; object-fit: contain; }
+.ov-tile svg { width: 16px; height: 16px; overflow: visible; }
+.ov-card .rs-iv-who svg { width: 12px; height: 12px; overflow: visible; }
+/* full-bleed logos (Bluesky's square fills its whole file) sit at the optical size of the others */
+img[data-p="bluesky"] { transform: scale(0.78); }
+/* dark theme: icons stand on their own, no tile or chip behind them */
+.dark .ov-tile, .dark .df-goal-ic, .dark .rs-iv-logo { background: none; box-shadow: none; }

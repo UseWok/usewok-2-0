@@ -1,0 +1,173 @@
+/* Results > Calendar, in the landing's "Live Calendar & Tactical Dispatch" language (tt-warroom.js on static-pages/landing.html):
+   white reference cards with the base shadow on a glass stage, #0f0f10 ink, 24px / 16px corners, the month pill with
+   one tick per day, the 8% violet data rows, grey platform logos that come to colour, Geist / Instrument Sans /
+   Geist Mono, the 0.6s smooth-ease entrance, and the landing chart's status colours. Same cards in light and dark. */
+@font-face { font-family: "UW Geist"; src: url(/static-assets/229eba2c3f81c74e.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UW Geist"; src: url(/static-assets/94c20126c73ebdf3.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "UW Geist"; src: url(/static-assets/46f0cef7da58a7de.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UW Instrument"; src: url(/static-assets/d97bb1da6dc3c86d.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "UW Geist Mono"; src: url(/static-assets/c15a96c6dc0f8660.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+.cal {
+  --ease: cubic-bezier(0.32, 0.72, 0, 1); --anim-m: 0.6s var(--ease); --anim-xs: 0.2s var(--ease);
+  --V: #7c5cff; --v-lt: #a594ff;
+  --gr-btn: linear-gradient(0deg, rgba(1, 8, 8, 0.16) 0%, rgba(1, 8, 8, 0.16) 100%), linear-gradient(135deg, #b8a9ff 0%, #7c5cff 100%);
+  --sh-green: 0 1px 0 0 rgba(255, 255, 255, 0.16) inset, 0 0 8px 0 rgba(255, 255, 255, 0.44) inset, 0 16px 32px 0 rgba(165, 148, 255, 0.08), 0 8px 16px 0 rgba(165, 148, 255, 0.08), 0 4px 8px 0 rgba(165, 148, 255, 0.08), 0 0 10px 0 rgba(165, 148, 255, 0.08), 0 0 50px 0 rgba(165, 148, 255, 0.12);
+  --sh-base: 0 0 0 1px rgba(6, 86, 134, 0.04), 0 1px 1px -0.5px rgba(1, 34, 54, 0.04), 0 3px 3px -1.5px rgba(1, 34, 54, 0.06), 0 6px 8px -3px rgba(1, 34, 54, 0.01), 0 6px 12px -6px rgba(6, 86, 134, 0.02), 0 24px 24px -12px rgba(6, 86, 134, 0.04);
+  --sh-glass-lt: 0 0 100px 0 rgba(255, 255, 255, 0.04) inset, 0 0 20px 0 rgba(255, 255, 255, 0.04) inset;
+  --ink: #0f0f10; --i50: rgba(15, 15, 16, 0.5); --i60: rgba(15, 15, 16, 0.6); --i72: rgba(15, 15, 16, 0.72); --i12: rgba(15, 15, 16, 0.12); --i8: rgba(15, 15, 16, 0.08);
+  --stage-ink: #0f0f10; --stage-fade: rgba(15, 15, 16, 0.73); --stage-a50: rgba(15, 15, 16, 0.5);
+  position: relative; display: flex; flex-direction: column; gap: 20px; padding: 24px; border-radius: 28px;
+  color: var(--stage-ink); font-family: "UW Geist", Geist, Arial, sans-serif; font-size: 16px; letter-spacing: -0.007em; line-height: 1.3;
+  background: color-mix(in srgb, currentColor 4%, transparent); outline: 1px solid color-mix(in srgb, currentColor 6%, transparent); outline-offset: -1px; box-shadow: var(--sh-glass-lt);
+}
+.dark .cal { --stage-ink: #fff; --stage-fade: rgba(255, 255, 255, 0.73); --stage-a50: rgba(255, 255, 255, 0.5);
+  --sh-base: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 1px 1px -0.5px rgba(0, 0, 0, 0.2), 0 3px 3px -1.5px rgba(0, 0, 0, 0.25), 0 6px 12px -6px rgba(0, 0, 0, 0.35), 0 24px 24px -12px rgba(0, 0, 0, 0.35); }
+.cal :focus-visible { outline: 2px solid var(--v-lt); outline-offset: 2px; }
+
+/* ---------- head ---------- */
+.cal-hd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+.cal-hd-l { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cal-label { display: flex; align-items: center; gap: 4px; font: 400 14px/1 "UW Geist Mono", "Geist Mono", monospace; text-transform: uppercase; color: color-mix(in srgb, currentColor 73%, transparent); }
+.cal-label b { font-weight: 500; color: var(--V); }
+.dark .cal-label b { color: var(--v-lt); }
+.cal-sample { margin-left: 10px; padding: 3px 6px; border-radius: 8px; font: 500 11px/1 "UW Geist", Geist, sans-serif; font-style: normal; text-transform: none; color: var(--stage-a50); background: color-mix(in srgb, currentColor 2%, transparent); border: 1px solid color-mix(in srgb, currentColor 6%, transparent); }
+.cal-h { margin: 0; font: 600 32px/1.1 "UW Instrument", "Instrument Sans", Arial, sans-serif; letter-spacing: -0.042em; }
+.cal-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 14px; color: var(--stage-fade); }
+.cal-sub > i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.35; }
+.cal-sub .nf { font-family: "DM Sans", "UW Geist", sans-serif; font-weight: 600; color: var(--stage-ink); }
+.cal-hd-r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* the month pill */
+.cal-plan { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; color: var(--ink); background: #fff; box-shadow: var(--sh-base); animation: cal-in var(--anim-m) both; }
+.cal-plan-ic { display: grid; width: 14px; height: 14px; color: var(--V); }
+.cal-plan-ic svg { width: 100%; height: 100%; }
+.cal-plan-t { font-weight: 500; }
+.cal-ticks { display: flex; align-items: center; gap: 3px; }
+.cal-ticks i { width: 3px; height: 10px; border-radius: 2px; background: rgba(15, 15, 16, 0.1); transform-origin: 50% 100%; animation: cal-tick 0.45s var(--ease) both; animation-delay: calc(0.15s + var(--k) * 14ms); }
+.cal-ticks i.is-set { background: var(--i72); }
+.cal-ticks i.is-now { height: 14px; background: var(--V); }
+@keyframes cal-tick { from { transform: scaleY(0); opacity: 0; } }
+.cal-plan-n { font-weight: 500; color: var(--i50); }
+.cal-plan-n .nf { font-family: "DM Sans", sans-serif; }
+
+.cal-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: color-mix(in srgb, currentColor 3%, transparent); border: 1px solid color-mix(in srgb, currentColor 6%, transparent); }
+.cal-seg button { height: 28px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--stage-a50); transition: color var(--anim-xs), background-color var(--anim-xs), box-shadow var(--anim-xs); }
+.cal-seg button:hover { color: var(--stage-ink); }
+.cal-seg button[aria-pressed=true] { color: var(--ink); background: #fff; box-shadow: var(--sh-base); }
+.cal-nav { display: inline-flex; align-items: center; gap: 6px; }
+.cal-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--ink); background: #fff; box-shadow: var(--sh-base); transition: transform 0.15s ease, filter var(--anim-xs); }
+.cal-ic:hover { filter: brightness(0.97); }
+.cal-ic:active, .cal-today:active { transform: scale(0.96); }
+.cal-ic svg { width: 16px; height: 16px; }
+.cal-today { height: 36px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #fff; background-image: var(--gr-btn); box-shadow: var(--sh-green); transition: opacity var(--anim-xs), transform 0.15s ease, filter var(--anim-xs); }
+.cal-today:hover { filter: brightness(1.06); }
+.cal-today:disabled { opacity: 0.45; cursor: default; filter: none; }
+
+/* ---------- the month ---------- */
+.cal-wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cal-wd span { padding-left: 10px; font: 400 12px/1 "UW Geist Mono", "Geist Mono", monospace; text-transform: uppercase; color: var(--stage-a50); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cal-day { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 132px; padding: 8px; border-radius: 16px; color: var(--ink); background: #fff; box-shadow: var(--sh-base);
+  opacity: 0; transform: translateY(1em) scale(0.97); animation: cal-in var(--anim-m) both; animation-delay: calc(var(--k) * 9ms); transition: box-shadow var(--anim-xs); }
+@keyframes cal-in { to { opacity: 1; transform: none; } }
+.cal-day:hover, .cal-day:focus-within { z-index: 5; }
+.cal-chips { container-type: inline-size; }
+@container (max-width: 170px) { .cal-chip-h { display: none; } }
+.cal-day[data-out] { color: var(--stage-ink); background: repeating-linear-gradient(105deg, transparent 0 9px, color-mix(in srgb, currentColor 3.5%, transparent) 9px 14.5px); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 5%, transparent); }
+.cal-day[data-out] .cal-num { color: color-mix(in srgb, currentColor 30%, transparent); }
+.cal-day[data-today] { box-shadow: 0 0 0 1.5px var(--V), 0 0 0 5px rgba(124, 92, 255, 0.14), 0 0 50px 0 rgba(165, 148, 255, 0.18); }
+.cal-day-hd { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 0 4px; }
+.cal-num { display: grid; place-items: center; min-width: 24px; height: 24px; margin-left: -4px; padding: 0 6px; border-radius: 999px; font: 500 14px/1 "DM Sans", "UW Geist", sans-serif; font-variant-numeric: tabular-nums; color: var(--i60); }
+.cal-day[data-busy] .cal-num { color: var(--ink); }
+.cal-day[data-today] .cal-num { color: #fff; background-image: var(--gr-btn); box-shadow: var(--sh-green); }
+.cal-count { padding: 3px 6px; border-radius: 8px; font: 500 11px/1 "DM Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--i50); background: rgba(15, 15, 16, 0.02); border: 1px solid rgba(15, 15, 16, 0.04); }
+.cal-chips { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+/* a row of the landing's data card */
+.cal-chip { position: relative; display: flex; align-items: center; gap: 5px; min-width: 0; height: 24px; padding: 3px 6px 3px 5px; border-radius: 8px; font-size: 12px; color: var(--i60); text-decoration: none; cursor: pointer; outline: none;
+  background: color-mix(in srgb, var(--V) 6%, transparent); transition: background-color var(--anim-xs), color var(--anim-xs); }
+.cal-chip:hover, .cal-chip:focus-visible { z-index: 30; color: var(--ink); background: color-mix(in srgb, var(--V) 12%, transparent); }
+.cal-dot { flex: none; width: 9px; height: 9px; border-radius: 999px; border: 2px solid #fff; box-shadow: var(--sh-base); }
+.cal-logo { flex: none; width: 12px; height: 12px; border-radius: 3px; object-fit: contain; filter: grayscale(1); opacity: 0.8; transition: filter var(--anim-xs), opacity var(--anim-xs); }
+.cal-chip:hover .cal-logo, .cal-chip:focus-visible .cal-logo { filter: none; opacity: 1; }
+.cal-chip-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.cal-chip-h { flex: none; font: 500 11px/1 "DM Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--i50); }
+.cal-more { align-self: flex-start; height: 22px; padding: 0 7px; border-radius: 7px; font-size: 11.5px; font-weight: 500; color: var(--i50); transition: color var(--anim-xs), background-color var(--anim-xs); }
+.cal-more:hover { color: var(--ink); background: var(--i8); }
+
+/* the landing's publishing card, floating above the content */
+.cal-peek { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 40; display: flex; flex-direction: column; width: 228px; padding: 8px; border-radius: 24px;
+  color: var(--ink); background: #fff; box-shadow: var(--sh-base), 0 18px 40px -16px rgba(1, 8, 8, 0.35); pointer-events: none; white-space: normal; text-align: left;
+  opacity: 0; transform: translate(-50%, 8px) scale(0.97); transform-origin: 50% 100%; transition: opacity 0.2s var(--ease), transform 0.45s var(--ease); }
+.cal-chip:hover .cal-peek, .cal-chip:focus-visible .cal-peek { opacity: 1; transform: translate(-50%, 0) scale(1); transition-delay: 0.1s; }
+.cal-day:nth-child(7n + 1) .cal-peek { left: -8px; transform: translate(0, 8px) scale(0.97); transform-origin: 0 100%; }
+.cal-day:nth-child(7n) .cal-peek { left: auto; right: -8px; transform: translate(0, 8px) scale(0.97); transform-origin: 100% 100%; }
+.cal-day:nth-child(7n + 1) .cal-chip:hover .cal-peek, .cal-day:nth-child(7n + 1) .cal-chip:focus-visible .cal-peek,
+.cal-day:nth-child(7n) .cal-chip:hover .cal-peek, .cal-day:nth-child(7n) .cal-chip:focus-visible .cal-peek { transform: none; }
+.cal-day:nth-child(-n + 7) .cal-peek { bottom: auto; top: calc(100% + 10px); transform-origin: 50% 0; }
+.cal-vis { position: relative; display: block; aspect-ratio: 228 / 140; overflow: hidden; border-radius: 16px; border: 1px solid rgba(15, 15, 16, 0.04); background: rgba(15, 15, 16, 0.04); }
+.cal-pg { position: absolute; left: 16px; right: 16px; top: 16px; display: flex; flex-direction: column; gap: 7px; height: 150px; padding: 10px; border-radius: 10px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(15, 15, 16, 0.04), 0 2px 4px -1px rgba(15, 15, 16, 0.05); -webkit-mask: linear-gradient(#000 52%, #0000 78%); mask: linear-gradient(#000 52%, #0000 78%); }
+.cal-pg-h { display: flex; align-items: center; gap: 6px; }
+.cal-pg-h img { width: 14px; height: 14px; border-radius: 4px; object-fit: contain; }
+.cal-pg-h i { width: 58px; height: 6px; border-radius: 3px; background: var(--i12); }
+.cal-pg-cv { display: block; flex: none; height: 40px; overflow: hidden; border-radius: 6px; background: linear-gradient(135deg, rgba(15, 15, 16, 0.06), rgba(15, 15, 16, 0.02)); }
+.cal-pg-cv img, .cal-pg-cv > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cal-ln { display: block; height: 5px; border-radius: 3px; background: var(--i8); }
+.cal-kind { position: absolute; right: 8px; bottom: 8px; padding: 2px 6px; border-radius: 6px; font: 400 10px/1.3 "UW Geist Mono", monospace; text-transform: uppercase; color: var(--i50); background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 1px rgba(15, 15, 16, 0.04); }
+.cal-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 12px 8px 4px; }
+.cal-col { display: flex; flex-direction: column; min-width: 0; }
+.cal-t { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cal-s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--i50); }
+.cal-tag { flex: none; padding: 3px 6px; border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--i50); background: rgba(15, 15, 16, 0.02); border: 1px solid rgba(15, 15, 16, 0.02); }
+.cal-tag.is-live { color: var(--V); background: color-mix(in srgb, var(--V) 8%, transparent); }
+.cal-ai { display: flex; align-items: center; gap: 3px; color: var(--V); }
+.cal-ai svg { width: 11px; height: 11px; }
+.cal-peek-tt { padding: 2px 8px 4px; font-size: 12px; line-height: 1.35; color: var(--i60); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- foot: the landing's data card and the legend ---------- */
+.cal-ft { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.cal-data { display: flex; flex-direction: column; gap: 8px; width: 300px; max-width: 100%; padding: 10px 8px; border-radius: 16px; color: var(--ink); background: #fff; box-shadow: var(--sh-base); animation: cal-in var(--anim-m) 0.2s both; }
+.cal-row { position: relative; display: flex; align-items: center; padding: 3px 5px; overflow: hidden; border-radius: 8px; font-size: 12px; }
+.cal-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); border-radius: 8px; background: color-mix(in srgb, var(--V) 8%, transparent); animation: cal-fill 0.9s var(--ease) both; animation-delay: calc(0.35s + var(--k) * 80ms); }
+@keyframes cal-fill { from { width: 0; } }
+.cal-row-ic { position: relative; display: grid; flex: none; width: 14px; height: 14px; margin-right: 5px; color: var(--i50); }
+.cal-row-ic svg { width: 14px; height: 14px; }
+.cal-row-l { position: relative; color: var(--i60); }
+.cal-row-v { position: relative; margin-left: auto; font: 500 12px/1 "DM Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--i60); }
+.cal-row-v svg { width: 13px; height: 13px; color: var(--V); }
+.cal-ft-r { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.cal-legend span { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px 0 7px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--ink); background: #fff; box-shadow: var(--sh-base); }
+.cal-legend i { width: 9px; height: 9px; border-radius: 999px; border: 2px solid #fff; box-shadow: var(--sh-base); }
+.cal-empty { font-size: 13px; color: var(--stage-a50); }
+
+@media (max-width: 900px) {
+  .cal { padding: 16px; border-radius: 22px; }
+  .cal-h { font-size: 26px; }
+  .cal-ticks { display: none; }
+  .cal-grid, .cal-wd { gap: 4px; }
+  .cal-day { min-height: 76px; padding: 5px; border-radius: 12px; }
+  .cal-chip { height: 10px; padding: 0; background: none; }
+  .cal-chip > :not(.cal-dot) { display: none; }
+  .cal-chips { flex-direction: row; flex-wrap: wrap; gap: 3px; }
+  .cal-wd span { padding-left: 4px; font-size: 10px; }
+  .cal-data { width: 100%; }
+  .cal-ft-r { align-items: flex-start; }
+}
+/* ---------- dark: the workspace's own surfaces (card 20.5%, raised 26.9%), never a white square ---------- */
+.dark .cal { --ink: oklch(98.5% 0 0); --i50: rgba(255, 255, 255, 0.5); --i60: rgba(255, 255, 255, 0.62); --i72: rgba(255, 255, 255, 0.72); --i12: rgba(255, 255, 255, 0.14); --i8: rgba(255, 255, 255, 0.08); --cal-s: oklch(20.5% 0 0); --cal-r: oklch(26.9% 0 0); }
+.dark .cal-plan, .dark .cal-seg button[aria-pressed=true], .dark .cal-ic, .dark .cal-day, .dark .cal-peek, .dark .cal-data, .dark .cal-legend span { background: var(--cal-s); }
+.dark .cal-day[data-out] { background: repeating-linear-gradient(105deg, transparent 0 9px, rgba(255, 255, 255, 0.035) 9px 14.5px); }
+.dark .cal-pg { background: var(--cal-r); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.dark .cal-vis { border-color: rgba(255, 255, 255, 0.05); background: rgba(255, 255, 255, 0.04); }
+.dark .cal-pg-cv { background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)); }
+.dark .cal-kind { background: rgba(23, 23, 23, 0.9); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.dark .cal-count, .dark .cal-tag { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.06); }
+.dark .cal-ticks i { background: rgba(255, 255, 255, 0.12); }
+.dark .cal-dot, .dark .cal-legend i { border-color: var(--cal-s); }
+@media (prefers-reduced-motion: reduce) {
+  .cal-day, .cal-plan, .cal-data { animation: none; opacity: 1; transform: none; }
+  .cal-ticks i, .cal-fill { animation: none; }
+}

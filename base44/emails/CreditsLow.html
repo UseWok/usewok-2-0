@@ -1,0 +1,46 @@
+<mjml>
+  <mj-head>
+    <mj-title>Only {{credits_left}} credits left on UseWok</mj-title>
+    <mj-preview>Top up now so your AI team keeps working without a pause.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-column padding="0" />
+      <mj-text color="#0f0f10" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#7c5cff" color="#000000" border-radius="14px" font-size="15px" font-weight="700" inner-padding="14px 28px" padding="0" align="left" />
+      <mj-image padding="0" />
+      <mj-class name="h" font-weight="700" />
+      <mj-class name="label" font-size="11px" letter-spacing="2px" text-transform="uppercase" font-weight="700" color="#7c5cff" />
+      <mj-class name="muted" color="#4b5563" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#010808" width="600px">
+    <mj-wrapper padding="28px 12px" background-color="#010808">
+      <mj-section background-color="#7c5cff" padding="24px 36px" border-radius="14px 14px 0 0">
+        <mj-column>
+          <mj-image src="https://sociable-pixel-port-flow.base44.app/favicon-usewok.png" alt="UseWok" width="40px" align="center" padding="0 0 12px" />
+          <mj-text align="center" font-size="12px" letter-spacing="4px" font-weight="700" text-transform="uppercase" color="#000000">UseWok</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="40px 36px 8px">
+        <mj-column>
+          <mj-text mj-class="h" font-size="30px" line-height="1.2" padding="0 0 10px">Your credits are running low, {{first_name}}.</mj-text>
+          <mj-text mj-class="muted">When they reach zero, your AI team pauses its work until the next refill. A top up keeps everything running.</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="28px 36px 32px">
+        <mj-group background-color="#f5f2ff">
+          <mj-column padding="18px 20px"><mj-text mj-class="label">Credits left</mj-text></mj-column>
+          <mj-column padding="14px 20px"><mj-text align="right" font-family="'Courier New', Courier, monospace" font-size="22px" font-weight="700">{{credits_left}}</mj-text></mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section padding="0 36px 40px"><mj-column><mj-button href="{{cta_url}}">Top up my credits</mj-button></mj-column></mj-section>
+      <mj-section background-color="#7c5cff" padding="26px 36px 30px" border-radius="0 0 14px 14px">
+        <mj-column>
+          <mj-text mj-class="h" align="center" font-size="17px" color="#000000" padding="0 0 8px">UseWok</mj-text>
+          <mj-text align="center" font-size="12px" line-height="1.7" color="#000000">You receive this notice because your workspace is close to its credit limit.</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

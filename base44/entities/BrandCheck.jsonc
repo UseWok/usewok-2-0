@@ -1,0 +1,72 @@
+{
+  "name": "BrandCheck",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Base44 user id of the account that ran the check"
+    },
+    "workspace_id": {
+      "type": "string",
+      "description": "Workspace the check belongs to"
+    },
+    "url": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "site": {
+      "type": "object",
+      "description": "Title, H1 and description read from the site",
+      "additionalProperties": true
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "One entry per question: the AI answer and whether it recommends the brand",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "score": {
+      "type": "integer",
+      "default": 0
+    },
+    "question_model": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

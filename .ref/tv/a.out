@@ -1,0 +1,347 @@
+<html style="color-scheme:light">
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <link href="data:image/x-icon;base64,AAABAAMAEBAAAAEAIABWBAAANgAAACAgAAABACAAxBAAA" type="image/x-icon">
+  <title>
+    "TV | Trendtrack"
+  <meta>
+  <meta>
+  <meta>
+  <meta>
+  <link href="https://app.trendtrack.io/fr/jdd/tv?video=facebook_1143881668226074">
+  <meta>
+  <body>
+    <script>
+    <script>
+    <script>
+    <div style="position:fixed;top:-1px;left:-1px;width:1px;height:1px">
+      <div>
+        <div role="region" data-slot="toast-viewport" aria-label="Notifications" style="--toast-gap:0.5rem">
+    <ck-widget>
+      <div>
+    <ck-pause-wall>
+    <ck-failed-payment-wall>
+    <ck-annual-upsell>
+    <ck-pulse>
+    <ck-managed-flow>
+    <div data-testid="app-shell" data-slot="sidebar-wrapper" data-state="collapsed" style="--sidebar-width:16rem;--sidebar-width-icon:3rem">
+      <span data-testid="app shell">
+      <label data-testid="workspace switcher">
+        <span>
+          "Espace de travail"
+        <select>
+          <option>
+            "Jdd's Workspace"
+      <aside data-testid="sidebar" data-slot="sidebar" aria-label="Navigation de l’espace de travail" data-state="collapsed">
+        <div data-slot="sidebar-header">
+          <a aria-label="Accueil" href="https://app.trendtrack.io/fr/jdd">
+            <img src="DATA">
+        <div data-slot="sidebar-content">
+          <div data-slot="sidebar-group">
+            <div data-slot="sidebar-group-content">
+              <ul data-slot="sidebar-menu" aria-label="Sections de l’espace de travail">
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav home" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "Accueil"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav explorer" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd/explorer">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "Explorer"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav scroll" data-slot="sidebar-menu-button" data-size="lg" data-active="true" href="https://app.trendtrack.io/fr/jdd/tv">
+                    <span>
+                      <span>
+                        <svg>
+                        <svg>
+                      <span data-slot="text">
+                        "TV"
+                <li data-slot="sidebar-menu-item">
+                  <a data-testid="workspace nav brandtracker" data-slot="sidebar-menu-button" data-size="lg" data-active="false" href="https://app.trendtrack.io/fr/jdd/brandtracker">
+                    <span>
+                      <span>
+                        <svg>
+                      <span data-slot="text">
+                        "Brandtracker"
+                <li data-slot="sidebar-menu-item">
+                  <button data-testid="workspace nav more" data-slot="menu-trigger" data-size="lg" data-active="false" type="button">
+                    <span>
+                      <span>
+                        <svg>
+                      <span data-slot="text">
+                        "Plus"
+        <div data-slot="sidebar-footer">
+          <div>
+            <a data-testid="sidebar chrome extension" data-slot="hover-card-trigger" aria-label="Installer notre extension Chrome" href="https://chromewebstore.google.com/detail/trendtrack-ecommerce-anal/cnc">
+              <span>
+                <svg>
+                <span data-slot="text">
+                  "Extension"
+            <span data-slot="separator">
+          <button data-testid="sidebar notifications trigger" data-slot="popover-trigger" aria-label="Notifications, 1 notification non lue" type="button">
+            <span>
+              <svg>
+              <svg>
+            <span>
+              "1"
+          <button data-testid="sidebar account trigger" data-slot="menu-trigger" aria-label="jdd763109@gmail.com" type="button">
+            <span data-slot="avatar" data-size="default">
+              <img data-slot="avatar-image" src="DATA">
+      <main data-testid="workspace-shell" data-slot="sidebar-inset" aria-label="Contenu de l’espace de travail">
+        <div>
+          <div>
+            <div data-testid="workspace scroll page">
+              <div>
+                <div>
+                  <nav data-testid="scroll views" aria-label="Choisir le fil">
+                    <div>
+                      <button data-testid="scroll action search" aria-label="Rechercher" type="button">
+                        <svg>
+                        <span>
+                          "Rechercher"
+                        <span>
+                          <kbd data-slot="kbd">
+                            "/"
+                      <div data-testid="scroll modes" role="group" aria-label="Choisir le fil">
+                        <span style="transform:translateY(0rem)">
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Pour toi"
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Tendances"
+                        <button type="button">
+                          <svg>
+                          <span>
+                            "Marques suivies"
+                      <div>
+                        <div>
+                          <button data-testid="scroll shortcuts help" data-slot="popover-trigger" type="button">
+                            <svg>
+                            <span>
+                              "Raccourcis clavier"
+                <div>
+                  <div>
+                    <div data-testid="scroll loading" role="status" aria-label="Chargement des pubs">
+                      <div>
+                        <div data-slot="skeleton">
+                        <div>
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                        <div data-slot="skeleton">
+                        <div>
+                          <div data-slot="skeleton">
+                          <div>
+                            <div data-slot="skeleton">
+                          <div>
+                            <div>
+                            <div>
+                      <div>
+                        <div data-testid="scroll ad arrows">
+                          <button aria-label="Pub précédente" type="button">
+                            <svg>
+                          <button aria-label="Pub suivante" type="button">
+                            <svg>
+                        <div>
+                          <div>
+                            <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                          <div data-slot="skeleton">
+                      <div>
+                        <div data-testid="scroll analysis placeholder">
+                          <div data-slot="tabs">
+                            <div>
+                          <div>
+                            <section>
+                            <section>
+                            <section>
+                            <section>
+                  <div data-testid="scroll view for-you">
+                    <section aria-label="TV">
+                      <div data-testid="scroll feed" role="feed" aria-label="Fil de pubs vidéo">
+                        <div>
+                          <article data-testid="scroll card" aria-label="Pub de True Classic" data-active="true">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div>
+                            <span>
+                              "En pause"
+                            <button data-testid="scroll pause toggle" type="button">
+                              "Lire"
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Stoov - heated cushions" data-active="false">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Gibbon" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de ARNT REAL" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Pet Printed" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Funpunch ORG" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Sculpd" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de The Diamond Store" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Mini Me" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de ICON" data-active="false" style="display:none">
+                    <div data-testid="scroll desktop rail">
+                      <div data-testid="scroll ad arrows">
+                        <button aria-label="Pub précédente" type="button">
+                          <svg>
+                        <button aria-label="Pub suivante" type="button">
+                          <svg>
+                      <div data-testid="scroll actions">
+                        <div>
+                          <button data-testid="scroll action advertiser" aria-label="Ouvrir l'annonceur True Classic" type="button">
+                            <span data-slot="avatar" data-size="lg">
+                          <button data-testid="scroll action track" aria-label="Suivre True Classic dans Brandtracker" type="button">
+                            <span>
+                        <button data-testid="scroll action like" aria-label="J’aime" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action save" aria-label="Enregistrer dans un dossier" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action download" aria-label="Télécharger" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action share" aria-label="Copier le lien" type="button">
+                          <span>
+                            <svg>
+                    <aside data-testid="scroll analysis panel" aria-label="Analyse">
+                      <div data-testid="scroll analysis">
+                        <div data-slot="tabs">
+                          <div>
+                            <header>
+                            <div role="tablist" data-slot="tabs-list" aria-label="Sections de la pub" data-variant="line">
+                          <div role="tabpanel" data-slot="tabs-content">
+                            <section>
+                            <div role="group" aria-label="Sections de la pub">
+                            <section>
+                  <div data-testid="scroll view trending">
+                    <section aria-label="TV">
+                      <div data-testid="scroll feed" role="feed" aria-label="Fil de pubs vidéo">
+                        <div>
+                          <article data-testid="scroll card" aria-label="Pub de Gadget Insider" data-active="true">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <span>
+                            <button data-testid="scroll pause toggle" type="button">
+                              "Mettre en pause"
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Coellyo Beauty" data-active="false">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Herbies" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Meno Insider" data-active="false" style="display:none">
+                            <div data-testid="scroll video surface">
+                            <div>
+                            <div>
+                            <div data-testid="scroll card chrome">
+                            <div data-testid="scroll progress" role="slider" aria-label="Position dans la vidéo">
+                          <article data-testid="scroll card" aria-label="Pub de Craftstory.co" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Gadget Insider" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Coellyo Beauty" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Vitalkompass" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de South Bay Diabetes Clinic" data-active="false" style="display:none">
+                          <article data-testid="scroll card" aria-label="Pub de Timeless Glow Magazine" data-active="false" style="display:none">
+                    <div data-testid="scroll desktop rail">
+                      <div data-testid="scroll ad arrows">
+                        <button aria-label="Pub précédente" type="button">
+                          <svg>
+                        <button aria-label="Pub suivante" type="button">
+                          <svg>
+                      <div data-testid="scroll actions">
+                        <div>
+                          <button data-testid="scroll action advertiser" aria-label="Ouvrir l'annonceur Gadget Insider" type="button">
+                            <span data-slot="avatar" data-size="lg">
+                          <button data-testid="scroll action track" aria-label="Suivre Spotminders. dans Brandtracker" type="button">
+                            <span>
+                        <button data-testid="scroll action like" aria-label="J’aime" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action save" aria-label="Enregistrer dans un dossier" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action download" aria-label="Télécharger" type="button">
+                          <span>
+                            <svg>
+                        <button data-testid="scroll action share" aria-label="Copier le lien" type="button">
+                          <span>
+                            <svg>
+                    <aside data-testid="scroll analysis panel" aria-label="Analyse">
+                      <div data-testid="scroll analysis">
+                        <div data-slot="tabs">
+                          <div>
+                            <header>
+                            <div role="tablist" data-slot="tabs-list" aria-label="Sections de la pub" data-variant="line">
+                          <div role="tabpanel" data-slot="tabs-content">
+                            <section>
+                            <div role="group" aria-label="Sections de la pub">
+                            <section>
+              <div>
+          <div>
+      <div data-testid="mobile top bar">
+        <button data-testid="mobile settings trigger" aria-label="jdd763109@gmail.com" type="button">
+          <span data-slot="avatar" data-size="36">
+            <img data-slot="avatar-image">
+        <div>
+          <div>
+          <div>
+    <iframe title="Intercom" style="position:absolute!important;opacity:0!important;width:1px!important;he">
+    <div>
+      <div role="button" aria-label="Open Intercom Messenger">
+        <div>
+          <svg>
+        <div>
+          <svg>
+    <iframe style="border-width:medium!important;border-style:none!important;border-color">

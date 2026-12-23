@@ -194,8 +194,8 @@ MOUNT.robots=function(el){
   function show(host,path,txt,found,status){var g=parseRobots(txt),R=BOTS.map(function(b){return [b,verdict(g,b[0],path)];}),ok=R.filter(function(x){return x[1].allow;}).length,
     sb=R.filter(function(x){return x[0][3]&&!x[1].allow;}),st=sb.length?'bad':ok===BOTS.length?'ok':'warn';
     var head=!found?['No robots.txt found','Your server returns '+(status||'nothing')+' for /robots.txt, so every AI crawler can read your whole site. Add an explicit policy to stay in control.']:
-      sb.length?['You’re hidden from AI search',sb.map(function(x){return x[0][0];}).join(', ')+' '+(sb.length>1?'are':'is')+' blocked. Your pages can’t show up or be cited in those answer engines.']:
-      ok===BOTS.length?['Wide open to AI','All 12 major AI crawlers can read '+esc(path)+'. You can be learned from and cited everywhere.']:['Open to AI search','Every answer engine can reach you. '+(BOTS.length-ok)+' training crawler'+(BOTS.length-ok>1?'s are':' is')+' blocked, which only affects model training.'];
+      sb.length?['You’re hidden from AI search',sb.map(function(x){return x[0][0];}).join(', ')+' '+(sb.length>1?'are':'is')+' blocked: '+(sb.length>1?'they are':'it is')+' not allowed to read your pages.']:
+      ok===BOTS.length?['Wide open to AI','All 12 major AI crawlers are allowed to read '+esc(path)+'.']:['Open to AI search','Every answer engine can reach you. '+(BOTS.length-ok)+' training crawler'+(BOTS.length-ok>1?'s are':' is')+' blocked, which only affects model training.'];
     var policy={};R.forEach(function(x){policy[x[0][0]]=x[1].allow;});
     res.innerHTML='<div class=tw-out><div class=tw-box><div class=tw-verdict>'+ring(Math.round(ok/BOTS.length*100)).replace(/<b>\d+<small>\/ 100<\/small><\/b>/,'<b>'+ok+'<small>of 12</small></b>')+'<div><h4>'+head[0]+'</h4><p>'+head[1]+'</p><div class=tw-row style="margin-top:10px;gap:6px">'+pill(found?'ok':'warn',found?'robots.txt found':'No robots.txt')+pill(st,ok+' / 12 bots allowed')+'<span class="tw-pill" style="box-shadow:inset 0 0 0 1px var(--border);color:var(--muted-foreground)">Path '+esc(path)+'</span></div></div></div></div>'+
       '<div class=tw-box><h3>AI crawlers on '+esc(host)+'</h3><div class=tw-bots>'+R.map(function(x){var b=x[0],v=x[1];return '<div class=tw-bot data-s='+(v.allow?'ok':'bad')+'><div class=i><b>'+b[0]+'</b><span>'+b[1]+' · '+b[2]+'</span><span>'+(v.rule?esc(v.rule.raw)+' · line '+v.rule.line:v.group?'No matching rule':'No rule, allowed by default')+(v.spec?'':' · via *')+'</span></div>'+pill(v.allow?'ok':'bad',v.allow?'Allowed':'Blocked')+'</div>';}).join('')+'</div></div>'+
@@ -211,7 +211,14 @@ MOUNT.robots=function(el){
       BOTS.forEach(function(b){policy[b[0]]=k==='all'?true:k==='rec'?b[0]!=='Bytespider':k==='train'?!!b[3]:R.filter(function(x){return x[0]===b;})[0][1].allow;});draw();}
     qa('[data-pre]',res).forEach(function(b){b.addEventListener('click',function(){preset(b.getAttribute('data-pre'));});});
     pol.addEventListener('click',function(e){var s=e.target.closest('[data-bot]');if(!s)return;var k=s.getAttribute('data-bot');policy[k]=!policy[k];qa('[data-pre]',res).forEach(function(b){b.setAttribute('aria-pressed','false');});note.textContent='Custom policy.';draw();});
-    preset('cur');animRings(res);}
+    preset('cur');animRings(res);firewall(host,path,res.firstElementChild);}
+  // robots.txt is only a request: this opens the page as each crawler to see whether the server really answers it
+  function firewall(host,path,out){var box=d.createElement('div');box.className='tw-box';box.innerHTML='<h3>What your server really answers</h3><p class=tw-hint>Opening the page as each crawler…</p>';out.insertBefore(box,out.children[1]);
+    var U=[['GPTBot','gptbot'],['OAI-SearchBot','Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)'],['ClaudeBot','claudebot'],['PerplexityBot','perplexitybot']],page='https://'+host+path;
+    Promise.all([grab(page,'browser')].concat(U.map(function(x){return grab(page,x[1]);}))).then(function(r){var h=r.shift();
+      if(!h.ok||h.status>=400){q('p',box).textContent='The page does not answer a normal browser from our servers either, so its firewall cannot be judged.';return;}
+      box.innerHTML='<h3>What your server really answers</h3>'+checks(r.map(function(x,i){var n=U[i][0],thin=x.ok&&x.status<400&&x.body.length<h.body.length*.2;
+        return !x.ok||x.status>=400?{s:'bad',t:n+' is refused'+(x.ok?' (HTTP '+x.status+')':''),d:'A browser gets the page, this crawler does not. Look at your CDN or firewall bot rules.'}:thin?{s:'warn',t:n+' gets a much lighter page',d:'It receives less than a fifth of what a browser gets. It may be a challenge page.'}:{s:'ok',t:n+' gets the page',d:'HTTP '+x.status+' in '+(x.ms/1000).toFixed(1)+' s.'};}))+'<p class=tw-hint>Sent from our servers with each crawler’s name. A firewall that checks IP addresses can treat the real crawler differently.</p>';});}
 };
 
 // ---------- 3. llms.txt Generator & Validator ----------
@@ -286,7 +293,8 @@ MOUNT.llms=function(el){
 // ---------- 4. AI Answer Block Simulator ----------
 var FILL=['very','really','basically','actually','simply','just','literally','truly','extremely','incredibly','in today’s world','in today\'s world','it is important to note','needless to say','at the end of the day','in order to','world-class','cutting-edge','revolutionary','best-in-class','game-changing','seamless'];
 var STOP='what,which,when,where,who,whom,whose,why,how,does,do,is,are,was,were,the,a,an,of,to,in,on,for,and,or,with,your,my,best,can,should,vs,versus,than,that,this,it,be,from,about'.split(',');
-function sentences(t){return (t.match(/[^.!?]+[.!?]+["”’)]*(\s+|$)|[^.!?]+$/g)||[]).map(function(s){return s.trim();}).filter(Boolean);}
+// a dot inside a number or an address (2.4x, usewok.com) does not end a sentence
+function sentences(t){return (t.match(/(?:[^.!?]|[.!?](?!["”’).!?]*(?:\s|$)))+(?:[.!?]+["”’)]*(?:\s+|$)|$)/g)||[]).map(function(s){return s.trim();}).filter(Boolean);}
 MOUNT.answer=function(el){
   var st={type:'faq'};
   el.innerHTML='<div class=tw-2><div style="display:flex;flex-direction:column;gap:16px"><div class=tw-box><div class=tw-f><label class=tw-lbl>Question people ask AI</label><input class=tw-in data-q placeholder="What is generative engine optimization?"></div>'+
@@ -338,6 +346,7 @@ MOUNT.answer=function(el){
 function copyV(text,label){return '<button type=button class="tw-cv'+(label?' l':'')+'" data-copyv="'+esc(text)+'" aria-label="Copy"><span class=c>'+I.copy+'</span><span class=k>'+I.ok+'</span>'+(label?'<b>'+esc(label)+'</b>':'')+'</button>';}
 function debounce(fn,ms){var t;return function(){clearTimeout(t);t=setTimeout(fn,ms||120);};}
 window.ttTW={I:I,S:S,q:q,qa:qa,esc:esc,normUrl:normUrl,grab:grab,ERR:ERR,errMsg:errMsg,busy:busy,codeBox:codeBox,ring:ring,animRings:animRings,checks:checks,pill:pill,num:num,words:words,sentences:sentences,parseDoc:parseDoc,toMd:toMd,copyV:copyV,debounce:debounce,
+  tools:TOOLS,mounts:MOUNT,plain:plain,parseRobots:parseRobots,verdict:verdict,redraw:function(){if(redraw)redraw();},
   add:function(tools,mounts){[].push.apply(TOOLS,tools);Object.keys(mounts).forEach(function(k){MOUNT[k]=mounts[k];});if(redraw)redraw();}};
 if(window.ttPartsReady)boot();else d.addEventListener('tt-parts',boot);
 })();

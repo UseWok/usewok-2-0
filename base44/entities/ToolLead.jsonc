@@ -1,0 +1,62 @@
+{
+  "name": "ToolLead",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Address left to unlock more free checks"
+    },
+    "tool": {
+      "type": "string",
+      "description": "Free tool the address was left on"
+    },
+    "searched": {
+      "type": "string",
+      "description": "What the visitor was checking"
+    },
+    "country": {
+      "type": "string"
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Browsers this address unlocked"
+    },
+    "ip_hash": {
+      "type": "string",
+      "description": "One-way hash, used only against abuse"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "email",
+    "tool"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

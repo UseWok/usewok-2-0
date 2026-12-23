@@ -29,7 +29,9 @@ function fill(card,ins,i){var b=card.querySelector('.pointer-events-none.relativ
 function paint(card,ins,i){card.setAttribute('data-insight',ins.kind);fill(card,ins,i);
   var foot=card.querySelector('.pointer-events-none.relative.flex.h-13');if(foot){var label=foot.querySelector('span');if(label){label.textContent=ins.title;label.title=ins.title;}var more=foot.querySelector('a,button');if(more){more.textContent='View →';more.removeAttribute('href');more.setAttribute('data-insight-open',ins.kind);}}
   var action=card.querySelector(':scope>a[aria-label],:scope>button[aria-label]');if(!action){action=d.createElement('button');action.type='button';card.insertBefore(action,card.firstChild);}action.removeAttribute('href');action.className='absolute inset-0 rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-ring';action.setAttribute('aria-label',ins.title);action.setAttribute('data-insight-open',ins.kind);}
-function render(payload){var real=payload&&Array.isArray(payload.insights)&&payload.insights.length===7,items=real?payload.insights:DEFAULTS,list=real?ordered(items):DEFAULTS;cards.forEach(function(c,i){if(list[i])paint(c,list[i],i);});}
-rail.addEventListener('click',function(e){var fixed=e.target.closest&&e.target.closest('[data-extension-fixed]');if(fixed){e.preventDefault();e.stopPropagation();return;}var b=e.target.closest&&e.target.closest('[data-insight-open]');if(!b)return;e.preventDefault();e.stopPropagation();if(window.ttGo)ttGo({view:'explorer',modal:null});},true);
+// the first four cards show the visual summaries of tt-home-cards.js; the insights fill the next ones
+function render(payload){var real=payload&&Array.isArray(payload.insights)&&payload.insights.length===7,items=real?payload.insights:DEFAULTS,list=real?ordered(items):DEFAULTS;cards.forEach(function(c,i){if(i>=4&&list[i-4])paint(c,list[i-4],i);});}
+// the cards still press like buttons, but they show their information in place: a click opens nothing
+rail.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-extension-fixed],[data-insight-open],[data-home-card] a,[data-home-card] button');if(!b)return;e.preventDefault();e.stopPropagation();},true);
 render({insights:DEFAULTS});d.addEventListener('tt-home-metrics',function(e){render(e.detail);});if(window.ttHomeMetrics)render(window.ttHomeMetrics);
 })();

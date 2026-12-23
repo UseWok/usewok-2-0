@@ -107,7 +107,7 @@ if(isConv){
     if(x.f==='me'){
       if(x.voice)body='<div class="ic-ubub'+(lastG?'':' mid')+'"><div>\uD83C\uDF99\uFE0F Voice message \u00b7 '+esc(x.voice)+'</div>'+(x.audio&&blobs[x.audio]?'<audio controls src="'+x.audio+'"></audio>':'')+meta+'</div>';
       else if(x.t&&emojiOnly(x.t))body='<div data-testid=conversation-comment-container role=none tabindex=-1 class="intercom-drthay ekd1qb49"><div class="intercom-comment-single intercom-1ja904c ekd1qb48"><div role=img class="intercom-1g2xuyx e61srep1">'+esc(x.t)+'</div></div>'+meta+'</div>';
-      else body=(files?'<div style=float:right;clear:both;margin:2px 0 6px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div style="clear:both;position:relative;float:right;height:4px">'+meta+'</div>':''));
+      else body=(files?'<div style=float:right;clear:both;margin:2px 0 6px>'+files+'</div>':'')+(x.t?'<div style=clear:both></div><div data-testid=conversation-comment-container role=none tabindex=-1 class="ic-ubub'+(lastG?'':' mid')+' ekd1qb49"><div class="intercom-comment">'+para(x.t)+'</div>'+meta+'</div>':(meta?'<div class=ic-fmeta>'+meta+'</div>':''));
       var av='';
       return wrap([pad,'<div class="ic-me'+(av?' ic-me-av':'')+'">'+body+(av?'<img class=ic-av src="'+esc(av)+'" alt="'+esc(P.name())+'">':'')+'</div>'],P.name()+' says\u2026');}
     var themBody='';
@@ -123,7 +123,13 @@ if(isConv){
     if(hav)hav.innerHTML='<img class="ic-hd-av'+(team?' ic-hd-logo':'')+'" src="'+esc(av)+'" alt="'+esc(who?who.n:'UseWok')+'">';
     if(hsub)hsub.textContent=who?who.n:'Active';}
   window.icRender=function(){var m=P.msgs(),h='';head(m);m.forEach(function(x,i){if(x.ev){h+='<div class=ic-ev><img src="'+esc(x.av||'/logo.png')+'" alt=""><span><b>'+esc(x.n||'UseWok Team')+'</b> Joined the conversation</span></div>';return;}var nx=m[i+1],pv=m[i-1];h+=partHtml(x,!nx||nx.f!==x.f,!pv||pv.f!==x.f);});
-    box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;log.scrollTop=log.scrollHeight;};
+    // the 15 s refresh re-renders nothing when nothing changed, and never pulls a reader back down
+    if(h===box2._h)return;var grew=m.length>shown,stick=grew||log.scrollHeight-log.scrollTop-log.clientHeight<80,keep=log.scrollTop;box2._h=h;
+    box2.innerHTML=h;var all=qa('.ic-in',box2);all.forEach(function(el,i){if(i<shown)el.classList.remove('ic-in');});shown=m.length;
+    function down(){if(stick)log.scrollTop=log.scrollHeight;}
+    if(stick)down();else log.scrollTop=keep;
+    // GIFs and photos load after the render: the list follows them so the latest one is never cut off
+    qa('img',box2).forEach(function(i){if(!i.complete)i.addEventListener('load',down,{once:true});});};
   window.icFocus=function(){ed.focus();};
 
   // attachments

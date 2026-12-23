@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { adminDrafts } from "./preview-store";
 
 // Admin switch: "Oui" sends every signed-in non-admin account to the "Coming soon" page.
 export default function GateSwitch() {
   const [on, setOn] = useState(null);
   useEffect(() => {
-    supabase.from("site_gate").select("coming_soon").eq("id", 1).maybeSingle().then(({ data }) => setOn(!!data?.coming_soon));
+    adminDrafts("GET").then((d) => setOn(!!d.coming_soon)).catch(() => setOn(false));
   }, []);
   const set = async (v) => {
     const prev = on;
     setOn(v);
-    const { data, error } = await supabase.from("site_gate").update({ coming_soon: v, updated_at: new Date().toISOString() }).eq("id", 1).select("coming_soon").maybeSingle();
-    if (error || !data || data.coming_soon !== v) { setOn(prev); toast.error("Modification impossible"); return; }
-    toast.success(v ? "Accès bloqué : page « Bientôt disponible » active" : "Accès ouvert à tous");
+    try {
+      const d = await adminDrafts("POST", { coming_soon: v });
+      if (d.coming_soon !== v) throw new Error();
+      toast.success(v ? "Accès bloqué : page « Bientôt disponible » active" : "Accès ouvert à tous");
+    } catch {
+      setOn(prev);
+      toast.error("Modification impossible");
+    }
   };
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border p-4 sm:flex-row sm:items-center sm:justify-between">

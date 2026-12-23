@@ -1,0 +1,13 @@
+/* Every Team stylesheet in one file, so the page loads one stylesheet instead of eight (Vite inlines these imports). */
+@import "./team.css";
+@import "./team-shell.css";
+@import "./team-strategy.css";
+@import "./team-memory.css";
+@import "./team-d3.css";
+@import "./team-ai.css";
+@import "./team-activity.css";
+@import "./team-flow.css";
+@import "./team-cursors.css";
+@import "./team-tech.css";
+@import "./team-memory-page.css";
+@import "./team-tasks.css";

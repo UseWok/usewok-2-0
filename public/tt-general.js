@@ -50,6 +50,7 @@ var rx=d.createElement('button');rx.type='button';rx.className='tt-lg-x';rx.setA
 rx.innerHTML='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg>';lw.appendChild(rx);
 function renderLogo(anim){var w=ttWS.cur();pick.toggleAttribute('data-tt-ini',!w.logo);if(w.logo){pick.innerHTML='<img alt="" src="'+w.logo+'">';rm.style.display='';rx.style.display='';up.textContent='Change image';}
   else{pick.textContent=ttWS.ini(w.name);rm.style.display='none';rx.style.display='none';up.textContent='Add an image';}
+  d.dispatchEvent(new Event('tt:workspace-logo'));
   if(anim&&pick.firstChild&&pick.firstChild.animate)pick.firstChild.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});}
 // the page allows self and data: images only, so the file is read as a data URL (a blob: preview is blocked)
 function toSquare(file){return new Promise(function(res,rej){var fr=new FileReader();fr.onerror=rej;fr.onload=function(){var im=new Image();
@@ -66,14 +67,14 @@ addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[
 // ---------- title and slug ----------
 var tIn=q('#settings-general-workspace-name input',P),sIn=q('#settings-general-workspace-slug input',P),sDesc=q('#settings-general-workspace-slug label',P).parentNode.querySelector('p');
 sIn.setAttribute('maxlength','48');tIn.setAttribute('maxlength','64');
-function url(){sDesc.textContent='app.usewok.io/'+(sIn.value||ttWS.cur().slug);}
+function url(){var l='en';try{l=(localStorage.getItem('tt-lang')||'en').slice(0,2);}catch(e){}sDesc.textContent=location.host+'/'+l+'/'+(sIn.value||ttWS.cur().slug);}
 function busy(i,on,label){i.readOnly=on;i.setAttribute('aria-busy',on?'true':'false');var status=i.parentNode.querySelector('[role="status"]');if(on&&status)status.innerHTML='<span class="tt-inline-spin" aria-hidden="true"></span>'+label;}
 function errorText(e){return e.message==='slug_taken'?'This slug is already used.':e.message==='slug_reserved'?'This slug is reserved.':e.message==='invalid'?'Use 3–48 lowercase letters, numbers and hyphens.':'Unable to save. Please try again.';}
 function saveField(i,kind){if(i.__saving)return;var w=ttWS.cur(),isTitle=kind==='name',v=i.value.trim();if(isTitle&&!v){msg(i,'Title is required.',1);return;}
   if(!isTitle){v=v.replace(/^-+|-+$/g,'');i.value=v;url();if(!vS())return;}
   var before=isTitle?w.name:(w.slug||w.id);if(v===before){msg(i,'');return;}
   var body={id:w.id};body[kind]=v;i.__saving=true;busy(i,true,'Saving');i.removeAttribute('aria-invalid');
-  window.ttWorkspaceApi('PATCH',body).then(function(res){var confirmed=res.workspace;if(!confirmed)throw new Error('failed');var value=isTitle?confirmed.name:(confirmed.slug||confirmed.id);
+  (window.ttWorkspaceApi?window.ttWorkspaceApi('PATCH',body):Promise.reject(new Error('failed'))).then(function(res){var confirmed=res.workspace;if(!confirmed)throw new Error('failed');var value=isTitle?confirmed.name:(confirmed.slug||confirmed.id);
     if(isTitle)w.name=value;else w.slug=value;i.value=value;ttWS.save();ttWS.render&&ttWS.render();if(!isTitle&&window.ttLangUrl)ttLangUrl();url();renderLogo();msg(i,'Saved');})
   .catch(function(e){i.value=before;if(!isTitle)url();msg(i,errorText(e),1);})
   .finally(function(){i.__saving=false;busy(i,false,'');});
@@ -100,9 +101,9 @@ function mark(){if(!de.hasAttribute('data-tt-hide-pi'))return;var ns=names(),w=d
   while((n=w.nextNode())){var p=n.parentNode,v=n.nodeValue;if(!p||!v.trim()||/^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName)||p.closest('#tt-ai,template'))continue;
     if(EM.test(v)||ns.some(function(x){return v.indexOf(x)>=0||v.trim()===x.split(' ')[0];}))p.setAttribute('data-tt-pi','');}}
 function setPI(on){setSw(pi,on);de.toggleAttribute('data-tt-hide-pi',on);try{localStorage.setItem('tt-hide-pi',on?'1':'');}catch(e){}mark();}
-addEventListener('click',function(e){var sw=e.target.closest&&e.target.closest('[data-slot=switch]');if(!sw)return;e.preventDefault();e.stopPropagation();
+addEventListener('click',function(e){var sw=e.target.closest&&e.target.closest('[data-slot=switch]');if(!sw||sw.hasAttribute('data-st-best'))return;e.preventDefault();e.stopPropagation();
   var on=sw.getAttribute('aria-checked')!=='true';if(sw===pi)setPI(on);else setSw(sw,on);},true);
-addEventListener('keydown',function(e){var sw=e.target.closest&&e.target.closest('[data-slot=switch]');if(!sw||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();sw.click();},true);
+addEventListener('keydown',function(e){var sw=e.target.closest&&e.target.closest('[data-slot=switch]');if(!sw||sw.hasAttribute('data-st-best')||(e.key!==' '&&e.key!=='Enter'))return;e.preventDefault();sw.click();},true);
 var mt;new MutationObserver(function(){if(!de.hasAttribute('data-tt-hide-pi'))return;clearTimeout(mt);mt=setTimeout(mark,120);}).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
 try{localStorage.removeItem('tt-hide-pi');}catch(e){}de.removeAttribute('data-tt-hide-pi');
 

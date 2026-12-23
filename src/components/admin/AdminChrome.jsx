@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSupabaseSession } from "@/lib/usewok-auth";
-import { isAdmin } from "@/lib/admin";
+import { base44 } from "@/api/base44Client";
 import PageNotFound from "@/lib/PageNotFound";
 import "@/styles/admin.css";
 
@@ -9,21 +8,24 @@ import "@/styles/admin.css";
  *  the UI only. Anyone who is not an administrator — signed out or signed in —
  *  gets the ordinary missing-page experience, so the area stays invisible. */
 export function useAdminGuard() {
-  const { session, loading } = useSupabaseSession();
   const [allowed, setAllowed] = useState(null);
+  const [session, setSession] = useState(null);
 
+  // The role comes from the account server (auth.me), never from anything stored in the browser.
   useEffect(() => {
-    if (loading) return;
-    if (!session) {
-      setAllowed(false);
-      return;
-    }
     let alive = true;
-    isAdmin(session.user?.id).then((ok) => alive && setAllowed(ok));
+    base44.auth
+      .me()
+      .then((user) => {
+        if (!alive) return;
+        setSession(user ? { user } : null);
+        setAllowed(user?.role === "admin");
+      })
+      .catch(() => alive && setAllowed(false));
     return () => {
       alive = false;
     };
-  }, [session, loading]);
+  }, []);
 
   return { allowed, session };
 }

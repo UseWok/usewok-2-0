@@ -55,7 +55,7 @@ export default function AnnouncementFields({ f, set, errors }) {
       </Field>
       {f.media_type !== "none" && (
         <Field label={f.media_type === "video" ? "Vidéo" : "Image"} error={errors.media_url} wide>
-          <MediaPicker kind={f.media_type} value={f.media_url} onChange={(v) => set("media_url", v)} />
+          <MediaPicker key={f.media_type} kind={f.media_type} value={f.media_url} onChange={(v) => set("media_url", v)} />
         </Field>
       )}
       {f.media_type === "video" && (

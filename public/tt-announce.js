@@ -1,4 +1,5 @@
-(function(){
+(async function(){
+await window.uwConfigReady;
 // The active announcement set in the admin, shown once per person when the workspace is ready:
 // either the small dark card in the bottom corner (next to the sidebar), or the large centered window.
 var d=document,A=window.ttConfig&&ttConfig.announcement,PAGES={home:1,explorer:1,strategist:1,defense:1,folders:1};
@@ -45,14 +46,25 @@ function side(){var el=d.createElement('article');
   el.setAttribute('role','region');el.setAttribute('aria-labelledby','tt-an-t');el.setAttribute('data-testid','workspace announcement');
   el.innerHTML=media('relative h-[148px] overflow-hidden rounded-xl bg-surface-inverted-strong','absolute inset-0 size-full object-cover')+body('px-2.5 pt-4 pb-2');d.body.appendChild(el);seen();
   wire(el,function(){el.classList.add('tt-sa-out');setTimeout(function(){el.remove();},200);});}
-function modal(){var bd=d.createElement('div'),dl=d.createElement('div'),m=media('tt-an__m','');bd.className='tt-cf-bd';dl.className='tt-cf tt-an';dl.setAttribute('role','dialog');dl.setAttribute('aria-modal','true');dl.setAttribute('aria-labelledby','tt-an-t');dl.tabIndex=-1;
-  if(!m)dl.style.maxWidth='420px';
-  dl.innerHTML='<div class=tt-cf__s'+(m?'':' style="grid-template-columns:1fr"')+'>'+m+body('tt-an__b')+'</div><button type=button class=tt-an__x data-an=x aria-label=Close><svg viewBox="0 0 18 18" width=14 height=14 aria-hidden=true><path d="M14 4L4 14M4 4l10 10" fill=none stroke=currentColor stroke-linecap=round stroke-width=1.6 /></svg></button>';
-  d.body.appendChild(bd);d.body.appendChild(dl);seen();
-  function close(){bd.removeAttribute('data-on');dl.removeAttribute('data-on');removeEventListener('keydown',key,true);setTimeout(function(){bd.remove();dl.remove();},180);}
+// the large window: the reference "home announcement dialog", markup and classes as captured (styles in tt-ref2.css)
+var CTA="ui-button group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding whitespace-nowrap transition-[background-color,border-color,color,box-shadow,scale] duration-[var(--press-dur)] ease-press outline-none select-none focus-visible:!shadow-none motion-safe:active:scale-press disabled:pointer-events-none disabled:opacity-50 disabled:!shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 bg-brand-solid text-brand-solid-foreground hover:bg-brand-solid-hover aria-expanded:bg-brand-solid-hover shadow-affordance-brand hover:shadow-affordance-brand-hover active:shadow-affordance-brand-press gap-1.5 text-caption font-medium h-10 rounded-full px-5",
+  CLOSE='inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-bg-color-scale duration-[var(--press-dur)] ease-press after:absolute after:-inset-1 hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none motion-safe:active:scale-[var(--press-scale)] absolute right-4 top-4',
+  TITLE='group-data-sectioned/dialog:text-stat group-data-sectioned/dialog:leading-tight group-data-sectioned/dialog:tracking-tight text-balance text-stat leading-tight tracking-tight';
+function frame(){if(!ok(A.media_url))return '';var v=A.media_type==='video',inner=v?'<video controls playsinline autoplay muted loop preload="auto" class="size-full object-contain" data-testid="home announcement video" src="'+esc(A.media_url)+'"'+(ok(A.poster_url)?' poster="'+esc(A.poster_url)+'"':'')+'></video>':
+  A.media_type==='image'?'<img class="size-full object-cover" alt="" src="'+esc(A.media_url)+'">':'';return inner?'<div data-slot="media-frame" class="overflow-hidden aspect-video rounded-card bg-surface-dark">'+inner+'</div>':'';}
+function modal(){var host=d.createElement('div');host.setAttribute('data-base-ui-portal','');
+  host.innerHTML='<div data-tt-ref2 data-open data-starting-style role="presentation" data-slot="dialog-backdrop" class="scrim-glass fixed inset-0 z-overlay scrim-motion" aria-hidden="true" data-an=x></div>'+
+  '<div data-tt-ref2 data-open data-starting-style role="dialog" tabindex="-1" data-slot="dialog-content" data-sectioned aria-modal="true" data-testid="home announcement dialog" aria-labelledby="tt-an-t" aria-describedby="tt-an-d" class="group/dialog fixed z-overlay flex flex-col [--table-surface:var(--popover)] text-popover-foreground outline-none top-1/2 left-1/2 max-h-dialog -translate-x-1/2 -translate-y-1/2 gap-0 bg-transparent p-0 shadow-none modal-motion '+(frame()?'w-fluid-960':'w-dialog max-w-110')+' max-w-none">'+
+  '<div data-slot="dialog-card" class="relative z-10 flex min-h-0 flex-1 flex-col gap-0 overflow-clip rounded-sheet surface-modal p-0"><div data-slot="dialog-surface" class="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-5 pb-6"><div class="flex flex-col gap-5">'+frame()+
+  '<div class="flex flex-col gap-1.5"><h2 id="tt-an-t" data-slot="dialog-title" class="'+TITLE+'" data-tt-notr><span>'+esc(A.title)+'</span></h2>'+(A.description?'<p id="tt-an-d" data-slot="dialog-description" class="max-w-[58ch] text-pretty text-body text-muted-foreground m-0" data-tt-notr><span>'+esc(A.description)+'</span></p>':'')+'</div></div>'+
+  '<div class="flex items-center gap-4 justify-end"><button type="button" data-an='+(A.cta_label?'go':'x')+' data-testid="home announcement cta" data-slot="button" data-variant="primary" class="'+CTA+'" data-tt-notr>'+esc(A.cta_label||'Got it')+'</button></div></div>'+
+  '<div data-slot="dialog-frame" class="shrink-0"></div><span data-slot="dialog-aura" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>'+
+  '<button type="button" data-an=x data-slot="dialog-close-button" class="'+CLOSE+'"><svg viewBox="0 0 18 18" fill="none" class="size-4" aria-hidden="true"><path d="m14 4-10 10M4 4l10 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg><span class="sr-only">Close</span></button></div>';
+  d.body.appendChild(host);seen();var parts=[].slice.call(host.children),dl=parts[1];
+  function close(){parts.forEach(function(x){x.setAttribute('data-ending-style','');});removeEventListener('keydown',key,true);setTimeout(function(){host.remove();},200);}
   function key(e){if(e.key==='Escape'){e.stopPropagation();close();}}
-  addEventListener('keydown',key,true);bd.addEventListener('click',close);wire(dl,close);
-  requestAnimationFrame(function(){bd.setAttribute('data-on','');dl.setAttribute('data-on','');dl.focus();});}
+  addEventListener('keydown',key,true);wire(host,close);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){parts.forEach(function(x){x.removeAttribute('data-starting-style');});dl.focus();});});}
 // once the workspace has finished loading and nothing else is open
 function ready(){return window.ttGo&&!d.documentElement.hasAttribute('data-tt-loading')&&!d.querySelector('.tt-cf[data-on],[data-tt-wsload],#tt-wsl:not([data-out])')&&!d.documentElement.hasAttribute('data-modal-open');}
 var n=0,iv=setInterval(function(){if(ready()||++n>40){clearInterval(iv);if(A.format==='modal'){if(window.ttConfirm)modal();}else side();}},500);

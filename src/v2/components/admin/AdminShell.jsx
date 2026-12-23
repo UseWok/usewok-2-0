@@ -39,7 +39,7 @@ function useAdminV2TabBranding() {
 
 import "@/v2/admin-theme.css";
 import { NavLink as Link, useLocation } from "@/v2/router-shim";
-import { BadgePercent, Bell, CreditCard, Globe, Megaphone, Users, MessagesSquare, Newspaper } from "lucide-react";
+import { BadgePercent, Bell, CreditCard, Globe, Megaphone, Users, MessagesSquare, Newspaper, BookOpen, SlidersHorizontal, Plug, KeyRound, Mail } from "lucide-react";
 
 // laid out like the workspace's settings window: a side menu, then one panel per section
 export default function AdminShell({ children }) {
@@ -47,9 +47,10 @@ export default function AdminShell({ children }) {
   const { pathname } = useLocation();
   const root = pathname.startsWith("/__dev/admin-v2") ? "/__dev/admin-v2" : "/admin";
   const NAV = [
-    ["Marketing", [[root + "/promotions", "Promotions", BadgePercent], [root + "/announcements", "Annonces", Megaphone], [root + "/notifications", "Notifications", Bell], [root + "/articles", "Articles", Newspaper]]],
+    ['Operations', [[root + '/operations', 'AI operations', SlidersHorizontal], [root + '/api-keys', 'API keys', KeyRound], [root + '/integrations', 'Integrations', Plug]]],
+    ["Marketing", [[root + "/promotions", "Promotions", BadgePercent], [root + "/announcements", "Annonces", Megaphone], [root + "/notifications", "Notifications", Bell], [root + "/articles", "Articles", Newspaper], [root + "/documentation", "Documentation", BookOpen]]],
     ["Offre", [[root + "/pricing", "Tarifs des plans", CreditCard]]],
-    ["Clients", [[root + "/customers", "Clients", Users], [root + "/support", "Discussions", MessagesSquare], [root + "/directory", "Annuaire et réseaux", Globe]]],
+    ["Clients", [[root + "/customers", "Clients", Users], [root + "/leads", "Email leads", Mail], [root + "/support", "Discussions", MessagesSquare], [root + "/directory", "Directories", Globe]]],
   ];
   return (
     <div className="uw-admin-v2 flex min-h-dvh flex-col gap-2 bg-muted p-2 md:flex-row">

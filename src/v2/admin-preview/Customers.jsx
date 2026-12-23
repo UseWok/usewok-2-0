@@ -2,6 +2,7 @@ import React from "react";
 import { toast } from "sonner";
 import { Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import DemoCustomers from "@/v2/admin-preview/DemoCustomers";
 
 async function call(method, body) {
   const { data } = await supabase.auth.getSession();
@@ -21,6 +22,11 @@ function Bars({ title, rows }) {
 }
 
 export default function Customers() {
+  const [live, setLive] = React.useState(false);
+  return live ? <><button type="button" className="uw-ad-btn" onClick={() => setLive(false)}>Show demo data</button><LiveCustomers /></> : <DemoCustomers showLive={() => setLive(true)} />;
+}
+
+function LiveCustomers() {
   const [d, setD] = React.useState(null);
   const [open, setOpen] = React.useState(null);
   const [form, setForm] = React.useState({ kind: "article", title: "", url: "", platform: "", resource_id: "", status: "published", scheduled_for: "" });

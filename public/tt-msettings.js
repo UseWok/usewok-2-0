@@ -2,14 +2,25 @@
 // Settings on phones: a full-height sheet. It opens on the list of sections, a tap opens that section with a back arrow,
 // and every section shows the same short skeleton while it opens.
 var d=document,de=d.documentElement,mq=matchMedia('(max-width:767px)');
-var KEYS=['profile','general','billing','appearance','security','usage','mcp','api'];
+var KEYS=['profile','general','billing','appearance','security','usage','integrations','mcp','api'];
 var DLG='[data-testid="workspace settings dialog"]',COL=DLG+'>div:not(.tt-ms-h)';
 function S(p){return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
 var IC={back:S('<path d="M16 10H4M9 4.75L3.75 10 9 15.25"/>'),x:S('<path d="M5 5l10 10M15 5L5 15"/>'),chev:S('<path d="M7.5 4.5L13 10l-5.5 5.5"/>'),
   out:S('<path d="M11.5 3.25H6.25a1.5 1.5 0 0 0-1.5 1.5v10.5a1.5 1.5 0 0 0 1.5 1.5h5.25"/><path d="M10.5 10h6.25M14.25 7.25L17 10l-2.75 2.75"/>')};
 
 // computer: nothing added here shows, the dialog stays exactly as before
-var css='@media (min-width:768px){.tt-ms-h,.tt-ms-chev,.tt-ms-out,.tt-ms-sk{display:none!important}}'+
+// computer: the same loading skeleton as on phones, under the window's close button
+var css='@media (min-width:768px){.tt-ms-h,.tt-ms-chev,.tt-ms-out{display:none!important}'+COL+'{position:relative}'+
+// computer: the phone's skeleton, framed for the window (under its close button, same bars, same pulse)
+'.tt-ms-sk{display:none;position:absolute;left:0;right:0;bottom:0;top:48px;z-index:3;flex-direction:column;gap:18px;padding:12px 40px 40px;background:inherit;border-radius:0 0 var(--radius-xl,12px) var(--radius-xl,12px)}'+
+'[data-tt-ms-load]>.tt-ms-sk,[data-tt-ms-blank]>.tt-ms-sk{display:flex;z-index:2147483000}'+
+'[data-tt-ms-load]>:nth-child(2):not(.tt-ms-sk),[data-tt-ms-blank]>:nth-child(2):not(.tt-ms-sk){visibility:hidden}'+
+'.tt-ms-sk i{display:block;border-radius:10px;background:color-mix(in oklch,var(--foreground) 9%,transparent);animation:ttMsSk 1.5s ease-in-out infinite}'+
+'.tt-ms-sk i:first-child{width:46%;height:34px}.tt-ms-sk i+i{height:105px}}'+
+// Submit an idea on phones: a roomier window
+'@media (max-width:767px){[data-testid="feature request dialog"]{width:calc(100vw - 16px)!important;max-width:none!important}'+
+'[data-testid="feature request dialog"] [data-slot=dialog-surface]{padding:22px 18px 24px!important}'+
+'[data-testid="feature request description input"]{min-height:180px!important}}'+
 '@media (max-width:767px){'+
 DLG+'{top:8px!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:auto!important;max-height:none!important;transform:none!important;translate:none!important;flex-direction:column!important;padding:0!important;gap:0!important;border-radius:14px 14px 0 0!important;background:var(--popover)!important;animation:none!important}'+
 'html[data-tt-ms-anim] '+DLG+'{animation:ttMsUp .3s cubic-bezier(.22,1,.36,1) both!important}'+
@@ -43,7 +54,8 @@ COL+'>div:nth-child(2){flex:1 1 auto!important;min-height:0!important;height:aut
 COL+'{position:relative;flex:1 1 auto;border:0!important;border-radius:0!important;background:transparent!important}'+
 COL+'>div:first-child{display:none!important}'+COL+' [data-slot=settings-pane] input[data-slot=input]{height:40px!important;border-radius:10px!important;font-size:16px!important;padding-inline:14px!important}'+COL+'>div:nth-child(2){padding:20px 16px 48px!important}'+
 '.tt-ms-sk{display:none;position:absolute;inset:0;z-index:3;flex-direction:column;gap:18px;padding:46px 37px;background:var(--popover)}'+
-'[data-tt-ms-load]>.tt-ms-sk,[data-tt-ms-blank]>.tt-ms-sk{display:flex}'+
+'[data-tt-ms-load]>.tt-ms-sk,[data-tt-ms-blank]>.tt-ms-sk{display:flex;z-index:2147483000}'+
+'[data-tt-ms-load]>:nth-child(2):not(.tt-ms-sk),[data-tt-ms-blank]>:nth-child(2):not(.tt-ms-sk){visibility:hidden}'+
 '.tt-ms-sk i{display:block;border-radius:10px;background:color-mix(in oklch,var(--foreground) 9%,transparent);animation:ttMsSk 1.5s ease-in-out infinite}'+
 '.tt-ms-sk i:first-child{width:66%;height:34px}.tt-ms-sk i+i{height:105px}'+
 '}'+
@@ -80,15 +92,33 @@ function setup(p){var g=q(DLG,p);if(!g||g._ms)return;g._ms=1;
 P.forEach(setup);
 
 function title(p,txt){var t=q('.tt-ms-t',p);if(t&&en(t)!==txt)t.textContent=txt;}
-function clear(p){var c=col(p);if(!c)return;clearTimeout(c._t);c.removeAttribute('data-tt-ms-load');c.removeAttribute('data-tt-ms-blank');}
+function clear(p){var c=col(p);if(!c)return;clearTimeout(c._t);if(c._mo){c._mo.disconnect();c._mo=null;}c.removeAttribute('data-tt-ms-load');c.removeAttribute('data-tt-ms-blank');}
 function list(p){P.forEach(clear);de.setAttribute('data-tt-ms','list');title(p,'Settings');
   var a=q(DLG+'>aside',p);if(a&&a.animate)a.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});}
 function page(p,key,blank){P.forEach(clear);de.setAttribute('data-tt-ms','page');
   var b=q('[data-testid="settings dialog nav '+key+'"]',p);title(p,b?en(b):'Settings');
   var c=col(p);if(!c)return;var sc=c.children[1];if(sc)sc.scrollTop=0;
-  c.setAttribute(blank?'data-tt-ms-blank':'data-tt-ms-load','');if(!blank)c._t=setTimeout(function(){c.removeAttribute('data-tt-ms-load');},380);
+  if(blank)c.setAttribute('data-tt-ms-blank','');else settle(c);
   if(c.animate)c.animate([{opacity:0,transform:'translateX(14px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});}
 
+// the skeleton stays until the section has finished filling in: no change in its content for a short moment
+// (sessions, usage, invoices, saved values), with a floor so it never flashes and a ceiling so it never sticks
+// A section whose figures are still on their way (a pane marked data-tt-busy, or an account request in flight)
+// keeps the skeleton longer, so it never shows a half-filled window that then jumps.
+var inflight=0,F=window.fetch;
+window.fetch=function(u){var s=typeof u==='string'?u:(u&&u.url)||'',track=/^\/api\/(account|credits|workspaces|referral|integrations)(\/|\?|$)/.test(s.replace(location.origin,''));
+  // a request counts until its answer is fully read (not just its headers), so the window is filled before it shows
+  var p=F.apply(this,arguments);if(!track)return p;inflight++;var end=function(){setTimeout(function(){inflight=Math.max(0,inflight-1);},0);};
+  p.then(function(r){return r.clone().text();}).then(end,end);return p;};
+function settle(c){var sc=c.children[1]||c;clearTimeout(c._t);if(c._mo)c._mo.disconnect();c.setAttribute('data-tt-ms-load','');
+  var t0=Date.now(),last=t0,MIN=320,QUIET=200,MAXB=7000;
+  function pending(){return inflight>0||!!sc.querySelector('[data-tt-busy]');}
+  // shown only once nothing is on its way and the content has stayed still for a moment (no row popping in after)
+  function done(){var now=Date.now();if(now-t0<MAXB){if(pending()){last=now;c._t=setTimeout(done,60);return;}
+      if(now-last<QUIET||now-t0<MIN){c._t=setTimeout(done,Math.max(QUIET-(now-last),MIN-(now-t0),16));return;}}
+    if(c._mo){c._mo.disconnect();c._mo=null;}clearTimeout(c._t);c.removeAttribute('data-tt-ms-load');}
+  function wait(){last=Date.now();clearTimeout(c._t);c._t=setTimeout(done,QUIET);}
+  c._mo=new MutationObserver(wait);c._mo.observe(sc,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['value','src','hidden','disabled','data-state','data-tt-busy']});wait();}
 function shown(){for(var i=0;i<P.length;i++){var p=P[i];if(p.style.display!=='none'&&!p.hasAttribute('data-tt-out'))return p;}return null;}
 function key(p){return p.id.slice(19);}
 var cur=null,first=true,at;
@@ -98,6 +128,7 @@ function check(){var p=shown();
       de.setAttribute('data-tt-ms-anim','');clearTimeout(at);at=setTimeout(function(){de.removeAttribute('data-tt-ms-anim');},320);
       if(direct)page(p,key(p));else list(p);}
     else if(p!==cur)page(p,key(p));}
+  else if(p&&p!==cur){P.forEach(clear);var c=col(p);if(c)settle(c);}
   if(p||cur)first=false;cur=p;}
 var mo=new MutationObserver(check);P.forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['style','data-tt-out']});});
 check();

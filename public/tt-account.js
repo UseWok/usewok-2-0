@@ -18,12 +18,12 @@ var cache={};try{cache=JSON.parse(ls('tt-profile-cache')||'{}')||{};}catch(e){}i
 function clean(n){return String(n||'').replace(/\s+/g,' ').trim().slice(0,64);}
 // the name typed in the questionnaire wins the first time; afterwards the cloud profile does
 var onb='';try{onb=clean((JSON.parse(ls('tt-onb')||'{}')||{}).name);}catch(e){}var firstLoad=!cache.id&&!!onb;
-var name=clean(cache.name)||onb||pretty(email)||'UseWok user';
+var name=clean(cache.name)||onb||clean(window.ttAccess&&ttAccess.name)||pretty(email)||'UseWok user';
 if(cache.username&&!ls('tt-username'))ls('tt-username',cache.username);
 function pretty(e){var w=String(e||'').split('@')[0].replace(/\+.*$/,'').split(/[._\-\s]+/).filter(Boolean);return w.map(function(x){return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase();}).join(' ').slice(0,32);}
 function first(n){return n.split(' ')[0]||n;}
 ls('tt-display-name',name);
-if(cache.avatar!==undefined&&ls('tt-avatar')===null)ls('tt-avatar',cache.avatar);
+if(ls('tt-avatar')===null)ls('tt-avatar',M.avatar_url||cache.avatar||'');
 // the workspace (and so the referral code) is this account's own
 // the default workspace's slug and address use its cloud identifier (a UUID, unique per account)
 var UU=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -33,28 +33,31 @@ if(!WS||!WS.list||!WS.list.length||WS.list.some(function(w){return w.id===DEMO_W
   var wn=(pretty(email)||name)+' workspace',own=ls('tt-wsid')||'';WS={list:[{id:wsId,name:wn,slug:UU.test(own)?own:wn.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,48)}],cur:wsId,def:null};
   ls('tt-ws',JSON.stringify(WS));}
 function initials(n){var w=String(n||'').trim().split(/\s+/),t=((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';
-  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="'+(t.length>1?40:41)+'" text-anchor="middle" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
+  return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#31294c"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="'+(t.length>1?23:26)+'" font-weight="700" fill="#cbbdff">'+t.replace(/[<&]/g,'')+'</text></svg>');}
 function ini2(n){var w=n.split(' ');return ((w[0]||'').charAt(0)+(w[1]?w[1].charAt(0):'')).toUpperCase()||'U';}
 // swap every demo string in text, form values and labels (templates included, they are cloned later)
 var cur={name:DEMO_NAME,first:DEMO_FIRST,mail:DEMO_MAIL,ini:'AV'};
-function swap(to){var from=cur;cur=to;if(from.name===to.name&&from.mail===to.mail)return;
-  function txt(s){if(s.indexOf(from.mail)>=0)s=s.split(from.mail).join(to.mail);if(s.indexOf(from.name)>=0)s=s.split(from.name).join(to.name);
-    if(s.indexOf(', '+from.first+'.')>=0)s=s.split(', '+from.first+'.').join(', '+to.first+'.');return s;}
+// An empty name or address is never swapped: splitting a text on '' would insert the new value between every letter.
+function swap(to){var from=cur;
+  to={name:to.name||from.name,first:to.first||from.first,mail:to.mail||from.mail,ini:to.ini||from.ini};cur=to;
+  if(from.name===to.name&&from.mail===to.mail)return;
+  function txt(s){if(from.mail&&s.indexOf(from.mail)>=0)s=s.split(from.mail).join(to.mail);if(from.name&&s.indexOf(from.name)>=0)s=s.split(from.name).join(to.name);
+    if(from.first&&s.indexOf(', '+from.first+'.')>=0)s=s.split(', '+from.first+'.').join(', '+to.first+'.');return s;}
   function walk(root){var tw=d.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while((n=tw.nextNode())){var v=n.nodeValue,t=v.trim();if(!t)continue;
       if(t===from.first+'.')n.nodeValue=v.replace(from.first+'.',to.first+'.');else if(t===from.ini&&n.parentNode&&/brand-tint|avatar/.test(n.parentNode.className||''))n.nodeValue=to.ini;else{var r=txt(v);if(r!==v)n.nodeValue=r;}}
     var els=root.querySelectorAll?root.querySelectorAll('[value],[aria-label],[title],[placeholder]'):[];for(var i=0;i<els.length;i++){var e=els[i];
-      ['value','aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&(v.indexOf(from.name)>=0||v.indexOf(from.mail)>=0||v.indexOf(', '+from.first+'.')>=0)){var r=txt(v);e.setAttribute(a,r);if(a==='value'&&'value'in e)e.value=r;}});}
+      ['value','aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&txt(v)!==v){var r=txt(v);e.setAttribute(a,r);if(a==='value'&&'value'in e)e.value=r;}});}
     var tp=root.querySelectorAll?root.querySelectorAll('template'):[];for(var j=0;j<tp.length;j++)walk(tp[j].content);}
   walk(d.documentElement);}
 function photo(src){if(!src)return;d.documentElement.style.setProperty('--tti1','url("'+src.replace(/"/g,'%22')+'")');
-  [].forEach.call(d.querySelectorAll('img[data-slot=avatar-image],img[style*="--tti1"]'),function(i){i.src=src;i.style.setProperty('background-image','none','important');});}
+  [].forEach.call(d.querySelectorAll('img[data-slot=avatar-image],img[style*="--tti1"],[data-testid="sidebar account trigger"] img,[data-testid="mobile account trigger"] img'),function(i){var fallback=initials(cur.name===DEMO_NAME?name:cur.name);i.onerror=function(){i.onerror=null;i.src=fallback;};i.src=src;i.style.setProperty('background-image','none','important');});}
 function paintPhoto(){var a=ls('tt-avatar');photo(a===null||a===''?initials(cur.name):a);}
 function apply(){swap({name:name,first:first(name),mail:email,ini:ini2(name)});paintPhoto();}
 // the demo photo must never paint, not even for a frame: the account's own photo (or its initials) is set before the body is parsed
 (function(){var a=ls('tt-avatar');photo(a===null||a===''?initials(name):a);})();
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',apply);else apply();
 // refresh from the cloud profile (name and photo), then keep it in sync when the name is edited in Settings
-fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;
+var profileReady=fetch('/api/account',{headers:{authorization:'Bearer '+S.access_token},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){if(!p)return;
   var n=firstLoad?name:(clean(p.name)||name);var old=ls('tt-avatar');
   if(firstLoad&&n!==clean(p.name))fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({name:n})}).catch(function(){});
   ls('tt-profile-cache',JSON.stringify({id:uid,name:n,avatar:p.avatar||'',username:p.username||''}));
@@ -73,6 +76,7 @@ function sync(){syncUser();var n=clean(ls('tt-display-name'));if(!n||n===name)re
   try{var c=JSON.parse(ls('tt-profile-cache')||'{}');c.name=n;ls('tt-profile-cache',JSON.stringify(c));}catch(e){}
   fetch('/api/account',{method:'POST',headers:{authorization:'Bearer '+S.access_token,'content-type':'application/json'},body:JSON.stringify({name:n}),keepalive:true}).catch(function(){});}
 addEventListener('pagehide',sync);d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')sync();});
+return profileReady;
 }
-if(window.ttAuthReady)window.ttAuthReady.then(init);else init();
+if(window.ttAuthReady)window.ttProfileReady=window.ttAuthReady.then(function(access){if(access&&!access.redirect)return init();},function(){});
 })();

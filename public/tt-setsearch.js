@@ -54,8 +54,11 @@ function apply(nav){var q=norm(Q),any=0;
     e.textContent='No settings match “'+Q.trim()+'”';}else if(e)e.remove();}
 function all(){[].forEach.call(d.querySelectorAll(NAV),apply);[].forEach.call(d.querySelectorAll(SEL),function(i){if(i.value!==Q)i.value=Q;});}
 // open the page of an option, then bring the option itself into view and light it up
-function go(o){var nav=d.querySelector('#tt-portal-settings-'+o.k+' '+NAV)||[].filter.call(d.querySelectorAll(NAV),function(n){return n.offsetParent;})[0],b=nav&&nav.querySelector('[data-testid="settings dialog nav '+o.k+'"]');
-  if(b)b.click();Q='';setTimeout(function(){all();var el=o.el&&o.el.offsetParent?o.el:null;
+// the click goes through the open window's own menu: a button of a hidden page is ignored by the window switcher
+function go(o){var nav=[].filter.call(d.querySelectorAll(NAV),function(n){return n.offsetParent;})[0]||d.querySelector('#tt-portal-settings-'+o.k+' '+NAV),b=nav&&nav.querySelector('[data-testid="settings dialog nav '+o.k+'"]');
+  if(b)b.click();Q='';var n=0;setTimeout(function reveal(){
+    // the option is lit up once the page's loading skeleton is gone, so the highlight is actually seen
+    if(d.querySelector('#tt-portal-settings-'+o.k+' [data-tt-ms-load]')&&n++<60)return setTimeout(reveal,50);all();var el=o.el&&o.el.offsetParent?o.el:null;
     if(!el){var p=d.getElementById('tt-portal-settings-'+o.k);el=p&&[].filter.call(p.querySelectorAll('[data-slot=settings-row],h3'),function(x){return norm(en(x)).indexOf(o.lab)>=0;})[0];}
     if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.removeAttribute('data-tt-ss-hit');void el.offsetWidth;el.setAttribute('data-tt-ss-hit','');
     setTimeout(function(){el.removeAttribute('data-tt-ss-hit');},2200);},60);}

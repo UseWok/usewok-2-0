@@ -20,7 +20,26 @@ function logo(){return (window.ttWS&&ttWS.cur&&ttWS.cur()||{}).logo||'/logo.png'
 function panel(t,ic,right,body,cls){return '<section class="tt-sg-p'+(cls?' '+cls:'')+'"><div class=tt-sg-ph><span class=tt-sg-pt>'+ic+'<h2>'+esc(t)+'</h2></span>'+(right||'')+'</div>'+body+'</section>';}
 function fd(dt,y){return dt.toLocaleDateString('en-US',y?{month:'short',day:'numeric',year:'numeric'}:{month:'short',day:'numeric'});}
 
-function data(D){var R=rng(hash('sg|'+D.brand)),T=D.traits,N=180,t=new Date(),S=T.filter(function(x){return x.k==='s';}),Wk=T.filter(function(x){return x.k==='w';}),av=function(a){return a.length?a.reduce(function(s,x){return s+x.f;},0)/a.length:0;};
+// stored answers: every sentence an assistant wrote about you for this prompt, graded by its tone.
+// Warm sentences are strengths, cautious ones weaknesses; the same sentence said again is counted once more.
+var FIX={s:'Keep this point visible on your own pages and in the sources assistants read: they repeat it.',w:'Answer this doubt on your site and in a source assistants cite, so they stop repeating it.'};
+function realData(D,p){var obs=((p&&p.observations)||[]).filter(function(r){return r.status==='ok'&&r.mentions_brand===true&&r.sentiment_evidence&&typeof r.sentiment==='number';});
+  if(!obs.length)return null;
+  var RX={chatgpt:/gpt|openai|o\d/i,gemini:/gemini/i,claude:/claude|anthropic/i,perplexity:/sonar|perplexity/i,grok:/grok|xai/i,copilot:/copilot/i,google:/google|ai.?mode/i,deepseek:/deepseek/i};
+  var mk=function(r){var m=D.models.filter(function(x){return p.res[x.k]&&p.res[x.k].model===r.model;})[0]||D.models.filter(function(x){return RX[x.k]&&RX[x.k].test(r.model||'');})[0];return m?m.k:null;};
+  var cut=function(t){t=String(t);return t.length>64?t.slice(0,63).replace(/\s+\S*$/,'')+'…':t;};
+  var G={},now=new Date(),day=function(t){var x=new Date(t);return new Date(x.getFullYear(),x.getMonth(),x.getDate());};
+  obs.forEach(function(r){var key=r.sentiment_evidence.toLowerCase().replace(/\s+/g,' ').trim(),g=G[key]||(G[key]={t:r.sentiment_evidence,k:r.sentiment>=60?'s':'w',ms:[],n:0,first:r.created_at||r.observed_at});
+    g.n++;var k=mk(r);if(k&&g.ms.indexOf(k)<0)g.ms.push(k);var at=r.created_at||r.observed_at;if(at&&at<g.first)g.first=at;});
+  var traits=Object.keys(G).map(function(key){var g=G[key];return {t:cut(g.t),k:g.k,ms:g.ms.length?g.ms:[D.models[0].k],f:Math.round(g.n/obs.length*100),q:g.t,fix:FIX[g.k],n:g.n,
+    since:Math.max(0,Math.round((now-day(g.first))/864e5))};});
+  // one point per day, from the first measured answer to today (two weeks at least)
+  var t0=day(obs.reduce(function(a,r){var at=r.created_at||r.observed_at||'';return at&&at<a?at:a;},now.toISOString())),N=Math.max(14,Math.round((day(now)-t0)/864e5)+1),dates=[],s=[],w=[],a=[];
+  for(var i=0;i<N;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(N-1-i)),k0=+dt,k1d=k0+864e5,inDay=obs.filter(function(r){var x=+new Date(r.created_at||r.observed_at);return x>=k0&&x<k1d;});
+    dates.push(dt);s.push(inDay.filter(function(r){return r.sentiment>=60;}).length);w.push(inDay.filter(function(r){return r.sentiment<60;}).length);
+    a.push(inDay.length?Math.round(inDay.filter(function(r){return r.sentiment>=60;}).length/inDay.length*100):(a.length?a[a.length-1]:0));}
+  return {D:D,real:true,dates:dates,ser:{s:s,w:w,a:a},sel:'s',traits:traits,tab:'agree',all:false,total:obs.length};}
+function data(D,p){if(D.real)return realData(D,p);var R=rng(hash('sg|'+D.brand)),T=D.traits,N=180,t=new Date(),S=T.filter(function(x){return x.k==='s';}),Wk=T.filter(function(x){return x.k==='w';}),av=function(a){return a.length?a.reduce(function(s,x){return s+x.f;},0)/a.length:0;};
   var dates=[],s=[],w=[],a=[];for(var i=0;i<N;i++){dates.push(new Date(t.getFullYear(),t.getMonth(),t.getDate()-(N-1-i)));
     s.push(Math.round(14+i*.06+Math.sin(i/9)*3+R()*6));w.push(Math.max(2,Math.round(10-i*.02+Math.cos(i/11)*2+R()*4)));a.push(Math.round((av(S)-6+i*.035+(R()-.5)*5)*10)/10);}
   var traits=T.map(function(x,j){return {t:x.t,k:x.k,ms:x.ms,f:x.f,q:x.q,fix:x.fix,n:Math.round(x.f*(2.2+R()*1.6)),since:Math.round(7+R()*120)};});
@@ -29,15 +48,15 @@ function data(D){var R=rng(hash('sg|'+D.brand)),T=D.traits,N=180,t=new Date(),S=
 // Historic: the chosen KPI drawn strong with its area, the other two faint behind it
 var TABS=[['s','Strength mentions'],['w','Weakness mentions'],['a','Agreement']];
 function sum(L,a,b){var s=0;for(var i=a;i<b;i++)s+=L[i];return s;}
-function kpi(S,k){var L=S.ser[k],n=L.length;if(k==='a'){var v=L[n-1],p=L[n-31],c=Math.round((v-p)/p*1000)/10;return [Math.round(v)+'%',c];}
-  var cur=sum(L,n-30,n),pr=sum(L,n-60,n-30);return [k1(cur),Math.round((cur-pr)/pr*1000)/10];}
+function kpi(S,k){var L=S.ser[k],n=L.length;if(k==='a'){var v=L[n-1],p=L[Math.max(0,n-31)],c=p?Math.round((v-p)/p*1000)/10:0;return [Math.round(v)+'%',c];}
+  var w=Math.min(30,Math.floor(n/2)),cur=sum(L,n-w,n),pr=sum(L,Math.max(0,n-2*w),n-w);return [k1(cur),pr?Math.round((cur-pr)/pr*1000)/10:(cur?100:0)];}
 function chart(S){var k=S.sel,N=S.dates.length,id='sg'+(++gid),h='',lines='';
   function pts(L){var lo=Math.min.apply(0,L),hi=Math.max.apply(0,L),r=hi-lo||1;return L.map(function(v,i){return [(i/(N-1)).toFixed(5),(.06+(1-(v-lo)/r)*.88).toFixed(5)];});}
   TABS.forEach(function(t){if(t[0]===k)return;lines+='<path class=tt-sg-fl d="M'+pts(S.ser[t[0]]).join(' L')+'" vector-effect=non-scaling-stroke></path>';});
   var P=pts(S.ser[k]),L=S.ser[k],lo=Math.min.apply(0,L),hi=Math.max.apply(0,L);
   lines+='<path fill="url(#'+id+')" d="M0,1 L'+P.join(' L')+' L1,1Z"></path><path class=tt-sg-ln d="M'+P.join(' L')+'" vector-effect=non-scaling-stroke></path>';
   for(var g=0;g<5;g++){var f=g/4,v=lo+(hi-lo)*(1-((.06+(1-f)*.88)-.06)/.88);h+='<div class=tt-sg-gl style="top:'+((.06+(1-f)*.88)*100).toFixed(2)+'%"><span>'+(k==='a'?Math.round(v)+'%':Math.round(v))+'</span><i></i></div>';}
-  var xl='';S.dates.forEach(function(dt,i){if(dt.getDate()===1)xl+='<span style="left:'+(i/(N-1)*100).toFixed(2)+'%">'+dt.toLocaleDateString('en-US',{month:'short'})+'</span>';});
+  var xl='',few=N<62;S.dates.forEach(function(dt,i){if(few?(i%Math.max(1,Math.round(N/5))===0):dt.getDate()===1)xl+=few?'<span style="left:'+(i/(N-1)*100).toFixed(2)+'%">'+fd(dt)+'</span>':'<span style="left:'+(i/(N-1)*100).toFixed(2)+'%">'+dt.toLocaleDateString('en-US',{month:'short'})+'</span>';});
   return '<div class=tt-sg-cb style="--c:'+COL[k]+'"><div class=tt-sg-pl><div class=tt-sg-gr>'+h+'</div><div class=tt-sg-a><svg viewBox="0 0 1 1" preserveAspectRatio=none aria-hidden=true><defs><linearGradient id='+id+' x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="'+COL[k]+'" stop-opacity=.22></stop><stop offset=1 stop-color="'+COL[k]+'" stop-opacity=0></stop></linearGradient></defs>'+lines+'</svg><span class=tt-sg-xh></span><span class=tt-sg-hd></span></div></div><div class=tt-sg-x>'+xl+'</div><div class=tt-sg-tip role=tooltip></div></div>';}
 function hist(S){return panel('Historic',IC.hist,'','<div class=tt-sg-hb><div class=tt-sg-tabs role=group aria-label="Metric">'+TABS.map(function(t){var v=kpi(S,t[0]),good=t[0]==='w'?v[1]<=0:v[1]>=0;
     return '<button type=button class=tt-sg-tab data-sg-s='+t[0]+' aria-pressed='+(S.sel===t[0])+' style="--c:'+COL[t[0]]+'"><span class=tt-sg-tab__l><i></i>'+t[1]+'</span><span class=tt-sg-tab__v><b>'+v[0]+'</b><small data-up='+good+'>'+(v[1]>=0?'+':'−')+Math.abs(v[1])+'%</small></span></button>';}).join('')+'</div><div data-sg-ch>'+chart(S)+'</div></div>','tt-sg-hist');}
@@ -48,11 +67,11 @@ function f2(p){return p[0].toFixed(2)+','+p[1].toFixed(2);}
 function sector(a0,a1,R,r,c){var da=a1-a0;c=Math.max(.01,Math.min(c,(R-r)/2,da*r/2*.9));var to=Math.asin(c/(R-c)),ti=Math.asin(c/(r+c)),ro=Math.sqrt((R-c)*(R-c)-c*c),ri=Math.sqrt((r+c)*(r+c)-c*c);
   return 'M'+f2(pol(ro,a0))+'A'+c+','+c+' 0 0 1 '+f2(pol(R,a0+to))+'A'+R+','+R+' 0 '+(da-2*to>Math.PI?1:0)+' 1 '+f2(pol(R,a1-to))+'A'+c+','+c+' 0 0 1 '+f2(pol(ro,a1))+
     'L'+f2(pol(ri,a1))+'A'+c+','+c+' 0 0 1 '+f2(pol(r,a1-ti))+'A'+r+','+r+' 0 '+(da-2*ti>Math.PI?1:0)+' 0 '+f2(pol(r,a0+ti))+'A'+c+','+c+' 0 0 1 '+f2(pol(ri,a0))+'Z';}
-function balance(S){var s=0,w=0;S.traits.forEach(function(x){if(x.k==='s')s+=x.n;else w+=x.n;});var tot=s+w,I=[['Strengths',s,COL.s],['Weaknesses',w,COL.w]],a=0,g='';
+function balance(S){var s=0,w=0;S.traits.forEach(function(x){if(x.k==='s')s+=x.n;else w+=x.n;});var tot=s+w||1,I=[['Strengths',s,COL.s],['Weaknesses',w,COL.w]],a=0,g='';
   I.forEach(function(x,i){var da=x[1]/tot*Math.PI*2;g+='<path class=tt-sg-sl data-i='+i+' fill="'+x[2]+'" d="'+sector(a+.028,a+da-.028,65,47,4)+'"></path>';a+=da;});
   return panel('Balance',IC.donut,'','<div class=tt-sg-dn><div class=tt-sg-dn__c><svg viewBox="0 0 140 140" aria-hidden=true>'+g+'</svg><span><b>'+k1(tot)+'</b><small>Mentions</small></span></div><ul class=tt-sg-lg>'+
     I.map(function(x,i){return '<li><button type=button data-i='+i+'><i style="background:'+x[2]+'"></i><span>'+x[0]+'</span><em>'+Math.round(x[1]/tot*100)+'%</em></button></li>';}).join('')+'</ul></div>');}
-function ranking(S){var L=S.traits.slice().sort(function(a,b){return b.n-a.n;}),mx=L[0].n,tot=L.reduce(function(s,x){return s+x.n;},0);
+function ranking(S){var L=S.traits.slice().sort(function(a,b){return b.n-a.n;}),mx=(L[0]&&L[0].n)||1,tot=L.reduce(function(s,x){return s+x.n;},0)||1;
   return panel('Trait ranking',IC.list,'','<div class=tt-sg-rk>'+L.map(function(x,i){return '<div class=tt-sg-rk__r style="--i:'+i+'" title="'+esc(x.t)+': '+x.f+'% of assistants agree"><span class=tt-sg-rk__f style="width:'+(x.n/mx*100).toFixed(1)+'%"></span><span class=tt-sg-rk__n data-k='+x.k+'>'+(x.k==='s'?IC.ok:IC.warn)+'<span>'+esc(x.t)+'</span></span><span class=tt-sg-rk__v>'+x.n+' · '+Math.round(x.n/tot*100)+'%</span></div>';}).join('')+'</div>');}
 
 // Winners: one card per trait, ranked by the chosen tab
@@ -73,8 +92,11 @@ function gallery(S){return '<div class="tt-sg-gal'+(S.all?' tt-sg-gal--all':'')+
 function winners(S){return '<section class="tt-sg-p tt-sg-win"><div class=tt-sg-ph><div class=tt-sg-et role=group aria-label=Ranking>'+WT.map(function(t){return '<button type=button data-sg-t='+t[0]+' aria-pressed='+(S.tab===t[0])+'>'+t[1]+'</button>';}).join('')+'</div>'+
   '<div class=tt-sg-nav><button type=button class=tt-sg-sm data-sg=more>'+(S.all?'See less':'See more')+'</button><button type=button class=tt-sg-ib data-sg=prev aria-label="Previous traits">'+IC.prev+'</button><button type=button class=tt-sg-ib data-sg=next aria-label="Next traits">'+IC.next+'</button></div></div><div data-sg-gal>'+gallery(S)+'</div></section>';}
 
-function traits(D){ensure();ST=data(D);
-  return '<div class=tt-sg><div class=tt-sg-r1>'+hist(ST)+'<div class=tt-sg-col>'+balance(ST)+ranking(ST)+'</div></div>'+winners(ST)+'</div>';}
+function empty(){return '<div class=tt-sg><section class="tt-sg-p tt-sg-empty"><span class=tt-sg-empty__i>'+IC.trophy+'</span><b>No strength or weakness measured yet</b>'+
+  '<p>As soon as an assistant describes you in its answer to this prompt, each sentence is graded here as a strength or a weakness, with the assistants that say it.</p></section></div>';}
+function traits(D,p){ensure();ST=data(D,p);if(!ST||!ST.traits.length){ST=null;return empty();}
+  // where this prompt is untapped or weak, assistant by assistant (tt-ex-engines.js)
+  return '<div class=tt-sg><div class=tt-sg-r1>'+hist(ST)+'<div class=tt-sg-col>'+balance(ST)+ranking(ST)+'</div></div>'+(window.ttPdEngines?ttPdEngines(D,p):'')+winners(ST)+'</div>';}
 
 d.addEventListener('click',function(e){var b,R=e.target.closest&&e.target.closest('.tt-sg');if(!R||!ST)return;
   if((b=e.target.closest('[data-sg-s]'))){ST.sel=b.getAttribute('data-sg-s');[].forEach.call(R.querySelectorAll('[data-sg-s]'),function(x){x.setAttribute('aria-pressed',x===b);});R.querySelector('[data-sg-ch]').innerHTML=chart(ST);return;}
@@ -88,7 +110,8 @@ d.addEventListener('pointermove',function(e){var cb=e.target.closest&&e.target.c
   var N=ST.dates.length,i=Math.round(x/r.width*(N-1)),L=ST.ser[ST.sel],lo=Math.min.apply(0,L),hi=Math.max.apply(0,L),fy=.06+(1-(L[i]-lo)/(hi-lo||1))*.88,fx=i/(N-1);
   cb.style.setProperty('--hx',(fx*100).toFixed(2)+'%');cb.querySelector('.tt-sg-hd').style.top=(fy*100).toFixed(2)+'%';cb.setAttribute('data-hov','');
   var tip=cb.querySelector('.tt-sg-tip'),lab=TABS.filter(function(t){return t[0]===ST.sel;})[0][1];tip.innerHTML='<b>'+fd(ST.dates[i],1)+'</b><span><i></i>'+lab+'<em>'+(ST.sel==='a'?L[i]+'%':L[i])+'</em></span>';
-  var c=cb.getBoundingClientRect(),px=r.left-c.left+fx*r.width,tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(c.width-tw,px+(px+tw+16>c.width?-tw-14:14)))+'px';tip.style.top=(r.top-c.top+4)+'px';});
+  var c=cb.getBoundingClientRect(),px=r.left-c.left+fx*r.width,tw=tip.offsetWidth;var lx=px-tw-12;if(lx<0)lx=px+12;if(lx+tw>c.width)lx=Math.max(0,px-tw-12);
+  tip.style.left=lx+'px';tip.style.top=Math.max(0,r.bottom-c.top-tip.offsetHeight-4)+'px';});
 d.addEventListener('pointerover',function(e){var t=e.target.closest&&e.target,dn=t&&t.closest('.tt-sg-dn'),li=t&&t.closest('.tt-sg-lg button[data-i],.tt-sg-sl');
   [].forEach.call(d.querySelectorAll('.tt-sg-dn[data-f]'),function(x){if(x!==dn||!li)pick(x,x.getAttribute('data-pin'));});
   if(dn&&li)pick(dn,li.getAttribute('data-i'));});
@@ -98,7 +121,7 @@ d.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest
   [].forEach.call(d.querySelectorAll('.tt-sg-dn[data-pin]'),function(x){if(!li||!x.contains(li)){x.removeAttribute('data-pin');pick(x,null);}});if(!li)return;
   var dn=li.closest('.tt-sg-dn'),i=li.getAttribute('data-i');if(dn.getAttribute('data-pin')===i){dn.removeAttribute('data-pin');}else{dn.setAttribute('data-pin',i);pick(dn,i);}});
 
-var loaded=false;function ensure(){if(loaded)return;loaded=true;fetch('/tt-ex-strengths.css?v=1',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var s=d.createElement('style');s.textContent=t;d.head.appendChild(s);});}
+var loaded=false;function ensure(){if(loaded)return;loaded=true;fetch('/tt-ex-strengths.css?v=3',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var s=d.createElement('style');s.textContent=t;d.head.appendChild(s);});}
 ensure();
 (function hook(){if(window.ttPdMore){ttPdMore.traits=traits;return;}setTimeout(hook,50);})();
 })();

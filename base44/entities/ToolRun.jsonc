@@ -1,0 +1,56 @@
+{
+  "name": "ToolRun",
+  "type": "object",
+  "properties": {
+    "workspace_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "bot_test"
+      ],
+      "enumColors": [
+        "blue"
+      ]
+    },
+    "target": {
+      "type": "string",
+      "description": "Address the tool was run on"
+    },
+    "ran_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "workspace_id",
+    "tool",
+    "ran_at"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

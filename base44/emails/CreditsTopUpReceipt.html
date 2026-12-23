@@ -1,0 +1,58 @@
+<mjml>
+  <mj-head>
+    <mj-title>Your UseWok credits are topped up, {{first_name}}</mj-title>
+    <mj-preview>{{credits_added}} credits were added to your workspace. Here is your receipt.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Helvetica, Arial, sans-serif" />
+      <mj-section background-color="#ffffff" padding="0 36px" />
+      <mj-column padding="0" />
+      <mj-text color="#0f0f10" font-size="15px" line-height="1.6" padding="0" />
+      <mj-button background-color="#7c5cff" color="#000000" border-radius="14px" font-size="15px" font-weight="700" inner-padding="14px 28px" padding="0" align="left" />
+      <mj-image padding="0" />
+      <mj-class name="h" font-weight="700" />
+      <mj-class name="label" font-size="11px" letter-spacing="2px" text-transform="uppercase" font-weight="700" color="#7c5cff" />
+      <mj-class name="muted" color="#4b5563" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#010808" width="600px">
+    <mj-wrapper padding="28px 12px" background-color="#010808">
+      <mj-section background-color="#7c5cff" padding="24px 36px" border-radius="14px 14px 0 0">
+        <mj-column>
+          <mj-image src="https://sociable-pixel-port-flow.base44.app/favicon-usewok.png" alt="UseWok" width="40px" align="center" padding="0 0 12px" />
+          <mj-text align="center" font-size="12px" letter-spacing="4px" font-weight="700" text-transform="uppercase" color="#000000">UseWok</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="40px 36px 8px">
+        <mj-column>
+          <mj-text mj-class="h" font-size="30px" line-height="1.2" padding="0 0 10px">Thanks, {{first_name}}.</mj-text>
+          <mj-text mj-class="muted">{{credits_added}} credits are now in your workspace. Your new balance is {{credits_balance}} credits, ready for your AI team.</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section padding="24px 36px 0">
+        <mj-group background-color="#f5f2ff">
+          <mj-column padding="16px 20px 12px"><mj-text mj-class="label">Receipt</mj-text></mj-column>
+          <mj-column padding="16px 20px 12px"><mj-text align="right" font-family="'Courier New', Courier, monospace" font-size="13px">#{{order_id}}</mj-text></mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section padding="0 36px">
+        <mj-group background-color="#f5f2ff">
+          <mj-column padding="12px 20px"><mj-text>{{item_name}}</mj-text></mj-column>
+          <mj-column padding="12px 20px"><mj-text align="right" font-family="'Courier New', Courier, monospace">{{item_price}}</mj-text></mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section padding="0 36px 28px">
+        <mj-group background-color="#f5f2ff">
+          <mj-column border-top="1px solid #ddd5ff" padding="14px 20px 18px"><mj-text font-size="12px" letter-spacing="2px" text-transform="uppercase" font-weight="700">Total paid</mj-text></mj-column>
+          <mj-column border-top="1px solid #ddd5ff" padding="12px 20px 16px"><mj-text align="right" font-family="'Courier New', Courier, monospace" font-size="20px" font-weight="700">{{total}}</mj-text></mj-column>
+        </mj-group>
+      </mj-section>
+      <mj-section padding="0 36px 40px"><mj-column><mj-button href="{{cta_url}}">Open my workspace</mj-button></mj-column></mj-section>
+      <mj-section background-color="#7c5cff" padding="26px 36px 30px" border-radius="0 0 14px 14px">
+        <mj-column>
+          <mj-text mj-class="h" align="center" font-size="17px" color="#000000" padding="0 0 8px">UseWok</mj-text>
+          <mj-text align="center" font-size="12px" line-height="1.7" color="#000000">Keep this email for your records. Your invoices are also available in Settings, Billing.</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

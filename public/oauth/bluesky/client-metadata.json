@@ -1,0 +1,23 @@
+{
+  "client_id": "https://sociable-pixel-port-flow.base44.app/oauth/bluesky/client-metadata.json",
+  "client_name": "UseWok",
+  "client_uri": "https://sociable-pixel-port-flow.base44.app",
+  "logo_uri": "https://sociable-pixel-port-flow.base44.app/favicon-usewok.png",
+  "tos_uri": "https://sociable-pixel-port-flow.base44.app/terms",
+  "policy_uri": "https://sociable-pixel-port-flow.base44.app/privacy",
+  "redirect_uris": [
+    "https://sociable-pixel-port-flow.base44.app/api/oauth/bluesky/callback"
+  ],
+  "scope": "atproto transition:generic",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "private_key_jwt",
+  "token_endpoint_auth_signing_alg": "ES256",
+  "jwks_uri": "https://sociable-pixel-port-flow.base44.app/api/oauth/bluesky/jwks.json",
+  "dpop_bound_access_tokens": true
+}

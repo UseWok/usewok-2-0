@@ -1,0 +1,58 @@
+{
+  "name": "ReferralFlag",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Referral code that was refused"
+    },
+    "referrer_id": {
+      "type": "string",
+      "description": "User id of the workspace owner who issued the code"
+    },
+    "referee_id": {
+      "type": "string",
+      "description": "User id of the account that tried to apply it"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "own_workspace",
+        "same_ip",
+        "same_device"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "purple"
+      ]
+    }
+  },
+  "required": [
+    "code",
+    "referee_id",
+    "reason"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

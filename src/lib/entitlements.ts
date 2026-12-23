@@ -39,13 +39,14 @@ export function packFromOrders(
 }
 
 /** AI engines queried per pack (order = pack cards in public/tt-plans.js). Free gets Starter's engines. */
-export type Engine = 'chatgpt' | 'gemini' | 'claude' | 'perplexity' | 'deepseek' | 'grok';
-const STARTER_ENGINES: Engine[] = ['chatgpt', 'gemini', 'claude'];
+export type Engine = 'chatgpt' | 'gemini' | 'copilot' | 'perplexity' | 'google' | 'grok' | 'claude';
+// same order and counts as the pricing cards: 3, 6 and 7 assistants
+const STARTER_ENGINES: Engine[] = ['chatgpt', 'gemini', 'google'];
 export const PACK_ENGINES: Record<Pack, Engine[]> = {
   free: STARTER_ENGINES,
   starter: STARTER_ENGINES,
-  pro: [...STARTER_ENGINES, 'perplexity', 'deepseek'],
-  business: [...STARTER_ENGINES, 'perplexity', 'deepseek', 'grok'],
+  pro: [...STARTER_ENGINES, 'copilot', 'perplexity', 'grok'],
+  business: [...STARTER_ENGINES, 'copilot', 'perplexity', 'grok', 'claude'],
 };
 
 /** Discovery questions per scan: owner rule, free 15, every paid pack 20. */

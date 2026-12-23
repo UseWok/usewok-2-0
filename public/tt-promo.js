@@ -56,7 +56,7 @@ st.textContent='html[data-tt-nopromo] [data-announce],html[data-tt-nopromo] [dat
   'html[data-tt-nopromo] [data-pricing=group] .pricing_tag:not(.cc-btn) .text-xs{color:inherit}'+
   // no event: the struck "instead of" price still slides in and gets crossed out when the period changes, in violet
   'html[data-tt-nopromo] [data-pricing=group] .pricing_price__row{align-items:center}'+
-  'html[data-tt-nopromo] [data-pricing=group] .deal_was{display:grid;grid-template-columns:1fr;order:-1;margin-top:.375em;margin-right:.125em;transition:grid-template-columns var(--animation),margin-right var(--animation),opacity var(--animation)}'+
+  'html[data-tt-nopromo] [data-pricing=group] .deal_was{display:none!important;grid-template-columns:1fr;order:-1;margin-top:.375em;margin-right:.125em;transition:grid-template-columns var(--animation),margin-right var(--animation),opacity var(--animation)}'+
   'html[data-tt-nopromo] [data-pricing=group] .deal_was__in{overflow:hidden;min-width:0}'+
   'html[data-tt-nopromo] [data-pricing=group] .deal_was__price{position:relative;display:inline-block;margin:0 .1em;font-size:1.0625em;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-decoration:none;white-space:nowrap;color:color-mix(in srgb,currentColor 62%,transparent);transition:opacity var(--animation)}'+
   'html[data-tt-nopromo] [data-pricing=group] .deal_strike{position:absolute;left:-.0625em;right:-.0625em;top:calc(50% - .035em);height:.07em;border-radius:1em;background:#a594ff;transform-origin:0 50%;transition:transform var(--animation-xs)}'+
@@ -65,7 +65,8 @@ st.textContent='html[data-tt-nopromo] [data-announce],html[data-tt-nopromo] [dat
   'html[data-tt-nopromo] [data-pricing=group] .pricing_btn[data-pricing-status=active] .pricing_tag.cc-btn{background-color:color-mix(in srgb,#7d68f2 12%,transparent);color:#a594ff}';
 // the right colour from the very first frame, never the Black Friday orange first:
 // no event = the brand violet everywhere; an event = its own colour on every surface it tints
-var VI='#7d68f2';
+var VI='#7c5cff';
+st.textContent+='html [data-pricing=group]{--deal-orange:'+VI+'!important;--deal-fire:'+VI+'!important;--deal-ink:#a594ff!important;--q4:'+VI+'!important;--gr-btn-orange:linear-gradient(135deg,#b8a9ff,'+VI+');--sh-orange:var(--sh-green)}html [data-pricing=group] .main_hero_bg__img{filter:hue-rotate(110deg) saturate(1.35) brightness(1.12)!important}';
 if(!P)st.textContent+='html:root{--q4:'+VI+';--q4-on-fill:#fff}';
 else if(P.event&&P.event!=='black_friday'){var tc=theme();
   st.textContent+='html:root{--q4:'+tc[0]+'}html [data-pricing=group]:has([data-deal]){--deal-orange:'+tc[0]+';--deal-fire:'+tc[0]+';--deal-ink:'+tc[0]+'}'+
@@ -100,7 +101,7 @@ function paint(){
   // the pricing page's LED board
   [].forEach.call(d.querySelectorAll('[data-deal]'),function(b){txt(b.querySelector('.deal_tab__text'),P.name);txt(b.querySelector(':scope>.deal_sr'),P.name+': '+plain(offer(true))+'.');
     var pn=b.querySelector('.deal_panel');if(pn&&!pn.querySelector('[data-tt-led-board]')){pn.innerHTML='<svg data-tt-led-board viewBox="0 0 75 20" fill=none stroke-linecap=round aria-hidden=true preserveAspectRatio="xMidYMid meet"><defs><pattern id=tt-led-dl width=1 height=1 patternUnits=userSpaceOnUse><circle cx=.5 cy=.5 r=.3 fill="rgb(255 255 255 / 0.06)"></circle></pattern></defs><rect width=75 height=20 fill=url(#tt-led-dl)></rect>'+
-      '<path data-l=top stroke="'+th[0]+'" stroke-width=.78 style="filter:drop-shadow(0 0 1.2px '+th[0]+')"></path><path data-l=clock stroke=#e9e4de stroke-width=.72></path></svg>';}
+      '<path data-l=top stroke="'+VI+'" stroke-width=.78 style="filter:drop-shadow(0 0 1.2px '+VI+')"></path><path data-l=clock stroke=#e9e4de stroke-width=.72></path></svg>';}
     var tp=pn&&pn.querySelector('[data-l=top]');if(tp)tp.setAttribute('d',ttLed.path(short,ttLed.x0(short,75),2));});
   // the workspace: packs window poster, home card, rail badge
   [].forEach.call(d.querySelectorAll('[data-testid=black-friday-hero]'),function(h){themed(h);txt(h.querySelector('.bf-slide'),P.name);txt(h.querySelector('.bf-stamp'),plain(off));txt(h.querySelector('.bf-rise'),endsOn());});

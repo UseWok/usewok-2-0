@@ -10,7 +10,7 @@ var I={quote:S('<path d="M3.75 5.25h4v4c0 2.75-1.25 4.25-3.5 5M10.25 5.25h4v4c0 
 function head(ic,t,hint){return '<div class=tt-pd-ch><span class=tt-pd-ttl>'+ic+'<span role=heading aria-level=2>'+esc(t)+'</span></span>'+(hint?'<span class=tt-pd-hint>'+hint+'</span>':'')+'</div>';}
 function card(cls,inner){return '<section class="tt-pd-card '+(cls||'')+'">'+inner+'</section>';}
 function hl(D,t){return esc(t).split(esc(D.brand)).join('<mark class=tt-pd-me>'+esc(D.brand)+'</mark>');}
-function mName(D,k){return D.models.filter(function(m){return m.k===k;})[0].n;}
+function mName(D,k){var m=D.models.filter(function(m){return m.k===k;})[0];return m?m.n:k;}
 function pile(ks){return '<span class=tt-pd-pile>'+ks.map(function(k){return '<img src="/models/'+k+'.png" data-m="'+k+'" alt="">';}).join('')+'</span>';}
 
 // ---------- shared pieces, after the workspace's own chart components ----------
@@ -27,7 +27,19 @@ var C1='var(--pd-c1)',CN='color-mix(in oklch,var(--pd-c1) 32%,var(--muted))',CR=
 function sign(v){if(v==null)return '—';return (v>=0?'+':'−')+Math.abs(v);}
 
 // ---------- Verbatim: what each assistant says about you for this exact prompt ----------
-function verbatim(D,p){if(D.real){var quotes=D.quotes.filter(function(q){return q.p.id===p.id;});return card('tt-pd-wide',head(I.quote,'What AI says, word for word',quotes.length+' verified quotes')+'<ol class=tt-mx-qg>'+quotes.map(function(q,i){return '<li class=tt-mx-q style="--i:'+i+'" data-k="'+q.m+'" tabindex=0 role=button><div class=tt-mx-q__h>'+V().mlogo(q.m)+'<b>'+esc(mName(D,q.m))+'</b><span>'+esc(q.at)+'</span></div><blockquote>'+hl(D,q.t)+'</blockquote></li>';}).join('')+'</ol>');}var cnt=0,me=0;
+// "13 Oct · 15:25", in the visitor's own time zone
+function fmtAt(iso){var t=new Date(iso);if(isNaN(t))return '';return t.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · '+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function fmtDay(iso){var t=new Date(iso);return isNaN(t)?'':t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function verbatim(D,p){if(D.real){var quotes=D.quotes.filter(function(q){return q.p.id===p.id;}).sort(function(a,b){return (b.n||1)-(a.n||1)||String(b.at).localeCompare(String(a.at));}),said=quotes.reduce(function(s,q){return s+(q.n||1);},0);
+  if(!quotes.length)return card('tt-pd-wide',head(I.quote,'What AI says, word for word','No quote yet')+'<p class=tt-pd-note>No assistant has described you in its own words for this prompt yet. Quotes appear here as soon as an answer names you.</p>');
+  var TN={pos:'Positive',neu:'Neutral',res:'Reserved'},tone=function(t){return quotes.filter(function(q){return q.tone===t;}).reduce(function(s,q){return s+(q.n||1);},0);},
+    who={};quotes.forEach(function(q){(q.ms||[q.m]).forEach(function(k){who[k]=1;});});
+  // the quote is the headline of each entry; who said it, its tone and when sit quietly under it
+  return kpis([['Quotes',String(quotes.length),'distinct sentences',C1],['Said',said+'×','across every run','var(--pd-c2)'],['Positive',Math.round(tone('pos')/(said||1)*100)+'%',tone('res')?tone('res')+' reserved':'none reserved','var(--pd-c3)'],['Assistants',String(Object.keys(who).length),'describe you here','var(--pd-c4)']])+
+    card('tt-pd-wide',head(I.quote,'What AI says, word for word','Newest and most repeated first')+'<ol class=tt-vb>'+quotes.map(function(q,i){var ms=q.ms||[q.m];
+    return '<li style="--i:'+i+'" class=tt-vb__i data-t='+q.tone+' data-k="'+q.m+'" tabindex=0 role=button aria-label="Read '+esc(mName(D,q.m))+'’s answer"><p class=tt-vb__q>'+hl(D,q.t)+'</p>'+
+      '<div class=tt-vb__m><span class=tt-vb__by>'+ms.slice(0,5).map(function(k){return '<span title="'+esc(mName(D,k))+'">'+V().mlogo(k)+'</span>';}).join('')+'</span>'+
+      '<span class=tt-mx-tone data-t='+q.tone+'>'+TN[q.tone]+'</span><span class=tt-vb__at>'+esc(fmtDay(q.at))+'</span><span class=tt-vb__go>Read the answer<svg viewBox="0 0 12 12" width=12 height=12 fill=none stroke=currentColor stroke-width=1.5 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M4.5 3l3 3-3 3"/></svg></span></div></li>';}).join('')+'</ol>');}var cnt=0,me=0;
   var cards=D.models.map(function(m,i){var r=p.res[m.k],A=D.answer(p,m.k),mine=A.list.filter(function(x){return x.n===D.brand;})[0],f=A.list[0];if(mine)me++;if(r.v!=='n')cnt++;
     var t=mine?D.brand+', '+mine.d+'.':f.n+', '+f.d+'.';
     return '<li class=tt-mx-q style="--i:'+i+'" data-v='+r.v+' data-k="'+m.k+'" tabindex=0 role=button aria-label="Read '+esc(m.n)+'’s answer"><div class=tt-mx-q__h>'+V().mlogo(m.k)+'<b>'+esc(m.n)+'</b><span class=tt-pd-v data-v='+r.v+'>'+V().vlab(r)+'</span></div>'+
@@ -70,13 +82,15 @@ function traits(D){if(D.real)return card('tt-pd-wide',head(I.scale,'How AI weigh
     '<div class=tt-mx-2>'+col(S,'s','Strengths')+col(Wk,'w','Weaknesses')+'</div>';}
 
 // the countries this prompt is asked from
-function markets(D,p){var X=V().derive(D,p),me=(window.ttWS&&ttWS.cur&&ttWS.cur()||{}).logo||'/logo.png';
+function markets(D,p){if(!p.mk||!p.mk.length)return card('tt-pd-wide tt-vb-empty',head(I.globe,'Where this prompt is asked','Not measured yet')+
+    '<div class=tt-vb-e><span class=tt-vb-e__i>'+I.globe+'</span><b>No market measured for this prompt yet</b><p>Answers are currently read from one location. Once this prompt is tracked by country, each market shows its share of asks, your rank and the leader there.</p></div>');
+  var X=V().derive(D,p),me=(window.ttWS&&ttWS.cur&&ttWS.cur()||{}).logo||'/logo.png';
   var rows=p.mk.map(function(f,i){var m=D.markets.filter(function(z){return z.f===f;})[0]||{n:f.toUpperCase(),rate:0,rank:'—',top:'chatgpt',topShare:0};
     return '<tr style="--i:'+i+'"><td><span class=tt-pd-ent><span class=tt-pd-flag><img src="/flags/'+f+'.png" alt=""></span><b>'+esc(m.n)+'</b></span></td><td class=tt-pd-num>'+X.share[i]+'%</td><td class=tt-pd-num>'+m.rate+'%</td><td class=tt-pd-num>#'+m.rank+'</td>'+
       '<td><span class=tt-pd-ent>'+(m.lead?'<span class=tt-pd-lg><img src="/brands/'+m.lead.k+'.png" alt=""></span>'+esc(m.lead.n):'<span class=tt-pd-lg><img src="'+esc(me)+'" alt=""></span>You')+'</span></td>'+
       '<td><span class=tt-pd-ent>'+V().mlogo(m.top)+esc(mName(D,m.top))+' <span class=tt-pd-mu>'+m.topShare+'%</span></span></td></tr>';}).join('');
   return card('tt-pd-wide',head(I.globe,'Where this prompt is asked',p.mk.length+' markets')+'<div class=tt-pd-tw><table class=tt-pd-tbl><thead><tr><th>Market</th><th class=tt-pd-num>Share of asks</th><th class=tt-pd-num>Mentioned in</th><th class=tt-pd-num>Your rank</th><th>Leader there</th><th>Top assistant</th></tr></thead><tbody>'+rows+'</tbody></table></div>');}
 
-fetch('/tt-explore-detail-more.css?v=2',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){if(!t)return;var s=document.createElement('style');s.textContent=t;document.head.appendChild(s);});
+fetch('/tt-explore-detail-more.css?v=5',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){if(!t)return;var s=document.createElement('style');s.textContent=t;document.head.appendChild(s);});
 window.ttPdMore={verbatim:verbatim,sentiment:sentiment,traits:traits,markets:markets,icons:I};
 })();

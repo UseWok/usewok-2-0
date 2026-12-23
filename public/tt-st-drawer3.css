@@ -1,0 +1,62 @@
+/* Strategist content drawer: the provided rules the workspace stylesheet does not have (taken from the provided page),
+   then the stage: the article fills the stage block, a post is a large social card. */
+@layer utilities{.bottom-6{bottom:calc(var(--spacing)*6)}}
+@layer utilities{.z-40{z-index:40}}
+@layer utilities{.-mx-1{margin-inline:calc(var(--spacing)*-1)}}
+@layer utilities{.justify-self-start{justify-self:flex-start}}
+@layer utilities{.bg-clip-border{background-clip:border-box}}
+@layer utilities{.object-contain{object-fit:contain}}
+@layer utilities{.p-px{padding:1px}}
+@layer utilities{.text-foreground-strong{color:var(--foreground-strong)}}
+@layer utilities{.text-muted-foreground\/50{color:color-mix(in oklab,var(--muted-foreground) 50%,transparent)}}
+@layer utilities{.ring-2{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}
+@layer utilities{.ring-border\/70{--tw-ring-color:color-mix(in oklab,var(--border) 70%,transparent)}}
+@layer utilities{.duration-moderate{transition-duration:var(--dur-moderate);--tw-animation-duration:var(--dur-moderate);animation-duration:var(--dur-moderate)}}
+@layer utilities{.ease-press{--tw-ease:var(--press-ease);transition-timing-function:var(--press-ease)}}
+@layer utilities{.group-data-\[variant\=entity\]\/tabs-list\:h-control-lg:is(:where(.group\/tabs-list)[data-variant=entity] *){height:var(--control-h-lg)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:h-\[calc\(100\%-1px\)\]:is(:where(.group\/tabs-list)[data-variant=line] *){height:calc(100% - 1px)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:py-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *){padding-block:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:text-body:is(:where(.group\/tabs-list)[data-variant=line] *){font-size:var(--ds-text-base);line-height:var(--ds-leading-body)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:font-medium:is(:where(.group\/tabs-list)[data-variant=line] *){--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:text-foreground\/60:is(:where(.group\/tabs-list)[data-variant=line] *){color:color-mix(in oklab,var(--foreground) 60%,transparent)}}
+@layer utilities{.group-data-horizontal\/tabs\:h-control-md:is(:where(.group\/tabs):where([data-orientation=horizontal]) *){height:var(--control-h-md)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:absolute:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);position:absolute}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:inset-x-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);inset-inline:0}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:h-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);height:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:bg-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);background-color:var(--foreground)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:opacity-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);opacity:0}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:transition-opacity:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}
+@layer utilities{@media (hover:hover){.group-data-\[variant\=line\]\/tabs-list\:hover\:text-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):hover{color:var(--foreground)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-press:active{--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{:is(.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-state=active]),.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-active]:not([data-active=false]))):after{content:var(--tw-content);opacity:1}}
+@layer utilities{.\[\&\:\:-webkit-scrollbar\]\:w-1\.5::-webkit-scrollbar{width:calc(var(--spacing)*1.5)}}
+.tt-sd .ui-button{border-radius:9999px}
+.tt-sd{--foreground-strong:var(--foreground)}
+
+/* wider than 900px: the article uses the whole stage block, from just under its top edge to the floating actions */
+@media (width>=901px){
+  .tt-sd [data-sd-left][data-kind=article]{padding-top:24px}
+  .tt-sd [data-sd-left][data-kind=article] [data-sd-stage]{margin-top:-24px;padding-top:24px}
+}
+
+/* 900px and narrower: the dark stage on top, the details sheet under it */
+@media (width<=900px){
+  .tt-sd [data-sd-frame]{max-width:calc(100% - 32px)!important}
+  .tt-sd [data-sd-frame][data-kind=article]{height:var(--drawer-scene-height)}
+  .tt-sd [data-sd-frame][data-kind=post]{max-height:var(--drawer-scene-height)}
+  /* the sheet: the handle and the top of the sheet drag it up or down; a tap on the handle toggles it */
+  .tt-sd .drawer-mobile-sheet [data-sd-act=sheet]{touch-action:none;cursor:grab}
+  .tt-sd .drawer-mobile-sheet[data-dragging=true]{transition:none!important}
+  .tt-sd .tt-sd-grip{display:block;width:36px;height:5px;border-radius:999px;background:color-mix(in oklch,var(--foreground) 24%,transparent)}
+  .tt-sd .tt-sd-chev{display:none;width:18px;height:18px;transition:transform .36s cubic-bezier(.32,.72,0,1)}
+  .tt-sd [data-sd-act=sheet][aria-expanded=true] .tt-sd-chev{transform:rotate(180deg)}
+}
+@media (width<=900px) and (pointer:fine){
+  .tt-sd .tt-sd-grip{display:none}
+  .tt-sd .tt-sd-chev{display:block}
+  .tt-sd [data-sd-act=sheet]{color:var(--muted-foreground);background:color-mix(in oklab,var(--card) 90%,transparent);transition:background-color .15s,color .15s}
+  .tt-sd [data-sd-act=sheet]:hover{background:var(--muted);color:var(--foreground)}
+}
+@media (prefers-reduced-motion:reduce){.tt-sd .tt-sd-chev{transition:none}}
+
+/* Details and the folder picker inherit the active workspace theme. */

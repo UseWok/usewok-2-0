@@ -36,7 +36,7 @@ function paint(){var on=live(),key=on?K.lang()+P.id:'';
 d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tt-ad [data-tt-ad]');if(!b||!P)return;e.preventDefault();
   if(b.getAttribute('data-tt-ad')==='x'){try{localStorage.setItem('tt-ad-x:'+P.id,'1');}catch(x){}paint();return;}
   if(!window.ttGo)return;ttGo({modal:'upgrade'});var i=TAB[P.applies_to];if(i===undefined)return;
-  setTimeout(function(){var t=d.querySelectorAll('#tt-portal-upgrade [data-testid=billing-period-tabs] [role=tab]');if(t[i])t[i].click();},120);});
+  setTimeout(function(){var t=d.querySelectorAll('#tt-portal-upgrade [data-testid=billing-period-tabs] [role=tab],#tt-portal-upgrade [data-testid=billing-period-tabs] [role=radio]');if(t[i])t[i].click();},120);});
 // the countdown ticks in tt-promo.js; the bar leaves by itself when the offer ends
 setInterval(function(){if(P&&!live())paint();},1000);
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];

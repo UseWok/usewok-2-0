@@ -48,7 +48,7 @@ export const PLAN_LABEL = { starter: "Starter", pro: "Professional", business: "
 export const PERIODS = [["monthly", "Mensuel"], ["quarterly", "3 mois"], ["yearly", "Annuel"]];
 // the prices the app ships with, used until the admin saves its own
 export const DEFAULT_PLANS = {
-  starter: { monthly: 89, quarterly: 189, yearly: 499 },
-  pro: { monthly: 169, quarterly: 349, yearly: 999 },
-  business: { monthly: 299, quarterly: 629, yearly: 1799 },
+  starter: { monthly: 89, quarterly: 225, yearly: 744 },
+  pro: { monthly: 169, quarterly: 429, yearly: 1416 },
+  business: { monthly: 299, quarterly: 762, yearly: 2508 },
 };

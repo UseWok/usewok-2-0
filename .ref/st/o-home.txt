@@ -1,0 +1,1365 @@
+<main data-testid="workspace brandtracker">
+  <h1>
+    "Brandtracker"
+  <div>
+    <div>
+      <div>
+        <section>
+          <div data-slot="tabs">
+            <div>
+              <div data-testid="tracker navigation row">
+                <div>
+                  <button data-testid="brandtracker quota" aria-label="Brandtracker slots: 0 / 0" type="button">
+                    "0 / 0 shops"
+                    <svg>
+                <div>
+                  <button data-slot="button" data-variant="primary" data-size="default">
+                    <svg>
+                    "Add shops"
+                  <button data-testid="page idea button" data-slot="button" aria-label="Submit an idea" data-variant="secondary" data-size="sm" type="button">
+                    <svg>
+                <div>
+                  <div data-slot="scroll-fade">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Folder views" data-variant="entity">
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Tracked Shops"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Activity"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Library"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Compare"
+                      <button role="tab" data-slot="tabs-trigger" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                        "Calendar"
+              <div data-testid="tracker shop search row">
+                <div>
+                  <div data-slot="search-field" data-size="md">
+                    <div data-slot="input-wrapper">
+                      <span data-slot="input-start-adornment">
+                        <svg>
+                      <input data-testid="tracker shop search" role="combobox" data-slot="input" aria-label="Search shops" type="search" style="padding-inline-start:30px">
+              <div>
+                <div data-testid="tracker folder bar">
+                  <nav data-testid="tracker folder grid" aria-label="Folders">
+                    <div data-slot="scroll-fade">
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="All trackers" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "All trackers"
+                      <div data-slot="context-menu-trigger">
+                        <span>
+                          <button data-testid="tracker folder chip" aria-label="Example shops" type="button">
+                            <span>
+                              <svg>
+                            <span>
+                              "Example shops"
+                    <button data-testid="tracker folder create" data-slot="button" data-variant="ghost" data-size="default" type="button">
+                      <svg>
+                      <span>
+                        "Create folder"
+              <div>
+                <button data-testid="tracker home sort" data-slot="popover-trigger" aria-label="Sort by: Added to folder — Descending" type="button">
+                  <span>
+                    "Sort by:"
+                  <span>
+                    <span>
+                      "Added to folder"
+                    <svg>
+                  <svg>
+                <div>
+                  <button data-testid="tracker period select" data-slot="popover-trigger" aria-label="Date range: 7D" type="button">
+                    <span>
+                      "7D"
+                    <svg>
+                  <div data-slot="view-switcher">
+                    <div role="tablist" data-slot="tabs-list" aria-label="Shop display view" data-variant="view-switcher">
+                      <button role="tab" data-slot="tooltip-trigger" aria-label="List" aria-selected="true" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                      <button role="tab" data-slot="tooltip-trigger" aria-label="Cards" aria-selected="false" type="button">
+                        <span data-slot="tabs-indicator">
+                        <svg>
+                  <button data-testid="eu uk settings trigger" data-slot="popover-trigger" aria-label="EU/UK settings" data-variant="secondary" data-size="icon-sm" type="button">
+                    <span>
+                      <svg>
+                  <div>
+                    <button data-testid="library settings trigger" data-slot="popover-trigger" aria-label="Library settings" data-variant="secondary" data-size="icon-sm" type="button">
+                      <svg>
+            <div role="tabpanel" data-slot="tabs-content">
+              <div data-testid="brandtracker home table">
+                <div>
+                  <div style="width:1707px">
+                    <div data-slot="table-viewport">
+                      <div data-slot="table-container">
+                        <table data-slot="table">
+                          <caption data-slot="table-caption">
+                            "Folder shop comparison"
+                          <thead data-slot="table-header">
+                            <tr data-slot="table-row">
+                              <th data-slot="table-head" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span>
+                                        <svg>
+                                        <svg>
+                                  "Shop"
+                              <th data-slot="table-head" style="width:156px;min-width:156px;max-width:156px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  "Niche"
+                              <th data-slot="table-head" style="width:252px;min-width:252px;max-width:252px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <span>
+                                        <svg>
+                                        <svg>
+                                    <svg>
+                                  "Best sellers"
+                              <th data-slot="table-head" style="width:112px;min-width:112px;max-width:112px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  "Revenue/mo"
+                              <th data-slot="table-head" style="width:152px;min-width:152px;max-width:152px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  "Visits/mo"
+                              <th data-slot="table-head" style="width:152px;min-width:152px;max-width:152px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  "Meta"
+                              <th data-slot="table-head" style="width:192px;min-width:192px;max-width:192px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  <span>
+                                    <span>
+                                      "Spend · 7D"
+                                    <button data-slot="tooltip-trigger" aria-label="Measured on EU and UK ads only" type="button">
+                                      <svg>
+                              <th data-slot="table-head" style="width:228px;min-width:228px;max-width:228px">
+                                <span>
+                                  <span>
+                                    <span>
+                                      <svg>
+                                    <svg>
+                                  "Latest activity"
+                          <tbody data-slot="table-body">
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="Australia">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/6">
+                                              "The Oodie"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://theoodie.com/">
+                                            "theoodie.com"
+                                          <span>
+                                            <span>
+                                              "6yr 9mo ·"
+                                            "Mar 9, 2020"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Casual Wear"
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Sleepwear"
+                                    <button data-slot="tooltip-trigger" aria-label="2 more: Home & Garden › Bed & Bath, Sports & Outdoors › Fan Gear & App" type="button">
+                                      "+2"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Grey" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Black Cat" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Blue" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "121"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "2"
+                                          <span>
+                                            "."
+                                          <span>
+                                            "8"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$96K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "1"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "8"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : Australia, United States, Canada, New Zealand, Germany" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 1M → 1.8M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 1M → 1.8M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            "103"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : Australia, New Zealand" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 170 → 99" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 170 → 99" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "1"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $22K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$22K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 19K → 16K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 19K → 16K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from The Oodie" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from The Oodie" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "146"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="Belgium">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/e">
+                                              "Loop Earplugs"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://loopearplugs.com/">
+                                            "loopearplugs.com"
+                                          <span>
+                                            <span>
+                                              "9yr 3mo ·"
+                                            "Aug 30, 2017"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Health Issues"
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Luggage"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Loop Dream™" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Loop Quiet™ 2" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Loop Experience™ 2" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "68"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "8"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$267K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "3"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "9"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, United Kingdom, Australia, Netherlands, Can" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 4.1M → 5.8M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 4.1M → 5.8M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "8"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "4"
+                                            "K"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : France, Germany, Ireland, Portugal, Denmark, Spain, Sweden, Pol" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 1.8K → 7.8K" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 1.8K → 7.8K" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "34"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $46K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$46K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 54K → 98K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 54K → 98K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Loop Earplugs" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Loop Earplugs" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "4.1K"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="United States">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/2">
+                                              "Dr. Squatch"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://drsquatch.com/">
+                                            "drsquatch.com"
+                                          <span>
+                                            <span>
+                                              "6yr 6mo ·"
+                                            "May 12, 2020"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Skincare"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Soap Subscription - 6 Bars" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Pine Tar" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Bay Rum" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "174"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "12"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$423K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "2"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "3"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, United Kingdom, Canada, Australia, Vietnam" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 2.3M → 2.9M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 2.3M → 2.9M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            "835"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : United States, Canada, Australia, New Zealand" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 439 → 867" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 439 → 867" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "13"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $3K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$3K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 7.6K → 2.5K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 7.6K → 2.5K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Dr. Squatch" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "332"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="United States">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/0">
+                                              "Blissy"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://blissy.com/">
+                                            "blissy.com"
+                                          <span>
+                                            <span>
+                                              "7yr 7mo ·"
+                                            "Apr 16, 2019"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Sleepwear"
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Skincare"
+                                    <button data-slot="tooltip-trigger" aria-label="1 more: Home & Garden › Bed & Bath" type="button">
+                                      "+1"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Pillowcase - White - Standard" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Blissy Mesh Wash/Laundry Bags (2 Pack)" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Pillowcase - Silver - Standard" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "135"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "11"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$376K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "1"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "3"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, Albania, Canada, United Kingdom, Vietnam" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 640K → 1.3M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 640K → 1.3M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            "481"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : United States, Canada, New Zealand, Australia, Ireland" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 5 → 485" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 5 → 485" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "9"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $43 /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$43"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 57 → 22" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 57 → 22" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Blissy" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "575"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="Hong Kong">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/9">
+                                              "momcozy"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://momcozy.com/">
+                                            "momcozy.com"
+                                          <span>
+                                            <span>
+                                              "5yr 8mo ·"
+                                            "Apr 9, 2021"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Women's Fashion"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Ultra Soft Seamless Nursing Bra YN21" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · PureHug Baby Carrier - Ergonomic Cozy & Lightwe" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Momcozy KleanPal Pro Baby Bottle Washer and Ste" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "195"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "2"
+                                          <span>
+                                            "."
+                                          <span>
+                                            "6"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$88K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "2"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "9"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, France, Canada, United Kingdom, Germany" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 2.4M → 2.9M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 2.4M → 2.9M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            "396"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : United States, France, Brazil, United Kingdom" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 905 → 378" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 905 → 378" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "66"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $7.9K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$7.9K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 7.9K → 7.6K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 7.9K → 7.6K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from momcozy" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "709"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="United States">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/b">
+                                              "Glov Beauty"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://glovbeauty.com/">
+                                            "glovbeauty.com"
+                                          <span>
+                                            <span>
+                                              "3yr 4mo ·"
+                                            "Jul 18, 2023"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Spas & Salons"
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Skincare"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Pumpkin Seed Oil - Advanced Hair Loss Complex S" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Berberine Complex - Cellular Energy & Metabolis" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Glov Micro Infusion System" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "71"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "10"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$334K/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "935"
+                                            "K"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, United Kingdom, Canada, France, Spain" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 329K → 1.4M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 329K → 1.4M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "16"
+                                            "K"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : United Kingdom, United States, Australia, Canada" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 506 → 16K" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 506 → 16K" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "25"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $2.4K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$2.4K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 1.4K → 2.7K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 1.4K → 2.7K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "1.3K"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                            <tr data-slot="context-menu-trigger">
+                              <td data-slot="table-cell" style="width:248px;min-width:248px;max-width:248px;left:0px">
+                                <span data-testid="brandtracker shop info cell">
+                                  <div data-slot="cell-entity">
+                                    <span style="--flag-notch-size:calc(var(--spacing)*3.5);--flag-notch-offset:calc(va">
+                                      <span>
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                        <span style="right:calc(-1*var(--flag-notch-offset));bottom:calc(-1*var(--flag-notc">
+                                          <span role="img" aria-label="United States">
+                                            <svg>
+                                    <div>
+                                      <span>
+                                        <span data-slot="cell-entity-name">
+                                          <span>
+                                            <a href="https://app.trendtrack.io/en/ec70f12c-4a-43fd-527-8699990ac380/shops/1">
+                                              "Ridge"
+                                            <button data-testid="brandtracker shop row save" data-slot="button" aria-label="Save to folder" data-variant="ghost" data-size="icon-xs" type="button">
+                                              <svg>
+                                      <span>
+                                        <span>
+                                          <a href="https://ridge.com/">
+                                            "ridge.com"
+                                          <span>
+                                            <span>
+                                              "12yr 3mo ·"
+                                            "Aug 12, 2014"
+                              <td data-slot="table-cell" style="width:156px;min-width:156px;max-width:156px">
+                                <span style="max-height:94px">
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Accessories"
+                                  <span>
+                                    <span data-slot="tooltip-trigger">
+                                      <svg>
+                                      <span>
+                                        "Luggage"
+                              <td data-slot="table-cell" style="width:252px;min-width:252px;max-width:252px">
+                                <div>
+                                  <div data-slot="cell-thumb-strip" data-size="md">
+                                    <span>
+                                      <button aria-label="Open product details · Ridge Wallet - Gunmetal" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Ridge Wallet - Carbon Fiber 3k" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                      <button aria-label="Open product details · Ridge Wallet - Royal Black" type="button">
+                                        <span>
+                                          <span data-slot="cell-media" data-size="md">
+                                            <img>
+                                    <span data-slot="cell-thumb-strip-caption">
+                                      <span>
+                                        <span>
+                                          "240"
+                                        <span>
+                                          "Products"
+                              <td data-slot="table-cell" style="width:112px;min-width:112px;max-width:112px">
+                                <div data-testid="brandtracker table est revenue" data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "$"
+                                          <span>
+                                            "33"
+                                          "M"
+                                    <span>
+                                      <span>
+                                        "$1.1M/d"
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "6"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "5"
+                                            "M"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Visits/mo : United States, Canada, United Kingdom, Australia, Germany" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Visits/mo · 3.2M → 6.5M" style="min-width:64px">
+                                    <span role="slider" aria-label="Visits/mo · 3.2M → 6.5M" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                              <td data-slot="table-cell" style="width:152px;min-width:152px;max-width:152px">
+                                <div data-slot="cell-metric">
+                                  <div style="--cell-value-floor:84px">
+                                    <span>
+                                      <span>
+                                        <span role="img" data-slot="status-dot" aria-label="Active">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span>
+                                              "1"
+                                            <span>
+                                              "."
+                                            <span>
+                                              "6"
+                                            "K"
+                                    <span>
+                                      <button data-slot="tooltip-trigger" aria-label="Meta : United States" type="button">
+                                        <span data-slot="cell-flags">
+                                          <span>
+                                            <span>
+                                              <svg>
+                                  <span aria-label="Meta · 359 → 1.4K" style="min-width:64px">
+                                    <span role="slider" aria-label="Meta · 359 → 1.4K" style="width:100%;max-width:160px;height:56px">
+                                      <svg>
+                                <span data-slot="cell-hem">
+                                  <button data-testid="shop meta ads page selector" data-slot="menu-trigger" aria-label="Meta Ads Facebook page" type="button">
+                                    <svg>
+                                    <span>
+                                      "19"
+                                    <svg>
+                              <td data-slot="table-cell" style="width:192px;min-width:192px;max-width:192px">
+                                <div data-testid="brandtracker reach spend cell">
+                                  <div data-slot="cell-metric">
+                                    <div style="--cell-value-floor:84px">
+                                      <span>
+                                        <span>
+                                          <span>
+                                            <span aria-label="Spend: $16K /day">
+                                              <span>
+                                                <svg>
+                                              <span>
+                                                "$16K"
+                                              <span>
+                                                "/day"
+                                    <span aria-label="Spend · 13K → 15K" style="min-width:64px">
+                                      <span role="slider" aria-label="Spend · 13K → 15K" style="width:100%;max-width:160px;height:56px">
+                                        <svg>
+                              <td data-slot="table-cell" style="width:228px;min-width:228px;max-width:228px">
+                                <div data-slot="cell-thumb-strip" data-size="md">
+                                  <span>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Ridge" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                    <span data-slot="cell-media" data-size="md">
+                                      <img>
+                                    <span>
+                                      <span role="img" data-slot="cell-media" aria-label="Play the creative from Ridge" data-size="md">
+                                        <img>
+                                      <span data-slot="cell-thumb-video">
+                                        <svg>
+                                  <span data-slot="cell-thumb-strip-caption">
+                                    <span>
+                                      <span>
+                                        <span>
+                                          "21K"
+                                        <span>
+                                          "Meta ads launched (7d)"
+                      <span data-slot="table-scroll-hint" style="opacity:1">
+                      <div data-slot="table-scrollbar" style="padding-inline-start:252px">
+                        <div role="scrollbar" aria-label="Horizontal scroll">
+                          <div>
+                            <div style="left:0%;width:75.4823%">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">
+            <div role="tabpanel" data-slot="tabs-content">

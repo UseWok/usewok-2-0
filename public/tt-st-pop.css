@@ -1,0 +1,200 @@
+/* Strategist header popovers: rules of the provided Brandtracker popovers missing from the workspace and Strategist sheets. */
+@layer utilities{.size-13{width:calc(var(--spacing)*13);height:calc(var(--spacing)*13)}}
+@layer utilities{.max-h-\(--available-height\){max-height:var(--available-height)}}
+@layer utilities{.w-80{width:calc(var(--spacing)*80)}}
+@layer utilities{.pb-1\.5{padding-bottom:calc(var(--spacing)*1.5)}}
+@layer utilities{.text-surface-inverted-foreground\/60{color:var(--surface-inverted-foreground)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.text-surface-inverted-foreground\/60{color:color-mix(in oklab,var(--surface-inverted-foreground) 60%,transparent)}}}
+@layer utilities{.outline-hidden{--tw-outline-style:none;outline-style:none}}
+@layer utilities{@media (forced-colors:active){.outline-hidden{outline-offset:2px;outline:2px solid #0000}}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:h-\[calc\(100\%-1px\)\]:is(:where(.group\/tabs-list)[data-variant=line] *){height:calc(100% - 1px)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:flex-1:is(:where(.group\/tabs-list)[data-variant=line] *){flex:1}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:px-1\.5:is(:where(.group\/tabs-list)[data-variant=line] *){padding-inline:calc(var(--spacing)*1.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:py-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *){padding-block:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:text-body:is(:where(.group\/tabs-list)[data-variant=line] *){font-size:var(--ds-text-base);line-height:1.25rem}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:font-medium:is(:where(.group\/tabs-list)[data-variant=line] *){--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.group-data-\[variant\=line\]\/tabs-list\:text-foreground\/60:is(:where(.group\/tabs-list)[data-variant=line] *){color:color-mix(in oklab,var(--foreground) 60%,transparent)}}}
+@layer utilities{.group-data-horizontal\/tabs\:h-control-md:is(:where(.group\/tabs):where([data-orientation=horizontal]) *){height:var(--control-h-md)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:absolute:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);position:absolute}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:inset-x-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);inset-inline:0}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:bottom-\[-5px\]:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);bottom:-5px}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:h-0\.5:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);height:calc(var(--spacing)*.5)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:bg-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);background-color:var(--foreground)}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:opacity-0:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);opacity:0}}
+@layer utilities{.group-data-\[variant\=line\]\/tabs-list\:after\:transition-opacity:is(:where(.group\/tabs-list)[data-variant=line] *):after{content:var(--tw-content);transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}
+@layer utilities{@media (hover:hover){.group-data-\[variant\=line\]\/tabs-list\:hover\:text-foreground:is(:where(.group\/tabs-list)[data-variant=line] *):hover:where(:not(html[data-floating-surface-open] .app-shell *)){color:var(--foreground)}}}
+@layer utilities{.aria-expanded\:text-secondary-foreground[aria-expanded=true]{color:var(--secondary-foreground)}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:data-\[side\=bottom\]\:slide-in-from-top-2[data-side=bottom]{--tw-enter-translate-y:calc(2*var(--spacing)*-1)}}}
+@layer utilities{.data-open\:duration-instant:where([data-open]:not([data-open=false])){transition-duration:var(--dur-instant);--tw-animation-duration:var(--dur-instant);animation-duration:var(--dur-instant)}}
+@layer utilities{.data-open\:ease-smooth:where([data-open]:not([data-open=false])){--tw-ease:var(--ease-smooth);transition-timing-function:var(--ease-smooth)}}
+@layer utilities{:is(.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-state=active]),.group-data-\[variant\=line\]\/tabs-list\:data-active\:after\:opacity-100:is(:where(.group\/tabs-list)[data-variant=line] *):where([data-active]:not([data-active=false]))):after{content:var(--tw-content);opacity:1}}
+@layer utilities{.max-h-none{max-height:none}}
+@layer utilities{.pr-1{padding-right:var(--spacing)}}
+@layer utilities{.disabled\:cursor-default:disabled{cursor:default}}
+@layer utilities{.\[\&\>div\]\:min-w-\[58px\]>div{min-width:58px}}
+@layer utilities{.max-w-\[min\(24rem\,calc\(100vw-2rem\)\)\]{max-width:min(24rem,100vw - 2rem)}}
+@layer utilities{.min-w-\[max\(15rem\,var\(--anchor-width\,0px\)\)\]{min-width:max(15rem,var(--anchor-width,0px))}}
+@layer utilities{.bg-dark-raised-strong{background-color:var(--dark-raised-strong)}}
+@layer utilities{.bg-surface-dark-foreground\/8{background-color:var(--surface-dark-foreground)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.bg-surface-dark-foreground\/8{background-color:color-mix(in oklab,var(--surface-dark-foreground) 8%,transparent)}}}
+@layer utilities{.text-surface-dark-foreground\/80{color:var(--surface-dark-foreground)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.text-surface-dark-foreground\/80{color:color-mix(in oklab,var(--surface-dark-foreground) 80%,transparent)}}}
+@layer utilities{.ring-neutral-400\/70{--tw-ring-color:#a1a1a1b3}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.ring-neutral-400\/70{--tw-ring-color:color-mix(in oklab,var(--color-neutral-400) 70%,transparent)}}}
+@layer utilities{@media (hover:hover){.hover\:bg-surface-dark-foreground\/14:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:var(--surface-dark-foreground)}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.hover\:bg-surface-dark-foreground\/14:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:color-mix(in oklab,var(--surface-dark-foreground) 14%,transparent)}}}}
+@layer utilities{@media (hover:hover){.hover\:bg-white\/8:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:#ffffff14}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.hover\:bg-white\/8:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:color-mix(in oklab,var(--color-white) 8%,transparent)}}}}
+@layer utilities{.aspect-\[16\/9\]{aspect-ratio:16/9}}
+@layer utilities{.h-2\.5{height:calc(var(--spacing)*2.5)}}
+@layer utilities{.w-3{width:calc(var(--spacing)*3)}}
+@layer utilities{.scale-125{--tw-scale-x:125%;--tw-scale-y:125%;--tw-scale-z:125%;scale:var(--tw-scale-x) var(--tw-scale-y)}}
+@layer utilities{.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@layer utilities{.border-surface-inverted-foreground\/15{border-color:var(--surface-inverted-foreground)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.border-surface-inverted-foreground\/15{border-color:color-mix(in oklab,var(--surface-inverted-foreground) 15%,transparent)}}}
+@layer utilities{.bg-tt-surface-2{background-color:var(--tt-surface-2)}}
+@layer utilities{.object-top{object-position:top}}
+@layer utilities{.pl-3{padding-left:calc(var(--spacing)*3)}}
+@layer utilities{.text-brand-trustpilot{color:var(--brand-trustpilot)}}
+@layer utilities{.\!opacity-100{opacity:1!important}}
+@layer utilities{.blur-md{--tw-blur:blur(var(--blur-md));filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}}
+@layer utilities{.transition-\[border-color\,box-shadow\]{transition-property:border-color,box-shadow;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}
+@layer utilities{.after\:-inset-x-2:after{content:var(--tw-content);inset-inline:calc(var(--spacing)*-2)}}
+@layer utilities{.after\:-top-1\.5:after{content:var(--tw-content);top:calc(var(--spacing)*-1.5)}}
+@layer utilities{.after\:top-0:after{content:var(--tw-content);top:0}}
+@layer utilities{.after\:-bottom-1\.5:after{content:var(--tw-content);bottom:calc(var(--spacing)*-1.5)}}
+@layer utilities{.after\:bottom-0:after{content:var(--tw-content);bottom:0}}
+@layer utilities{.after\:content-\[\'\'\]:after{--tw-content:"";content:var(--tw-content)}}
+@layer utilities{.focus-within\:border-surface-inverted-foreground\/40:focus-within{border-color:var(--surface-inverted-foreground)}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.focus-within\:border-surface-inverted-foreground\/40:focus-within{border-color:color-mix(in oklab,var(--surface-inverted-foreground) 40%,transparent)}}}
+@layer utilities{@media (hover:hover){.hover\:border-surface-inverted-foreground\/30:hover:where(:not(html[data-floating-surface-open] .app-shell *)){border-color:var(--surface-inverted-foreground)}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.hover\:border-surface-inverted-foreground\/30:hover:where(:not(html[data-floating-surface-open] .app-shell *)){border-color:color-mix(in oklab,var(--surface-inverted-foreground) 30%,transparent)}}}}
+@layer utilities{@media (hover:hover){.hover\:text-surface-inverted-foreground:hover:where(:not(html[data-floating-surface-open] .app-shell *)){color:var(--surface-inverted-foreground)}}}
+@layer utilities{.disabled\:opacity-30:disabled{opacity:.3}}
+@layer utilities{@container card not (width>=389px){.\@max-\[389px\]\/card\:hidden{display:none}}}
+@layer utilities{@container card (width>=400px){.\@min-\[400px\]\/card\:size-10{width:calc(var(--spacing)*10);height:calc(var(--spacing)*10)}}}
+@layer utilities{.\[\&\>\*\]\:min-h-9>*{min-height:calc(var(--spacing)*9)}}
+@layer utilities{@media (hover:none){.\[\@media\(hover\:none\)\]\:pointer-events-auto{pointer-events:auto}}}
+@layer utilities{@media (hover:none){.\[\@media\(hover\:none\)\]\:opacity-100{opacity:1}}}
+@layer utilities{.top-full{top:100%}}
+@layer utilities{.mt-1{margin-top:var(--spacing)}}
+@layer utilities{.max-h-\[min\(28rem\,calc\(var\(--app-svh\)-10rem\)\)\]{max-height:min(28rem,calc(var(--app-svh) - 10rem))}}
+@layer utilities{:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*2)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*2)*calc(1 - var(--tw-space-y-reverse)))}}
+@layer utilities{.shadow-modal{--tw-shadow:var(--elevation-3);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}
+/* Activity windows */
+@layer utilities{.min-w-\(--anchor-width\){min-width:var(--anchor-width)}}
+@layer utilities{.scroll-my-1{scroll-margin-block:var(--spacing)}}
+@layer utilities{.ease-press{--tw-ease:var(--press-ease);transition-timing-function:var(--press-ease)}}
+@layer utilities{@media (hover:hover){.group-hover\:-rotate-18:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){rotate:-18deg}}}
+@layer utilities{@media (hover:hover){.group-hover\:rotate-18:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){rotate:18deg}}}
+@layer utilities{@media (hover:hover){.group-hover\:bg-accent:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){background-color:var(--accent)}}}
+@layer utilities{@media (hover:hover){.group-hover\:bg-surface-inverted-strong\/55:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){background-color:var(--surface-inverted-strong)}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.group-hover\:bg-surface-inverted-strong\/55:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){background-color:color-mix(in oklab,var(--surface-inverted-strong) 55%,transparent)}}}}
+@layer utilities{@media (hover:hover){.group-hover\:underline:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){text-decoration-line:underline}}}
+@layer utilities{@media (hover:hover){.group-hover\:brightness-97:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-brightness:brightness(97%);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}}}
+@layer utilities{@media (hover:hover){.group-hover\/avatar\:opacity-100:is(:where(.group\/avatar):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *),.group-hover\/caption-text\:opacity-100:is(:where(.group\/caption-text):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){opacity:1}}}
+@layer utilities{@media (hover:hover){.group-hover\/card\:h-1\.5:is(:where(.group\/card):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){height:calc(var(--spacing)*1.5)}}}
+@layer utilities{@media (hover:hover){.group-hover\/card\:scale-100:is(:where(.group\/card):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-scale-x:100%;--tw-scale-y:100%;--tw-scale-z:100%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (hover:hover){.group-hover\/hint\:text-foreground:is(:where(.group\/hint):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){color:var(--foreground)}}}
+@layer utilities{@media (hover:hover){.group-hover\/hint\:decoration-foreground:is(:where(.group\/hint):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){-webkit-text-decoration-color:var(--foreground);-webkit-text-decoration-color:var(--foreground);-webkit-text-decoration-color:var(--foreground);text-decoration-color:var(--foreground)}}}
+@layer utilities{@media (hover:hover){.group-hover\/hint\:decoration-solid:is(:where(.group\/hint):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){text-decoration-style:solid}}}
+@layer utilities{@media (hover:hover){.group-hover\/list-item\:opacity-0:is(:where(.group\/list-item):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){opacity:0}}}
+@layer utilities{@media (hover:hover){.group-hover\/list-item\:opacity-100:is(:where(.group\/list-item):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){opacity:1}}}
+@layer utilities{@media (hover:hover){.group-hover\/locked\:decoration-solid:is(:where(.group\/locked):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){text-decoration-style:solid}}}
+@layer utilities{@media (hover:hover){.group-hover\/media\:scale-114:is(:where(.group\/media):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-scale-x:114%;--tw-scale-y:114%;--tw-scale-z:114%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (hover:hover){.group-hover\/player\:h-1\.25:is(:where(.group\/player):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){height:calc(var(--spacing)*1.25)}}}
+@layer utilities{@media (hover:hover){.group-hover\/progress\:h-1\.5:is(:where(.group\/progress):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){height:calc(var(--spacing)*1.5)}}}
+@layer utilities{@media (hover:hover){.group-hover\/promo\:scale-103:is(:where(.group\/promo):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-scale-x:103%;--tw-scale-y:103%;--tw-scale-z:103%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (hover:hover){.group-hover\/row\:opacity-0:is(:where(.group\/row):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){opacity:0}}}
+@layer utilities{@media (hover:hover){.group-hover\/step\:-translate-y-0\.5:is(:where(.group\/step):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-translate-y:calc(var(--spacing)*-.5);translate:var(--tw-translate-x) var(--tw-translate-y)}}}
+@layer utilities{@media (hover:hover){.group-hover\/step\:text-foreground:is(:where(.group\/step):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){color:var(--foreground)}}}
+@layer utilities{.group-focus-visible\:outline-2:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-style:var(--tw-outline-style);outline-width:2px}}
+@layer utilities{.group-focus-visible\:outline-offset-2:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-offset:2px}}
+@layer utilities{.group-focus-visible\:outline-brand:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){outline-color:var(--brand)}}
+@layer utilities{.group-focus-visible\:brightness-97:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){--tw-brightness:brightness(97%);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}}
+@layer utilities{.group-focus-visible\:outline-solid:is(:where(.group):focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable]) *){--tw-outline-style:solid;outline-style:solid}}
+@layer utilities{.group-active\:scale-90:is(:where(.group):active *){--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}}
+@layer utilities{.group-active\:scale-95:is(:where(.group):active *){--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}}
+@layer utilities{.group-active\:scale-\[0\.94\]:is(:where(.group):active *){scale:.94}}
+@layer utilities{.peer-active\:scale-\[0\.97\]:is(:where(.peer):active~*){scale:.97}}
+@layer utilities{.peer-disabled\:opacity-60:is(:where(.peer):disabled~*){opacity:.6}}
+@layer utilities{@media (hover:hover){.group-hover\/card\:disabled\:opacity-35:is(:where(.group\/card):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *):disabled{opacity:.35}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:\[transition\:scale_var\(--dur-fast\)_var\(--ease-pop\)\,opacity_var\(--dur-instant\)_var\(--ease-smooth\)\]{transition:scale var(--dur-fast) var(--ease-pop),opacity var(--dur-instant) var(--ease-smooth)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@media (hover:hover){.motion-safe\:group-hover\:-rotate-14:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){rotate:-14deg}}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@media (hover:hover){.motion-safe\:group-hover\:rotate-12:is(:where(.group):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){rotate:12deg}}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@media (hover:hover){.motion-safe\:group-hover\/growth\:translate-x-0\.5:is(:where(.group\/growth):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *),.motion-safe\:group-hover\/link\:translate-x-0\.5:is(:where(.group\/link):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-translate-x:calc(var(--spacing)*.5);translate:var(--tw-translate-x) var(--tw-translate-y)}}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@media (hover:hover){.motion-safe\:group-hover\/link\:-translate-y-0\.5:is(:where(.group\/link):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-translate-y:calc(var(--spacing)*-.5);translate:var(--tw-translate-x) var(--tw-translate-y)}}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@media (hover:hover){.motion-safe\:group-hover\/play\:scale-104:is(:where(.group\/play):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-scale-x:104%;--tw-scale-y:104%;--tw-scale-z:104%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\:scale-96:is(:where(.group):active *){--tw-scale-x:96%;--tw-scale-y:96%;--tw-scale-z:96%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\:scale-\[0\.94\]:is(:where(.group):active *){scale:.94}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\:scale-\[0\.96\]:is(:where(.group):active *){scale:.96}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\/play\:scale-96:is(:where(.group\/play):active *){--tw-scale-x:96%;--tw-scale-y:96%;--tw-scale-z:96%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:group-active\/play\:scale-\[0\.96\]:is(:where(.group\/play):active *){scale:.96}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-96:active{--tw-scale-x:96%;--tw-scale-y:96%;--tw-scale-z:96%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-97:active{--tw-scale-x:97%;--tw-scale-y:97%;--tw-scale-z:97%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:active\:scale-press:active{--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.has-\[\>button\:active\]\:motion-safe\:scale-press:has(>button:active){--tw-scale-x:var(--press-scale);--tw-scale-y:var(--press-scale);--tw-scale-z:var(--press-scale);scale:var(--tw-scale-x) var(--tw-scale-y)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:data-\[side\=bottom\]\:slide-in-from-top-1[data-side=bottom]{--tw-enter-translate-y:calc(1*var(--spacing)*-1)}}}
+@layer utilities{@media (prefers-reduced-motion:reduce){.motion-reduce\:\[transition\:opacity_var\(--dur-instant\)_var\(--ease-smooth\)\]{transition:opacity var(--dur-instant) var(--ease-smooth)}}}
+@layer utilities{@media (prefers-reduced-motion:reduce){@media (hover:hover){.motion-reduce\:group-hover\/step\:translate-y-0:is(:where(.group\/step):hover:where(:not(html[data-floating-surface-open] .app-shell *)) *){--tw-translate-y:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:hidden\!{display:none!important}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:not-focus-visible\:sr-only:not(:focus-visible:where(html:not([data-modality=pointer]) *,input:not([type=button],[type=checkbox],[type=color],[type=file],[type=hidden],[type=image],[type=radio],[type=range],[type=reset],[type=submit]),textarea,select,[contenteditable])){clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}}}
+@layer utilities{@starting-style{.starting\:opacity-0{opacity:0}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){@starting-style{.motion-safe\:starting\:scale-60{--tw-scale-x:60%;--tw-scale-y:60%;--tw-scale-z:60%;scale:var(--tw-scale-x) var(--tw-scale-y)}}}}
+@keyframes campaigns-intro-glow{0%{box-shadow:0 0 0 0 color-mix(in oklab,var(--brand-solid) 70%,transparent)}to{box-shadow:0 0 0 14px #0000}}
+@keyframes campaigns-intro-bubble{0%{opacity:0;filter:blur(4px);transform:translateY(-10px) scale(.86)}}
+@keyframes campaigns-intro-phone{0%{opacity:0;transform:translateX(var(--fan-x)) translateY(120px) rotate(0deg) scale(.9)}}
+@keyframes campaigns-intro-drop{0%{opacity:0;transform:translateY(-10px) scale(.92)}}
+@keyframes campaigns-intro-pop{0%{opacity:0;transform:scale(.2) rotate(-12deg)}}
+@keyframes campaigns-intro-spark{0%{opacity:1;transform:rotate(var(--spark-angle)) translateX(0) scale(1)}to{opacity:0;transform:rotate(var(--spark-angle)) translateX(26px) scale(.4)}}
+@keyframes scroll-heart-burst{0%{opacity:0;transform:rotate(var(--burst-tilt,0deg)) scale(.4)}14%{opacity:1;transform:rotate(var(--burst-tilt,0deg)) scale(1.24)}26%{transform:rotate(var(--burst-tilt,0deg)) scale(.92)}38%{transform:rotate(var(--burst-tilt,0deg)) scale(1.05)}50%,70%{opacity:1;transform:rotate(var(--burst-tilt,0deg)) scale(1)}to{opacity:0;transform:translateY(-150%) rotate(var(--burst-tilt,0deg)) scale(1.5)}}
+@keyframes scroll-heart-ring{0%{opacity:.8;transform:scale(.3)}to{opacity:0;transform:scale(1.7)}}
+@keyframes scroll-heart-particle{0%{opacity:0;transform:rotate(var(--particle-angle)) translateY(0) scale(.6)}25%{opacity:1}to{opacity:0;transform:rotate(var(--particle-angle)) translateY(-48px) scale(.2)}}
+@keyframes scroll-heart-fade{0%,to{opacity:0}30%,70%{opacity:1}}
+@keyframes scroll-like-pop{0%{transform:scale(.4)}45%{transform:scale(1.25)}70%{transform:scale(.92)}to{transform:scale(1)}}
+@keyframes scroll-fade-in{0%{opacity:0}}
+@keyframes scroll-fade-out{to{opacity:0}}
+@keyframes scroll-dialog-in{0%{opacity:0;transform:translateY(.75rem) scale(.96)}}
+@keyframes scroll-dialog-out{to{transform:translateY(.5rem) scale(.98)}}
+@keyframes scroll-search-reveal{0%{opacity:0;transform:translateY(.375rem)}}
+@keyframes scroll-search-drop{0%{opacity:0;transform:translateY(-.75rem)}}
+@keyframes scroll-intro-reel{0%,18%{translate:0}25%,43%{translate:0-20%}50%,68%{translate:0-40%}75%,93%{translate:0-60%}to{translate:0-80%}}
+.base-ui-disable-scrollbar{scrollbar-width:none}
+.base-ui-disable-scrollbar::-webkit-scrollbar{display:none}
+@layer utilities{.max-h-72{max-height:calc(var(--spacing)*72)}}
+@layer utilities{.border-control-border-strong{border-color:var(--control-border-strong)}}
+@layer utilities{.duration-\(--dur-flash\){--tw-duration:var(--dur-flash)}}
+@layer utilities{.aria-expanded\:bg-secondary[aria-expanded=true]{background-color:var(--secondary)}}
+@layer utilities{.my-1{margin-block:var(--spacing)}}
+@layer utilities{.h-\[min\(480px\,var\(--available-height\,480px\)\)\]{height:min(480px,var(--available-height,480px))}}
+@layer utilities{.w-40{width:calc(var(--spacing)*40)}}
+@layer utilities{.w-170{width:calc(var(--spacing)*170)}}
+@layer utilities{.max-w-\[calc\(var\(--app-vw\)-24px\)\]{max-width:calc(var(--app-vw) - 24px)}}
+@layer utilities{.-translate-x-full{--tw-translate-x:-100%;translate:var(--tw-translate-x) var(--tw-translate-y)}}
+@layer utilities{.translate-x-0{--tw-translate-x:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}}
+@layer utilities{.bg-\[var\(--calendar-range-edge\,var\(--brand-solid\)\)\]{background-color:var(--calendar-range-edge,var(--brand-solid))}}
+@layer utilities{.bg-current{background-color:currentColor}}
+@layer utilities{.text-\[var\(--calendar-range-edge-ink\,var\(--brand-solid-foreground\)\)\]{color:var(--calendar-range-edge-ink,var(--brand-solid-foreground))}}
+@layer utilities{.text-current\/50{color:currentColor}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.text-current\/50{color:color-mix(in oklab,currentcolor 50%,transparent)}}}
+@layer utilities{.text-current\/60{color:currentColor}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.text-current\/60{color:color-mix(in oklab,currentcolor 60%,transparent)}}}
+@layer utilities{.text-current\/90{color:currentColor}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.text-current\/90{color:color-mix(in oklab,currentcolor 90%,transparent)}}}
+@layer utilities{.transition-\[background-color\,transform\]{transition-property:background-color,transform}}
+@layer utilities{.\[--focus-ring\:var\(--calendar-range-edge-ink\,var\(--brand-solid-foreground\)\)\]{--focus-ring:var(--calendar-range-edge-ink,var(--brand-solid-foreground))}}
+@layer utilities{@media (hover:hover){.hover\:bg-\[var\(--calendar-range-edge-hover\,var\(--brand-solid-hover\)\)\]:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:var(--calendar-range-edge-hover,var(--brand-solid-hover))}}}
+@layer utilities{@media (hover:hover){.hover\:bg-current\/10:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:currentColor}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.hover\:bg-current\/10:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:color-mix(in oklab,currentcolor 10%,transparent)}}}}
+@layer utilities{@media (hover:hover){.hover\:bg-filter-panel-row-on\/60:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:var(--filter-panel-row-on)}}}
+@layer utilities{@media (hover:hover){@supports (color:color-mix(in lab,red,red)){.hover\:bg-filter-panel-row-on\/60:hover:where(:not(html[data-floating-surface-open] .app-shell *)){background-color:color-mix(in oklab,var(--filter-panel-row-on) 60%,transparent)}}}}
+@layer utilities{@media (hover:hover){.hover\:text-current:hover:where(:not(html[data-floating-surface-open] .app-shell *)){color:currentColor}}}
+@layer utilities{.disabled\:text-current\/30:disabled{color:currentColor}}
+@layer utilities{@supports (color:color-mix(in lab,red,red)){.disabled\:text-current\/30:disabled{color:color-mix(in oklab,currentcolor 30%,transparent)}}}
+@layer utilities{@media (prefers-reduced-motion:no-preference){.motion-safe\:\[transition\:transform_var\(--dur-quick\)_var\(--ease-smooth\)\]{transition:transform var(--dur-quick) var(--ease-smooth)}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:mb-3{margin-bottom:calc(var(--spacing)*3)}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:h-36{height:calc(var(--spacing)*36)}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:max-h-none{max-height:none}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:flex-col{flex-direction:column}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}}}
+@layer utilities{@media not all and (width>=48rem){.max-md\:pl-0{padding-left:0}}}
