@@ -20,6 +20,6 @@ export default function InterventionRow({ r, agent, next, brand }) {
     </>
   );
   if (r.proof) return <a className="iv-row" href={r.proof} target="_blank" rel="noopener noreferrer">{inner}</a>;
-  if (next) return <Link className="iv-row" to="/next/results/calendar">{inner}</Link>;
-  return <Link className="iv-row" to="/next/team/$agent" params={{ agent: agent.key }}>{inner}</Link>;
+  if (next) return <Link className="iv-row" to="/workspace/results/calendar">{inner}</Link>;
+  return <Link className="iv-row" to="/workspace/team/$agent" params={{ agent: agent.key }}>{inner}</Link>;
 }

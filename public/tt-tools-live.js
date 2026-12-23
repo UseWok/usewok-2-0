@@ -50,7 +50,7 @@ function live(el,o){
   out.addEventListener('click',function(e){var b=e.target.closest('.ft-q>button');if(!b)return;var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);});}
 function blocks(bs,mark){function x(s){s=esc(s);return mark?s.replace(new RegExp('('+esc(mark).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>'):s;}
   return bs.map(function(b){return b.h?'<h5>'+x(b.h)+'</h5>':b.p?'<p>'+x(b.p)+'</p>':b.table?'<p><em>Google shows a comparison table here.</em></p>':'<ul>'+b.items.map(function(i){return '<li>'+x(i)+'</li>';}).join('')+'</ul>';}).join('');}
-function banner(t,p){var ws=!!document.querySelector('.ws2');return '<div class="ft-card ft-hot ft-banner"><div><h3>'+esc(t)+'</h3><p>'+esc(p)+'</p></div><a class=ft-dark href="'+(ws?'/next/market':'/signup#access-signup-form')+'">'+(ws?'Open Market':'Start tracking')+I.arrow+'</a></div>';}
+function banner(t,p){var ws=!!document.querySelector('.ws2');return '<div class="ft-card ft-hot ft-banner"><div><h3>'+esc(t)+'</h3><p>'+esc(p)+'</p></div><a class=ft-dark href="'+(ws?'/workspace/market':'/signup#access-signup-form')+'">'+(ws?'Open Market':'Start tracking')+I.arrow+'</a></div>';}
 
 // ---------- AI Visibility Checker ----------
 function recommend(el){live(el,{tool:'recommend',example:'notion.so',note:'Live answers, about a minute',

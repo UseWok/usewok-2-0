@@ -17,7 +17,7 @@ const HIDE_CSS =
 // admin announcements (corner card, large window) and the What's new window: the frame shows while one is on screen
 const ADMIN = '[data-testid="workspace announcement"],[data-testid="home announcement dialog"],[data-testid="whats new dialog"]';
 // any page of the original workspace (its page names can contain dashes: ai-explorer, settings-profile…)
-const IN_WORKSPACE = /^\/(workspace|(en|fr|es|de|it|pt|nl|zh)\/[^/]+(\/[a-z][a-z0-9-]{1,40})?)\/?$/;
+const IN_WORKSPACE = /^\/(obsolete|(en|fr|es|de|it|pt|nl|zh)\/[^/]+(\/[a-z][a-z0-9-]{1,40})?)\/?$/;
 // also the windows opened on top of a window (connect, confirm, drawers, dropdowns): their backdrop closes only them,
 // otherwise the page under them closes and they come back on the next window opened
 const FLOATING = '[id^="tt-portal-"],[role=dialog],[role=menu],[data-side],[data-base-ui-portal],' +
@@ -120,7 +120,7 @@ const Ws2Bridge = forwardRef(function Ws2Bridge({ onTheme, onSites }, ref) {
       if (busy.current) return;
       busy.current = true;
       // the frame left the workspace earlier (sign-in page, error page): it starts again from the workspace
-      if (lost.current && frame.current) { lost.current = false; blocked.current = false; frame.current.src = "/workspace"; }
+      if (lost.current && frame.current) { lost.current = false; blocked.current = false; frame.current.src = "/obsolete"; }
       setMounted(true);
       anchor?.setAttribute("data-ws2-busy", "");
       document.documentElement.style.cursor = "progress";
@@ -219,7 +219,7 @@ const Ws2Bridge = forwardRef(function Ws2Bridge({ onTheme, onSites }, ref) {
   return (
     <iframe
       ref={frame}
-      src="/workspace"
+      src="/obsolete"
       title="Workspace windows"
       onLoad={onLoad}
       className="ws2-bridge"

@@ -1,0 +1,104 @@
+import * as React from 'react'
+import { createAuthEmailHandler } from '@lovable.dev/email-js'
+import { createFileRoute } from '@tanstack/react-router'
+import { SignupEmail } from '@/lib/email-templates/signup'
+import { InviteEmail } from '@/lib/email-templates/invite'
+import { RecoveryEmail } from '@/lib/email-templates/recovery'
+import { EmailChangeEmail } from '@/lib/email-templates/email-change'
+import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
+
+// Configuration
+const SITE_NAME = "UseWok"
+const SENDER_DOMAIN = "notify.usewok.com"
+const ROOT_DOMAIN = "usewok.com"
+const FROM_DOMAIN = "notify.usewok.com"
+const SITE_URL = `https://${ROOT_DOMAIN}`
+
+// Read the one-time code from whichever field the auth service sends it in.
+function pickCode(data: unknown): string {
+  const d = (data ?? {}) as Record<string, unknown>
+  for (const key of ['token', 'code', 'otp', 'email_otp']) {
+    const v = d[key]
+    if (typeof v === 'string' || typeof v === 'number') {
+      const c = String(v).replace(/\s+/g, '')
+      if (/^[0-9]{6,8}$/.test(c)) return c
+    }
+  }
+  return ''
+}
+
+// The SDK handler owns verification, dispatch, and retry semantics; this file
+// owns only the email decisions: subjects, templates, and per-type props.
+export const Route = createFileRoute("/lovable/email/auth/webhook")({
+  server: {
+    handlers: {
+      POST: ({ request }) => {
+        const handler = createAuthEmailHandler({
+          apiKey: process.env['LOVABLE_API_KEY']!,
+          from: { name: SITE_NAME, address: `noreply@${FROM_DOMAIN}` },
+          senderDomain: SENDER_DOMAIN,
+          sendUrl: process.env['LOVABLE_SEND_URL'],
+          emails: {
+            signup: {
+              subject: 'Your UseWok code',
+              render: (data) =>
+                React.createElement(SignupEmail, {
+                  siteName: SITE_NAME,
+                  siteUrl: SITE_URL,
+                  recipient: data.email,
+                  confirmationUrl: data.url,
+                  token: pickCode(data),
+                }),
+            },
+            invite: {
+              subject: "You've been invited",
+              render: (data) =>
+                React.createElement(InviteEmail, {
+                  siteName: SITE_NAME,
+                  siteUrl: SITE_URL,
+                  confirmationUrl: data.url,
+                }),
+            },
+            magiclink: {
+              subject: 'Your UseWok code',
+              render: (data) =>
+                React.createElement(SignupEmail, {
+                  siteUrl: SITE_URL,
+                  recipient: data.email,
+                  siteName: SITE_NAME,
+                  confirmationUrl: data.url,
+                  token: pickCode(data),
+                }),
+            },
+            recovery: {
+              subject: 'Reset your password',
+              render: (data) =>
+                React.createElement(RecoveryEmail, {
+                  recipient: data.email,
+                  siteName: SITE_NAME,
+                  confirmationUrl: data.url,
+                }),
+            },
+            email_change: {
+              subject: 'Confirm your new email',
+              render: (data) =>
+                React.createElement(EmailChangeEmail, {
+                  siteName: SITE_NAME,
+                  oldEmail: data.old_email ?? '',
+                  email: data.email,
+                  newEmail: data.new_email ?? '',
+                  confirmationUrl: data.url,
+                }),
+            },
+            reauthentication: {
+              subject: 'Your verification code',
+              render: (data) =>
+                React.createElement(ReauthenticationEmail, { token: pickCode(data) }),
+            },
+          },
+        })
+        return handler(request)
+      },
+    },
+  },
+})

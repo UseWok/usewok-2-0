@@ -5,7 +5,7 @@ import { AGENT } from "@/components/team/team-model";
 import { stepsOf } from "@/components/team/team-steps";
 import { clock, dayOf } from "@/components/team/team-format";
 
-const WHERE = { "/next/market": "Market", "/next/studio": "Studio", "/next/results": "Results", "/next/results/social": "Results" };
+const WHERE = { "/workspace/market": "Market", "/workspace/studio": "Studio", "/workspace/results": "Results", "/workspace/results/social": "Results" };
 
 // One event of the activity, opened in the same workflow window as the agents' chat: the canvas in the centre,
 // the steps and their explanation on the right.

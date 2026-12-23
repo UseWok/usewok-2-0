@@ -69,11 +69,11 @@ function realTeam({ ws, brand, contents, pubs, audits, obs, integrations, home, 
   ];
 
   const ev = [];
-  published.slice(0, 4).forEach((c) => ev.push({ id: `c${c.id}`, at: c.published_at, agent: "nova", text: `Nova published "${c.title}"`, detail: c.slice ? `Written for ${c.slice}.` : "Published to your site.", why: "It answers buyer questions tracked by Atlas.", to: "/next/studio" }));
-  queue.slice(0, 2).forEach((c) => ev.push({ id: `q${c.id}`, at: c.updated_date, agent: "aura", text: `Aura prioritized "${c.title}"`, detail: "Added to the plan and briefed Nova.", why: "Selected among the opportunities found by Atlas.", to: "/next/studio" }));
-  live.slice(0, 4).forEach((p) => ev.push({ id: `p${p.id}`, at: p.published_at || p.created_date, agent: "pulse", text: `Pulse distributed "${title(p.content_id)}" on ${cap(p.platform)}`, detail: p.url || "Live on the platform.", why: "Spreading contents helps assistants find and cite them.", to: "/next/results/social" }));
-  audits.slice(0, 2).forEach((a, i) => ev.push({ id: `a${i}`, at: a.checked_at, agent: "orbit", text: `Orbit audited ${a.pages_crawled || 0} pages`, detail: `${a.errors || 0} errors, ${a.warnings || 0} warnings; health ${a.health ?? "–"}/100.`, why: "The site is checked after every change.", to: "/next/results" }));
-  if (obs.length) ev.push({ id: "o", at: obs[0].observed_at, agent: "atlas", text: `Atlas checked ${prompts.size} buyer questions`, detail: `${obs.length} AI answers read; ${gaps.length} questions do not name you yet.`, why: "Daily monitoring of your AI visibility.", to: "/next/market" });
+  published.slice(0, 4).forEach((c) => ev.push({ id: `c${c.id}`, at: c.published_at, agent: "nova", text: `Nova published "${c.title}"`, detail: c.slice ? `Written for ${c.slice}.` : "Published to your site.", why: "It answers buyer questions tracked by Atlas.", to: "/workspace/studio" }));
+  queue.slice(0, 2).forEach((c) => ev.push({ id: `q${c.id}`, at: c.updated_date, agent: "aura", text: `Aura prioritized "${c.title}"`, detail: "Added to the plan and briefed Nova.", why: "Selected among the opportunities found by Atlas.", to: "/workspace/studio" }));
+  live.slice(0, 4).forEach((p) => ev.push({ id: `p${p.id}`, at: p.published_at || p.created_date, agent: "pulse", text: `Pulse distributed "${title(p.content_id)}" on ${cap(p.platform)}`, detail: p.url || "Live on the platform.", why: "Spreading contents helps assistants find and cite them.", to: "/workspace/results/social" }));
+  audits.slice(0, 2).forEach((a, i) => ev.push({ id: `a${i}`, at: a.checked_at, agent: "orbit", text: `Orbit audited ${a.pages_crawled || 0} pages`, detail: `${a.errors || 0} errors, ${a.warnings || 0} warnings; health ${a.health ?? "–"}/100.`, why: "The site is checked after every change.", to: "/workspace/results" }));
+  if (obs.length) ev.push({ id: "o", at: obs[0].observed_at, agent: "atlas", text: `Atlas checked ${prompts.size} buyer questions`, detail: `${obs.length} AI answers read; ${gaps.length} questions do not name you yet.`, why: "Daily monitoring of your AI visibility.", to: "/workspace/market" });
   const activity = ev.filter((e) => e.at).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 8);
 
   const writer = ws.agent_settings?.writer;
@@ -92,22 +92,22 @@ function realTeam({ ws, brand, contents, pubs, audits, obs, integrations, home, 
     agents: {
       aura: { state: "Planning", current: queue[0] ? `Prioritizing "${queue[0].title}"` : "Reviewing results to set the next priorities", metric: [strategy.filter((s) => s.status !== "Done").length, "strategic priorities"],
         impact: [["Strategic priorities defined", strategy.length], ["Opportunities evaluated", gaps.length + contents.length], ["Initiatives launched", published.length + planned.length], ["Strategy adjustments", edits]],
-        latest: queue[0] ? { text: `Prioritized "${queue[0].title}".`, to: "/next/studio", where: "Studio" } : null,
+        latest: queue[0] ? { text: `Prioritized "${queue[0].title}".`, to: "/workspace/studio", where: "Studio" } : null,
         next: planned[0] ? `Review the impact of "${title(planned[0].content_id)}" once it is live.` : "Pick the next opportunity from Atlas's findings." },
       atlas: { state: "Monitoring", current: obs.length ? "Analyzing buyer questions" : "Waiting for the first AI answer scan", metric: [gaps.length, "opportunities identified"],
         impact: [["Buyer questions monitored", prompts.size], ["Competitor gaps identified", gaps.length], ["Unfavourable brand descriptions", unfav], ["Opportunities passed to Nova", queue.length]],
-        latest: gaps[0] ? { text: `Found a gap on "${gaps[0]}".`, to: "/next/market", where: "Market" } : null, next: "Monitor the visibility of newly updated pages." },
+        latest: gaps[0] ? { text: `Found a gap on "${gaps[0]}".`, to: "/workspace/market", where: "Market" } : null, next: "Monitor the visibility of newly updated pages." },
       nova: { state: queue.length ? "Working" : "Waiting", current: queue[0] ? `Writing "${queue[0].title}"` : "Waiting for the next brief", metric: [published.length, "contents published"],
         impact: [["Articles published", published.filter((c) => c.kind !== "post").length], ["Existing contents updated", refreshed.length], ["Website pages improved", published.filter((c) => c.cms_url).length], ["Social contents prepared", posts.length]],
-        latest: published[0] ? { text: `Published "${published[0].title}".`, to: "/next/studio", where: "Studio" } : null,
+        latest: published[0] ? { text: `Published "${published[0].title}".`, to: "/workspace/studio", where: "Studio" } : null,
         next: queue[1] ? `Draft "${queue[1].title}".` : "Refresh the contents that lost visibility." },
       orbit: { state: audit && recent(audit.checked_at, 1) ? "Verifying" : "Monitoring", current: audit ? "Checking your website" : "Waiting for the first site audit", metric: [fixedN, "technical fixes verified"],
         impact: [["Pages audited", audit?.pages_crawled || 0], ["Broken links fixed", sum(fixed.filter((f) => /broken|404|link/i.test(f.key)))], ["Metadata improvements", sum(fixed.filter((f) => /meta|title|description|h1|canonical/i.test(f.key)))], ["Verified technical fixes", fixedN]],
-        latest: fixed[0] ? { text: `Verified the fix of "${fixed[0].name}" on ${fixed[0].fixed} pages.`, to: "/next/results", where: "Results" } : audit ? { text: `Audited ${audit.pages_crawled || 0} pages.`, to: "/next/results", where: "Results" } : null,
+        latest: fixed[0] ? { text: `Verified the fix of "${fixed[0].name}" on ${fixed[0].fixed} pages.`, to: "/workspace/results", where: "Results" } : audit ? { text: `Audited ${audit.pages_crawled || 0} pages.`, to: "/workspace/results", where: "Results" } : null,
         next: audit?.errors ? `Resolve the ${audit.errors} remaining errors.` : "Re-check the site after the next publication." },
       pulse: { state: planned.length ? "Scheduled" : "Waiting", current: planned[0] ? `Preparing "${title(planned[0].content_id)}" for ${cap(planned[0].platform)}` : "Preparing your next campaign", metric: [live.length, "publications distributed"],
         impact: [["Social posts published", live.filter((p) => SOCIAL.has(p.platform)).length], ["Scheduled publications", planned.length], ["Platforms reached", new Set(live.map((p) => p.platform)).size], ["Articles syndicated", live.filter((p) => !p.canonical && !SOCIAL.has(p.platform)).length]],
-        latest: live[0] ? { text: `Distributed "${title(live[0].content_id)}" on ${cap(live[0].platform)}.`, to: "/next/results/social", where: "Results" } : null,
+        latest: live[0] ? { text: `Distributed "${title(live[0].content_id)}" on ${cap(live[0].platform)}.`, to: "/workspace/results/social", where: "Results" } : null,
         next: planned[0] ? `Publish on ${cap(planned[0].platform)}.` : "Share the next published content." },
     },
     strategy, activity,

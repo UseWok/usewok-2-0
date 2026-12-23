@@ -228,6 +228,62 @@ export type Database = {
         }
         Relationships: []
       }
+      app_records: {
+        Row: {
+          created_by: string | null
+          created_by_id: string | null
+          created_date: string
+          data: NonNullable<Json>
+          entity: string
+          id: string
+          updated_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_by?: string | null
+          created_by_id?: string | null
+          created_date?: string
+          data?: NonNullable<Json>
+          entity: string
+          id: string
+          updated_date?: string
+        }
+        Update: {
+          created_by?: string | null
+          created_by_id?: string | null
+          created_date?: string
+          data?: NonNullable<Json>
+          entity?: string
+          id?: string
+          updated_date?: string
+        }
+        Relationships: []
+      }
+      app_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          last_seen_at: string
+          token_hash: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          last_seen_at?: string
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          last_seen_at?: string
+          token_hash?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       delivery_resources: {
         Row: {
           active: boolean
@@ -1559,6 +1615,31 @@ export type Database = {
         Args: { _allowance: number; _workspace: string }
         Returns: number
       }
+      app_record_patch: {
+        Args: {
+          _entity: string
+          _expect: Json
+          _id: string
+          _set: Json
+          _unset: string[]
+        }
+        Returns: {
+          created_by: string | null
+          created_by_id: string | null
+          created_date: string
+          data: NonNullable<Json>
+          entity: string
+          id: string
+          updated_date: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "app_records"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      app_session_user: { Args: { _hash: string }; Returns: Json }
       assign_directories: {
         Args: { _count?: number; _order_id: string; _resource_ids?: string[] }
         Returns: number

@@ -6,13 +6,12 @@ import Link from "@tiptap/extension-link";
 import Image from "@tiptap/extension-image";
 import { TableKit } from "@tiptap/extension-table";
 import { Bold, Italic, Underline, List, ListOrdered, Quote, Table2, ImagePlus, Link2, Unlink, Undo2, Redo2, Minus, Eye, Trash2, Plus, Search, Copy, Check, KeyRound } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { getAccessToken } from "@base44/sdk";
 import { MediaPicker, uploadMediaFile } from "@/v2/lib/admin-media";
 
 // Blog & Advertise editor: every article lives in Lovable Cloud and appears on /blog once published.
 async function api(method, body) {
-  const { data } = await supabase.auth.getSession();
-  const t = data.session?.access_token;
+  const t = getAccessToken();
   if (!t) throw new Error("Session expirée, reconnectez-vous.");
   const res = await fetch("/api/admin/articles", { method, headers: { authorization: `Bearer ${t}`, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const json = await res.json().catch(() => ({}));
@@ -29,8 +28,7 @@ const slugify = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLow
 
 // UseWok API key: generated once (full key shown until the page is left), then only its masked hint.
 async function keyApi(method) {
-  const { data } = await supabase.auth.getSession();
-  const t = data.session?.access_token;
+  const t = getAccessToken();
   if (!t) throw new Error("Session expirée, reconnectez-vous.");
   const res = await fetch("/api/admin/api-key", { method, headers: { authorization: `Bearer ${t}` } });
   const json = await res.json().catch(() => ({}));

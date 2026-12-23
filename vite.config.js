@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import base44 from "@base44/vite-plugin";
+import { fileURLToPath } from "node:url";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -24,7 +24,21 @@ const BROWSER_PREBUNDLE = [
   "seroval", "seroval-plugins/web", "cookie-es",
 ];
 
+// The app runs on Lovable Cloud: the platform SDK and its two virtual modules resolve to the local
+// implementations in src/cloud, and the Worker receives the project's secrets from the environment.
+process.env.CLOUDFLARE_INCLUDE_PROCESS_ENV ??= "true";
+const local = (path) => fileURLToPath(new URL(path, import.meta.url));
+
 export default defineConfig({
+  resolve: {
+    alias: [
+      { find: /^@base44\/sdk$/, replacement: local("./src/cloud/sdk.js") },
+      { find: /^base44:runtime$/, replacement: local("./src/cloud/runtime.js") },
+      { find: /^base44:document$/, replacement: local("./src/cloud/document.jsx") },
+      { find: /^@\//, replacement: local("./src/") },
+    ],
+  },
+  define: { "import.meta.env.VITE_BASE44_APP_ID": JSON.stringify("c10ad0c10ad0c10ad0c10ad0") },
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {
@@ -35,12 +49,6 @@ export default defineConfig({
     },
   },
   plugins: [
-    base44({
-      hmrNotifier: true,
-      navigationNotifier: true,
-      analyticsTracker: true,
-      visualEditAgent: true,
-    }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
     cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
     tanstackStart({ srcDirectory: "src" }),

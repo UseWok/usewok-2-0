@@ -63,7 +63,7 @@ function railSetup(r){var tr=r.querySelector('[data-testid="scroll action track"
   [['like','flow','Open the workflow',RI.flow],['save','report','Daily report of the whole team',RI.report],['download','csv','Download the missions',RI.down],['share','link','Copy the link to this page',RI.link]].forEach(function(x){var b=r.querySelector('[data-testid="scroll action '+x[0]+'"]');if(!b)return;
     b.removeAttribute('data-testid');b.removeAttribute('aria-haspopup');b.removeAttribute('aria-pressed');b.setAttribute('data-df-act',x[1]);b.setAttribute('aria-label',x[2]);if(x[1]!=='flow')b.title=x[2];b.querySelector('span').innerHTML=x[3];
     b.insertAdjacentHTML('beforeend','<span class="tt-dfr-n text-caption tabular-nums"></span>');});
-  // no previous/next arrows: the agent strip sits alone at the bottom of the rail
+  // no previous/workspace arrows: the agent strip sits alone at the bottom of the rail
   var arrows=r.querySelector('[data-testid="scroll ad arrows"]');if(arrows)arrows.remove();
   // hovering the workflow button lists the agent's missions; a click on the button still opens the current one
   var fb=r.querySelector('[data-df-act=flow]');if(fb&&window.ttDfRailPop)ttDfRailPop.bind(fb,function(){return agent(sel);},openFlow);}

@@ -101,7 +101,7 @@ export default function AuthVisualPreview() {
     setFailed(false);
     if (password.length < 6) { fail("Use at least 6 characters."); return; }
     if (password !== confirm) { fail("Passwords do not match."); return; }
-    const resetToken = new URLSearchParams(window.location.search).get("token");
+    const resetToken = new URLSearchParams(window.location.search).get("token") || new URLSearchParams(window.location.hash.replace(/^#/, "")).get("access_token");
     if (!resetToken) { fail("This reset link has expired. Request a new one."); return; }
     setBusy(true);
     try {

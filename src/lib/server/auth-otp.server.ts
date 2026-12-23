@@ -101,7 +101,7 @@ export async function requestEmailCode(email: string) {
 
 export const OTP_TYPES = ['email', 'magiclink', 'signup'] as const;
 
-export async function verifyEmailCode(email: string, token: string) {
+export async function verifyEmailCodeSession(email: string, token: string) {
   const { data: challenge, error: challengeError } = await admin()
     .from('email_auth_challenges')
     .select('id, expires_at, attempts, consumed_at')
@@ -135,7 +135,11 @@ export async function verifyEmailCode(email: string, token: string) {
   const { error: consumedError } = await admin().from('email_auth_challenges')
     .update({ consumed_at: new Date().toISOString() }).eq('id', challenge.id).is('consumed_at', null);
   if (consumedError) throw new AuthHttpError('Unable to finish sign-in right now.', 500);
-  const verifiedSession = data.session;
+  return { user: data.user ?? data.session.user, session: data.session };
+}
+
+export async function verifyEmailCode(email: string, token: string) {
+  const { session: verifiedSession } = await verifyEmailCodeSession(email, token);
 
   return {
     session: {

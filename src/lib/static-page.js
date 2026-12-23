@@ -133,7 +133,9 @@ export async function serveStaticPage(request, file, options = {}) {
 async function buildStaticPage(request, file, options) {
   const url = new URL(request.url);
   const currency = currencyFromRequest(request);
-  const version = `${SNIPPET_VERSION}|${options.version ?? ""}`;
+  // Live data merged into the page (the blog's articles): its own version joins the page's, so a new article shows at once.
+  const dyn = options.dynamic ? await options.dynamic(url.pathname).catch(() => null) : null;
+  const version = `${SNIPPET_VERSION}|${options.version ?? ""}${dyn ? `|${url.pathname}|${dyn.version}` : ""}`;
   const key = `${file}|${currency}|${version}`;
   const headers = pageHeaders();
 
@@ -148,6 +150,7 @@ async function buildStaticPage(request, file, options) {
 
   let html = await res.text();
   if (options.transform) html = options.transform(html);
+  if (dyn) html = dyn.apply(html);
   html = html.replace(
     /(<link\b[^>]*\brel=["']?(?:icon|shortcut\s+icon|apple-touch-icon)["']?[^>]*\bhref=)["']?[^\s>"']+["']?/gi,
     '$1"/favicon-usewok.png?v=1"',

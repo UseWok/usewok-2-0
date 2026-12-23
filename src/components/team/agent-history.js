@@ -5,7 +5,7 @@ import { PLAY, stepsOf, recap } from "@/components/team/team-steps";
 import { clock, dayOf, isLive } from "@/components/team/team-format";
 
 const ICON = { search: "globe", observe: "doc", decide: "list", action: "pen", connector: "bolt", publish: "up", event: "spark", proof: "check" };
-const WHERE = { "/next/market": "Market", "/next/studio": "Studio", "/next/results": "Results", "/next/results/social": "Results" };
+const WHERE = { "/workspace/market": "Market", "/workspace/studio": "Studio", "/workspace/results": "Results", "/workspace/results/social": "Results" };
 const when = (at) => (dayOf(at) === "Today" ? `Today, ${clock(at)}` : `${dayOf(at)}, ${clock(at)}`);
 
 /** A team step as a chat step: a thought is written in full, a read with its sources shows them as rows. */

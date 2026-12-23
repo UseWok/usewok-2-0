@@ -2,10 +2,10 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useDays } from "@/components/results/useResults";
 
 export const RESULT_TABS = [
-  { to: "/next/results", label: "Overview", exact: true },
-  { to: "/next/results/google", label: "Google" },
-  { to: "/next/results/social", label: "Social" },
-  { to: "/next/results/calendar", label: "Calendar" },
+  { to: "/workspace/results", label: "Overview", exact: true },
+  { to: "/workspace/results/google", label: "Google" },
+  { to: "/workspace/results/social", label: "Social" },
+  { to: "/workspace/results/calendar", label: "Calendar" },
 ];
 
 export default function ResultsTabs() {

@@ -6,7 +6,7 @@ const PAGES = { "": "Strategy", activity: "Activity", memory: "Memory", technica
 // The 60 px bar over the page, like the original workspace: where you are, aligned with the column's header.
 export default function TeamTopBar() {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const seg = path.replace(/\/+$/, "").split("/next/team")[1]?.replace(/^\//, "") || "";
+  const seg = path.replace(/\/+$/, "").split("/workspace/team")[1]?.replace(/^\//, "") || "";
   const label = PAGES[seg] ?? AGENT[seg]?.name ?? "Strategy";
   return (
     <div className="tm-top">

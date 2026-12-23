@@ -11,7 +11,7 @@ export const Route = createFileRoute("/blog/")({
           url.pathname = "/blog";
           return Response.redirect(url.toString(), 308);
         }
-        return serveStaticPage(request, "/blog.html");
+        return serveStaticPage(request, "/blog.html", { dynamic: async (path) => (await import("@/lib/editorial.server")).editorialTransform(path) });
       },
     },
   },

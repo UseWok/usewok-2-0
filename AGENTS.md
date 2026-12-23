@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Lovable Cloud runtime (overrides the Base44 notes below)
+
+- The app runs on Lovable Cloud, not Base44: `@base44/sdk`, `base44:runtime` and `base44:document` are aliased to `src/cloud/`. Read `src/cloud/AGENTS.md` before touching data, sign-in, secrets or emails. Why: the Base44 backend, CLI and AI gateway do not exist here.
+
 ## Project Context
 
 This is a Base44 app repository built with **TanStack Start** (React 19, plain JavaScript — no TypeScript): file-based routes, server functions and server routes, server-side rendering by default. Treat it as user-owned application code, keep changes focused on the user's request, and preserve the conventions below.

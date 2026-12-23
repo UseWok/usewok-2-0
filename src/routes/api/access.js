@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/access")({
         const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
         const onboarding = path.startsWith("/onboarding");
         let redirect = null;
-        const workspace = /^\/(?:workspace|dashboard|app)(?:\/|$)/.test(path) || /^\/(?:en|fr|es|de|it|pt|nl|zh)\/[a-z0-9-]+$/.test(path);
+        const workspace = /^\/(?:workspace|obsolete|dashboard|app)(?:\/|$)/.test(path) || /^\/(?:en|fr|es|de|it|pt|nl|zh)\/[a-z0-9-]+$/.test(path);
         const ready = profile.step >= 5 || (profile.step === 4 && Object.hasOwn(profile.answers || {}, "plan"));
         if (!profile.completed && workspace) redirect = ready ? "/onboarding-ready" : profile.step >= 4 ? "/onboarding-plan" : "/onboarding";
         else if (profile.completed && onboarding) redirect = "/workspace";
