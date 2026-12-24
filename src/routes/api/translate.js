@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { currentUser } from "@/lib/account.server";
 
 const LANGUAGES = { fr: "French", es: "Spanish", pt: "Portuguese", de: "German", nl: "Dutch", it: "Italian", zh: "Simplified Chinese" };
 const OUTPUT_SCHEMA = {
@@ -55,6 +56,8 @@ export const Route = createFileRoute("/api/translate")({
         for (const row of stored) if (!known.has(row.source)) known.set(row.source, row.text);
 
         const missing = texts.filter((t) => !known.has(t));
+        // New translations spend the owner's AI key: only a signed-in account starts one; a visitor gets the stored ones.
+        if (missing.length && !(await currentUser(context))) return Response.json({ out: body.texts.map((t) => known.get(t) ?? t) });
         if (missing.length) {
           const result = await sr.integrations.Core.InvokeLLM({
             prompt:
@@ -65,7 +68,7 @@ export const Route = createFileRoute("/api/translate")({
               "Keep the tone short and natural, keep leading/trailing punctuation, and add no explanations.\n" +
               `Strings as JSON: ${JSON.stringify(missing)}`,
             response_json_schema: OUTPUT_SCHEMA,
-          });
+          }).catch(() => null);
           const out = Array.isArray(result?.translations) && result.translations.length === missing.length ? result.translations : null;
           if (!out) return Response.json({ error: "Translation unavailable." }, { status: 502 });
           const rows = [];

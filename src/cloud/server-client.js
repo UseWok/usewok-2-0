@@ -337,7 +337,7 @@ const stores = (access) => new Proxy({}, { get: (cache, name) => (typeof name !=
 
 const MEDIA_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif", "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
 
-function core() {
+function core(E) {
   const unavailable = (name) => async () => { throw httpError(501, `${name} is not connected yet.`); };
   return {
     // Kept in the private media bucket and served from the site's own /media/ address.
@@ -356,7 +356,15 @@ function core() {
     SendEmail: async (message) => (await import("@/cloud/email.server")).sendAppEmail(message),
     UploadPrivateFile: unavailable("Private file storage"),
     TranscribeAudio: unavailable("Voice transcription"),
-    InvokeLLM: unavailable("The AI service"),
+    // Runs on the owner's own AI provider, with the model chosen for the assistant in the administration.
+    InvokeLLM: async ({ prompt, response_json_schema: schema }) => {
+      const { profiles } = await import("@/lib/operation-events.server");
+      const { inferFor } = await import("@/lib/ai-connect.server");
+      const settings = (await profiles(E, ["chat"])).chat;
+      const system = schema ? `Return only valid JSON matching ${JSON.stringify(schema)}` : "";
+      const { text } = await inferFor(E, settings, system, String(prompt || ""));
+      return schema ? JSON.parse(text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")) : text;
+    },
   };
 }
 
@@ -407,11 +415,11 @@ export function createClientFromRequest(request) {
   return {
     auth,
     entities: stores(visitor),
-    integrations: { Core: core() },
+    integrations: { Core: core(stores(service)) },
     asServiceRole: {
       auth,
       entities: stores(service),
-      integrations: { Core: core() },
+      integrations: { Core: core(stores(service)) },
       aiGateway: { connection() { throw httpError(501, "The AI service is not connected yet."); } },
     },
   };
