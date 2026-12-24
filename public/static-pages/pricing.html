@@ -240,17 +240,19 @@
       var r=el.getBoundingClientRect();if(r.width<W)continue;
       var cs=getComputedStyle(el);if(cs.visibility==='hidden'||+cs.opacity<0.5)continue;
       var m=cs.backgroundColor.match(/[\d.]+/g);
-      if(m&&(m.length<4||+m[3]>0.5))return lum(m);
-      if(el.tagName==='VIDEO'||el.tagName==='CANVAS'||(el.tagName==='IMG'&&r.height>innerHeight*0.3))return 'dark';
-      if(/url\(/.test(cs.backgroundImage))return 'dark';
+      var k=m&&(m.length<4||+m[3]>0.5)?lum(m):el.tagName==='VIDEO'||el.tagName==='CANVAS'||(el.tagName==='IMG'&&r.height>innerHeight*0.3)||/url\(/.test(cs.backgroundImage)?'dark':null;
+      if(k){hit={l:r.left,r:r.right,t:r.top,b:r.bottom,k:k};return k;}
     }
     var bm=getComputedStyle(body).backgroundColor.match(/[\d.]+/g);
     return bm&&(bm.length<4||+bm[3]>0.5)?lum(bm):'light';
   }
-  var raf=0;
-  function update(){raf=0;var forced=navOpen()&&innerWidth<=991?'light':null;
+  // one look behind the navbar per frame: links at the same height sit over the same full-width surface, so the
+  // surface found under one answers for the others on that line that it also covers
+  var raf=0,hit=null,hy=0;
+  function update(){raf=0;hit=null;var forced=navOpen()&&innerWidth<=991?'light':null;
     groups.forEach(function(g){var r=g.getBoundingClientRect();if(!r.width)return;
-      var t=forced||tone(r.left+r.width/2,r.top+r.height/2);if(g.getAttribute('data-tt-tone')===t)return;
+      var x=r.left+r.width/2,y=r.top+r.height/2;
+      var t=forced||(hit&&Math.abs(y-hy)<1&&x>=hit.l&&x<=hit.r?hit.k:(hit=null,hy=y,tone(x,y)));if(g.getAttribute('data-tt-tone')===t)return;
       var c=t==='light'?'#0a0a0a':'#ffffff';
       g.setAttribute('data-tt-tone',t);g.style.color=c;g.style.setProperty('--nav-logo',c);g.style.setProperty('--nav-text-color',c);});
   }

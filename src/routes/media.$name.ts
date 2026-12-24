@@ -8,10 +8,16 @@ export const Route = createFileRoute("/media/$name")({
         const m = await import("@/lib/server/site-media.server");
         if (!m.MEDIA_NAME.test(params.name)) return new Response("Not found", { status: 404 });
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data, error } = await supabaseAdmin.storage.from(m.MEDIA_BUCKET).download(params.name);
-        if (error || !data) return new Response("Not found", { status: 404 });
+        const bucket = supabaseAdmin.storage.from(m.MEDIA_BUCKET);
+        // Images: the lighter WebP copy when there is one and the browser reads WebP, otherwise the original.
+        const light = (request.headers.get("accept") || "").includes("image/webp") ? m.variantKey(params.name) : null;
+        const copy = light ? (await bucket.download(light)).data : null;
+        const original = copy ? null : await bucket.download(params.name);
+        const data = copy ?? original?.data;
+        if (!data) return new Response("Not found", { status: 404 });
         const base = {
-          "content-type": data.type || "application/octet-stream",
+          "content-type": copy ? "image/webp" : data.type || "application/octet-stream",
+          "vary": "accept",
           "accept-ranges": "bytes",
           "cache-control": "public, max-age=31536000, immutable",
           "x-content-type-options": "nosniff",

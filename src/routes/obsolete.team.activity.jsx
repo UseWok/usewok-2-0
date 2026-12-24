@@ -3,7 +3,7 @@ import { useTeam } from "@/components/team/useTeam";
 import DefenseActivity from "@/components/team/activity/DefenseActivity";
 import DayBoard from "@/components/team/tasks/DayBoard";
 
-export const Route = createFileRoute("/workspace/team/activity")({
+export const Route = createFileRoute("/obsolete/team/activity")({
   head: () => ({ meta: [{ title: "Activity · Team · UseWok" }] }),
   component: ActivityPage,
 });

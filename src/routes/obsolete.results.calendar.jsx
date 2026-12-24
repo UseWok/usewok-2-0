@@ -5,7 +5,7 @@ import CalendarCard from "@/components/results/calendar/CalendarCard";
 import ResultsSkeleton from "@/components/results/ResultsSkeleton";
 import calendarCss from "@/styles/results-calendar.css?url";
 
-export const Route = createFileRoute("/workspace/results/calendar")({
+export const Route = createFileRoute("/obsolete/results/calendar")({
   head: () => ({ meta: [{ title: "Calendar · Results · UseWok" }], links: [{ rel: "stylesheet", href: calendarCss }] }),
   component: CalendarView,
 });

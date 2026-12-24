@@ -8,6 +8,19 @@ export const MEDIA_TYPES: Record<string, string> = {
 export const MEDIA_MAX_BYTES = 50 * 1024 * 1024;
 export const MEDIA_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp|gif|avif|mp4|webm|mov)$/;
 
+// A lighter WebP copy of a PNG/JPG, kept beside the original and served to browsers that accept WebP.
+export const variantKey = (name: string): string | null =>
+  /\.(png|jpg)$/.test(name) ? `opt/${name.slice(0, 36)}.webp` : null;
+
+export async function storeVariant(name: string, bytes: ArrayBuffer): Promise<void> {
+  const key = MEDIA_NAME.test(name) ? variantKey(name) : null;
+  if (!key) throw new Error('Image inconnue.');
+  if (bytes.byteLength === 0 || bytes.byteLength > MEDIA_MAX_BYTES) throw new Error('Fichier vide ou trop lourd (50 Mo maximum).');
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const { error } = await supabaseAdmin.storage.from(MEDIA_BUCKET).upload(key, bytes, { contentType: 'image/webp', upsert: true });
+  if (error) throw new Error('Envoi impossible : ' + error.message);
+}
+
 const PRIVATE_HOST = /^(localhost|.*\.local|.*\.internal|0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|\[|::|fc|fd)/i;
 
 export function safeRemoteUrl(raw: string): URL | null {

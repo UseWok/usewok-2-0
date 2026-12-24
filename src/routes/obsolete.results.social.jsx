@@ -6,7 +6,7 @@ import LibraryCard from "@/components/results/LibraryCard";
 import ResultsSkeleton from "@/components/results/ResultsSkeleton";
 import ViewFoot from "@/components/results/ViewFoot";
 
-export const Route = createFileRoute("/workspace/results/social")({
+export const Route = createFileRoute("/obsolete/results/social")({
   head: () => ({ meta: [{ title: "Social · Results · UseWok" }] }),
   component: SocialView,
 });

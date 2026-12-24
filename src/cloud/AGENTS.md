@@ -10,6 +10,6 @@ This app was built for Base44 and now runs on Lovable Cloud. Where the root Base
 - Secrets are Lovable Cloud secrets read through `secrets.get()` (process.env); the Base44 CLI, `base44 secrets set` and the Base44 AI gateway do not apply. AI features use the Lovable AI Gateway.
 - Auth emails are the React Email templates in `src/lib/email-templates/`, sent by `src/routes/lovable/email/auth/webhook.ts`; `base44/emails/*.html` is unused.
 - Blog articles are `public.editorial_articles`, merged into the saved blog pages by `editorialTransform` (`serveStaticPage(..., { dynamic })`).
-- `/workspace/*` is the React workspace; the previous saved-page workspace is `/obsolete` (framed by the new one, admin-only when opened directly).
+- `/workspace` (and `/<lang>/<slug>`) is the saved-page workspace every account opens; the React workspace is `/obsolete/*`, administrators only (guard in `src/routes/obsolete.jsx`), and frames `/workspace` for its windows.
 - Use `bun add` for packages; TypeScript files from the earlier Lovable version are allowed.
 

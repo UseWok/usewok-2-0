@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import ToolTiles from "@/components/tools/ToolTiles";
 import { FREE_TOOLS, TOOL_CATS, TOOL_STYLES } from "@/lib/free-tools";
 
-export const Route = createFileRoute("/workspace/tools/")({
+export const Route = createFileRoute("/obsolete/tools/")({
   head: () => ({ meta: [{ title: "Tools · UseWok" }], links: TOOL_STYLES.map((href) => ({ rel: "stylesheet", href })) }),
   component: ToolsPage,
 });

@@ -8,7 +8,7 @@ import teamCss from "@/styles/team-all.css?url";
 
 const DM_SANS = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&display=swap";
 
-export const Route = createFileRoute("/workspace/team")({
+export const Route = createFileRoute("/obsolete/team")({
   head: () => ({
     meta: [{ title: "Team · UseWok" }],
     links: [{ rel: "stylesheet", href: DM_SANS }, { rel: "stylesheet", href: teamCss }],

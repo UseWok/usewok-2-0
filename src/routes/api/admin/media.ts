@@ -13,6 +13,13 @@ export const Route = createFileRoute("/api/admin/media")({
         const m = await import("@/lib/server/site-media.server");
         try {
           const type = request.headers.get("content-type") || "";
+          // The lighter WebP copy of an image already stored (name in the header, bytes as the body).
+          const variantOf = request.headers.get("x-variant-of");
+          if (variantOf) {
+            if (type !== "image/webp") return Response.json({ error: "WebP attendu." }, { status: 400, headers: noStore });
+            await m.storeVariant(variantOf, await request.arrayBuffer());
+            return Response.json({ ok: true }, { headers: noStore });
+          }
           if (type.startsWith("multipart/form-data")) {
             const form = await request.formData();
             const file = form.get("file");

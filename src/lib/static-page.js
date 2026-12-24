@@ -19,7 +19,7 @@ const SNIPPET =
   "<script>document.addEventListener('touchstart',function(){},{passive:true});</script><script src=\"/tt-tap.js?v=3\" defer></script>" +
   "<script src=\"/tt-mega.js?v=1\" defer></script>";
 
-export const SNIPPET_VERSION = "s107";
+export const SNIPPET_VERSION = "s108";
 
 // The onboarding pages were saved while a real account was filled in: its photo, its name and a
 // timer that revealed the page after 2.5 s (even while a finished account was being redirected).

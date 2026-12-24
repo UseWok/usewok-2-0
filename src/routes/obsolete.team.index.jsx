@@ -6,7 +6,7 @@ import { currentDoc } from "@/components/team/strategy/strategy-real";
 import StrategyHero from "@/components/team/strategy/StrategyHero";
 import StrategySection from "@/components/team/strategy/StrategySection";
 
-export const Route = createFileRoute("/workspace/team/")({
+export const Route = createFileRoute("/obsolete/team/")({
   head: () => ({ meta: [{ title: "Strategy · Team · UseWok" }] }),
   component: StrategyPage,
 });

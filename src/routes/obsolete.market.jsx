@@ -13,7 +13,7 @@ import GapsCard from "@/components/market/GapsCard";
 import MarketSkeleton from "@/components/market/MarketSkeleton";
 import marketCss from "@/styles/market.css?url";
 
-export const Route = createFileRoute("/workspace/market")({
+export const Route = createFileRoute("/obsolete/market")({
   validateSearch: (s) => ({
     days: s.days === 90 || s.days === "90" ? 90 : undefined,
     focus: typeof s.focus === "string" && s.focus.length <= 120 ? s.focus : undefined,

@@ -10,7 +10,7 @@ import { KNOWLEDGE } from "@/components/team/team-model";
 import { memScore, memState } from "@/components/team/memory-score";
 import { confirmKnowledge } from "@/lib/team-fns";
 
-export const Route = createFileRoute("/workspace/team/memory")({
+export const Route = createFileRoute("/obsolete/team/memory")({
   head: () => ({ meta: [{ title: "Memory · Team · UseWok" }] }),
   component: MemoryPage,
 });

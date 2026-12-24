@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router";
+import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router";
 import { AuthGateError, requireSignedIn } from "@/components/auth/AuthGate";
 import Ws2Sidebar from "@/components/ws2/Ws2Sidebar";
 import Ws2Header from "@/components/ws2/Ws2Header";
@@ -9,9 +9,15 @@ import { AGENT } from "@/components/team/team-model";
 import { ws2Api } from "@/lib/ws2-api";
 import ws2Css from "@/styles/ws2.css?url";
 
-export const Route = createFileRoute("/workspace")({
+export const Route = createFileRoute("/obsolete")({
   ssr: false,
-  beforeLoad: requireSignedIn,
+  // This workspace is for administrators only; every other account opens /workspace. The data behind it is
+  // checked per caller by each API, this only decides which screen opens.
+  beforeLoad: async (opts) => {
+    const gate = await requireSignedIn(opts);
+    if (gate.user?.role !== "admin") throw redirect({ href: "/workspace", reloadDocument: true });
+    return gate;
+  },
   errorComponent: AuthGateError,
   head: () => ({
     meta: [{ name: "robots", content: "noindex" }],
@@ -32,7 +38,7 @@ function Ws2Layout() {
   // The account's place is decided by the server: an unfinished questionnaire resumes before the workspace opens,
   // and the "coming soon" switch applies here like everywhere else.
   useEffect(() => {
-    ws2Api("/api/access", { method: "POST", body: { path: "/workspace" } })
+    ws2Api("/api/access", { method: "POST", body: { path: "/obsolete" } })
       .then((access) => { if (access.redirect) window.location.replace(access.redirect); })
       .catch(() => {});
   }, []);
@@ -49,7 +55,7 @@ function Ws2Layout() {
   useEffect(() => {
     const b = body.current;
     // an agent's page is a conversation: it opens on its latest message instead (useStickBottom)
-    if (!b || AGENT[path.split("/workspace/team/")[1]?.replace(/\/$/, "")]) return;
+    if (!b || AGENT[path.split("/obsolete/team/")[1]?.replace(/\/$/, "")]) return;
     b.scrollTop = 0;
     requestAnimationFrame(() => { b.scrollTop = 0; b.querySelectorAll(".tm-main,.tt-ai__col,[data-scroll-top]").forEach((x) => { x.scrollTop = 0; }); });
   }, [path]);

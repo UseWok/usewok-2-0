@@ -10,9 +10,9 @@ import { memScore } from "@/components/team/memory-score";
 const CHEV = '<svg class="tt-dfn-cv" viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M6 8.5a.75.75 0 0 1-.53-.22L2.47 5.28a.75.75 0 0 1 1.06-1.06L6 6.69l2.47-2.47a.75.75 0 1 1 1.06 1.06l-3 3A.75.75 0 0 1 6 8.5z"/></svg>';
 const ic = (I) => <I className="size-4.5 flex-none" strokeWidth={1.5} aria-hidden="true" />;
 const PAGES = [
-  { to: "/workspace/team", label: "Strategy", icon: Compass, exact: true },
-  { to: "/workspace/team/activity", label: "Activity", icon: Activity },
-  { to: "/workspace/team/technical", label: "Website health", icon: ScanSearch },
+  { to: "/obsolete/team", label: "Strategy", icon: Compass, exact: true },
+  { to: "/obsolete/team/activity", label: "Activity", icon: Activity },
+  { to: "/obsolete/team/technical", label: "Website health", icon: ScanSearch },
 ];
 
 // The original Defense rail (public/tt-df-tv.js nav()), markup for markup: the sliding pill, the pages, the agents
@@ -41,14 +41,14 @@ export default function DefenseNav({ team }) {
             <div className="tt-dfn-sub" data-open={fold || undefined}>
               <div>
                 {AGENTS.map((a) => (
-                  <RailItem key={a.key} to="/workspace/team/$agent" params={{ agent: a.key }} label={a.name} mark={a.glyph}
-                    on={path === `/workspace/team/${a.key}`} live={isLive(team?.agents[a.key]?.state)} />
+                  <RailItem key={a.key} to="/obsolete/team/$agent" params={{ agent: a.key }} label={a.name} mark={a.glyph}
+                    on={path === `/obsolete/team/${a.key}`} live={isLive(team?.agents[a.key]?.state)} />
                 ))}
               </div>
             </div>
           </div>
           <div className="mt-auto flex shrink-0 flex-col gap-1">
-            <Link to="/workspace/team/memory" className={`${RAIL_OFF} tt-dfal-b`} aria-current={path === "/workspace/team/memory" ? "page" : undefined}>
+            <Link to="/obsolete/team/memory" className={`${RAIL_OFF} tt-dfal-b`} aria-current={path === "/obsolete/team/memory" ? "page" : undefined}>
               <span className="tt-dfal-ic"><Brain strokeWidth={1.5} aria-hidden="true" /></span>
               <span className="tt-dfal-l tt-dfn-tx">Memory{mem && <small>{mem.pct}% complete</small>}</span>
             </Link>

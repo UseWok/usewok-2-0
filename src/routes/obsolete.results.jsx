@@ -8,7 +8,7 @@ import dfCss from "@/styles/results-df.css?url";
 
 const DM_SANS = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap";
 
-export const Route = createFileRoute("/workspace/results")({
+export const Route = createFileRoute("/obsolete/results")({
   validateSearch: (s) => ({ days: Number(s.days) === 7 ? 7 : Number(s.days) === 90 ? 90 : undefined }),
   head: () => ({
     links: [

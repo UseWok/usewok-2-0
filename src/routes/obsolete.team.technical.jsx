@@ -9,7 +9,7 @@ import { clock, dayOf } from "@/components/team/team-format";
 import TechScore from "@/components/team/tech/TechScore";
 import TechIssue from "@/components/team/tech/TechIssue";
 
-export const Route = createFileRoute("/workspace/team/technical")({
+export const Route = createFileRoute("/obsolete/team/technical")({
   head: () => ({ meta: [{ title: "Website health · Team · UseWok" }] }),
   component: TechnicalPage,
 });

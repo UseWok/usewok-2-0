@@ -10,7 +10,7 @@ import CrawlersCard from "@/components/results/CrawlersCard";
 import ResultsSkeleton from "@/components/results/ResultsSkeleton";
 import ViewFoot from "@/components/results/ViewFoot";
 
-export const Route = createFileRoute("/workspace/results/")({
+export const Route = createFileRoute("/obsolete/results/")({
   head: () => ({ meta: [{ title: "Results · UseWok" }] }),
   component: Overview,
 });

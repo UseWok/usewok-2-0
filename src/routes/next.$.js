@@ -6,7 +6,7 @@ export const Route = createFileRoute("/next/$")({
     handlers: {
       GET: ({ request }) => {
         const url = new URL(request.url);
-        return Response.redirect(new URL(url.pathname.replace(/^\/next/, "/workspace") + url.search, request.url), 301);
+        return Response.redirect(new URL(url.pathname.replace(/^\/next/, "/obsolete") + url.search, request.url), 301);
       },
     },
   },
