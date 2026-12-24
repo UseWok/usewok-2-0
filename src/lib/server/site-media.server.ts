@@ -21,6 +21,18 @@ export async function storeVariant(name: string, bytes: ArrayBuffer): Promise<vo
   if (error) throw new Error('Envoi impossible : ' + error.message);
 }
 
+/** PNG/JPG images that have no lighter copy yet (uploads through the API, generated covers). */
+export async function missingVariants(): Promise<string[]> {
+  const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+  const bucket = supabaseAdmin.storage.from(MEDIA_BUCKET);
+  const [all, light] = await Promise.all([
+    bucket.list('', { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } }),
+    bucket.list('opt', { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } }),
+  ]);
+  const done = new Set((light.data ?? []).map((o) => o.name.slice(0, 36)));
+  return (all.data ?? []).map((o) => o.name).filter((n) => MEDIA_NAME.test(n) && variantKey(n) !== null && !done.has(n.slice(0, 36)));
+}
+
 const PRIVATE_HOST = /^(localhost|.*\.local|.*\.internal|0\.|10\.|127\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|\[|::|fc|fd)/i;
 
 export function safeRemoteUrl(raw: string): URL | null {

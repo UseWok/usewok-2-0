@@ -7,6 +7,13 @@ const noStore = { "cache-control": "private, no-store" };
 export const Route = createFileRoute("/api/admin/media")({
   server: {
     handlers: {
+      // Images still waiting for their lighter copy; the administration makes them in the browser (src/lib/media-light.js).
+      GET: async ({ request }) => {
+        const c = await supportCaller(request);
+        if (!c?.admin) return Response.json({ error: "forbidden" }, { status: c ? 403 : 401, headers: noStore });
+        const m = await import("@/lib/server/site-media.server");
+        return Response.json({ missing: await m.missingVariants() }, { headers: noStore });
+      },
       POST: async ({ request }) => {
         const c = await supportCaller(request);
         if (!c?.admin) return Response.json({ error: "forbidden" }, { status: c ? 403 : 401, headers: noStore });
