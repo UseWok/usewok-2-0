@@ -41,7 +41,7 @@ export default defineConfig({
   // Public Lovable Cloud values (safe in the browser). The published build has no .env file, so they are set here.
   define: {
     "import.meta.env.VITE_BASE44_APP_ID": JSON.stringify("c10ad0c10ad0c10ad0c10ad0"),
-    "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(process.env.VITE_SUPABASE_URL || "https://mmipbddlbrawrqbfxops.supabase.co"),
+    "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(process.env.VITE_SUPABASE_URL || "https://c--3e10f524-518b-425a-aeeb-e64123024237-prod.lovable.cloud"),
     "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_yozPKTYPcZsmu6Sq6livEQ_8ypZvVCg"),
     "import.meta.env.VITE_SUPABASE_PROJECT_ID": JSON.stringify(process.env.VITE_SUPABASE_PROJECT_ID || "mmipbddlbrawrqbfxops"),
   },
